@@ -615,6 +615,35 @@ end
 
 
 
+do
+    local plea = C[8945]
+    if plea == nil then
+        plea = {}
+        C[8945] = plea
+        local function Fill()
+            local faction, class = Character()
+            if not (EP[faction] and EP[faction][class]) then class = "WARRIOR" end
+            for i = #plea, 1, -1 do plea[i] = nil end
+            for _, step in ipairs(Chain(faction, class)) do
+                if step.id == 8945 then break end
+                plea[#plea + 1] = step
+            end
+        end
+        Fill()
+        local f = CreateFrame("Frame")
+        f:RegisterEvent("PLAYER_LOGIN")
+        f:SetScript("OnEvent", function(self) Fill(); self:UnregisterAllEvents() end)
+    end
+end
+
+
+
+
+
+
+
+
+
 local function InLog(id)
     if FDJ.IsQuestInLog and FDJ.IsQuestInLog(id) then return true end
     for _, other in ipairs(FDJ.QUEST_DONE_BY[id] or {}) do

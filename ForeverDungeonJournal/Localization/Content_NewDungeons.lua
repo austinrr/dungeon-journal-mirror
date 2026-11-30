@@ -7634,16 +7634,28 @@ do
             zhTW = "在Ursolan以東的Legashi營地附近找到Blackmaw偵察隊。",
         },
         FEED_N = {
-            deDE = "Wiederholbar. Laut Abschlusstext verfüttert Ihr das Fleisch an einen hungrigen Peitscher, der eine Samenkapsel ausspuckt. Wo er steht, ist noch nicht bekannt; bitte meldet es auf Discord.",
-            frFR = "Répétable. D'après son texte de fin, vous donnez la chair à un fouetteur affamé, qui recrache une gousse. On ne sait pas encore où il se trouve ; merci de le signaler sur Discord.",
-            esES = "Repetible. Según su texto final, le das la carne a un azotador hambriento, que escupe una vaina de semillas. Aún no se sabe dónde está; avisa en Discord.",
-            esMX = "Repetible. Según su texto final, le das la carne a un azotador hambriento, que escupe una vaina de semillas. Aún no se sabe dónde está; avisa en Discord.",
-            itIT = "Ripetibile. Secondo il testo di completamento dai la carne a un frustatore affamato, che sputa un baccello di semi. Dove si trovi non si sa ancora; segnalalo su Discord.",
-            ptBR = "Repetível. Pelo texto de conclusão, você dá a carne a um chicoteador faminto, que cospe uma vagem de sementes. Ainda não se sabe onde ele fica; avise no Discord.",
-            ruRU = "Повторяемое. По тексту завершения вы скармливаете плоть голодному хлестуну, и он выплевывает семенной стручок. Где он находится, пока неизвестно; сообщите, пожалуйста, в Discord.",
-            koKR = "반복 퀘스트입니다. 완료 문구에 따르면 굶주린 채찍덩굴에게 살점을 먹이면 씨앗 꼬투리를 뱉어냅니다. 위치는 아직 알려지지 않았으니 Discord에 제보해 주세요.",
-            zhCN = "可重复。按完成文本，你把肉喂给一只饥饿的鞭笞者，它会吐出一个种子荚。它的位置尚不清楚，请在Discord上报告。",
-            zhTW = "可重複。依完成文字，你把肉餵給一隻飢餓的鞭笞者，牠會吐出一個種子莢。牠的位置尚不清楚，請在Discord上回報。",
+            deDE = "Wiederholbar. Ihr verfüttert das Fleisch an den Flesh-Eating Lasher, der eine Samenkapsel ausspuckt.",
+            frFR = "Répétable. Vous donnez la chair au Flesh-Eating Lasher, qui recrache une gousse.",
+            esES = "Repetible. Le das la carne al Flesh-Eating Lasher, que escupe una vaina de semillas.",
+            esMX = "Repetible. Le das la carne al Flesh-Eating Lasher, que escupe una vaina de semillas.",
+            itIT = "Ripetibile. Dai la carne al Flesh-Eating Lasher, che sputa un baccello di semi.",
+            ptBR = "Repetível. Você dá a carne ao Flesh-Eating Lasher, que cospe uma vagem de sementes.",
+            ruRU = "Повторяемое. Вы скармливаете плоть Flesh-Eating Lasher, и он выплевывает семенной стручок.",
+            koKR = "반복 퀘스트입니다. Flesh-Eating Lasher에게 살점을 먹이면 씨앗 꼬투리를 뱉어냅니다.",
+            zhCN = "可重复。你把肉喂给Flesh-Eating Lasher，它会吐出一个种子荚。",
+            zhTW = "可重複。你把肉餵給Flesh-Eating Lasher，牠會吐出一個種子莢。",
+        },
+        LASHER = {
+            deDE = "Flesh-Eating Lasher, in Blackmaw Hold",
+            frFR = "Flesh-Eating Lasher, dans Blackmaw Hold",
+            esES = "Flesh-Eating Lasher, dentro de Blackmaw Hold",
+            esMX = "Flesh-Eating Lasher, dentro de Blackmaw Hold",
+            itIT = "Flesh-Eating Lasher, dentro Blackmaw Hold",
+            ptBR = "Flesh-Eating Lasher, dentro de Blackmaw Hold",
+            ruRU = "Flesh-Eating Lasher, внутри Blackmaw Hold",
+            koKR = "Flesh-Eating Lasher, Blackmaw Hold 내부",
+            zhCN = "Flesh-Eating Lasher，Blackmaw Hold内部",
+            zhTW = "Flesh-Eating Lasher，Blackmaw Hold內部",
         },
     }
     local USE = {
@@ -7666,7 +7678,7 @@ do
         [86814] = { objective = "COUNTER_O", pickup = "GORN", turnin = "RAGEROAR", note = "COUNTER_N" },
         [92070] = { turnin = "UNELE" },
         [92066] = { pickup = "NOK", turnin = "NOK" },
-        [92067] = { note = "FEED_N" },
+        [92067] = { pickup = "LASHER", turnin = "LASHER", note = "FEED_N" },
     }
     for _, lang in ipairs({ "deDE", "frFR", "esES", "esMX", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
         local content = FDJ.ContentLocales[lang]
@@ -8394,6 +8406,7 @@ do
         },
         ["Kill the crag coyotes here"] = { "Tötet hier Klippenkojoten", "Tuez les coyotes des rochers ici", "Mata a los coyotes de risco de aquí", "Uccidi i coyote qui", "Mate os Coiotes do Rochedo aqui", "Убивайте здесь скальных койотов", "이곳의 바위산코요테를 처치하십시오", "在这里杀死峭壁山狗", "在這裡殺死峭壁山狗" },
         ["Kill the buzzards here"] = { "Tötet hier Bussarde", "Tuez les busards ici", "Mata a las águilas ratoneras de aquí", "Uccidi le poiane qui", "Mate os urubus aqui", "Убивайте здесь канюков", "이곳의 대머리수리를 처치하십시오", "在这里杀死秃鹫", "在這裡殺死禿鷲" },
+        ["Kill buzzards, crag coyotes and rock elementals here"] = { "Tötet hier Bussarde, Klippenkojoten und Felselementare", "Tuez des busards, des coyotes des rochers et des élémentaires de roche ici", "Mata águilas ratoneras, coyotes de risco y elementales de roca aquí", "Uccidi poiane, coyote ed elementali della roccia qui", "Mate urubus, Coiotes do Rochedo e Elementais da Rocha aqui", "Убивайте здесь канюков, скальных койотов и каменных элементалей", "이곳의 대머리수리, 바위산코요테, 바위 정령을 처치하십시오", "在这里杀死秃鹫、峭壁山狗和石元素", "在這裡殺死禿鷲、峭壁山狗和石元素" },
         ["Kill the rock elementals here"] = { "Tötet hier Felselementare", "Tuez les élémentaires de roche ici", "Mata a los elementales de roca de aquí", "Uccidi gli elementali della roccia qui", "Mate os Elementais da Rocha aqui", "Убивайте здесь каменных элементалей", "이곳의 바위 정령을 처치하십시오", "在这里杀死石元素", "在這裡殺死石元素" },
         ["On the ground at the dig site outside Uldaman"] = {
             "Auf dem Boden der Ausgrabungsstätte vor Uldaman",
@@ -8732,15 +8745,15 @@ do
             "克羅姆·粗臂的寶藏在副本外面的克羅姆·粗臂的箱子裡。",
         },
         [2342] = {
-            "Der Familienschatz der Garretts liegt in der Familientruhe der Garretts außerhalb der Instanz.",
-            "Le Trésor de la famille Garrett se trouve dans le Coffre de la famille Garrett, à l'extérieur de l'instance.",
-            "El Tesoro de la familia Garrett está en el Cofre de la familia Garrett, fuera de la instancia.",
-            "Il Garrett Family Treasure è nel Garrett Family Chest fuori dalla spedizione.",
-            "O Tesouro da Família Garreta está no Baú da Família Garreta, do lado de fora da instância.",
-            "Фамильное сокровище Гарретта лежит в сундуке семейства Гарретт снаружи подземелья.",
-            "가레트가의 보물은 던전 바깥의 가레트가의 궤짝 안에 있습니다.",
-            "加勒特的家族宝藏在副本外面的加勒特的宝箱里。",
-            "加勒特的家族寶藏在副本外面的加勒特的寶箱裡。",
+            "Das liegt in der Halle links vom Dungeoneingang.",
+            "C'est dans la salle à gauche de l'entrée du donjon.",
+            "Está en la sala a la izquierda de la entrada de la mazmorra.",
+            "Si trova nella sala a sinistra dell'ingresso della spedizione.",
+            "Fica no salão à esquerda da entrada da masmorra.",
+            "Это в зале слева от входа в подземелье.",
+            "던전 입구 왼쪽 홀에 있습니다.",
+            "在副本入口左边的大厅里。",
+            "在副本入口左邊的大廳裡。",
         },
 
 
@@ -8835,6 +8848,20 @@ do
         "五颗宝石中有三颗来自副本外面外围洞穴里的可汗。",
         "五顆寶石中有三顆來自副本外面外圍洞穴裡的可汗。",
     }
+
+
+
+    WARN[5125] = {
+        "Aurius erscheint bei Baron Rivendare, nachdem Ihr ihm das Medaillon des Glaubens gegeben habt.",
+        "Aurius apparaît auprès du Baron Rivendare une fois que vous lui avez donné le Médaillon de foi.",
+        "Aurius aparece junto al Barón Osahendido después de que le entregues el medallón de Fe.",
+        "Aurius compare da Baron Rivendare dopo che gli hai consegnato il Medallion of Faith.",
+        "Aurius aparece junto ao Barão Rivendare depois que você entrega a ele o Medalhão da Fé.",
+        "Аурий появляется у барона Ривендера после того, как вы отдадите ему Медальон Веры.",
+        "아우리우스에게 신념의 메달을 건네주면 아우리우스가 남작 리븐데어 곁에 나타납니다.",
+        "把信仰奖章交给奥里克斯后，他会出现在瑞文戴尔男爵那里。",
+        "把信仰獎章交給奧里克斯後，他會出現在瑞文戴爾男爵那裡。",
+    }
     FDJ.ContentLocales = FDJ.ContentLocales or {}
     for i, lang in ipairs(LANGS) do
         local content = FDJ.ContentLocales[lang] or {}
@@ -8846,6 +8873,90 @@ do
             if list[i] then q.warning = list[i] end
         end
     end
+end
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local WARN = {
+        [4022] = {
+            "Ihr könnt entweder die Questreihe „Göttliche Vergeltung“ machen oder den Elite-Drachen der Stufe 54 töten.",
+            "Vous pouvez soit faire la chaîne « Châtiment divin », soit tuer le drake élite de niveau 54.",
+            "Puedes hacer la cadena «Castigo divino» o matar al draco élite de nivel 54.",
+            "Puoi fare la catena \"Divine Retribution\" oppure uccidere il drago élite di livello 54.",
+            "Você pode fazer a cadeia \"Castigo divino\" ou matar o draco elite de nível 54.",
+            "Можно пройти цепочку «Божественное воздаяние» или убить элитного дракона 54-го уровня.",
+            "'성스러운 복수' 연계 퀘스트를 하거나 54레벨 정예 비룡을 처치하면 됩니다.",
+            "你可以完成“神圣的惩戒”任务链，或者击杀54级精英幼龙。",
+            "你可以完成「神聖的懲戒」任務鏈，或者擊殺54級精英幼龍。",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for id, list in pairs(WARN) do
+            local q = content.quests[id] or {}
+            content.quests[id] = q
+            if list[i] then q.warning = list[i] end
+        end
+    end
+end
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local NOTE = {
+        [2843] = {
+            "Damit könnt Ihr Euch nach Gnomeregan teleportieren.",
+            "Cela vous permet de vous téléporter à Gnomeregan.",
+            "Esto te permite teletransportarte a Gnomeregan.",
+            "Questo ti permette di teletrasportarti a Gnomeregan.",
+            "Isso permite que você se teleporte para Gnomeregan.",
+            "Это позволяет телепортироваться в Гномреган.",
+            "이것으로 놈리건으로 순간이동할 수 있습니다.",
+            "这可以让你传送到诺莫瑞根。",
+            "這可以讓你傳送到諾姆瑞根。",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for id, list in pairs(NOTE) do
+            local q = content.quests[id] or {}
+            content.quests[id] = q
+            if list[i] then q.warning = list[i] end
+        end
+    end
+end
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TRAINERS = { "Priesterlehrer", "Maîtres des prêtres", "Instructores de sacerdotes", "Istruttori dei sacerdoti",
+        "Instrutores de sacerdotes", "Наставники жрецов", "사제 상급자", "牧师训练师", "牧師訓練師" }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        content.places["Priest trainers"] = TRAINERS[i]
+    end
+    local it = FDJ.ContentLocales.itIT
+    it.quests = it.quests or {}
+    it.quests[8254] = it.quests[8254] or {}
+    if not it.quests[8254].objective then it.quests[8254].objective = "Cerca Ogtinc in Azshara." end
 end
 
 
@@ -11583,6 +11694,205 @@ do
             "그의 소환진에 Timbermaw War Banner를 세우고(가방에서 사용) 처치하세요",
             "在他的召唤法阵中插上Timbermaw War Banner（从背包中使用），然后杀死他",
             "在他的召喚法陣中插上Timbermaw War Banner（從背包中使用），然後殺死他" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["From the tablet at the top of the troll temple in Zul'Mashar (around 72, 13)"] = {
+            "Von der Schrifttafel ganz oben auf dem Trolltempel in Zul'Mashar (um 72, 13)",
+            "De la tablette au sommet du temple troll de Zul'Mashar (vers 72, 13)",
+            "De la tablilla en lo alto del templo trol de Zul'Mashar (hacia 72, 13)",
+            "Dalla tavoletta in cima al tempio dei troll a Zul'Mashar (verso 72, 13)",
+            "Da tabuleta no topo do templo troll em Zul'Mashar (por volta de 72, 13)",
+            "С таблички на вершине храма троллей в Зул'Машаре (около 72, 13)",
+            "줄마샤르의 트롤 사원 꼭대기에 있는 서판에서 (72, 13 부근)",
+            "来自祖尔玛夏巨魔神殿顶部的石板（约72, 13）",
+            "來自祖爾瑪夏食人妖神殿頂部的石板（約72, 13）",
+        },
+        ["From the tablet at the bottom of the troll temple in Zul'Mashar, to the right (around 73, 16)"] = {
+            "Von der Schrifttafel am Fuß des Trolltempels in Zul'Mashar, rechts (um 73, 16)",
+            "De la tablette au pied du temple troll de Zul'Mashar, à droite (vers 73, 16)",
+            "De la tablilla al pie del templo trol de Zul'Mashar, a la derecha (hacia 73, 16)",
+            "Dalla tavoletta ai piedi del tempio dei troll a Zul'Mashar, a destra (verso 73, 16)",
+            "Da tabuleta na base do templo troll em Zul'Mashar, à direita (por volta de 73, 16)",
+            "С таблички у подножия храма троллей в Зул'Машаре, справа (около 73, 16)",
+            "줄마샤르의 트롤 사원 아래쪽 오른편에 있는 서판에서 (73, 16 부근)",
+            "来自祖尔玛夏巨魔神殿底部右侧的石板（约73, 16）",
+            "來自祖爾瑪夏食人妖神殿底部右側的石板（約73, 16）",
+        },
+        ["Third Mosh'aru Tablet \226\128\148 Zul'Mashar, Eastern Plaguelands"] = {
+            "Dritte Schrifttafel von Mosh'aru \226\128\148 Zul'Mashar, Östliche Pestländer",
+            "Troisième Tablette Mosh'aru \226\128\148 Zul'Mashar, Maleterres de l'Est",
+            "Tercera tablilla Mosh'aru \226\128\148 Zul'Mashar, Tierras de la Peste del Este",
+            "Third Mosh'aru Tablet \226\128\148 Zul'Mashar, Eastern Plaguelands",
+            "Third Mosh'aru Tablet \226\128\148 Zul'Mashar, Terras Pestilentas Orientais",
+            "Третья табличка Мошару \226\128\148 Зул'Машар, Восточные Чумные земли",
+            "세번째 모쉬아루 서판 \226\128\148 줄마샤르, 동부 역병지대",
+            "第三块摩沙鲁石板 \226\128\148 祖尔玛夏，东瘟疫之地",
+            "第三塊摩沙魯石板 \226\128\148 祖爾瑪夏，東瘟疫之地",
+        },
+        ["Fourth Mosh'aru Tablet \226\128\148 Zul'Mashar, Eastern Plaguelands"] = {
+            "Vierte Schrifttafel von Mosh'aru \226\128\148 Zul'Mashar, Östliche Pestländer",
+            "Quatrième Tablette Mosh'aru \226\128\148 Zul'Mashar, Maleterres de l'Est",
+            "Cuarta tablilla Mosh'aru \226\128\148 Zul'Mashar, Tierras de la Peste del Este",
+            "Fourth Mosh'aru Tablet \226\128\148 Zul'Mashar, Eastern Plaguelands",
+            "Fourth Mosh'aru Tablet \226\128\148 Zul'Mashar, Terras Pestilentas Orientais",
+            "Четвертая табличка Мошару \226\128\148 Зул'Машар, Восточные Чумные земли",
+            "네번째 모쉬아루 서판 \226\128\148 줄마샤르, 동부 역병지대",
+            "第四块摩沙鲁石板 \226\128\148 祖尔玛夏，东瘟疫之地",
+            "第四塊摩沙魯石板 \226\128\148 祖爾瑪夏，東瘟疫之地",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Western Gates"] = { "Westliche Tore", "Portes ouest", "Puertas Oeste", "Western Gates", "Portões do Oeste", "Западные ворота", "서쪽 관문", "西部大门", "西方大門" },
+        ["Unearthed Stone Watcher"] = { "Ausgegrabener Steinbehüter", "Guetteur de pierre exhumé", "Vigía de piedra desenterrado", "Unearthed Stone Watcher", "Observador de Pedra Desenterrado", "Выкопанный каменный страж", "발굴된 바위감시자", "出土的石头卫士", "出土石之看守者" },
+        ["Regrowth Vestibule"] = { "Vestibül des Nachwachsens", "Vestibule du Renouveau", "Vestíbulo del Recrecimiento", "Regrowth Vestibule", "Vestíbulo do Recrescimento", "Преддверие возрождения", "재생의 현관", "愈合前厅", "重生前廳" },
+        ["Achromatic Crystal"] = { "Achromatischer Kristall", "Cristal achromatique", "Cristal acromático", "Achromatic Crystal", "Cristal Acromático", "Бесцветный кристалл", "무색 수정", "无色水晶", "消色水晶" },
+        ["Pillar of Assimilation"] = { "Säule der Assimilierung", "Pilier d’assimilation", "Pilar de Asimilación", "Pillar of Assimilation", "Pilar da Assimilação", "Столп поглощения", "융화의 기둥", "同化之柱", "同化之柱" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Relic Fragment \226\128\148 Lake Kel'Theril, Winterspring"] = { "Relic Fragment \226\128\148 Kel'Theril-See, Winterquell", "Relic Fragment \226\128\148 lac Kel'Theril, Berceau-de-l'Hiver", "Relic Fragment \226\128\148 Lago Kel'Theril, Cuna del Invierno", "Relic Fragment \226\128\148 Lake Kel'Theril, Winterspring", "Relic Fragment \226\128\148 Lago Kel'Theril, Hibérnia", "Relic Fragment \226\128\148 озеро Кел'Терил, Зимние Ключи", "Relic Fragment \226\128\148 켈테릴 호수, 여명의 설원", "Relic Fragment \226\128\148 凯斯利尔湖，冬泉谷", "Relic Fragment \226\128\148 凱斯利爾湖，冬泉谷" },
+        ["Use Jaron's Pick on the Highborne Relic Fragment"] = {
+            "Benutzt Jaron's Pick am Highborne Relic Fragment",
+            "Utilisez Jaron's Pick sur le Highborne Relic Fragment",
+            "Usa Jaron's Pick en el Highborne Relic Fragment",
+            "Usa Jaron's Pick sul Highborne Relic Fragment",
+            "Use Jaron's Pick no Highborne Relic Fragment",
+            "Используйте Jaron's Pick на Highborne Relic Fragment",
+            "Highborne Relic Fragment에 Jaron's Pick을 사용하세요",
+            "对Highborne Relic Fragment使用Jaron's Pick",
+            "對Highborne Relic Fragment使用Jaron's Pick" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Dusty Reliquary \226\128\148 Southwind Village, Silithus"] = { "Dusty Reliquary \226\128\148 Southwind Village, Silithus", "Dusty Reliquary \226\128\148 Southwind Village, Silithus",
+            "Dusty Reliquary \226\128\148 Southwind Village, Silithus", "Dusty Reliquary \226\128\148 Southwind Village, Silithus", "Dusty Reliquary \226\128\148 Southwind Village, Silithus",
+            "Dusty Reliquary \226\128\148 Southwind Village, Силитус", "Dusty Reliquary \226\128\148 Southwind Village, 실리더스", "Dusty Reliquary \226\128\148 Southwind Village，希利苏斯", "Dusty Reliquary \226\128\148 Southwind Village，希利蘇斯" },
+        ["In the Dusty Reliquary in Southwind Village"] = { "Im Dusty Reliquary in Southwind Village", "Dans le Dusty Reliquary à Southwind Village",
+            "En el Dusty Reliquary de Southwind Village", "Nel Dusty Reliquary a Southwind Village", "No Dusty Reliquary em Southwind Village",
+            "В Dusty Reliquary в Southwind Village", "Southwind Village의 Dusty Reliquary 안", "在Southwind Village的Dusty Reliquary里", "在Southwind Village的Dusty Reliquary裡" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Azshara"] = { "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Azshara", "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Azshara",
+            "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Azshara", "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Azshara", "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Azshara",
+            "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, Азшара", "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor, 아즈샤라", "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor，艾萨拉", "Sacred Highborne Writings \226\128\148 Temple of Zin-Malor，艾薩拉" },
+        ["In the Temple of Zin-Malor"] = { "Im Temple of Zin-Malor", "Dans le Temple of Zin-Malor",
+            "En el Temple of Zin-Malor", "Nel Temple of Zin-Malor", "No Temple of Zin-Malor",
+            "В Temple of Zin-Malor", "Temple of Zin-Malor 안", "在Temple of Zin-Malor里", "在Temple of Zin-Malor裡" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Undamaged Venom Sac"] = { "Unbeschädigter Giftbeutel", "Glande à venin intacte", "Glándula de veneno intacta", "Undamaged Venom Sac",
+            "Vesícula de Peçonha Intacta", "Неповрежденная ядовитая железа", "온전한 독주머니", "完好无损的毒囊", "完好無損的毒囊" },
+
+        ["The way into Shadra'Alor"] = { "Der Weg nach Shadra'Alor hinein", "L'entrée de Shadra'Alor", "La entrada a Shadra'Alor", "L'ingresso di Shadra'Alor",
+            "A entrada de Shadra'Alor", "Вход в Шадра'Алор", "샤드라알로 입구", "沙德拉洛入口", "沙德拉洛入口" },
+        ["Kill the Witherbark Broodguards here until the Undamaged Venom Sac drops"] = {
+            "Tötet hier die Brutwächter der Witherbark, bis der Unbeschädigte Giftbeutel droppt",
+            "Tuez les gardes-couvée Witherbark ici jusqu'à ce que la Glande à venin intacte tombe",
+            "Mata a los guardias de la prole Secacorteza de aquí hasta que caiga la Glándula de veneno intacta",
+            "Uccidi i Witherbark Broodguard qui finché non cade l'Undamaged Venom Sac",
+            "Mate os guardas da ninhada Cascasseca aqui até cair a Vesícula de Peçonha Intacta",
+            "Убивайте здесь стражей выводка племени Сухокожих, пока не выпадет Неповрежденная ядовитая железа",
+            "온전한 독주머니가 나올 때까지 이곳의 마른나무껍질부족 무리경비병을 처치하세요",
+            "在这里击杀枯木巢穴守卫，直到完好无损的毒囊掉落",
+            "在這裡擊殺枯木巢穴守衛，直到完好無損的毒囊掉落" },
     }
     FDJ.ContentLocales = FDJ.ContentLocales or {}
     for i, lang in ipairs(LANGS) do

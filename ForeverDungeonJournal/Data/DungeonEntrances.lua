@@ -100,13 +100,13 @@ local entrances = {
         markerType = "dungeon",
     },
     ["Stratholme: Living"] = {
-        mapID = 1423, x = 0.300, y = 0.150,
+        mapID = 1423, x = 0.277, y = 0.104,
         label = "Stratholme Main Gate",
         detail = "North-west Eastern Plaguelands: the main gate of Stratholme",
         markerType = "dungeon",
     },
     ["Stratholme: Undead"] = {
-        mapID = 1423, x = 0.440, y = 0.190,
+        mapID = 1423, x = 0.416, y = 0.171,
         label = "Stratholme Service Entrance",
         detail = "North of the Eastern Plaguelands: the service entrance on the east side of the city",
         markerType = "dungeon",

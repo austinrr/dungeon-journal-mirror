@@ -1832,6 +1832,40 @@ end
 
 
 
+
+
+local function LastRareKill(run)
+    local d = run and FDJ.DB and FDJ.DB[run.dungeon]
+    local rare = {}
+    for _, b in ipairs((d and d.bosses) or {}) do
+        if type(b) == "table" and b.rare and type(b.name) == "string" then rare[b.name] = true end
+    end
+    local last = 0
+    for _, k in ipairs((run and run.kills) or {}) do
+        if k.b and (rare[k.b] or k.r) and (k.t or 0) > last then last = k.t or 0 end
+    end
+    return last
+end
+function FDJ.RunLogRareLive(run, name)
+    local t = run and run.rareSeen and run.rareSeen[name]
+    if not t then return nil end
+    if type(t) ~= "number" then return t end
+    if t > LastRareKill(run) then return t end
+    return nil
+end
+
+
+local function SpotRare(run, name)
+    run.rareSeen = run.rareSeen or {}
+    if FDJ.RunLogRareLive(run, name) then return false end
+    run.rareSeen[name] = Now()
+    if run.rareAck then run.rareAck[name] = nil end
+    return true
+end
+
+
+
+
 function FDJ.RunLogEncounterStart(id)
     id = tonumber(Plain(id))
     local e = id and FDJ.RUNLOG_ENCOUNTERS and FDJ.RUNLOG_ENCOUNTERS[id]
@@ -1842,9 +1876,7 @@ function FDJ.RunLogEncounterStart(id)
     if not (boss and boss.rare and not boss.trackerHidden) then return end
     local run = current or EnsureRun()
     if not run then return end
-    run.rareSeen = run.rareSeen or {}
-    if run.rareSeen[boss.name] then return end
-    run.rareSeen[boss.name] = Now()
+    if not SpotRare(run, boss.name) then return end
     if FDJ.RunLogRareSpotted then pcall(FDJ.RunLogRareSpotted, run, boss) end
     Changed()
 end
@@ -1861,14 +1893,24 @@ local function OnUnit(unit)
 
 
 
+
+
+
+
+
+
+
     local dungeon = (current and current.dungeon) or insideDungeon
     local test = FDJ.RUNLOG_TEST_RARES and FDJ.RUNLOG_TEST_RARES[dungeon]
     local found = {}
-    local boss = (npc or name) and BossFor(dungeon, npc, name)
+    local okPC, byPlayer = pcall(UnitPlayerControlled, unit)
+    local okIP, isPlayer = pcall(UnitIsPlayer, unit)
+    local players = (okPC and Plain(byPlayer)) or (okIP and Plain(isPlayer)) or false
+    local boss = (npc and not players) and BossFor(dungeon, npc, nil) or nil
 
 
 
-    if not boss and not npc and not name and current and type(UnitIsBossMob) == "function" then
+    if not boss and not npc and not players and current and type(UnitIsBossMob) == "function" then
         local okB, isBoss = pcall(UnitIsBossMob, unit)
         if okB and Plain(isBoss) == true then
             local seenGroup = {}
@@ -1892,7 +1934,7 @@ local function OnUnit(unit)
     end
     if boss and not boss.trackerHidden and (boss.rare or test) then
         found[1] = boss
-    elseif not boss and not npc and not name then
+    elseif not boss and not npc and not players then
 
 
 
@@ -1903,13 +1945,9 @@ local function OnUnit(unit)
         if not (okD and Plain(dead)) then
             local run = current or EnsureRun()
             if run then
-                run.rareSeen = run.rareSeen or {}
                 local new = false
                 for _, b in ipairs(found) do
-                    if not run.rareSeen[b.name] then
-                        run.rareSeen[b.name] = Now()
-                        new = true
-                    end
+                    if SpotRare(run, b.name) then new = true end
                 end
                 if new then
                     if FDJ.RunLogRareSpotted then pcall(FDJ.RunLogRareSpotted, run, found[1], name) end

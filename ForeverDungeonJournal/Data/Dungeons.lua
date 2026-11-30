@@ -2468,6 +2468,12 @@ FDJ.DB["Gnomeregan"] = {
         requires = 20,
         turnin = "Scooty, Booty Bay, Stranglethorn Vale",
         rewardItems = {{9173, "Goblin Transponder", 1}},
+
+
+
+
+
+        warning = "This allows you to teleport to Gnomeregan.",
     }, {
         objective = "Retrieve the Rig Blueprints and Thermaplugg's Safe Combination and bring them to Nogg in Orgrimmar.",
         rewardSummary = "",
@@ -3695,6 +3701,9 @@ FDJ.DB["Scarlet Monastery: Armory"] = {
             name = "Trash Drops",
             trash = true,
             loot = {
+
+
+                {255730, "Manual: Surgical Tourniquet", "Recipe, First Aid", 2, "Scarlet Trainee"},
                 {10329, "Scarlet Belt", "Waist, Mail", 3, "Scarlet Defender / Scarlet Myrmidon"},
                 {10332, "Scarlet Boots", "Feet, Mail", 3, "Scarlet Monastery trash (Chain of the Scarlet Crusade)"},
                 {5819, "Sunblaze Coif", "Head, Mail", 3, "Scarlet Monastery trash (very rare)"},
@@ -9673,23 +9682,6 @@ FDJ.DB["Stratholme: Living"] = {
         liveXPFallback = 6600,
     },
     {
-        objective = "Travel to Stratholme, in the north. Search the supply crates that litter the city and recover 5 Stratholme Holy Water. Return to Leonid Barthalomew the Revered when you have collected enough of the blessed fluid.",
-        rewardSummary = "1g 80s",
-        id = 5243,
-        name = "Houses of the Holy",
-        faction = "Both",
-        pickup = "Leonid Barthalomew the Revered, Light's Hope Chapel, Eastern Plaguelands",
-        level = 60,
-        requires = 55,
-        rewardChoice = true,
-        rewardItems = {{13216, "Crown of the Penitent", 3}, {13217, "Band of the Penitent", 3}},
-
-        additionalRewardItems = {{3928, "Superior Healing Potion", 1, 5}, {6149, "Greater Mana Potion", 1, 5}},
-        note = "Collect 5 Stratholme Holy Water from the supply crates in the streets; some crates spawn enemies.",
-        turnin = "Leonid Barthalomew the Revered, Light's Hope Chapel, Eastern Plaguelands",
-        liveXPFallback = 6600,
-    },
-    {
         note = "Newer Classic records call him Ezra Grimm. Clear the smoke shop, touch the tobacco box and kill the shopkeeper.",
         objective = "Find Fras Siabi's smoke shop in Stratholme and recover a box of Siabi's Premium Tobacco. Return to Smokey LaRue when the job is done.",
         rewardSummary = "",
@@ -10022,33 +10014,30 @@ FDJ.DB["Stratholme: Undead"] = {
         turnin = "Betina Bigglezink, Light's Hope Chapel, Eastern Plaguelands",
         liveXPFallback = 6600,
     },
+
+
+
     {
-
-
-        objective = "Find Egan. You only know that he was last seen around Stratholme.",
-        rewardSummary = "",
-        id = 5281,
-        name = "The Restless Souls",
-        hideFromMainList = true,
-        faction = "Both",
-        pickup = "Caretaker Alen, Light's Hope Chapel, Eastern Plaguelands",
-        level = 60,
-        requires = 55,
-        turnin = "Egan, Terrordale, Eastern Plaguelands",
-        liveXPFallback = 6600,
-    }, {
-        objective = "Use Egan's Blaster on the ghostly and spectral citizens of Stratholme. When the restless souls break free from their ghostly shells, use the blaster again - freedom will be theirs! Free 15 Restless Souls and return to Egan.",
+        objective = "Travel to Stratholme, in the north. Search the supply crates that litter the city and recover 5 Stratholme Holy Water. Return to Leonid Barthalomew the Revered when you have collected enough of the blessed fluid.",
         rewardSummary = "1g 80s",
-        id = 5282,
-        name = "The Restless Souls",
+        id = 5243,
+        name = "Houses of the Holy",
         faction = "Both",
-        pickup = "Egan, Terrordale, Eastern Plaguelands",
+        pickup = "Leonid Barthalomew the Revered, Light's Hope Chapel, Eastern Plaguelands",
         level = 60,
         requires = 55,
-        rewardItems = {{13315, "Testament of Hope", 2}},
-        turnin = "Egan, Terrordale, Eastern Plaguelands",
-        liveXPFallback = 8300,
+        rewardChoice = true,
+        rewardItems = {{13216, "Crown of the Penitent", 3}, {13217, "Band of the Penitent", 3}},
+
+        additionalRewardItems = {{3928, "Superior Healing Potion", 1, 5}, {6149, "Greater Mana Potion", 1, 5}},
+        note = "Collect 5 Stratholme Holy Water from the supply crates in the streets; some crates spawn enemies.",
+        turnin = "Leonid Barthalomew the Revered, Light's Hope Chapel, Eastern Plaguelands",
+        liveXPFallback = 6600,
     },
+
+
+
+
     {
         note = "Introductory step leading to Ramstein.",
         warning = "OPTIONAL, not required",

@@ -321,6 +321,10 @@ FDJ.QUEST_PREREQ_CHAINS = {
         { id = 8416, name = "Inert Scourgestones" },
     },
     [8257] = {
+
+
+
+        { id = 8254, name = "Cenarion Aid" },
         { id = 8255, name = "Of Coursers We Know" },
         { id = 8256, name = "The Ichor of Undeath" },
     },
@@ -1066,6 +1070,13 @@ FDJ.QUEST_PREREQ_DETAILS = {
         pickup = "High Priest Thel'danis, Western Plaguelands",
         turnin = "Commander Ashlam Valorfist, Western Plaguelands",
         map = { mapID = 1422, x = 0.518, y = 0.824, label = "High Priest Thel'danis — Western Plaguelands", targetName = "High Priest Thel'danis" },
+    },
+    [8254] = {
+        level = 52, requires = 50,
+        objective = "Seek out Ogtinc in Azshara.",
+        pickup = "Priest trainers",
+        turnin = "Ogtinc, Azshara",
+        turninMap = { mapID = 1447, x = 0.424, y = 0.426, label = "Ogtinc — Azshara", targetName = "Ogtinc" },
     },
     [8255] = {
         level = 52, requires = 50,

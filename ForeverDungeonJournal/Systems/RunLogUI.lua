@@ -979,7 +979,11 @@ local function BossList(run)
             elseif b.trackerOnlyIfKilled and not killed[b.name] then
 
             else
-                local e = { boss = b, kill = killed[b.name], seen = run.rareSeen and run.rareSeen[b.name] }
+
+
+                local seen = run.rareSeen and run.rareSeen[b.name]
+                if FDJ.RunLogRareLive then seen = FDJ.RunLogRareLive(run, b.name) end
+                local e = { boss = b, kill = killed[b.name], seen = seen }
 
                 if b.rare then rares[#rares + 1] = e else list[#list + 1] = e end
             end
@@ -3600,7 +3604,10 @@ local function TrackerLists(run)
     for _, b in ipairs((d and d.bosses) or {}) do
         if type(b) == "table" and (b.rare or (test and not b.trash and not b.recipeTab))
             and type(b.name) == "string" and TrackerBossAllowed(b, faction) then
-            rares[#rares + 1] = { boss = b, kill = killed[b.name], seen = run.rareSeen and run.rareSeen[b.name],
+
+            local seen = FDJ.RunLogRareLive and FDJ.RunLogRareLive(run, b.name)
+            if not FDJ.RunLogRareLive then seen = run.rareSeen and run.rareSeen[b.name] end
+            rares[#rares + 1] = { boss = b, kill = killed[b.name], seen = seen,
                 ack = run.rareAck and run.rareAck[b.name] }
         end
     end
