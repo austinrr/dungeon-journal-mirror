@@ -35,6 +35,20 @@ local state = { readings = {}, index = 0 }
 local view
 local dot
 local kept, keptAlpha
+
+
+
+
+
+
+
+
+local giveBackLater, HookDetails = false, nil
+local function QuestDetailsOpen()
+    local f = _G.QuestMapFrame
+    local d = f and f.DetailsFrame
+    return d and d.IsShown and d:IsShown() and true or false
+end
 local last = {}
 
 local function Available()
@@ -537,6 +551,15 @@ local MEASURED = {
 
     ["Alcaz Prison|1"] = { -26.853731, -0.000035284, -13.549990, -0.000052871, -0.003103648, 0.004653216 },
     ["Alcaz Prison|2"] = { -26.841864, -0.000035284, -13.551649, -0.000052871, -0.003103648, 0.004653216 },
+
+
+
+
+
+
+
+
+    ["Sunken Temple|1"] = { 0.639636, -0.001442548, -0.554423, -0.002163850 },
 }
 
 
@@ -1060,6 +1083,28 @@ local NEAR = {
     ["Alcaz Prison|2"] = {
         { x = -8807.9, y = 2931.8, du = -0.000211685, dv = -0.000632233, full = 0, r = 35 },
     },
+
+
+    ["Sunken Temple|1"] = {
+        { x = -406.7, y = 131.5, du = 0.000859103, dv = -0.001814846, full = 0, r = 71 },
+        { x = -405.4, y = 60.7, du = 0.000426735, dv = -0.001101832, full = 0, r = 70 },
+        { x = -445.4, y = 3.7, du = -0.001198777, dv = 0.002644594, full = 0, r = 30 },
+        { x = -509.1, y = 8.1, du = -0.001951443, dv = 0.002107042, full = 0, r = 45 },
+        { x = -467.6, y = 24.3, du = -0.000081515, dv = -0.000394021, full = 0, r = 30 },
+    },
+
+
+
+
+
+    [318] = {
+        { x = 3609.0, y = -3649.8, du = 0.004673175, dv = -0.020059, full = 0, r = 36 },
+        { x = 3725.7, y = -3600.1, du = 0.007224312, dv = -0.009015756, full = 0, r = 122 },
+        { x = 3847.9, y = -3596.6, du = 0.005133592, dv = -0.009590798, full = 0, r = 55 },
+
+
+        { x = 3965.4, y = -3392.9, du = 0.012713, dv = 0.000064006, full = 0, r = 81 },
+    },
 }
 
 
@@ -1188,6 +1233,7 @@ end
 FDJ.DungeonPosOnMap = OnMap
 
 local function Keep()
+    if kept then return end
     kept = {}
     local ST = C_SuperTrack
     if ST.GetSuperTrackedMapPin then
@@ -1209,6 +1255,12 @@ local function Keep()
     end
 end
 local function GiveBack()
+    if QuestDetailsOpen() then
+        giveBackLater = true
+        if HookDetails then HookDetails() end
+        return
+    end
+    giveBackLater = false
     local ST = C_SuperTrack
     if kept and ST then
         if ST.ClearSuperTrackedMapPin then pcall(ST.ClearSuperTrackedMapPin) end
@@ -1283,6 +1335,23 @@ local driver = CreateFrame("Frame")
 driver:Hide()
 local running = false
 
+
+local detailsHooked = false
+HookDetails = function()
+    if detailsHooked then return end
+    local f = _G.QuestMapFrame
+    local d = f and f.DetailsFrame
+    if not (d and d.HookScript) then return end
+    detailsHooked = true
+    d:HookScript("OnHide", function()
+
+        local function later()
+            if giveBackLater and not running and not QuestDetailsOpen() then GiveBack() end
+        end
+        if C_Timer and C_Timer.After then C_Timer.After(0, later) else later() end
+    end)
+end
+
 local function Stop()
     if not running then return end
     running = false
@@ -1344,6 +1413,7 @@ driver:SetScript("OnUpdate", function(_, elapsed)
         dot:ClearAllPoints()
         dot:SetPoint("CENTER", view.holder, "TOPLEFT", state.du * view.w, -state.dv * view.h)
     end
+    if QuestDetailsOpen() then return end
     local anchor = ANCHORS[state.index]
     local nextOne = anchor == nil
     if anchor then

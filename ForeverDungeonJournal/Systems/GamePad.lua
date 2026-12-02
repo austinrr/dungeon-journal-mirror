@@ -172,10 +172,16 @@ local function Candidates()
 
 
         local tier, pvp = _G.ForeverDungeonJournalTierPanel, _G.ForeverDungeonJournalPvPPanel
+
+
+
+        local reals = _G.ForeverDungeonJournalRealsPanel
         if tier and tier:IsVisible() then
             AddAll(list, tier, 1)
         elseif pvp and pvp:IsVisible() then
             AddAll(list, pvp, 1)
+        elseif reals and reals:IsVisible() then
+            AddAll(list, reals, 1)
         else
             AddButtons(list, frame.homeCardsContent)
             if Usable(frame.homeShowAllButton) then list[#list + 1] = frame.homeShowAllButton end
@@ -503,6 +509,8 @@ local function ScrollTarget()
     if view == "quests" then return frame.questDetailScroll end
     local tier = _G.ForeverDungeonJournalTierPanel
     if view == "home" and tier and tier:IsVisible() and tier.scroll then return (focus and ScrollFrameOf(focus)) or tier.scroll end
+    local reals = _G.ForeverDungeonJournalRealsPanel
+    if view == "home" and reals and reals:IsVisible() and reals.scroll then return (focus and ScrollFrameOf(focus)) or reals.scroll end
     return (focus and ScrollFrameOf(focus)) or (view == "home" and frame.homeScroll) or frame.lootScroll
 end
 

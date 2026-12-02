@@ -415,6 +415,15 @@ local OPTIONS = {
     {
 
 
+        label = "OPT_SHOW_REALS",
+        tip = "OPT_SHOW_REALS_TIP",
+        get = function() return not (FDJ.IsRealsIconHidden and FDJ.IsRealsIconHidden()) end,
+        set = function(on) if FDJ.SetRealsIconHidden then FDJ.SetRealsIconHidden(not on) end end,
+        refreshHome = true,
+    },
+    {
+
+
         label = "OPT_SHOW_PVP",
         tip = "OPT_SHOW_PVP_TIP",
         get = function() return not (FDJ.IsPvPIconHidden and FDJ.IsPvPIconHidden()) end,

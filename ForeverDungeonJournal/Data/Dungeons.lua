@@ -10225,6 +10225,29 @@ FDJ.DB["Stratholme: Undead"] = {
             },
         },
         {
+
+
+
+
+
+
+
+
+
+            name = "Black Guard Swordsmith",
+            npcID = 11121,
+            aliases = {"Black Guard Swordsmith"},
+            optional = true,
+            description = "Summoned by touching the Blacksmithing Plans on the ground to the right of the stairs up to Baroness Anastari's ziggurat.",
+            loot = {
+                {276434, "Black Guard Skullcap", "Head, Mail", 3},
+                {276456, "Plague Defiled Buckler", "Off Hand, Shield", 3},
+                {276455, "Swordsmith Mitts", "Hands, Leather", 3},
+                {18783, "Bottom Half of Advanced Armorsmithing: Volume III", "Quest Item", 3},
+                {13350, "Insignia of the Black Guard", "Quest Item", 1},
+            },
+        },
+        {
             name = "Maleki the Pallid",
             npcID = 10438,
             aliases = {"Maleki the Pallid"},

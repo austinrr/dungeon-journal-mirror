@@ -77,6 +77,10 @@ FDJ.BAKED_PORTRAITS = {
 
 
     [10637]=2,
+
+
+
+    [775]=2, [121329]=2,
 }
 local BAKED = FDJ.BAKED_PORTRAITS
 
