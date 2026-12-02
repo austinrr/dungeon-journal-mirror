@@ -1165,6 +1165,17 @@ local function RollSwitch(owner, line)
         b:SetBackdrop(BACKDROP)
         b:SetBackdropColor(0.16, 0.13, 0.09, 1)
         b:SetBackdropBorderColor(0.55, 0.44, 0.24, 1)
+
+
+
+
+
+
+        b:SetScript("OnSizeChanged", function(self)
+            local w, h = self:GetSize()
+            if type(issecretvalue) == "function" and (issecretvalue(w) or issecretvalue(h)) then return end
+            if self.OnBackdropSizeChanged then self:OnBackdropSizeChanged() end
+        end)
         b.label = b:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
         b.label:SetPoint("CENTER", 0, 0)
         b.label:SetTextColor(1.0, 0.82, 0.0)
@@ -1195,7 +1206,19 @@ local function RollSwitch(owner, line)
             rollTip.out = (rollTip.out or 0) + elapsed
             if rollTip.out > 0.2 then self:Hide() tip:Hide() end
         end)
-        local function Off() cover:Hide() end
+
+
+
+
+
+
+
+        local function Off()
+            cover:Hide()
+            b:ClearAllPoints()
+            b:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
+            b:SetSize(1, 1)
+        end
         tip:HookScript("OnHide", Off)
         pcall(tip.HookScript, tip, "OnTooltipCleared", Off)
         rollTip.cover, rollTip.button = cover, b

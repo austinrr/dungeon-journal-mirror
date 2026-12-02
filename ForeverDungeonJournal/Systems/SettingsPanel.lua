@@ -369,6 +369,13 @@ local OPTIONS = {
         get = function() return FDJ.IsExportButtonHidden and FDJ.IsExportButtonHidden() or false end,
         set = function(on) if FDJ.SetExportButtonHidden then FDJ.SetExportButtonHidden(on) end end,
     },
+    {
+
+        label = "OPT_HIDE_POST_QUESTS",
+        tip = "OPT_HIDE_POST_QUESTS_TIP",
+        get = function() return FDJ.IsQuestPostHidden and FDJ.IsQuestPostHidden() or false end,
+        set = function(on) if FDJ.SetQuestPostHidden then FDJ.SetQuestPostHidden(on) end end,
+    },
 
 
 

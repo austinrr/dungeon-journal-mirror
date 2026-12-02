@@ -3284,7 +3284,7 @@ end
 local DMST = {
   deDE = {
     dungeons = { "Düsterbruch - Ost", "Düsterbruch - West", "Düsterbruch - Nord", "Stratholme - Haupttor", "Stratholme - Dienstboteneingang", "Feralas", "Östliche Pestländer" },
-    bosses = { ["Skul"] = "Skul", ["Magistrate Barthilas"] = "Magistrat Barthilas", ["Baroness Anastari"] = "Baroness Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Maleki der Leichenblasse", ["Ramstein the Gorger"] = "Ramstein der Verschlinger", ["Baron Rivendare"] = "Baron Rivendare", ["The Unforgiven"] = "Der Unverziehene", ["Hearthsinger Forresten"] = "Herdsinger Forresten", ["Timmy the Cruel"] = "Timmy der Grausame", ["Stonespine"] = "Steinbuckel", ["Archivist Galford"] = "Archivar Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Kanonenmeister Willey", ["Postmaster Malown"] = "Postmeister Malown", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Prinz Tortheldrin", ["Magister Kalendris"] = "Magister Kalendris", ["Illyanna Ravenoak"] = "Illyanna Rabeneiche", ["Tendris Warpwood"] = "Tendris Wucherborke", ["Zevrim Thornhoof"] = "Zevrim Dornhuf", ["Alzzin the Wildshaper"] = "Alzzin der Wildformer", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "König Gordok", ["Hydrospawn"] = "Hydrobrut", ["Guard Fengus"] = "Wache Fengus", ["Stomper Kreeg"] = "Stampfer Kreeg", ["Guard Slip'kik"] = "Wache Slip'kik", ["Cho'Rush the Observer"] = "Cho'Rush der Beobachter", ["Captain Kromcrush"] = "Captain Kromcrush", ["Guard Mol'dar"] = "Wache Mol'dar", ["Lethtendris"] = "Lethtendris", ["Lord Hel'nurath"] = "Lord Hel'nurath" },
+    bosses = { ["Skul"] = "Skul", ["Magistrate Barthilas"] = "Magistrat Barthilas", ["Baroness Anastari"] = "Baroness Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Maleki der Leichenblasse", ["Ramstein the Gorger"] = "Ramstein der Verschlinger", ["Baron Rivendare"] = "Baron Rivendare", ["The Unforgiven"] = "Der Unverziehene", ["Hearthsinger Forresten"] = "Herdsinger Forresten", ["Timmy the Cruel"] = "Timmy der Grausame", ["Stonespine"] = "Steinbuckel", ["Archivist Galford"] = "Archivar Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Kanonenmeister Willey", ["Postmaster Malown"] = "Postmeister Malown", ["Crimson Hammersmith"] = "Purpurroter Hammerschmied", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Prinz Tortheldrin", ["Magister Kalendris"] = "Magister Kalendris", ["Illyanna Ravenoak"] = "Illyanna Rabeneiche", ["Tendris Warpwood"] = "Tendris Wucherborke", ["Zevrim Thornhoof"] = "Zevrim Dornhuf", ["Alzzin the Wildshaper"] = "Alzzin der Wildformer", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "König Gordok", ["Hydrospawn"] = "Hydrobrut", ["Guard Fengus"] = "Wache Fengus", ["Stomper Kreeg"] = "Stampfer Kreeg", ["Guard Slip'kik"] = "Wache Slip'kik", ["Cho'Rush the Observer"] = "Cho'Rush der Beobachter", ["Captain Kromcrush"] = "Captain Kromcrush", ["Guard Mol'dar"] = "Wache Mol'dar", ["Lethtendris"] = "Lethtendris", ["Lord Hel'nurath"] = "Lord Hel'nurath" },
     quests = {
       [5122] = { name = "Das Medaillon des Glaubens" },
       [5125] = { name = "Aurius' Abrechnung" },
@@ -3313,7 +3313,7 @@ local DMST = {
   },
   frFR = {
     dungeons = { "Haches-Tripes - Est", "Haches-Tripes - Ouest", "Haches-Tripes - Nord", "Stratholme - Grande porte", "Stratholme - Entrée de service", "Feralas", "Maleterres de l'Est" },
-    bosses = { ["Skul"] = "Krân", ["Magistrate Barthilas"] = "Magistrat Barthilas", ["Baroness Anastari"] = "Baronne Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Maleki le Blafard", ["Ramstein the Gorger"] = "Ramstein Grandgosier", ["Baron Rivendare"] = "Baron Rivendare", ["The Unforgiven"] = "Le Condamné", ["Hearthsinger Forresten"] = "Hearthsinger Forresten", ["Timmy the Cruel"] = "Timmy le Cruel", ["Stonespine"] = "Echine-de-pierre", ["Archivist Galford"] = "Archiviste Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Maître canonnier Willey", ["Postmaster Malown"] = "Postier Malown", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Prince Tortheldrin", ["Magister Kalendris"] = "Magistère Kalendris", ["Illyanna Ravenoak"] = "Illyanna Ravenoak", ["Tendris Warpwood"] = "Tendris Crochebois", ["Zevrim Thornhoof"] = "Zevrim Thornhoof", ["Alzzin the Wildshaper"] = "Alzzin le Modeleur", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "Roi Gordok", ["Hydrospawn"] = "Hydrogénos", ["Guard Fengus"] = "Garde Fengus", ["Stomper Kreeg"] = "Kreeg le Marteleur", ["Guard Slip'kik"] = "Garde Slip'kik", ["Cho'Rush the Observer"] = "Cho'Rush l'Observateur", ["Captain Kromcrush"] = "Capitaine Kromcrush", ["Guard Mol'dar"] = "Garde Mol'dar", ["Lethtendris"] = "Lethtendris", ["Lord Hel'nurath"] = "Seigneur Hel'nurath" },
+    bosses = { ["Skul"] = "Krân", ["Magistrate Barthilas"] = "Magistrat Barthilas", ["Baroness Anastari"] = "Baronne Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Maleki le Blafard", ["Ramstein the Gorger"] = "Ramstein Grandgosier", ["Baron Rivendare"] = "Baron Rivendare", ["The Unforgiven"] = "Le Condamné", ["Hearthsinger Forresten"] = "Hearthsinger Forresten", ["Timmy the Cruel"] = "Timmy le Cruel", ["Stonespine"] = "Echine-de-pierre", ["Archivist Galford"] = "Archiviste Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Maître canonnier Willey", ["Postmaster Malown"] = "Postier Malown", ["Crimson Hammersmith"] = "Forgeur de marteaux cramoisi", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Prince Tortheldrin", ["Magister Kalendris"] = "Magistère Kalendris", ["Illyanna Ravenoak"] = "Illyanna Ravenoak", ["Tendris Warpwood"] = "Tendris Crochebois", ["Zevrim Thornhoof"] = "Zevrim Thornhoof", ["Alzzin the Wildshaper"] = "Alzzin le Modeleur", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "Roi Gordok", ["Hydrospawn"] = "Hydrogénos", ["Guard Fengus"] = "Garde Fengus", ["Stomper Kreeg"] = "Kreeg le Marteleur", ["Guard Slip'kik"] = "Garde Slip'kik", ["Cho'Rush the Observer"] = "Cho'Rush l'Observateur", ["Captain Kromcrush"] = "Capitaine Kromcrush", ["Guard Mol'dar"] = "Garde Mol'dar", ["Lethtendris"] = "Lethtendris", ["Lord Hel'nurath"] = "Seigneur Hel'nurath" },
     quests = {
       [5122] = { name = "Le médaillon de foi" },
       [5125] = { name = "L'estimation d'Aurius" },
@@ -3342,7 +3342,7 @@ local DMST = {
   },
   esES = {
     dungeons = { "La Masacre: Este", "La Masacre: Oeste", "La Masacre: Norte", "Stratholme: Entrada Principal", "Stratholme: Entrada de Servicio", "Feralas", "Tierras de la Peste del Este" },
-    bosses = { ["Skul"] = "Skul", ["Magistrate Barthilas"] = "Magistrado Barthilas", ["Baroness Anastari"] = "Baronesa Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Maleki el Pálido", ["Ramstein the Gorger"] = "Ramstein el Empachador", ["Baron Rivendare"] = "Barón Osahendido", ["The Unforgiven"] = "El imperdonable", ["Hearthsinger Forresten"] = "Escupezones Foreste", ["Timmy the Cruel"] = "Timmy el Cruel", ["Stonespine"] = "Pidrespina", ["Archivist Galford"] = "Archivista Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Maestro cañonero Willey", ["Postmaster Malown"] = "Jefe de correos Gassol", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Príncipe Tortheldrin", ["Magister Kalendris"] = "Magister Kalendris", ["Illyanna Ravenoak"] = "Illyanna Roblecuervo", ["Tendris Warpwood"] = "Tendris Madeguerra", ["Zevrim Thornhoof"] = "Zevrim Pezuñahendida", ["Alzzin the Wildshaper"] = "Alzzin el Formaferal", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "Rey Gordok", ["Hydrospawn"] = "Hidromilecio", ["Guard Fengus"] = "Guardia Fengus", ["Stomper Kreeg"] = "Vapuleador Kreeg", ["Guard Slip'kik"] = "Guardia Slip'kik", ["Cho'Rush the Observer"] = "Cho'Rush el Observador", ["Captain Kromcrush"] = "Capitán Kromcrush", ["Guard Mol'dar"] = "Guardia Mol'dar", ["Lethtendris"] = "Lethtendris", ["Lord Hel'nurath"] = "Lord Hel'nurath" },
+    bosses = { ["Skul"] = "Skul", ["Magistrate Barthilas"] = "Magistrado Barthilas", ["Baroness Anastari"] = "Baronesa Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Maleki el Pálido", ["Ramstein the Gorger"] = "Ramstein el Empachador", ["Baron Rivendare"] = "Barón Osahendido", ["The Unforgiven"] = "El imperdonable", ["Hearthsinger Forresten"] = "Escupezones Foreste", ["Timmy the Cruel"] = "Timmy el Cruel", ["Stonespine"] = "Pidrespina", ["Archivist Galford"] = "Archivista Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Maestro cañonero Willey", ["Postmaster Malown"] = "Jefe de correos Gassol", ["Crimson Hammersmith"] = "Forjador de martillos carmesí", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Príncipe Tortheldrin", ["Magister Kalendris"] = "Magister Kalendris", ["Illyanna Ravenoak"] = "Illyanna Roblecuervo", ["Tendris Warpwood"] = "Tendris Madeguerra", ["Zevrim Thornhoof"] = "Zevrim Pezuñahendida", ["Alzzin the Wildshaper"] = "Alzzin el Formaferal", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "Rey Gordok", ["Hydrospawn"] = "Hidromilecio", ["Guard Fengus"] = "Guardia Fengus", ["Stomper Kreeg"] = "Vapuleador Kreeg", ["Guard Slip'kik"] = "Guardia Slip'kik", ["Cho'Rush the Observer"] = "Cho'Rush el Observador", ["Captain Kromcrush"] = "Capitán Kromcrush", ["Guard Mol'dar"] = "Guardia Mol'dar", ["Lethtendris"] = "Lethtendris", ["Lord Hel'nurath"] = "Lord Hel'nurath" },
     quests = {
       [5122] = { name = "El medallón de Fe" },
       [5125] = { name = "La estimación de Aurius" },
@@ -3374,7 +3374,7 @@ local DMST = {
   },
   ptBR = {
     dungeons = { "Gládio Cruel – Leste", "Gládio Cruel – Oeste", "Gládio Cruel – Norte", "Stratholme – Portão Principal", "Stratholme – Entrada de Serviço", "Feralas", "Terras Pestilentas Orientais" },
-    bosses = { ["Skul"] = "Kranio", ["Magistrate Barthilas"] = "Magistrado Barthilas", ["Baroness Anastari"] = "Baronesa Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Malaki, o Pálido", ["Ramstein the Gorger"] = "Ramstein, o Devorador", ["Baron Rivendare"] = "Barão Rivendare", ["The Unforgiven"] = "O Imperdoável", ["Hearthsinger Forresten"] = "Cantalar Forresten", ["Timmy the Cruel"] = "Tico, o Cruel", ["Stonespine"] = "Petrespáduas", ["Archivist Galford"] = "Arquivista Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Mestre de Canhões Gualter", ["Postmaster Malown"] = "Chefe do Correio Malown", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Príncipe Tortheldrin", ["Magister Kalendris"] = "Magíster Kalendris", ["Illyanna Ravenoak"] = "Illyanna Corvalho", ["Tendris Warpwood"] = "Gavíneo Lenhatorta", ["Zevrim Thornhoof"] = "Zevrim Cascardo", ["Alzzin the Wildshaper"] = "Azzin, o Selvamorfo", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "Rei Gordok", ["Hydrospawn"] = "Rebentágua", ["Guard Fengus"] = "Guarda Fengus", ["Stomper Kreeg"] = "Pisoteador Kreeg", ["Guard Slip'kik"] = "Guarda Kishutt", ["Cho'Rush the Observer"] = "Ez'Magg, o Observador", ["Captain Kromcrush"] = "Capitão Kebrapaw", ["Guard Mol'dar"] = "Guarda Mol'dar", ["Lethtendris"] = "Letendris", ["Lord Hel'nurath"] = "Lorde Hel'nurath" },
+    bosses = { ["Skul"] = "Kranio", ["Magistrate Barthilas"] = "Magistrado Barthilas", ["Baroness Anastari"] = "Baronesa Anastari", ["Nerub'enkan"] = "Nerub'enkan", ["Maleki the Pallid"] = "Malaki, o Pálido", ["Ramstein the Gorger"] = "Ramstein, o Devorador", ["Baron Rivendare"] = "Barão Rivendare", ["The Unforgiven"] = "O Imperdoável", ["Hearthsinger Forresten"] = "Cantalar Forresten", ["Timmy the Cruel"] = "Tico, o Cruel", ["Stonespine"] = "Petrespáduas", ["Archivist Galford"] = "Arquivista Galford", ["Balnazzar"] = "Balnazzar", ["Cannon Master Willey"] = "Mestre de Canhões Gualter", ["Postmaster Malown"] = "Chefe do Correio Malown", ["Crimson Hammersmith"] = "Forjador de Martelos Carmesim", ["Tsu'zee"] = "Tsu'zee", ["Prince Tortheldrin"] = "Príncipe Tortheldrin", ["Magister Kalendris"] = "Magíster Kalendris", ["Illyanna Ravenoak"] = "Illyanna Corvalho", ["Tendris Warpwood"] = "Gavíneo Lenhatorta", ["Zevrim Thornhoof"] = "Zevrim Cascardo", ["Alzzin the Wildshaper"] = "Azzin, o Selvamorfo", ["Immol'thar"] = "Immol'thar", ["King Gordok"] = "Rei Gordok", ["Hydrospawn"] = "Rebentágua", ["Guard Fengus"] = "Guarda Fengus", ["Stomper Kreeg"] = "Pisoteador Kreeg", ["Guard Slip'kik"] = "Guarda Kishutt", ["Cho'Rush the Observer"] = "Ez'Magg, o Observador", ["Captain Kromcrush"] = "Capitão Kebrapaw", ["Guard Mol'dar"] = "Guarda Mol'dar", ["Lethtendris"] = "Letendris", ["Lord Hel'nurath"] = "Lorde Hel'nurath" },
     quests = {
       [5122] = { name = "O Medalhão da Fé" },
       [5125] = { name = "O ajuste de contas de Aurius" },
@@ -3403,7 +3403,7 @@ local DMST = {
   },
   ruRU = {
     dungeons = { "Забытый город: восток", "Забытый город: запад", "Забытый город: север", "Стратхольм – Главные врата", "Стратхольм – Черный ход", "Фералас", "Восточные Чумные земли" },
-    bosses = { ["Skul"] = "Череп", ["Magistrate Barthilas"] = "Мировой судья Бартилас", ["Baroness Anastari"] = "Баронесса Анастари", ["Nerub'enkan"] = "Неруб'энкан", ["Maleki the Pallid"] = "Малекай Бледный", ["Ramstein the Gorger"] = "Рамштайн Ненасытный", ["Baron Rivendare"] = "Барон Ривендер", ["The Unforgiven"] = "Непрощенный", ["Hearthsinger Forresten"] = "Певчий Форрестен", ["Timmy the Cruel"] = "Тайлер", ["Stonespine"] = "Каменный Гребень", ["Archivist Galford"] = "Архивариус Галфорд", ["Balnazzar"] = "Балназзар", ["Cannon Master Willey"] = "Мастер-канонир Вилли", ["Postmaster Malown"] = "Почтальон Мэлоун", ["Tsu'zee"] = "Цу'зи", ["Prince Tortheldrin"] = "Принц Тортелдрин", ["Magister Kalendris"] = "Магистр Календрис", ["Illyanna Ravenoak"] = "Иллиана Воронья Ольха", ["Tendris Warpwood"] = "Тендрис Криводрев", ["Zevrim Thornhoof"] = "Зеврим Терновое Копыто", ["Alzzin the Wildshaper"] = "Алззин Перевертень", ["Immol'thar"] = "Бессмер'тер", ["King Gordok"] = "Король Гордок", ["Hydrospawn"] = "Гидротварь", ["Guard Fengus"] = "Стражник Фенгус", ["Stomper Kreeg"] = "Топотун Криг", ["Guard Slip'kik"] = "Стражник Слип'кик", ["Cho'Rush the Observer"] = "Чо'Раш Наблюдатель", ["Captain Kromcrush"] = "Капитан Давигром", ["Guard Mol'dar"] = "Стражник Мол'дар", ["Lethtendris"] = "Лефтендрис", ["Lord Hel'nurath"] = "Лорд Хел'нурат" },
+    bosses = { ["Skul"] = "Череп", ["Magistrate Barthilas"] = "Мировой судья Бартилас", ["Baroness Anastari"] = "Баронесса Анастари", ["Nerub'enkan"] = "Неруб'энкан", ["Maleki the Pallid"] = "Малекай Бледный", ["Ramstein the Gorger"] = "Рамштайн Ненасытный", ["Baron Rivendare"] = "Барон Ривендер", ["The Unforgiven"] = "Непрощенный", ["Hearthsinger Forresten"] = "Певчий Форрестен", ["Timmy the Cruel"] = "Тайлер", ["Stonespine"] = "Каменный Гребень", ["Archivist Galford"] = "Архивариус Галфорд", ["Balnazzar"] = "Балназзар", ["Cannon Master Willey"] = "Мастер-канонир Вилли", ["Postmaster Malown"] = "Почтальон Мэлоун", ["Crimson Hammersmith"] = "Молотобоец из Багрового Легиона", ["Tsu'zee"] = "Цу'зи", ["Prince Tortheldrin"] = "Принц Тортелдрин", ["Magister Kalendris"] = "Магистр Календрис", ["Illyanna Ravenoak"] = "Иллиана Воронья Ольха", ["Tendris Warpwood"] = "Тендрис Криводрев", ["Zevrim Thornhoof"] = "Зеврим Терновое Копыто", ["Alzzin the Wildshaper"] = "Алззин Перевертень", ["Immol'thar"] = "Бессмер'тер", ["King Gordok"] = "Король Гордок", ["Hydrospawn"] = "Гидротварь", ["Guard Fengus"] = "Стражник Фенгус", ["Stomper Kreeg"] = "Топотун Криг", ["Guard Slip'kik"] = "Стражник Слип'кик", ["Cho'Rush the Observer"] = "Чо'Раш Наблюдатель", ["Captain Kromcrush"] = "Капитан Давигром", ["Guard Mol'dar"] = "Стражник Мол'дар", ["Lethtendris"] = "Лефтендрис", ["Lord Hel'nurath"] = "Лорд Хел'нурат" },
     quests = {
       [5122] = { name = "Медальон Веры" },
       [5125] = { name = "Слова Аурия" },
@@ -3432,7 +3432,7 @@ local DMST = {
   },
   koKR = {
     dungeons = { "혈투의 전장 - 동쪽", "혈투의 전장 - 서쪽", "혈투의 전장 - 북쪽", "스트라솔름 - 정문", "스트라솔름 - 공무용 입구", "페랄라스", "동부 역병지대" },
-    bosses = { ["Skul"] = "스컬", ["Magistrate Barthilas"] = "집정관 발실라스", ["Baroness Anastari"] = "남작부인 아나스타리", ["Nerub'enkan"] = "네룹엔칸", ["Maleki the Pallid"] = "냉혈한 말레키", ["Ramstein the Gorger"] = "먹보 람스타인", ["Baron Rivendare"] = "남작 리븐데어", ["The Unforgiven"] = "용서받지 못한 자", ["Hearthsinger Forresten"] = "하스싱어 포레스턴", ["Timmy the Cruel"] = "잔혹한 티미", ["Stonespine"] = "뾰족바위", ["Archivist Galford"] = "기록관 갈포드", ["Balnazzar"] = "발나자르", ["Cannon Master Willey"] = "포병대장 윌리", ["Postmaster Malown"] = "우체국장 말로운", ["Tsu'zee"] = "츄지", ["Prince Tortheldrin"] = "왕자 토르텔드린", ["Magister Kalendris"] = "마술사 칼렌드리스", ["Illyanna Ravenoak"] = "일샨나 레이븐오크", ["Tendris Warpwood"] = "굽이나무 텐드리스", ["Zevrim Thornhoof"] = "제브림 쏜후프", ["Alzzin the Wildshaper"] = "칼날바람 알진", ["Immol'thar"] = "이몰타르", ["King Gordok"] = "왕 고르독", ["Hydrospawn"] = "히드로스폰", ["Guard Fengus"] = "경비병 펜구스", ["Stomper Kreeg"] = "천둥발 크리그", ["Guard Slip'kik"] = "경비병 슬립킥", ["Cho'Rush the Observer"] = "정찰병 초루쉬", ["Captain Kromcrush"] = "대장 크롬크러쉬", ["Guard Mol'dar"] = "경비병 몰다르", ["Lethtendris"] = "레스텐드리스", ["Lord Hel'nurath"] = "군주 헬누라스" },
+    bosses = { ["Skul"] = "스컬", ["Magistrate Barthilas"] = "집정관 발실라스", ["Baroness Anastari"] = "남작부인 아나스타리", ["Nerub'enkan"] = "네룹엔칸", ["Maleki the Pallid"] = "냉혈한 말레키", ["Ramstein the Gorger"] = "먹보 람스타인", ["Baron Rivendare"] = "남작 리븐데어", ["The Unforgiven"] = "용서받지 못한 자", ["Hearthsinger Forresten"] = "하스싱어 포레스턴", ["Timmy the Cruel"] = "잔혹한 티미", ["Stonespine"] = "뾰족바위", ["Archivist Galford"] = "기록관 갈포드", ["Balnazzar"] = "발나자르", ["Cannon Master Willey"] = "포병대장 윌리", ["Postmaster Malown"] = "우체국장 말로운", ["Crimson Hammersmith"] = "진홍십자군 대장장이", ["Tsu'zee"] = "츄지", ["Prince Tortheldrin"] = "왕자 토르텔드린", ["Magister Kalendris"] = "마술사 칼렌드리스", ["Illyanna Ravenoak"] = "일샨나 레이븐오크", ["Tendris Warpwood"] = "굽이나무 텐드리스", ["Zevrim Thornhoof"] = "제브림 쏜후프", ["Alzzin the Wildshaper"] = "칼날바람 알진", ["Immol'thar"] = "이몰타르", ["King Gordok"] = "왕 고르독", ["Hydrospawn"] = "히드로스폰", ["Guard Fengus"] = "경비병 펜구스", ["Stomper Kreeg"] = "천둥발 크리그", ["Guard Slip'kik"] = "경비병 슬립킥", ["Cho'Rush the Observer"] = "정찰병 초루쉬", ["Captain Kromcrush"] = "대장 크롬크러쉬", ["Guard Mol'dar"] = "경비병 몰다르", ["Lethtendris"] = "레스텐드리스", ["Lord Hel'nurath"] = "군주 헬누라스" },
     quests = {
       [5122] = { name = "신념의 메달" },
       [5125] = { name = "아우리우스의 복수" },
@@ -3461,7 +3461,7 @@ local DMST = {
   },
   zhCN = {
     dungeons = { "厄运之槌 - 东", "厄运之槌 - 西", "厄运之槌 - 北", "斯坦索姆 - 正门", "斯坦索姆 - 仆从入口", "菲拉斯", "东瘟疫之地" },
-    bosses = { ["Skul"] = "斯库尔", ["Magistrate Barthilas"] = "巴瑟拉斯镇长", ["Baroness Anastari"] = "安娜丝塔丽男爵夫人", ["Nerub'enkan"] = "奈鲁布恩坎", ["Maleki the Pallid"] = "苍白的玛勒基", ["Ramstein the Gorger"] = "吞咽者拉姆斯登", ["Baron Rivendare"] = "瑞文戴尔男爵", ["The Unforgiven"] = "不可宽恕者", ["Hearthsinger Forresten"] = "弗雷斯特恩", ["Timmy the Cruel"] = "悲惨的提米", ["Stonespine"] = "石脊", ["Archivist Galford"] = "档案管理员加尔福特", ["Balnazzar"] = "巴纳扎尔", ["Cannon Master Willey"] = "炮手威利", ["Postmaster Malown"] = "邮差马龙", ["Tsu'zee"] = "苏斯", ["Prince Tortheldrin"] = "托塞德林王子", ["Magister Kalendris"] = "卡雷迪斯镇长", ["Illyanna Ravenoak"] = "伊琳娜·暗木", ["Tendris Warpwood"] = "特迪斯·扭木", ["Zevrim Thornhoof"] = "瑟雷姆·刺蹄", ["Alzzin the Wildshaper"] = "奥兹恩", ["Immol'thar"] = "伊莫塔尔", ["King Gordok"] = "戈多克大王", ["Hydrospawn"] = "海多斯博恩", ["Guard Fengus"] = "卫兵芬古斯", ["Stomper Kreeg"] = "践踏者克雷格", ["Guard Slip'kik"] = "卫兵斯里基克", ["Cho'Rush the Observer"] = "观察者克鲁什", ["Captain Kromcrush"] = "克罗卡斯", ["Guard Mol'dar"] = "卫兵摩尔达", ["Lethtendris"] = "蕾瑟塔蒂丝", ["Lord Hel'nurath"] = "赫尔努拉斯" },
+    bosses = { ["Skul"] = "斯库尔", ["Magistrate Barthilas"] = "巴瑟拉斯镇长", ["Baroness Anastari"] = "安娜丝塔丽男爵夫人", ["Nerub'enkan"] = "奈鲁布恩坎", ["Maleki the Pallid"] = "苍白的玛勒基", ["Ramstein the Gorger"] = "吞咽者拉姆斯登", ["Baron Rivendare"] = "瑞文戴尔男爵", ["The Unforgiven"] = "不可宽恕者", ["Hearthsinger Forresten"] = "弗雷斯特恩", ["Timmy the Cruel"] = "悲惨的提米", ["Stonespine"] = "石脊", ["Archivist Galford"] = "档案管理员加尔福特", ["Balnazzar"] = "巴纳扎尔", ["Cannon Master Willey"] = "炮手威利", ["Postmaster Malown"] = "邮差马龙", ["Crimson Hammersmith"] = "红衣铸锤师", ["Tsu'zee"] = "苏斯", ["Prince Tortheldrin"] = "托塞德林王子", ["Magister Kalendris"] = "卡雷迪斯镇长", ["Illyanna Ravenoak"] = "伊琳娜·暗木", ["Tendris Warpwood"] = "特迪斯·扭木", ["Zevrim Thornhoof"] = "瑟雷姆·刺蹄", ["Alzzin the Wildshaper"] = "奥兹恩", ["Immol'thar"] = "伊莫塔尔", ["King Gordok"] = "戈多克大王", ["Hydrospawn"] = "海多斯博恩", ["Guard Fengus"] = "卫兵芬古斯", ["Stomper Kreeg"] = "践踏者克雷格", ["Guard Slip'kik"] = "卫兵斯里基克", ["Cho'Rush the Observer"] = "观察者克鲁什", ["Captain Kromcrush"] = "克罗卡斯", ["Guard Mol'dar"] = "卫兵摩尔达", ["Lethtendris"] = "蕾瑟塔蒂丝", ["Lord Hel'nurath"] = "赫尔努拉斯" },
     quests = {
       [5122] = { name = "信仰奖章" },
       [5125] = { name = "奥里克斯的清算" },
@@ -3490,7 +3490,7 @@ local DMST = {
   },
   zhTW = {
     dungeons = { "厄運之槌 - 東方", "厄運之槌 - 西方", "厄運之槌 - 北方", "斯坦索姆 - 主門", "斯坦索姆 - 僕從入口", "菲拉斯", "東瘟疫之地" },
-    bosses = { ["Skul"] = "斯庫爾", ["Magistrate Barthilas"] = "巴瑟拉斯鎮長", ["Baroness Anastari"] = "安娜絲塔麗男爵夫人", ["Nerub'enkan"] = "奈魯布恩坎", ["Maleki the Pallid"] = "蒼白的瑪勒基", ["Ramstein the Gorger"] = "吞嚥者拉姆斯登", ["Baron Rivendare"] = "瑞文戴爾男爵", ["The Unforgiven"] = "不可寬恕者", ["Hearthsinger Forresten"] = "弗雷斯特恩", ["Timmy the Cruel"] = "悲慘的提米", ["Stonespine"] = "石脊", ["Archivist Galford"] = "檔案管理員加爾福特", ["Balnazzar"] = "巴納扎爾", ["Cannon Master Willey"] = "炮手威利", ["Postmaster Malown"] = "郵差馬龍", ["Tsu'zee"] = "蘇斯", ["Prince Tortheldrin"] = "託塞德林王子", ["Magister Kalendris"] = "卡雷迪斯鎮長", ["Illyanna Ravenoak"] = "伊琳娜·暗木", ["Tendris Warpwood"] = "特迪斯·扭木", ["Zevrim Thornhoof"] = "瑟雷姆·刺蹄", ["Alzzin the Wildshaper"] = "奧茲恩", ["Immol'thar"] = "伊莫塔爾", ["King Gordok"] = "戈多克大王", ["Hydrospawn"] = "海多斯博恩", ["Guard Fengus"] = "衛兵芬古斯", ["Stomper Kreeg"] = "踐踏者克雷格", ["Guard Slip'kik"] = "衛兵斯里基克", ["Cho'Rush the Observer"] = "觀察者克魯什", ["Captain Kromcrush"] = "克羅卡斯", ["Guard Mol'dar"] = "衛兵摩爾達", ["Lethtendris"] = "蕾瑟塔蒂絲", ["Lord Hel'nurath"] = "赫爾努拉斯" },
+    bosses = { ["Skul"] = "斯庫爾", ["Magistrate Barthilas"] = "巴瑟拉斯鎮長", ["Baroness Anastari"] = "安娜絲塔麗男爵夫人", ["Nerub'enkan"] = "奈魯布恩坎", ["Maleki the Pallid"] = "蒼白的瑪勒基", ["Ramstein the Gorger"] = "吞嚥者拉姆斯登", ["Baron Rivendare"] = "瑞文戴爾男爵", ["The Unforgiven"] = "不可寬恕者", ["Hearthsinger Forresten"] = "弗雷斯特恩", ["Timmy the Cruel"] = "悲慘的提米", ["Stonespine"] = "石脊", ["Archivist Galford"] = "檔案管理員加爾福特", ["Balnazzar"] = "巴納扎爾", ["Cannon Master Willey"] = "炮手威利", ["Postmaster Malown"] = "郵差馬龍", ["Crimson Hammersmith"] = "紅衣鑄錘師", ["Tsu'zee"] = "蘇斯", ["Prince Tortheldrin"] = "託塞德林王子", ["Magister Kalendris"] = "卡雷迪斯鎮長", ["Illyanna Ravenoak"] = "伊琳娜·暗木", ["Tendris Warpwood"] = "特迪斯·扭木", ["Zevrim Thornhoof"] = "瑟雷姆·刺蹄", ["Alzzin the Wildshaper"] = "奧茲恩", ["Immol'thar"] = "伊莫塔爾", ["King Gordok"] = "戈多克大王", ["Hydrospawn"] = "海多斯博恩", ["Guard Fengus"] = "衛兵芬古斯", ["Stomper Kreeg"] = "踐踏者克雷格", ["Guard Slip'kik"] = "衛兵斯里基克", ["Cho'Rush the Observer"] = "觀察者克魯什", ["Captain Kromcrush"] = "克羅卡斯", ["Guard Mol'dar"] = "衛兵摩爾達", ["Lethtendris"] = "蕾瑟塔蒂絲", ["Lord Hel'nurath"] = "赫爾努拉斯" },
     quests = {
       [5122] = { name = "信仰獎章" },
       [5125] = { name = "奧裡克斯的清算" },
@@ -8597,6 +8597,8 @@ do
             "暗礁海西边的水下洞穴：通往沉没之城的入口",
             "暗礁海西邊的水下洞穴：通往沉沒之城的入口",
         },
+
+        ["Underwater"] = { "Unter Wasser", "Sous l'eau", "Bajo el agua", "Sott'acqua", "Debaixo d'água", "Под водой", "수중", "水下", "水下" },
     }
     FDJ.ContentLocales = FDJ.ContentLocales or {}
     for i, lang in ipairs(LANGS) do
@@ -11900,6 +11902,204 @@ do
         FDJ.ContentLocales[lang] = content
         content.places = content.places or {}
         for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local QUESTS = {
+        [84318] = {
+            name = { "He, Ihr da!", "Hé, toi !", "¡Eh, tú!", "Ehi, tu!", "Ei, você!", "Эй, ты!", "어이!", "喂！", "喂！" },
+            objective = {
+                "Findet Orthas' verschwundenen Hammer in Corins Kreuzung: Spieler finden ihn im Obergeschoss des östlichsten zweistöckigen Gebäudes. Reibt dann an Orthas' Lieblingsgoldzahn.",
+                "Trouvez le marteau disparu d'Orthas à la Croisée de Corin : les joueurs le trouvent au dernier étage du bâtiment à deux étages le plus à l'est. Frottez ensuite la Dent en or préférée d'Orthas.",
+                "Encuentra el martillo perdido de Orthas en el Cruce de Corin: los jugadores lo encuentran en el piso de arriba del edificio de dos plantas más al este. Luego frota el Diente de oro favorito de Orthas.",
+                "Trova il martello perduto di Orthas al Crocevia di Corin: i giocatori lo trovano all'ultimo piano dell'edificio a due piani più a est. Poi strofina il Dente d'Oro Preferito di Orthas.",
+                "Encontre o martelo perdido de Orthas na Encruzilhada de Corin: os jogadores o encontram no andar de cima do prédio de dois andares mais a leste. Depois esfregue o Dente de Ouro Favorito de Orthas.",
+                "Найдите пропавший молот Ортаса на Перекрестке Корина: игроки находят его на верхнем этаже самого восточного двухэтажного здания. Затем потрите Любимый золотой зуб Ортаса.",
+                "코린의 교차로에서 오르타스의 잃어버린 망치를 찾으십시오. 플레이어들은 가장 동쪽 2층 건물의 꼭대기 층에서 찾습니다. 그런 다음 오르타스가 아끼는 금니를 문지르십시오.",
+                "在科林路口找到奥萨斯丢失的锤子：玩家们在最东边那栋两层建筑的顶层找到了它。然后摩擦奥萨斯最爱的金牙。",
+                "在科林路口找到奧薩斯遺失的錘子：玩家們在最東邊那棟兩層建築的頂樓找到了它。然後摩擦奧薩斯最愛的金牙。",
+            },
+        },
+        [84319] = {
+            name = { "Oh nein, das tut Ihr nicht!", "Oh que non !", "¡Ni se te ocurra!", "Oh no, non ci provare!", "Ah, não vai, não!", "Ну уж нет!", "어림없지!", "休想！", "休想！" },
+            objective = {
+                "Holt Orthas' Rüstung, die Teilweise verdaute Plattenrüstung, aus einer Monstrosität: Spieler bekommen sie von den Zusammengenähten Schrecken rund um Corins Kreuzung.",
+                "Récupérez l'armure d'Orthas, l'Armure en plaques partiellement digérée, sur une abomination : les joueurs l'obtiennent sur les Horreurs recousues autour de la Croisée de Corin.",
+                "Recupera la armadura de Orthas, la Armadura de placas medio digerida, de una abominación: los jugadores la consiguen de los Horrores cosidos alrededor del Cruce de Corin.",
+                "Recupera l'armatura di Orthas, l'Armatura a Piastre Semidigerita, da un abominio: i giocatori la ottengono dagli Orrori Ricuciti intorno al Crocevia di Corin.",
+                "Recupere a armadura de Orthas, a Armadura de Placas Parcialmente Digerida, de uma abominação: os jogadores a conseguem dos Horrores Costurados ao redor da Encruzilhada de Corin.",
+                "Добудьте доспехи Ортаса, Частично переваренные латы, из поганища: игроки получают их со Сшитых ужасов вокруг Перекрестка Корина.",
+                "흉물에게서 오르타스의 갑옷인 반쯤 소화된 판금 갑옷을 되찾으십시오. 플레이어들은 코린의 교차로 주변의 봉합된 공포에게서 얻습니다.",
+                "从憎恶身上取回奥萨斯的盔甲——消化了一半的板甲：玩家们从科林路口周围的缝合恐魔身上得到它。",
+                "從憎惡身上取回奧薩斯的盔甲——消化了一半的鎧甲：玩家們從科林路口周圍的縫合恐魔身上得到它。",
+            },
+        },
+        [84330] = {
+            name = { "Ein klitzekleines bisschen Nekromantie", "Un tout petit peu de nécromancie", "Una pizca de nigromancia", "Un pizzico di negromanzia", "Um tiquinho de necromancia", "Самую малость некромантии", "약간의 강령술", "一点点死灵术", "一點點死靈術" },
+            objective = {
+                "Besorgt einen Nekrotischen Runenstein von Maleki dem Leichenblassen in Stratholme und findet dann die Verwesende Zwergenleiche nahe der Gruft im Südwesten der Östlichen Pestländer.",
+                "Obtenez une Pierre runique nécrotique auprès de Maleki le Blafard à Stratholme, puis trouvez le Cadavre de nain en décomposition près de la Crypte, au sud-ouest des Maleterres de l'Est.",
+                "Consigue una Piedra rúnica necrótica de Maleki el Pálido en Stratholme y luego encuentra el Cadáver de enano putrefacto cerca de la Cripta, en el suroeste de las Tierras de la Peste del Este.",
+                "Ottieni una Pietra Runica Necrotica da Maleki il Pallido a Stratholme, poi trova il Cadavere di Nano Putrescente vicino alla Cripta, nel sud-ovest delle Terre Infette Orientali.",
+                "Obtenha uma Pedra Rúnica Necrótica de Maleki, o Pálido, em Stratholme e depois encontre o Cadáver de Anão Apodrecido perto da Cripta, no sudoeste das Terras Pestilentas Orientais.",
+                "Добудьте Некротический рунный камень у Малеки Бледного в Стратхольме, затем найдите Гниющий труп дворфа у Склепа на юго-западе Восточных Чумных земель.",
+                "스트라솔름에서 창백한 말레키에게서 괴저의 룬석을 얻은 다음, 동부 역병지대 남서쪽 지하 납골당 근처에서 썩어가는 드워프 시체를 찾으십시오.",
+                "从斯坦索姆的苍白的玛勒基那里取得一块死灵符文石，然后在东瘟疫之地西南部的地穴附近找到腐烂的矮人尸体。",
+                "從斯坦索姆的蒼白的瑪勒基那裡取得一塊死靈符文石，然後在東瘟疫之地西南部的地穴附近找到腐爛的矮人屍體。",
+            },
+            note = {
+                "Führt zur Folgequest: Schickt mich auf meinen Weg, dann Die Dankbarkeit eines Thans.",
+                "Mène à la suite : Envoyez-moi en route, puis La gratitude d'un thane.",
+                "Lleva a la continuación: Mándame por mi camino, luego La gratitud de un thane.",
+                "Porta al seguito: Mandami per la mia strada, poi La gratitudine di un thane.",
+                "Leva à continuação: Mande-me pro meu caminho, depois A Gratidão de um Thane.",
+                "Ведет к продолжению: «Отправь меня в путь», затем «Благодарность тана».",
+                "후속 퀘스트로 이어집니다: 날 떠나보내 주게, 그 다음 영주의 감사.",
+                "后续任务：送我上路，然后是领主的感激。",
+                "後續任務：送我上路，然後是領主的感激。",
+            },
+            rewardHeader = { "Führt zu folgendem Gegenstand", "Mène à l'objet suivant", "Lleva al siguiente objeto", "Porta al seguente oggetto", "Leva ao seguinte item", "Ведет к следующему предмету", "다음 아이템으로 이어집니다", "通往以下物品", "通往以下物品" },
+        },
+    }
+    local PLACES = {
+        ["Orthas: kill the Slack-Jawed Ghoul north of Darrowshire, Eastern Plaguelands, and he appears (level 55 or more)"] = {
+            "Orthas: Tötet den Schlaffkiefrigen Ghul nördlich von Darrowehr, Östliche Pestländer, dann erscheint er (ab Stufe 55)",
+            "Orthas : tuez la Goule à la mâchoire pendante au nord de Comté-de-Darrow, Maleterres de l'Est, et il apparaît (niveau 55 ou plus)",
+            "Orthas: mata al Necrófago boquiabierto al norte de Villa Darrow, Tierras de la Peste del Este, y aparece (nivel 55 o más)",
+            "Orthas: uccidi il Ghoul dalla Mascella Cadente a nord della Contea di Darrow, Terre Infette Orientali, e appare (livello 55 o più)",
+            "Orthas: mate o Carniçal Queixo-caído ao norte do Condado de Darrow, Terras Pestilentas Orientais, e ele aparece (nível 55 ou mais)",
+            "Ортас: убейте Вурдалака с отвисшей челюстью к северу от Дарроушира, Восточные Чумные земли, и он появится (уровень 55 и выше)",
+            "오르타스: 동부 역병지대 대로우샤이어 북쪽의 턱 빠진 구울을 처치하면 나타납니다 (55레벨 이상)",
+            "奥萨斯：在东瘟疫之地达隆郡北边杀死下颚松弛的食尸鬼，他就会出现（55级或以上）",
+            "奧薩斯：在東瘟疫之地達隆郡北邊殺死下顎鬆弛的食屍鬼，他就會出現（55級或以上）",
+        },
+        ["Orthas (rub Orthas' Favorite Gold Tooth to call him)"] = {
+            "Orthas (reibt an Orthas' Lieblingsgoldzahn, um ihn zu rufen)",
+            "Orthas (frottez la Dent en or préférée d'Orthas pour l'appeler)",
+            "Orthas (frota el Diente de oro favorito de Orthas para llamarlo)",
+            "Orthas (strofina il Dente d'Oro Preferito di Orthas per chiamarlo)",
+            "Orthas (esfregue o Dente de Ouro Favorito de Orthas para chamá-lo)",
+            "Ортас (потрите Любимый золотой зуб Ортаса, чтобы позвать его)",
+            "오르타스 (오르타스가 아끼는 금니를 문질러 부르십시오)",
+            "奥萨斯（摩擦奥萨斯最爱的金牙来召唤他）",
+            "奧薩斯（摩擦奧薩斯最愛的金牙來召喚他）",
+        },
+        ["Orthas"] = { "Orthas", "Orthas", "Orthas", "Orthas", "Orthas", "Ортас", "오르타스", "奥萨斯", "奧薩斯" },
+        ["Orthas, Eastern Plaguelands"] = { "Orthas, Östliche Pestländer", "Orthas, Maleterres de l'Est", "Orthas, Tierras de la Peste del Este", "Orthas, Terre Infette Orientali", "Orthas, Terras Pestilentas Orientais", "Ортас, Восточные Чумные земли", "오르타스, 동부 역병지대", "奥萨斯，东瘟疫之地", "奧薩斯，東瘟疫之地" },
+        ["Rotting Dwarf Corpse, near the Undercroft, Eastern Plaguelands"] = {
+            "Verwesende Zwergenleiche, nahe der Gruft, Östliche Pestländer",
+            "Cadavre de nain en décomposition, près de la Crypte, Maleterres de l'Est",
+            "Cadáver de enano putrefacto, cerca de la Cripta, Tierras de la Peste del Este",
+            "Cadavere di Nano Putrescente, vicino alla Cripta, Terre Infette Orientali",
+            "Cadáver de Anão Apodrecido, perto da Cripta, Terras Pestilentas Orientais",
+            "Гниющий труп дворфа, у Склепа, Восточные Чумные земли",
+            "썩어가는 드워프 시체, 지하 납골당 근처, 동부 역병지대",
+            "腐烂的矮人尸体，地穴附近，东瘟疫之地",
+            "腐爛的矮人屍體，地穴附近，東瘟疫之地",
+        },
+        ["Rotting Dwarf Corpse — near the Undercroft, Eastern Plaguelands"] = {
+            "Verwesende Zwergenleiche — nahe der Gruft, Östliche Pestländer",
+            "Cadavre de nain en décomposition — près de la Crypte, Maleterres de l'Est",
+            "Cadáver de enano putrefacto — cerca de la Cripta, Tierras de la Peste del Este",
+            "Cadavere di Nano Putrescente — vicino alla Cripta, Terre Infette Orientali",
+            "Cadáver de Anão Apodrecido — perto da Cripta, Terras Pestilentas Orientais",
+            "Гниющий труп дворфа — у Склепа, Восточные Чумные земли",
+            "썩어가는 드워프 시체 — 지하 납골당 근처, 동부 역병지대",
+            "腐烂的矮人尸体 — 地穴附近，东瘟疫之地",
+            "腐爛的矮人屍體 — 地穴附近，東瘟疫之地",
+        },
+        ["Slack-Jawed Ghoul — north of Darrowshire, Eastern Plaguelands"] = {
+            "Schlaffkiefriger Ghul — nördlich von Darrowehr, Östliche Pestländer",
+            "Goule à la mâchoire pendante — au nord de Comté-de-Darrow, Maleterres de l'Est",
+            "Necrófago boquiabierto — al norte de Villa Darrow, Tierras de la Peste del Este",
+            "Ghoul dalla Mascella Cadente — a nord della Contea di Darrow, Terre Infette Orientali",
+            "Carniçal Queixo-caído — ao norte do Condado de Darrow, Terras Pestilentas Orientais",
+            "Вурдалак с отвисшей челюстью — к северу от Дарроушира, Восточные Чумные земли",
+            "턱 빠진 구울 — 대로우샤이어 북쪽, 동부 역병지대",
+            "下颚松弛的食尸鬼 — 达隆郡北边，东瘟疫之地",
+            "下顎鬆弛的食屍鬼 — 達隆郡北邊，東瘟疫之地",
+        },
+        ["Orthas' hammer — Corin's Crossing, Eastern Plaguelands"] = {
+            "Orthas' Hammer — Corins Kreuzung, Östliche Pestländer",
+            "Marteau d'Orthas — Croisée de Corin, Maleterres de l'Est",
+            "Martillo de Orthas — Cruce de Corin, Tierras de la Peste del Este",
+            "Martello di Orthas — Crocevia di Corin, Terre Infette Orientali",
+            "Martelo de Orthas — Encruzilhada de Corin, Terras Pestilentas Orientais",
+            "Молот Ортаса — Перекресток Корина, Восточные Чумные земли",
+            "오르타스의 망치 — 코린의 교차로, 동부 역병지대",
+            "奥萨斯的锤子 — 科林路口，东瘟疫之地",
+            "奧薩斯的錘子 — 科林路口，東瘟疫之地",
+        },
+        ["Top floor of the easternmost two-story building"] = {
+            "Obergeschoss des östlichsten zweistöckigen Gebäudes",
+            "Dernier étage du bâtiment à deux étages le plus à l'est",
+            "Piso de arriba del edificio de dos plantas más al este",
+            "Ultimo piano dell'edificio a due piani più a est",
+            "Andar de cima do prédio de dois andares mais a leste",
+            "Верхний этаж самого восточного двухэтажного здания",
+            "가장 동쪽 2층 건물의 꼭대기 층",
+            "最东边那栋两层建筑的顶层",
+            "最東邊那棟兩層建築的頂樓",
+        },
+        ["Stitched Horror — Corin's Crossing, Eastern Plaguelands"] = {
+            "Zusammengenähter Schrecken — Corins Kreuzung, Östliche Pestländer",
+            "Horreur recousue — Croisée de Corin, Maleterres de l'Est",
+            "Horror cosido — Cruce de Corin, Tierras de la Peste del Este",
+            "Orrore Ricucito — Crocevia di Corin, Terre Infette Orientali",
+            "Horror Costurado — Encruzilhada de Corin, Terras Pestilentas Orientais",
+            "Сшитый ужас — Перекресток Корина, Восточные Чумные земли",
+            "봉합된 공포 — 코린의 교차로, 동부 역병지대",
+            "缝合恐魔 — 科林路口，东瘟疫之地",
+            "縫合恐魔 — 科林路口，東瘟疫之地",
+        },
+        ["Kill them until the Partially-Digested Plate Armor drops"] = {
+            "Tötet sie, bis die Teilweise verdaute Plattenrüstung fällt",
+            "Tuez-les jusqu'à obtenir l'Armure en plaques partiellement digérée",
+            "Mátalos hasta que caiga la Armadura de placas medio digerida",
+            "Uccidili finché non cade l'Armatura a Piastre Semidigerita",
+            "Mate-os até cair a Armadura de Placas Parcialmente Digerida",
+            "Убивайте их, пока не выпадут Частично переваренные латы",
+            "반쯤 소화된 판금 갑옷이 나올 때까지 처치하십시오",
+            "杀死它们，直到掉落消化了一半的板甲",
+            "殺死它們，直到掉落消化了一半的鎧甲",
+        },
+        ["Given by Orthas"] = { "Von Orthas erhalten", "Donnée par Orthas", "Te lo da Orthas", "Te lo dà Orthas", "Dado por Orthas", "Дает Ортас", "오르타스에게 받음", "由奥萨斯给予", "由奧薩斯給予" },
+        ["Dropped by Maleki the Pallid, Stratholme"] = {
+            "Fallen gelassen von Maleki dem Leichenblassen, Stratholme",
+            "Butin de Maleki le Blafard, Stratholme",
+            "Lo suelta Maleki el Pálido, Stratholme",
+            "Lo rilascia Maleki il Pallido, Stratholme",
+            "Derrubado por Maleki, o Pálido, Stratholme",
+            "Добыча с Малеки Бледного, Стратхольм",
+            "창백한 말레키가 떨어뜨림, 스트라솔름",
+            "苍白的玛勒基掉落，斯坦索姆",
+            "蒼白的瑪勒基掉落，斯坦索姆",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        content.places = content.places or {}
+        for id, fields in pairs(QUESTS) do
+            local q = content.quests[id] or {}
+            content.quests[id] = q
+            for field, list in pairs(fields) do
+                if q[field] == nil then q[field] = list[i] end
+            end
+        end
+        for english, list in pairs(PLACES) do
             if content.places[english] == nil then content.places[english] = list[i] end
         end
     end

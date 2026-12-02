@@ -414,6 +414,18 @@ do
 
 
 
+
+
+
+
+
+
+    local function RidgeBlock(c, px, py, tx, ty)
+        if not (FDJ.WalkNetRidge and FDJ.WalkNetClear) then return false end
+        if FDJ.WalkNetClear(c, px, py, tx, ty) then return false end
+        return FDJ.WalkNetRidge(c, px, py, tx, ty) >= 100 or FDJ.WalkNetRidge(c, px, py, tx, ty, true) >= 150
+    end
+
     local function Aim(memo, tx, ty, px, py, c)
         if not (Number(tx) and Number(ty) and Number(px) and Number(py)) or not CONTINENT_MAP[c] then return nil end
         local state = memo.walknet
@@ -432,8 +444,9 @@ do
         end
         if straight < 40 then return Off(true) end
 
+
         if state.done then
-            if straight < state.done + 150 then return nil end
+            if straight < state.done + 150 and not RidgeBlock(c, px, py, tx, ty) then return nil end
             state.done = nil
         end
         local net = Net(c)
@@ -471,7 +484,9 @@ do
                     if not short or w < short then short = w end
                 end
             end
-            if short and short < straight * 1.2 + 60 then return Off(true) end
+
+
+            if short and short < straight * 1.2 + 60 and not RidgeBlock(c, px, py, tx, ty) then return Off(true) end
         end
         if node then
 
@@ -560,7 +575,12 @@ do
 
 
 
-            if way > straight * 6 + 600 then
+
+
+
+
+
+            if way > straight * 6 + 600 and not memo.netTrust then
                 state.node, state.field = nil, nil
                 return nil
             end
@@ -583,8 +603,17 @@ do
 
 
 
+
+
+
+
+
+
+
+
             if sameZone and not onRoad and not crossing and way < straight * LONGER + 60
-                and not (FDJ.WalkNetRidge and FDJ.WalkNetRidge(c, px, py, tx, ty) >= 200) then
+                and not (FDJ.WalkNetRidge and FDJ.WalkNetRidge(c, px, py, tx, ty) >= 200)
+                and not RidgeBlock(c, px, py, tx, ty) then
                 state.node, state.field = nil, nil
                 return nil
             end

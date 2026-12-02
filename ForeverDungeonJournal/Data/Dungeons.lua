@@ -8488,10 +8488,9 @@ FDJ.DB["Maraudon"] = {
         pickup = "Olana Brighthoof, Skywatcher Plateau, Mulgore",
         objective = "Recover the crystal known as An'she's Radiance from Maraudon and return it to Olana Brighthoof in Mulgore.",
         turnin = "Olana Brighthoof, Skywatcher Plateau, Mulgore",
-        rewardSummary = "75s",
+        rewardSummary = "75s  •  Earthen Ring +300  •  Thunder Bluff +200",
         rewardItems = {},
         liveXPFallback = 11900,
-        note = "Beyond Earth Song Falls, find the chamber of brilliant white crystals guarded by giants. Retrieve An'she's Radiance from the crystal near the highest part of the chamber. Rewards 300 Earthen Ring and 200 Thunder Bluff reputation.",
     },
     {
         objective = "Seek out Remulos in Moonglade and give him the Seed of Life.",
@@ -9682,7 +9681,7 @@ FDJ.DB["Stratholme: Living"] = {
         liveXPFallback = 6600,
     },
     {
-        note = "Newer Classic records call him Ezra Grimm. Clear the smoke shop, touch the tobacco box and kill the shopkeeper.",
+        note = "Clear the smoke shop, touch the tobacco box and kill the shopkeeper.",
         objective = "Find Fras Siabi's smoke shop in Stratholme and recover a box of Siabi's Premium Tobacco. Return to Smokey LaRue when the job is done.",
         rewardSummary = "",
         id = 5214,
@@ -9779,6 +9778,32 @@ FDJ.DB["Stratholme: Living"] = {
             },
         },
         {
+
+
+
+
+
+
+
+
+
+
+            name = "Ezra Grimm",
+            npcID = 11058,
+            aliases = {"Ezra Grimm", "Fras Siabi"},
+            optional = true,
+            questLink = { id = 5214, name = "The Great Fras Siabi" },
+            description = "The smoke shop's keeper. Clear the shop and touch the box of tobacco, and he comes for it (The Great Fras Siabi).",
+            loot = {
+                {276396, "Ezra's Seal of Authenticity", "Finger", 3},
+                {276395, "Grimm's Packing Gloves", "Hands, Cloth", 3},
+                {276394, "Luxurious Smoking Jacket", "Chest, Cloth", 3},
+                {13172, "Grimm's Premium Tobacco", "Quest Item", 1},
+                {273129, "Essence of Anarchy", "Reagent", 2},
+                {273117, "Blueprint: Anarchist's Workbench", "Blueprint", 2},
+            },
+        },
+        {
             name = "The Unforgiven",
             npcID = 10516,
             aliases = {"The Unforgiven"},
@@ -9795,6 +9820,10 @@ FDJ.DB["Stratholme: Living"] = {
             name = "Timmy the Cruel",
             npcID = 10808,
             aliases = {"Timmy the Cruel"},
+
+
+
+            silverPortrait = { level = 58, room = "crusaders' square" },
             description = "Appears in Crusaders' Square once the Scourge there are cleared.",
             loot = {
                 {13400, "Vambraces of the Sadist", "Wrist, Plate", 3},
@@ -9849,20 +9878,22 @@ FDJ.DB["Stratholme: Living"] = {
 
 
 
-            name = "Ezra Grimm",
-            npcID = 11058,
-            aliases = {"Ezra Grimm", "Fras Siabi"},
+
+
+
+
+
+            name = "Crimson Hammersmith",
+            npcID = 11120,
+            aliases = {"Crimson Hammersmith"},
             optional = true,
-            trackerHidden = true,
-            questLink = { id = 5214, name = "The Great Fras Siabi" },
-            description = "The smoke shop's keeper. Clear the shop and touch the box of tobacco, and he comes for it (The Great Fras Siabi).",
+            description = "Summoned by touching the Blacksmithing Plans on the floor behind the barricade to the right at the foot of the stairs down to Cannon Master Willey.",
             loot = {
-                {276396, "Ezra's Seal of Authenticity", "Finger", 3},
-                {276395, "Grimm's Packing Gloves", "Hands, Cloth", 3},
-                {276394, "Luxurious Smoking Jacket", "Chest, Cloth", 3},
-                {13172, "Grimm's Premium Tobacco", "Quest Item", 1},
-                {273129, "Essence of Anarchy", "Reagent", 2},
-                {273117, "Blueprint: Anarchist's Workbench", "Blueprint", 2},
+                {276403, "Scarlet Bonebreaker", "Two-Hand, Mace", 3},
+                {276404, "Masterwork Crimson Hammer", "Main Hand, Mace", 3},
+                {276419, "Lightcrest Hammer", "One-Hand, Mace", 3},
+                {18781, "Bottom Half of Advanced Armorsmithing: Volume II", "Quest Item", 3},
+                {13351, "Crimson Hammersmith's Apron", "Quest Item", 1},
             },
         },
         {
@@ -10110,6 +10141,35 @@ FDJ.DB["Stratholme: Undead"] = {
         note = "After Baron Rivendare dies, use the glowing rune on the floor of his room, then take the follow-up back to Leonid.",
         turnin = "Menethil's Gift, Stratholme",
         liveXPFallback = 6600,
+    },
+
+
+
+
+
+
+
+
+
+
+
+    {
+        classOnly = "PALADIN",
+        objective = "Obtain a Necrotic Runestone from Maleki the Pallid in Stratholme, then find the Rotting Dwarf Corpse near the Undercroft in southwestern Eastern Plaguelands.",
+        rewardSummary = "",
+        id = 84330,
+        name = "A Wee Bit O' Necromancy",
+        faction = "Both",
+        pickup = "Orthas, Eastern Plaguelands",
+        level = 59,
+        requires = 55,
+        requiredItems = {{227690, "Necrotic Runestone", 1, "Dropped by Maleki the Pallid, Stratholme"}},
+        rewardHeader = "Leads to the following item",
+        rewardItems = {{227935, "Hammer of the Fallen Thane", 3}},
+        note = "Leads to the follow-up: Send Me On Me Way, then A Thane's Gratitude.",
+        turnin = "Rotting Dwarf Corpse, near the Undercroft, Eastern Plaguelands",
+        turninMap = { mapID = 1423, x = 0.230, y = 0.735, label = "Rotting Dwarf Corpse — near the Undercroft, Eastern Plaguelands", targetName = "Rotting Dwarf Corpse" },
+        liveXPFallback = 16900,
     },
     },
     bosses = {

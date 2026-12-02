@@ -1809,6 +1809,40 @@ function FDJ.RunLogRareCandidates(unit, dungeon, test)
     local okL, lvl = pcall(UnitLevel, unit)
     lvl = okL and Plain(lvl)
     local d = dungeon and FDJ.DB and FDJ.DB[dungeon]
+
+
+
+
+
+
+
+    local okBM, bossMob = pcall(UnitIsBossMob, unit)
+    if okBM and Plain(bossMob) == true and type(lvl) == "number" then
+        for _, b in ipairs((d and d.bosses) or {}) do
+            local sp = type(b) == "table" and not b.rare and b.silverPortrait
+            if type(sp) == "table" and sp.level == lvl then return {} end
+        end
+    end
+
+
+
+
+
+
+    local room = RoomHere()
+    if room then
+        for _, b in ipairs((d and d.bosses) or {}) do
+            local sp = type(b) == "table" and not b.rare and b.silverPortrait
+            if type(sp) == "table" and type(sp.room) == "string" and (type(lvl) ~= "number" or sp.level == lvl) then
+                local here = room == sp.room
+                if not here and FDJ.RunLogRoomNames then
+                    local name = FDJ.RunLogRoomNames(sp.room)
+                    here = type(name) == "string" and (name:lower():gsub("\226\128\153", "'")) == room
+                end
+                if here then return {} end
+            end
+        end
+    end
     local levels = (FDJ.BOSS_LEVELS and dungeon and FDJ.BOSS_LEVELS[dungeon]) or {}
     local killed = {}
     for _, k in ipairs((current and current.kills) or {}) do
@@ -1873,6 +1907,25 @@ function FDJ.RunLogEncounterStart(id)
     local dungeon = (current and current.dungeon) or insideDungeon
     if dungeon ~= e[1] then return end
     local boss = BossFor(dungeon, nil, e[2])
+
+
+
+
+    if boss and not boss.rare and type(boss.silverPortrait) == "table" then
+        local run = current
+        if run and type(run.rareSeen) == "table" then
+            local levels = (FDJ.BOSS_LEVELS and FDJ.BOSS_LEVELS[dungeon]) or {}
+            local now, cleared = Now(), false
+            for rare, at in pairs(run.rareSeen) do
+                if tonumber(levels[rare]) == boss.silverPortrait.level and type(at) == "number" and now - at <= 180 then
+                    run.rareSeen[rare] = nil
+                    cleared = true
+                end
+            end
+            if cleared then Changed() end
+        end
+        return
+    end
     if not (boss and boss.rare and not boss.trackerHidden) then return end
     local run = current or EnsureRun()
     if not run then return end

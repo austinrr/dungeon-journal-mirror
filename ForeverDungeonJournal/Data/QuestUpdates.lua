@@ -2806,6 +2806,7 @@ do
     for _, quest in ipairs((ap and ap.quests) or {}) do
         if quest.id == 96337 then
             quest.turninMap = TRUNK
+            quest.showTurnIn = true
         end
 
 
@@ -3751,8 +3752,9 @@ do
                 objective = "Recover a Fragment of the Firelands from Magmus in Blackrock Depths for Alaana Stormwalker in Mulgore.",
                 turnin = "Alaana Stormwalker, Skywatcher Plateau, Mulgore (33.4, 22.5)",
                 liveXPFallback = 14800,
-                rewardSummary = "85s  •  Cenarion Circle +300",
-                rewards = "14,800 XP • 85s • Cenarion Circle +300",
+
+                rewardSummary = "2g 1s 8c  •  Cenarion Circle +300",
+                rewards = "14,800 XP • 2g 1s 8c • Cenarion Circle +300",
                 rewardItems = {},
 
 
@@ -7054,6 +7056,45 @@ end
 
 
 
+do
+    local NOTE = "Next to the giant Landslide boss."
+    local d = FDJ.DB and FDJ.DB["Maraudon"]
+    for _, q in ipairs((d and d.quests) or {}) do
+        if q.id == 96776 then q.objectiveNote = NOTE end
+    end
+    local LOCAL = {
+        deDE = "Neben dem Riesenboss Erdrutsch.",
+        frFR = "À côté du boss géant Glissement de terrain.",
+        esES = "Junto al jefe gigante Derrumblo.",
+        esMX = "Junto al jefe gigante Derrumblo.",
+        itIT = "Accanto al boss gigante Landslide.",
+        ptBR = "Ao lado do chefe gigante Soterrador.",
+        ruRU = "Рядом с боссом-великаном Селем.",
+        koKR = "거인 우두머리 산사태 옆에 있습니다.",
+        zhCN = "在巨人首领兰斯利德旁边。",
+        zhTW = "在巨人首領蘭斯利德旁邊。",
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, text in pairs(LOCAL) do
+        local c = FDJ.ContentLocales[lang]
+        if not c and lang ~= "esMX" then
+            c = {}
+            FDJ.ContentLocales[lang] = c
+        end
+        if c then
+            c.quests = c.quests or {}
+            c.quests[96776] = c.quests[96776] or {}
+            c.quests[96776].objectiveNote = text
+        end
+    end
+end
+
+
+
+
+
+
+
 
 
 
@@ -8683,7 +8724,16 @@ do
         FDJ.ARROW_VIAS = FDJ.ARROW_VIAS or {}
         local CAVE = "Follow the cave to its end"
         local function P(x, y) return { mapID = HIN, x = x, y = y, label = CAVE, keep = true, labelNear = 150 } end
-        FDJ.ARROW_VIAS[string.format("%s|%.4f|%.4f", tostring(HIN), 0.576, 0.868)] = {
+
+
+
+
+
+
+
+
+
+        local cave = {
             forward = true, nearest = true, reach = 4, leg = 3, byNet = true, indoors = true,
             P(0.5850, 0.7752), P(0.5850, 0.7833), P(0.5871, 0.7865), P(0.5871, 0.7881), P(0.5785, 0.8011),
             P(0.5774, 0.8157), P(0.5752, 0.8190), P(0.5741, 0.8190), P(0.5741, 0.8206), P(0.5731, 0.8206),
@@ -8691,6 +8741,8 @@ do
             P(0.5471, 0.8352), P(0.5460, 0.8369), P(0.5460, 0.8417), P(0.5482, 0.8450), P(0.5503, 0.8466),
             P(0.5601, 0.8466), P(0.5676, 0.8580), P(0.5698, 0.8580), P(0.5763, 0.8677),
         }
+        FDJ.ARROW_VIAS[string.format("%s|%.4f|%.4f", tostring(HIN), 0.576, 0.868)] = { routes = { cave,
+            { outdoors = true, reach = 12, { mapID = HIN, x = 0.585, y = 0.794, label = CAVE, labelNear = 60, keep = true, netWay = true } } } }
         local LINES = { deDE = "Der Höhle bis zum Ende folgen", frFR = "Suivez la grotte jusqu'au bout",
             esES = "Sigue la cueva hasta el final", itIT = "Segui la grotta fino in fondo",
             ptBR = "Siga a caverna até o fim", ruRU = "Пройдите пещеру до конца", koKR = "동굴 끝까지 따라가세요",

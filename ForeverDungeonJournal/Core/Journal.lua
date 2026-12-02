@@ -214,7 +214,8 @@ FDJ.DUNGEON_MAPS = {
 
         entrance = { floor = 1, x = 0.19041, y = 0.83865, angle = 0 },
         transitions = {
-            { floor = 1, to = 2, x = 0.77891, y = 0.56499 },
+            { floor = 1, to = 2, x = 0.731439, y = 0.537946 },
+            { floor = 2, to = 1, x = 0.517455, y = 0.669036 },
         },
 
         bosses = {
@@ -241,7 +242,7 @@ FDJ.DUNGEON_MAPS = {
 
 
         transitions = {
-            { floor = 1, to = 2, x = 0.57597, y = 0.59995, tipKey = "MAP_SWIM_HERE" },
+            { floor = 1, to = 2, x = 0.561767, y = 0.603615, tipKey = "MAP_SWIM_HERE" },
             { floor = 1, to = 2, x = 0.59015, y = 0.83767, tipKey = "MAP_SWIM_HERE" },
 
 
@@ -340,15 +341,25 @@ FDJ.DUNGEON_MAPS = {
     ["Krol'dok Stronghold"] = {
         floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\KroldokMap", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.20523, y = 0.80755, angle = 180 },
+
+
+        transitions = {
+
+
+
+            { floor = 1, x = 0.567199, y = 0.349007, note = true, icon = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapGate", bossSize = 0.5, tipKey = "MAP_GATE", tipLineKey = "MAP_GATE_KROLDOK_KEY" },
+        },
         bosses = {
-            { name = "Slavecrusher Grox",          floor = 1, x = 0.331475, y = 0.703691 },
-            { name = "Twilight Commander Zarmok",  floor = 1, x = 0.392129, y = 0.734188 },
+            { name = "Slavecrusher Grox",          floor = 1, x = 0.259661, y = 0.769127 },
+            { name = "Twilight Commander Zarmok",  floor = 1, x = 0.410507, y = 0.729288 },
             { name = "War Handler Ashka",          floor = 1, x = 0.621641, y = 0.527399 },
 
 
-            { name = "Nar'gurk",                   floor = 1, x = 0.381807, y = 0.526619 },
+
+
+            { name = "Nar'gurk",                   floor = 1, x = 0.375316, y = 0.571385 },
             { name = "Bossman Toof",               floor = 1, x = 0.617241, y = 0.432417 },
-            { name = "Overlord Mugg",              floor = 1, x = 0.688828, y = 0.242261 },
+            { name = "Overlord Mugg",              floor = 1, x = 0.684507, y = 0.204428 },
 
 
 
@@ -417,7 +428,27 @@ FDJ.DUNGEON_MAPS = {
 
 
         floors = {
-            { uiMapID = 226, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s1", x0 = 0.7595, y0 = 0.6452, x1 = 0.7934, y1 = 0.6961 } } },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            { uiMapID = 226, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s1", x0 = 0.7595, y0 = 0.6452, x1 = 0.7934, y1 = 0.6961 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s2", x0 = 0.3333, y0 = 0.5838, x1 = 0.3863, y1 = 0.6872 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan1_s3", x0 = 0.3932, y0 = 0.7035, x1 = 0.4482, y1 = 0.7680 } } },
             { uiMapID = 227, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan2_s1", x0 = 0.7435, y0 = 0.4431, x1 = 0.7774, y1 = 0.4940 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan2_s2", x0 = 0.2275, y0 = 0.6587, x1 = 0.2615, y1 = 0.7096 } } },
             { uiMapID = 228, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan3_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan3_s1", x0 = 0.4172, y0 = 0.8578, x1 = 0.4511, y1 = 0.9087 } } },
             { uiMapID = 229, tiles = "Interface\\WorldMap\\Gnomeregan\\Gnomeregan4_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Gnomeregan4_s1", x0 = 0.2984, y0 = 0.2740, x1 = 0.3323, y1 = 0.3249 } } },
@@ -427,9 +458,15 @@ FDJ.DUNGEON_MAPS = {
         transitions = {
             { floor = 1, to = 2, x = 0.54559, y = 0.40973, labelKey = "MAP_JUMP_LEVEL" },
             { floor = 1, to = 2, x = 0.48742, y = 0.87788 },
-            { floor = 2, to = 3, x = 0.43506, y = 0.81386 },
-            { floor = 3, to = 4, x = 0.37042, y = 0.72068 },
-            { floor = 4, to = 3, x = 0.44002, y = 0.72671 },
+
+
+
+
+            { floor = 1, to = 2, x = 0.437684, y = 0.752272 },
+            { floor = 2, to = 3, x = 0.433767, y = 0.847876 },
+            { floor = 3, to = 4, x = 0.492923, y = 0.707544, tipKey = "MAP_ELEVATOR_LEVEL" },
+            { floor = 3, to = 4, x = 0.224495, y = 0.521042 },
+            { floor = 4, to = 3, x = 0.722166, y = 0.763714, tipKey = "MAP_ELEVATOR_LEVEL" },
         },
         bosses = {
             { name = "Grubbis",               floor = 1, x = 0.776448, y = 0.671127 },
@@ -628,7 +665,7 @@ FDJ.DUNGEON_MAPS = {
 
         bosses = {
             { name = "Saltspine",       x = 0.550262, y = 0.361568 },
-            { name = "Shadetooth",      x = 0.305488, y = 0.484344 },
+            { name = "Shadetooth",      x = 0.298879, y = 0.494181 },
             { name = "Relic Guardian",  x = 0.324493, y = 0.687495 },
             { name = "Highland Horror", x = 0.082416, y = 0.405895, npcID = 260808, quest = 95646 },
         },
@@ -793,7 +830,10 @@ FDJ.DUNGEON_MAPS = {
     ["Blackfathom Deeps"] = {
         transitions = {
             { floor = 1, to = 2, x = 0.61591, y = 0.70006 },
-            { floor = 2, to = 3, x = 0.47004, y = 0.70006, labelKey = "MAP_SWIM_LEVEL" },
+
+
+
+            { floor = 2, to = 3, x = 0.466703, y = 0.774496, labelKey = "MAP_SWIM_LEVEL" },
         },
         floors = {
             { uiMapID = 221, tiles = "Interface\\WorldMap\\BlackFathomDeeps\\BlackFathomDeeps1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s1", x0 = 0.0818, y0 = 0.3728, x1 = 0.1158, y1 = 0.4237 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s2", x0 = 0.3114, y0 = 0.5793, x1 = 0.3453, y1 = 0.6302 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s3", x0 = 0.5289, y0 = 0.5479, x1 = 0.5629, y1 = 0.5988 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_1", x0 = 0.2146, y0 = 0.0075, x1 = 0.4391, y1 = 0.1093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_2", x0 = 0.4691, y0 = 0.0075, x1 = 0.8044, y1 = 0.1093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_3", x0 = 0.4242, y0 = 0.0075, x1 = 0.4890, y1 = 0.0719 } } },
@@ -827,10 +867,14 @@ FDJ.DUNGEON_MAPS = {
 
     ["Dire Maul: North"] = {
         entrance = { floor = 1, x = 0.71762, y = 0.92426, angle = 0 },
-        floors = { { uiMapID = 235, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul1_" } },
+
+
+
+
+        floors = { { uiMapID = 235, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s1", x0 = 0.5968, y0 = 0.6586, x1 = 0.6208, y1 = 0.7066 } } } },
         bosses = {
             { name = "Guard Mol'dar",          x = 0.695216, y = 0.760259 },
-            { name = "Stomper Kreeg",          x = 0.612121, y = 0.692656 },
+            { name = "Stomper Kreeg",          x = 0.622367, y = 0.647825 },
             { name = "Guard Fengus",           x = 0.494844, y = 0.780676 },
             { name = "Guard Slip'kik",         x = 0.266592, y = 0.571574 },
             { name = "Captain Kromcrush",      x = 0.318265, y = 0.506319 },
@@ -886,8 +930,12 @@ FDJ.DUNGEON_MAPS = {
         turnins = {
             { npc = "Celebras the Redeemed", floor = 2, x = 0.24595, y = 0.14321 },
         },
+
+
+
+
         floors = {
-            { uiMapID = 280, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon1_" },
+            { uiMapID = 280, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Maraudon1_s1", x0 = 0.4740, y0 = 0.4565, x1 = 0.5460, y1 = 0.6093 } } },
             { uiMapID = 281, tiles = "Interface\\WorldMap\\Maraudon\\Maraudon2_" },
         },
         bosses = {
@@ -904,13 +952,31 @@ FDJ.DUNGEON_MAPS = {
     },
     ["Stratholme: Living"] = {
         entrance = { floor = 1, x = 0.67531, y = 0.87788, angle = 0 },
-        floors = { { uiMapID = 317, tiles = "Interface\\WorldMap\\Stratholme\\Stratholme1_" } },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        floors = { { uiMapID = 317, tiles = "Interface\\WorldMap\\Stratholme\\Stratholme1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Stratholme1_s1", x0 = 0.2664, y0 = 0.3832, x1 = 0.3154, y1 = 0.4506 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Stratholme1_s2", x0 = 0.2425, y0 = 0.7260, x1 = 0.2895, y1 = 0.7980 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Stratholme1_s3", x0 = 0.4740, y0 = 0.1467, x1 = 0.5170, y1 = 0.2186 } } } },
         bosses = {
             { name = "Skul",                   x = 0.574555, y = 0.652491 },
             { name = "Hearthsinger Forresten", x = 0.605811, y = 0.327688 },
             { name = "The Unforgiven",         x = 0.734656, y = 0.204513 },
-            { name = "Timmy the Cruel",        x = 0.495287, y = 0.180114 },
-            { name = "Postmaster Malown",      x = 0.558155, y = 0.684252 },
+            { name = "Timmy the Cruel",        x = 0.386629, y = 0.359388 },
+            { name = "Ezra Grimm",             x = 0.558155, y = 0.684252 },
+            { name = "Malor the Zealous",      x = 0.297561, y = 0.408768 },
+            { name = "Crimson Hammersmith",    x = 0.127027, y = 0.483411 },
             { name = "Cannon Master Willey",   x = 0.042712, y = 0.510561 },
             { name = "Archivist Galford",      x = 0.272982, y = 0.750129 },
             { name = "Balnazzar",              x = 0.204262, y = 0.818903 },
@@ -944,20 +1010,67 @@ FDJ.DUNGEON_MAPS = {
 
     ["Scholomance"] = {
         entrance = { floor = 1, x = 0.39091, y = 0.65205, angle = 0 },
+        transitions = {
+            { floor = 2, to = 3, x = 0.283422, y = 0.327688, tipKey = "MAP_JANDICE" },
+            { floor = 2, to = 4, x = 0.399074, y = 0.881267, tipKey = "MAP_RAS_FROSTWHISPER" },
+        },
         floors = {
             { uiMapID = 306, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD1_" },
-            { uiMapID = 307, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD2_" },
-            { uiMapID = 308, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD3_" },
+            { uiMapID = 307, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD2_",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                grafts = { { floor = 3, scale = 0.85, from = { 0.6494, 0.4724 }, to = { 0.6467, 0.5399 }, crops = {
+                    { 0.6494, 0.3597, 0.7949, 0.5772 }, { 0.7921, 0.3722, 0.9740, 0.5437 },
+                    { 0.8424, 0.5521, 0.9292, 0.6023 }, { 0.6858, 0.5688, 0.7697, 0.8448 },
+                    { 0.6634, 0.0920, 0.7781, 0.3680 }, { 0.7473, 0.0711, 0.8061, 0.1171 } } },
+                    { floor = 3, scale = 0.85, from = { 0.6270, 0.6859 }, to = { 0.7552, 0.7160 }, crops = {
+                    { 0.6270, 0.6859, 0.6774, 0.7403 } } },
+                    { floor = 2, scale = 1, from = { 0.6352, 0.5198 }, to = { 0.6415, 0.5198 }, crops = {
+                    { 0.6352, 0.5198, 0.6407, 0.5599 } } } },
+
+
+
+                watermark = { x = 0.603724, y = 0.433243, size = 0.027, alpha = 0.14 } },
+
+
+
+
+
+
+
+            { uiMapID = 308, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD3_",
+                grafts = { { floor = 2, scale = 1, from = { 0.645, 0.06 }, to = { 0.645, 0.06 }, crops = {
+                    { 0.645, 0.06, 0.995, 0.44 }, { 0.662, 0.44, 0.995, 0.85 } } },
+                    { floor = 3, scale = 1, from = { 0.423, 0.358 }, to = { 0.553, 0.318 }, crops = {
+                    { 0.423, 0.358, 0.515, 0.418 } } },
+                    { floor = 3, scale = 1, from = { 0.42, 0.458 }, to = { 0.575, 0.378 }, crops = {
+                    { 0.42, 0.458, 0.49, 0.52 }, { 0.42, 0.52, 0.507, 0.748 } } },
+                    { floor = 3, scale = 1, from = { 0.582, 0.683 }, to = { 0.622, 0.683 }, crops = {
+                    { 0.582, 0.683, 0.622, 0.742 } } } } },
             { uiMapID = 309, tiles = "Interface\\WorldMap\\ScholomanceOLD\\ScholomanceOLD4_" },
         },
         bosses = {
             { name = "Kirtonos the Herald",      floor = 2, x = 0.495287, y = 0.043744 },
             { name = "Marduk Blackpool",         floor = 2, x = 0.444101, y = 0.639847 },
             { name = "Vectus",                   floor = 2, x = 0.482528, y = 0.662531 },
+            { name = "Jandice Barov",            floor = 3, x = 0.543035, y = 0.146426 },
             { name = "Rattlegore",               floor = 3, x = 0.313388, y = 0.646471 },
-            { name = "Instructor Malicia",       floor = 3, x = 0.721313, y = 0.706851 },
-            { name = "Doctor Theolen Krastinov", floor = 3, x = 0.889961, y = 0.462901 },
-            { name = "Lorekeeper Polkelt",       floor = 3, x = 0.720112, y = 0.225833 },
+            { name = "Instructor Malicia",       floor = 2, x = 0.707922, y = 0.739276 },
+            { name = "Doctor Theolen Krastinov", floor = 2, x = 0.851299, y = 0.531931 },
+            { name = "Lorekeeper Polkelt",       floor = 2, x = 0.706996, y = 0.330375 },
             { name = "Ras Frostwhisper",         floor = 4, x = 0.406937, y = 0.884401 },
             { name = "The Ravenian",             floor = 4, x = 0.675541, y = 0.521205 },
             { name = "Lord Alexei Barov",        floor = 4, x = 0.844816, y = 0.308943 },
@@ -9215,6 +9328,60 @@ FDJ.PlaceStepItemButtons = function(items, startIndex, cursorY, width)
     return cursorY
 end
 
+
+
+
+
+
+
+FDJ.PlaceAltSpawn = function(details, questID, title, cursorY)
+    local alt = details and details.alsoSpawn
+    if not frame or type(alt) ~= "table" or type(alt.map) ~= "table" then return cursorY end
+    if not frame.questAltSpawnText then
+        frame.questAltSpawnText = frame.questDetailContent:CreateFontString(nil, "OVERLAY")
+        frame.questAltSpawnText:SetWidth(365)
+        frame.questAltSpawnText:SetJustifyH("LEFT")
+        frame.questAltSpawnText:SetJustifyV("TOP")
+        frame.questAltSpawnText:SetWordWrap(true)
+        ApplyQuestFont(frame.questAltSpawnText, "ForeverDJ_QuestFont", "ForeverDJ_GameFontHighlight")
+        local b = CreateFrame("Button", nil, frame.questDetailContent, "UIPanelButtonTemplate")
+        if FDJ.OwnFonts then FDJ.OwnFonts(b) end
+        b:SetSize(104, 24)
+        b:RegisterForClicks("LeftButtonUp")
+        b:SetScript("OnClick", function(self)
+            if not self.loc then return end
+            FDJ.pendingMarkerQuestTitle = self.fdjQuestTitle
+            FDJ.pendingMarkerTurnIn = nil
+            FDJ.pendingMarkerQuestID = self.fdjQuestID
+            ShowRecordedLocationOnMap(self.loc, self.loc.label)
+        end)
+        b:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(L("SHOW_GIVER_ON_MAP"))
+            GameTooltip:AddLine(L("MAP_TOOLTIP"), 1, 1, 1, true)
+            GameTooltip:Show()
+        end)
+        b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        frame.questAltMapButton = b
+    end
+    local text, b = frame.questAltSpawnText, frame.questAltMapButton
+    text:SetWidth(frame.questStartsText and frame.questStartsText:GetWidth() or 365)
+    text:SetText(L("CAN_ALSO_SPAWN_AT", tostring(alt.at or "")))
+    text:SetTextColor(0.10, 0.065, 0.025)
+    text:ClearAllPoints()
+    text:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
+    text:Show()
+    cursorY = cursorY + (text:GetStringHeight() or 16) + 5
+    b.loc = (FDJ.LocalizeMapLocation and FDJ.LocalizeMapLocation(alt.map)) or alt.map
+    b.fdjQuestTitle, b.fdjQuestID = title, questID
+    b:SetText(L("SHOW_ON_MAP"))
+    local fs = b:GetFontString()
+    b:SetWidth(math.max(96, math.min(150, math.ceil(((fs and fs:GetStringWidth()) or 80) + 24))))
+    b:ClearAllPoints()
+    b:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
+    b:Show()
+    return cursorY + 31
+end
 local function RefreshPrerequisiteQuestDetail(step)
     if not frame or not step then return false end
     FDJ.PlaceNoteImage(nil)
@@ -9647,6 +9814,7 @@ local function RefreshPrerequisiteQuestDetail(step)
             frame.questMapButton:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
             frame.questMapButton:Show()
             cursorY = cursorY + 31
+            cursorY = FDJ.PlaceAltSpawn(details, questID, QuestField(questID, "name", step.name), cursorY)
         end
     end
 
@@ -9917,6 +10085,8 @@ RefreshQuestDetail = function()
         frame.questTurninMapButton.prereqLocation = nil
         frame.questTurninMapButton:Hide()
     end
+    if frame.questAltSpawnText then frame.questAltSpawnText:Hide() end
+    if frame.questAltMapButton then frame.questAltMapButton.loc = nil frame.questAltMapButton:Hide() end
     if frame.questRewardAlsoHeader then frame.questRewardAlsoHeader:Hide() end
     FDJ.PlaceDungeonStepLabel(false)
 
@@ -10475,6 +10645,30 @@ RefreshQuestDetail = function()
     frame.questTurninText:Show()
     cursorY = cursorY + (frame.questTurninText:GetStringHeight() or 24)
 
+
+
+
+
+    local turninButton = frame.questTurninMapButton
+    if quest.showTurnIn and quest.turninMap and turninButton and IsQuestInLog(quest.id) and IsQuestFinished(quest.id)
+        and not (FDJ.QuestTurnedIn and FDJ.QuestTurnedIn(quest.id)) then
+        turninButton:ClearAllPoints()
+        turninButton.quest = nil
+        turninButton.prereqLocation = (FDJ.LocalizeMapLocation and FDJ.LocalizeMapLocation(quest.turninMap)) or quest.turninMap
+        turninButton.fdjQuestTitle = QuestField(quest.id, "name", quest.name)
+        turninButton.fdjQuestID = quest.id
+        turninButton.fdjLabelKey = "SHOW_TURN_IN"
+        if turninButton.icon then turninButton.icon:Show() end
+        if FDJ.MapMarkers and FDJ.MapMarkers.ConfigureTargetAndMarkAction then
+            FDJ.MapMarkers.ConfigureTargetAndMarkAction(turninButton, turninButton.prereqLocation, true)
+        end
+        UpdateQuestActionButtonSizes()
+        cursorY = cursorY + 8
+        turninButton:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
+        turninButton:Show()
+        cursorY = cursorY + 26
+    end
+
     for _, button in ipairs(questNoteRewardButtons) do
         button.item = nil
         button:Hide()
@@ -10645,7 +10839,8 @@ RefreshQuestDetail = function()
     frame.questRewardHeader:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -rewardY)
 
     if quest.rewardHeader and quest.rewardHeader ~= "" then
-        frame.questRewardHeader:SetText("|cffffd36b" .. quest.rewardHeader .. "|r")
+
+        frame.questRewardHeader:SetText("|cffffd36b" .. (QuestField(quest.id, "rewardHeader", quest.rewardHeader) or quest.rewardHeader) .. "|r")
     elseif #rewardItems > 0 then
         if quest.rewardChoice and #rewardItems > 1 then
             frame.questRewardHeader:SetText("|cffffd36b" .. L("CHOOSE_ONE_REWARD") .. "|r")
@@ -11091,6 +11286,9 @@ local function ClearDungeonMapArt()
     for _, m in ipairs(frame.dungeonMapNumbers or {}) do m:Hide() end
     for _, a in ipairs(frame.dungeonMapLinks or {}) do a:Hide() end
     for _, part in ipairs(frame.dungeonMapBothParts or {}) do part.clip:Hide() end
+    for _, g in ipairs(frame.dungeonMapGrafts or {}) do g.clip:Hide() end
+    if frame.dungeonMapWatermark then frame.dungeonMapWatermark.box:Hide() end
+    if frame.dungeonMapLiveNote then frame.dungeonMapLiveNote:Hide() end
 end
 
 local function RenderRagefireMap()
@@ -11708,6 +11906,166 @@ FDJ.DrawBothLevelsArt = function(holder, floorData, artW, artH)
     for i = n + 1, #pool do pool[i].clip:Hide() end
 end
 
+
+
+
+
+FDJ.DrawMapGrafts = function(holder, data, floorData, artW, artH)
+    if not frame then return end
+    frame.dungeonMapGrafts = frame.dungeonMapGrafts or {}
+    local pool, n = frame.dungeonMapGrafts, 0
+    for _, g in ipairs((data and floorData and floorData.grafts) or {}) do
+        local fd = data.floors and data.floors[g.floor]
+        local k = g.scale or 1
+        for _, c in ipairs(fd and g.crops or {}) do
+            n = n + 1
+            local p = pool[n]
+            if not p then
+                p = { tiles = {} }
+                p.clip = CreateFrame("Frame", nil, holder)
+                if p.clip.SetClipsChildren then p.clip:SetClipsChildren(true) end
+                p.inner = CreateFrame("Frame", nil, p.clip)
+                pool[n] = p
+            end
+            if p.clip:GetParent() ~= holder then p.clip:SetParent(holder) end
+            local u0, v0 = g.to[1] + k * (c[1] - g.from[1]), g.to[2] + k * (c[2] - g.from[2])
+            local u1, v1 = g.to[1] + k * (c[3] - g.from[1]), g.to[2] + k * (c[4] - g.from[2])
+            p.clip:ClearAllPoints()
+            p.clip:SetPoint("TOPLEFT", holder, "TOPLEFT", u0 * artW, -v0 * artH)
+            p.clip:SetSize(math.max(1, (u1 - u0) * artW), math.max(1, (v1 - v0) * artH))
+            p.clip:SetFrameLevel(holder:GetFrameLevel() + 1)
+            local fullW, fullH = k * artW, k * artH
+            p.inner:ClearAllPoints()
+            p.inner:SetPoint("TOPLEFT", p.clip, "TOPLEFT", -c[1] * fullW, c[2] * fullH)
+            p.inner:SetSize(fullW, fullH)
+            p.inner:SetFrameLevel(p.clip:GetFrameLevel() + 1)
+            for _, t in ipairs(p.tiles) do t:Hide() end
+            local function Tile(i)
+                local t = p.tiles[i]
+                if not t then t = p.inner:CreateTexture(nil, "ARTWORK"); p.tiles[i] = t end
+                t:ClearAllPoints()
+                t:SetTexCoord(0, 1, 0, 1)
+                return t
+            end
+            local drawn = false
+
+            if fd.uiMapID and C_Map and C_Map.GetMapArtLayers and C_Map.GetMapArtLayerTextures then
+                local okL, layers = pcall(C_Map.GetMapArtLayers, fd.uiMapID)
+                local okT, textures = false, nil
+                if okL and type(layers) == "table" and layers[1] then okT, textures = pcall(C_Map.GetMapArtLayerTextures, fd.uiMapID, 1) end
+                if okT and type(textures) == "table" and #textures > 0 then
+                    local layer = layers[1]
+                    local layerW, layerH = tonumber(layer.layerWidth) or 1002, tonumber(layer.layerHeight) or 668
+                    local tileW, tileH = tonumber(layer.tileWidth) or 256, tonumber(layer.tileHeight) or 256
+                    local cols = math.max(1, math.ceil(layerW / tileW))
+                    local sx, sy = fullW / layerW, fullH / layerH
+                    local unloaded = false
+                    for i = 1, #textures do
+                        local col, row = (i - 1) % cols, math.floor((i - 1) / cols)
+                        local t = Tile(i)
+                        t:SetSize(tileW * sx, tileH * sy)
+                        t:SetPoint("TOPLEFT", p.inner, "TOPLEFT", col * tileW * sx, -row * tileH * sy)
+                        local loaded = t:SetTexture(textures[i])
+                        if loaded == false and fd.tiles then loaded = t:SetTexture(fd.tiles .. i) end
+                        if loaded == false then unloaded = true end
+                        t:Show()
+                    end
+                    drawn = not unloaded
+                end
+            end
+            if not drawn then
+                for _, t in ipairs(p.tiles) do t:Hide() end
+
+                local copy = FDJ.MapArtCopy and FDJ.MapArtCopy(fd)
+                local first = fd.tiles and Tile(1)
+                local named = first and first:SetTexture(fd.tiles .. 1) ~= false and first.GetTextureFileID and first:GetTextureFileID()
+                if fd.tiles and named and not FDJ.forceMissingMapArt then
+                    local scale = fullW / 1002
+                    for i = 1, 12 do
+                        local col, row = (i - 1) % 4, math.floor((i - 1) / 4)
+                        local t = Tile(i)
+                        t:SetSize(256 * scale, 256 * scale)
+                        t:SetPoint("TOPLEFT", p.inner, "TOPLEFT", col * 256 * scale, -row * 256 * scale)
+                        t:SetTexture(fd.tiles .. i)
+                        t:Show()
+                    end
+                elseif copy then
+                    local t = Tile(1)
+                    t:SetAllPoints(p.inner)
+                    t:SetTexture(copy)
+                    t:SetTexCoord(0, 1002 / 1024, 0, 668 / 1024)
+                    t:Show()
+                end
+            end
+            p.clip:Show()
+        end
+    end
+    for i = n + 1, #pool do pool[i].clip:Hide() end
+end
+
+
+
+
+
+
+FDJ.DrawMapWatermark = function(holder, floorData, artW, artH)
+    if not frame then return end
+    local w = floorData and floorData.watermark
+    local mark = frame.dungeonMapWatermark
+    if not w or (frame.dungeonMapZoom or 1) <= 1.001 then
+        if mark then mark.box:Hide() end
+        return
+    end
+    if not mark then
+        mark = { box = CreateFrame("Frame", nil, holder) }
+        mark.text = mark.box:CreateFontString(nil, "OVERLAY")
+        frame.dungeonMapWatermark = mark
+    end
+    if mark.box:GetParent() ~= holder then mark.box:SetParent(holder) end
+    mark.box:ClearAllPoints()
+    mark.box:SetAllPoints(holder)
+    mark.box:SetFrameLevel(holder:GetFrameLevel() + 2)
+    local size = math.max(6, math.floor((w.size or 0.027) * artH + 0.5))
+    mark.text:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", size, "")
+    mark.text:SetFont("Fonts\\MORPHEUS.TTF", size, "")
+    mark.text:SetText("DJ")
+    mark.text:SetTextColor(0.22, 0.14, 0.06)
+    mark.text:SetAlpha(w.alpha or 0.14)
+    mark.text:ClearAllPoints()
+    mark.text:SetPoint("CENTER", holder, "TOPLEFT", w.x * artW, -(w.y * artH))
+    mark.box:Show()
+end
+
+
+
+
+
+
+FDJ.PlaceLivePosNote = function(name, panel, baseH)
+    if not frame then return end
+    local note = frame.dungeonMapLiveNote
+    if not (name and panel and FDJ.DungeonPosHas) or FDJ.DungeonPosHas(name) then
+        if note then note:Hide() end
+        return
+    end
+    if not note then
+        note = CreateFrame("Frame", nil, panel)
+        note.text = note:CreateFontString(nil, "OVERLAY", _G.ForeverDJ_GameFontNormalSmall and "ForeverDJ_GameFontNormalSmall" or "GameFontNormalSmall")
+        note.text:SetPoint("CENTER")
+        note.text:SetShadowColor(0, 0, 0, 1)
+        note.text:SetShadowOffset(1, -1)
+        frame.dungeonMapLiveNote = note
+    end
+    if note:GetParent() ~= panel then note:SetParent(panel) end
+    note:SetFrameLevel((panel:GetFrameLevel() or 1) + 30)
+    note.text:SetText(L("MAP_LIVE_POS_TBD"))
+    note.text:SetTextColor(1, 0.82, 0.30)
+    note:SetSize(math.max(60, math.ceil(note.text:GetStringWidth() or 200) + 12), 16)
+    note:ClearAllPoints()
+    note:SetPoint("TOP", panel, "CENTER", 0, math.floor((baseH or 300) / 2) - 3)
+    note:Show()
+end
+
 FDJ.RenderCustomDungeonMap = function(data, floorIndex)
     if not frame or not frame.dungeonMapArtHolder or not data then return end
     ClearDungeonMapArt()
@@ -11741,6 +12099,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
     local zoom = frame.dungeonMapZoom or 1
     local artW, artH = math.floor(baseW * zoom), math.floor(baseH * zoom)
     frame.dungeonMapBaseW, frame.dungeonMapBaseH = baseW, baseH
+    if FDJ.PlaceLivePosNote then pcall(FDJ.PlaceLivePosNote, selectedDungeon, panel, baseH) end
 
     holder:SetSize(artW, artH)
     FDJ.PositionDungeonMapHolder()
@@ -11889,6 +12248,9 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
             t:SetAlpha(patch.alpha or 1)
             t:Show()
         end
+
+        if floorData.grafts and FDJ.DrawMapGrafts then pcall(FDJ.DrawMapGrafts, holder, data, floorData, artW, artH) end
+        if floorData.watermark and FDJ.DrawMapWatermark then pcall(FDJ.DrawMapWatermark, holder, floorData, artW, artH) end
     end
 
 
@@ -12174,23 +12536,32 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
                     FDJ.RenderCustomDungeonMap(FDJ.DUNGEON_MAPS[selectedDungeon], self.toFloor)
                 end)
                 t:SetScript("OnEnter", function(self)
+                    local text = self.tipText or (self.toFloor and L("MAP_FLOOR", self.toFloor)) or self.noteText
+                    if not text or text == "" then return end
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                     local c = self.tipColor
-                    GameTooltip:SetText(self.tipText or (self.toFloor and L("MAP_FLOOR", self.toFloor)) or self.noteText or "", c and c[1] or 0.35, c and c[2] or 1, c and c[3] or 0.35)
+                    GameTooltip:SetText(text, c and c[1] or 0.35, c and c[2] or 1, c and c[3] or 0.35)
+                    if self.tipLine then GameTooltip:AddLine(self.tipLine, 1, 1, 1, true) end
                     GameTooltip:Show()
                 end)
                 t:SetScript("OnLeave", function() GameTooltip:Hide() end)
                 frame.dungeonMapTransitions[used] = t
             end
             if t:GetParent() ~= holder then t:SetParent(holder) end
+
+
+            t.arrow:SetTexture(tr.icon or "Interface\\AddOns\\ForeverDungeonJournal\\Media\\LevelLadder")
             t.toFloor = tr.to
             local len = math.max(28, math.floor(baseH * 0.10))
+
+
+            if tr.bossSize then len = math.max(12, math.floor(math.max(26, math.floor(baseH * 0.095)) * tr.bossSize)) end
             t:SetSize(len, len)
             t:SetFrameLevel(holder:GetFrameLevel() + 14)
             t:ClearAllPoints()
             t:SetPoint("CENTER", holder, "TOPLEFT", tr.x * artW, -(tr.y * artH))
 
-            t.noteText = tr.note and L(tr.labelKey) or nil
+            t.noteText = tr.note and tr.labelKey and L(tr.labelKey) or nil
 
 
 
@@ -12203,6 +12574,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
             t.label:SetText("")
 
             t.tipColor = type(tr.color) == "table" and tr.color or nil
+            t.tipLine = tr.tipLineKey and L(tr.tipLineKey) or nil
             t:Show()
         end
     end

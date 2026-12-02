@@ -248,7 +248,7 @@ FDJ.QUEST_START_MAPS = {
     [5463] = { mapID = 1423, x = 0.739, y = 0.490, label = "Leonid Barthalomew the Revered — Eastern Plaguelands", targetName = "Leonid Barthalomew the Revered" },
     [707] = { mapID = 1455, x = 0.746, y = 0.117, label = "Prospector Stormpike — Ironforge", targetName = "Prospector Stormpike" },
     [8415] = { mapID = 1453, x = 0.484, y = 0.502, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
-    [5281] = { mapID = 1423, x = 0.718, y = 0.544, label = "Caretaker Alen — Eastern Plaguelands", targetName = "Caretaker Alen" },
+    [5281] = { mapID = 1423, x = 0.698, y = 0.540, label = "Caretaker Alen — Eastern Plaguelands", targetName = "Caretaker Alen" },
     [5961] = { mapID = 1458, x = 0.580, y = 0.916, label = "Lady Sylvanas Windrunner — Undercity", targetName = "Lady Sylvanas Windrunner" },
     [722] = { mapID = 1418, x = 0.379, y = 0.106, label = "Hammertoe Grez — Uldaman excavation (outside the instance)", detail = "Hammertoe is in the outer excavation caves, before the instance portal" },
 
@@ -385,7 +385,10 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 5518, name = "The Gordok Ogre Suit", dungeon = "Dire Maul: North", acts = { "loot" }, item = 18240, itemName = "Ogre Tannin" },
             } },
         } },
-        { floor = 1, x = 0.32123, y = 0.59995, spots = {
+
+
+
+        { floor = 1, x = 0.286674, y = 0.545012, spots = {
             { name = "Knot Thimblejack", quests = {
                 { id = 5525, name = "Free Knot!", dungeon = "Dire Maul: North", acts = { "start", "end" } },
                 { id = 5518, name = "The Gordok Ogre Suit", dungeon = "Dire Maul: North", acts = { "start", "end" } },
@@ -457,7 +460,10 @@ FDJ.MAP_QUEST_PINS = {
 
 
 
-        { floor = 1, x = 0.45284, y = 0.87788, spots = {
+
+
+
+        { floor = 1, x = 0.384659, y = 0.635904, spots = {
             { name = "The Sparklematic 5200", quests = {
                 { id = 2951, name = "The Sparklematic 5200!", dungeon = "Gnomeregan", acts = { "start", "end" } },
                 { id = 2945, name = "Grime-Encrusted Ring", dungeon = "Gnomeregan", main = 2948, acts = { "end" } },
@@ -599,12 +605,25 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 5122, name = "The Medallion of Faith", dungeon = "Stratholme: Living", acts = { "loot" }, item = 12845, itemName = "Medallion of Faith" },
             } },
         } },
-        { floor = 1, x = 0.30764, y = 0.81879, spots = {
+
+
+
+
+
+        { floor = 1, x = 0.280922, y = 0.749337, spots = {
             { name = "Scarlet Archive", quests = {
                 { id = 5251, name = "The Archivist", dungeon = "Stratholme: Living", acts = { "use" } },
             } },
             { name = "Unfinished Painting", quests = {
                 { id = 5848, name = "Of Love and Family", dungeon = "Stratholme: Living", acts = { "loot" }, item = 14679, itemName = "Of Love and Family" },
+            } },
+        } },
+
+
+
+        { floor = 1, x = 0.538704, y = 0.701122, spots = {
+            { name = "Grimm's Premium Tobacco", quests = {
+                { id = 5214, name = "The Great Fras Siabi", dungeon = "Stratholme: Living", acts = { "loot" }, item = 13172, itemName = "Grimm's Premium Tobacco" },
             } },
         } },
     },

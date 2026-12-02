@@ -14,7 +14,7 @@ local entrances = {
     ["The Drowned City"] = {
         mapID = 1434, x = 0.214, y = 0.279,
         label = "The Drowned City Entrance",
-        detail = "Underwater west of the Vile Reef: swim to Sunken Hollow by the island with the water elementals; the cave has a large tablet beside it",
+        detail = "Underwater",
         markerType = "dungeon",
     },
 
@@ -33,7 +33,7 @@ local entrances = {
     ["Blackmaw Hold"] = {
         mapID = 1447, x = 0.386, y = 0.332,
         label = "Blackmaw Hold Entrance",
-        detail = "Northern Azshara, at the old furbolg gate: follow the long tunnel into the mountain; the portal is at its far end, under Darkwhisper Gorge by the Winterspring border",
+        detail = "",
         markerType = "dungeon",
     },
     ["Shaper's Terrace"] = {

@@ -251,6 +251,68 @@ function TURN_IN.HasAtlas()
     return TURN_IN.hasAtlas
 end
 
+
+
+
+
+
+
+
+
+function FDJ.EntranceDungeonName(target)
+    local maps = FDJ.DUNGEON_MAPS
+    if type(target) ~= "table" or type(maps) ~= "table" then return nil end
+    local function Near(e)
+        return type(e) == "table" and e.mapID == target.mapID and tonumber(e.x) and tonumber(target.x)
+            and tonumber(e.y) and tonumber(target.y)
+            and math.abs(e.x - target.x) < 0.002 and math.abs(e.y - target.y) < 0.002
+    end
+    local exact, list, seen = nil, {}, {}
+    local function Add(name)
+        if maps[name] and not seen[name] then seen[name] = true list[#list + 1] = name end
+    end
+    for name, d in pairs(FDJ.DB or {}) do
+        local e = type(d) == "table" and d.entrance or nil
+        if Near(e) then
+            Add(name)
+            if e == target or (e.label == target.label and e.detail == target.detail) then exact = exact or name end
+        end
+    end
+    for name, sides in pairs(FDJ.ROUTE_ENTRANCES or {}) do
+        for _, own in pairs(type(sides) == "table" and sides or {}) do
+            if type(own) == "table" and Near(own.spot) then Add(name) exact = exact or name end
+        end
+    end
+    local name = type(target.dungeon) == "string" and maps[target.dungeon] and target.dungeon or nil
+    if not name and exact and maps[exact] then name = exact end
+    if not name and type(target.label) == "string" then
+        local base = target.label:gsub(" Entrance$", "")
+        if maps[base] then name = base elseif maps[base .. ": Graveyard"] then name = base .. ": Graveyard" end
+    end
+    name = name or list[1]
+    if name then Add(name) end
+    return name, list
+end
+do
+    local strings = {
+        enUS = "Left Click to open the dungeon map",
+        deDE = "Linksklick, um die Dungeonkarte zu öffnen",
+        frFR = "Clic gauche pour ouvrir la carte du donjon",
+        esES = "Clic izquierdo para abrir el mapa de la mazmorra",
+        itIT = "Clic sinistro per aprire la mappa della spedizione",
+        ptBR = "Clique esquerdo para abrir o mapa da masmorra",
+        ruRU = "ЛКМ — открыть карту подземелья",
+        koKR = "왼쪽 클릭: 던전 지도 열기",
+        zhCN = "左键：打开地下城地图",
+        zhTW = "左鍵：打開地城地圖",
+    }
+    strings.esMX = strings.esES
+    for locale, text in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.MAP_LEFT_DUNGEON_MAP == nil then t.MAP_LEFT_DUNGEON_MAP = text end
+    end
+end
+
 local function CreateMapMarker(key)
     local parent = GetWorldMapCanvasChild()
     if not parent then return nil end
@@ -406,12 +468,16 @@ local function CreateMapMarker(key)
         marker:SetScript("PostClick", function(self, button)
             if button == "RightButton" then
                 RemoveTarget(self.target)
+            elseif button == "LeftButton" and self.target and self.target.markerType == "dungeon" and FDJ.PeekDungeonMap then
+                FDJ.PeekDungeonMap(FDJ.EntranceDungeonName(self.target))
             end
         end)
     else
         marker:SetScript("OnClick", function(self, button)
             if button == "RightButton" then
                 RemoveTarget(self.target)
+            elseif button == "LeftButton" and self.target and self.target.markerType == "dungeon" and FDJ.PeekDungeonMap then
+                FDJ.PeekDungeonMap(FDJ.EntranceDungeonName(self.target))
             end
         end)
     end
@@ -434,7 +500,7 @@ local function CreateMapMarker(key)
             local localName = FDJ.LocalizeDungeonName and FDJ.LocalizeDungeonName(dungeonName) or dungeonName
             if FDJ.DB and FDJ.DB[dungeonName] and localName and localName ~= dungeonName then
                 labelText = localName
-                if detailText == target.detail then
+                if detailText == target.detail and target.detail ~= "" then
                     local place = FDJ.LocalizeDungeonField and FDJ.LocalizeDungeonField(dungeonName, "location", nil)
                     detailText = L("DUNGEON_ENTRANCE")
                     if type(place) == "string" and place ~= "" then detailText = detailText .. ": " .. place end
@@ -451,12 +517,15 @@ local function CreateMapMarker(key)
         GameTooltip:SetText(labelText or (target.markerType == "dungeon" and L("DUNGEON_ENTRANCE") or L("QUEST_GIVER")))
         local fallbackDetail = target.markerType == "dungeon" and L("DUNGEON_ENTRANCE") or L("QUEST_STARTS_HERE")
         if target.turnIn then detailText, fallbackDetail = nil, L("TURN_IN_HERE") end
-        GameTooltip:AddLine(detailText or fallbackDetail, 1, 0.82, 0.05)
+        if detailText ~= "" then GameTooltip:AddLine(detailText or fallbackDetail, 1, 0.82, 0.05) end
         if type(target.patrol) == "table" then
             GameTooltip:AddLine(L("MAP_PATROL"), 1.00, 0.86, 0.35, true)
         end
         if IsTargetableNPCMarker(target) and self._fdjCanTarget then
             GameTooltip:AddLine(L("MAP_LEFT_TARGET"), 0.35, 1.00, 0.35)
+        end
+        if target.markerType == "dungeon" and FDJ.PeekDungeonMap and FDJ.EntranceDungeonName(target) then
+            GameTooltip:AddLine(L("MAP_LEFT_DUNGEON_MAP"), 0.35, 1.00, 0.35)
         end
         GameTooltip:AddLine(L("MAP_RIGHT_REMOVE"), 1, 1, 1)
         GameTooltip:Show()
@@ -3798,7 +3867,10 @@ do
     end
     function Way.LandWalk(c, qx, qy, node, mapID, net)
         local walk = Way.WalkNode(c, qx, qy, node, mapID)
-        if net and FDJ.WalkNetYards and Yards(node[1], node[2], qx, qy) >= FLY_MIN then
+
+
+
+        if net and FDJ.WalkNetYards and (Yards(node[1], node[2], qx, qy) >= FLY_MIN or walk > Yards(node[1], node[2], qx, qy) + 1) then
             local yards = FDJ.WalkNetYards(node[1], node[2], qx, qy, c)
             if yards then walk = yards end
         end
@@ -3900,6 +3972,18 @@ do
 
 
     Way.FLY_SAVE = 600
+
+
+
+
+
+
+
+
+
+
+
+    Way.FLY_TIE, Way.FLY_TIE_MIN, Way.FLY_HERE = 1.1, 2000, 60
     local function Flight(c, px, py, qx, qy, keep, fromMap, toMap, fromR, toR, walkYards)
         local across = fromR ~= nil and toR ~= nil and fromR ~= toR
         local walk = across and math.huge or math.max(Way.Walk(c, px, py, qx, qy), walkYards or 0)
@@ -3926,6 +4010,11 @@ do
         if not across and walk < FLY_MIN then return nil end
         local a, b, cost = FlyCost(c, px, py, qx, qy, fromMap, toMap, fromR, toR, true)
         if a and (across or cost < walk * FLY_WORTH or walk - cost >= Way.FLY_SAVE) then return a, b end
+        if a and walk >= Way.FLY_TIE_MIN and cost <= walk * Way.FLY_TIE and Yards(px, py, a[1], a[2]) <= Way.FLY_HERE
+            and Yards(a[1], a[2], b[1], b[2]) >= FLY_MIN then
+            local landWalk = Way.LandWalk(c, qx, qy, b, toMap, true)
+            if walk - landWalk >= Way.FLY_SAVE and landWalk < walk * FLY_WORTH then return a, b end
+        end
         return nil
     end
 
@@ -4354,7 +4443,8 @@ do
 
 
 
-        local netOK = hereR == toR and FDJ.WalkNetYards and Yards(px, py, gx, gy) >= FLY_MIN
+        local netOK = hereR == toR and FDJ.WalkNetYards and (Yards(px, py, gx, gy) >= FLY_MIN
+            or Way.Walk(here, px, py, gx, gy) > Yards(px, py, gx, gy) + 1)
         local netYards
         local function OnFoot()
             if a or not netOK or netYards then return end
@@ -5810,7 +5900,8 @@ do
 
 
             if type(route) == "table" and not (type(route.zones) == "table" and not route.zones[playerMap or 0])
-                and not (route.indoors and not Indoors()) then
+                and not (route.indoors and not Indoors())
+                and not (route.outdoors and Indoors()) then
                 if type(entry.viaDone[r]) ~= "table" then entry.viaDone[r] = {} end
                 local w, via = RouteNext(route, entry.viaDone[r], px, py, here, faction, jumped, target)
 
@@ -6129,6 +6220,7 @@ do
             and not (Way.ROADS[PlayerMap() or 0] or {}).noNet
             and not Way.SwimStraight(entry, plan, px, py)
             and not Way.InDirectBox(entry, px, py, here) then
+            entry.netTrust = (type(plan.via) == "table" and plan.via.netWay) and true or nil
             road, roadRest = FDJ.WalkNetAim(entry, plan.x, plan.y, px, py, here, plan.via and Yards(px, py, plan.x, plan.y) <= 150 or false)
         end
         plan.road = road and true or nil
@@ -7044,9 +7136,20 @@ do
 
         local noteArg = entry.spot.noteArg
         if entry.spot.noteArgDungeon and FDJ.LocalizeDungeonName then noteArg = FDJ.LocalizeDungeonName(noteArg) or noteArg end
+
+
+
+
+
         if entry.spot.noteKey and not (f.distance:GetText() or ""):find(FDJ.L(entry.spot.noteKey, noteArg), 1, true) then
+            if plan and (plan.fly or plan.ride or plan.hearth) and not (plan.aboard or plan.atMaster) and (f.route:GetText() or "") ~= "" then
+                if not (f.route:GetText() or ""):find(FDJ.L(entry.spot.noteKey, noteArg), 1, true) then
+                    f.route:SetText(f.route:GetText() .. "\n|cffff8040" .. FDJ.L(entry.spot.noteKey, noteArg) .. "|r")
+                end
+            else
             f.distance:SetText(((f.distance:GetText() or "") ~= "" and ((f.distance:GetText() or "") .. "\n") or "")
                 .. "|cffff8040" .. FDJ.L(entry.spot.noteKey, noteArg) .. "|r")
+            end
         end
 
 
@@ -7353,16 +7456,56 @@ do
                 f.skipNow = b
             end
         end
+
+
+
+
+
+
+
+
+
+
+        if f.SetDontSavePosition then pcall(f.SetDontSavePosition, f, true) end
+        if f.SetUserPlaced then pcall(f.SetUserPlaced, f, false) end
+        f.fdjDrag = CreateFrame("Frame")
+        f.fdjDrag:Hide()
+        f.fdjDrag.To = function(d)
+            local x, y = GetCursorPosition()
+            local s = f:GetEffectiveScale() or 1
+            local left, top = d.left + (x - d.x) / s, d.top + (y - d.y) / s
+            local u = ((UIParent and UIParent:GetEffectiveScale()) or 1) / s
+            local sw, sh = ((UIParent and UIParent:GetWidth()) or 0) * u, ((UIParent and UIParent:GetHeight()) or 0) * u
+            local w, h = f:GetWidth() or 0, f:GetHeight() or 0
+            if sw > w then left = math.max(0, math.min(left, sw - w)) end
+            if sh > h then top = math.max(h, math.min(top, sh)) end
+            f:ClearAllPoints()
+            f:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left, top)
+            return left, top
+        end
+        f.fdjDrag.End = function(d)
+            if not d:IsShown() then return end
+            d:Hide()
+            local left, top = d:To()
+            f.fdjDragging = nil
+            f.fdjDragEnd = (GetTime and GetTime()) or 0
+            Saved().point = { "TOPLEFT", "BOTTOMLEFT", math.floor(left + 0.5), math.floor(top + 0.5) }
+        end
+        f.fdjDrag:SetScript("OnUpdate", function(d)
+            d:To()
+            if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then d:End() end
+        end)
         f:SetScript("OnDragStart", function(self)
+            local d = self.fdjDrag
+            local left, top = self:GetLeft(), self:GetTop()
+            if not (d and left and top) then return end
             self.fdjDragging = true
-            self:StartMoving()
+            d.left, d.top = left, top
+            d.x, d.y = GetCursorPosition()
+            d:Show()
         end)
         f:SetScript("OnDragStop", function(self)
-            self.fdjDragging = nil
-            self.fdjDragEnd = (GetTime and GetTime()) or 0
-            self:StopMovingOrSizing()
-            local p, _, rp, x, y = self:GetPoint(1)
-            if p then Saved().point = { p, rp, x, y } end
+            if self.fdjDrag then self.fdjDrag:End() end
         end)
 
         f:SetScript(f._fdjCanTarget and "PostClick" or "OnClick", function(self, button)

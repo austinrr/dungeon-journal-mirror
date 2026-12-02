@@ -193,6 +193,7 @@ FDJ.BOSS_LEVELS = {
         ["Hearthsinger Forresten"] = "57",
         ["The Unforgiven"] = "57",
         ["Timmy the Cruel"] = "58",
+        ["Crimson Hammersmith"] = "60",
         ["Malor the Zealous"] = "60",
         ["Postmaster Malown"] = "60",
         ["Ezra Grimm"] = "61",
@@ -624,6 +625,7 @@ FDJ.STATIC_DISPLAY_IDS = {
     [14516] = 14591,
     [16118] = 16020,
     [11058] = 10475,
+    [11120] = 10637,
 
 
     [13282] = 11172,

@@ -936,6 +936,28 @@ do
     end
 
 
+
+
+
+
+
+    function FDJ.TrackerUntracked(name)
+        local db = CharDB()
+        if type(db.trackerUntracked) ~= "table" then db.trackerUntracked = {} end
+        local list = db.trackerUntracked[name]
+        if type(list) ~= "table" then
+            list = {}
+            db.trackerUntracked[name] = list
+        end
+        return list
+    end
+    function FDJ.TrackerUntrackedOpen()
+        local db = CharDB()
+        if type(db.trackerUntrackedOpen) ~= "table" then db.trackerUntrackedOpen = {} end
+        return db.trackerUntrackedOpen
+    end
+
+
     local function WindowSlots()
         local db = CharDB()
         if type(db.trackerSlots) ~= "table" then db.trackerSlots = {} end
@@ -2370,6 +2392,13 @@ do
                 if not (info and info.quest and info.quest.id and name) then return end
 
 
+                if not RouteOn(name) then
+                    FDJ.TrackerUntracked(name)[info.quest.id] = (not self:GetChecked()) or nil
+                    if FDJ.RefreshQuestTracker then FDJ.RefreshQuestTracker() end
+                    return
+                end
+
+
                 local value = nil
                 if not self:GetChecked() then value = true elseif info.quest.routeOptIn then value = false end
                 RouteSkips(name)[info.quest.id] = value
@@ -2380,8 +2409,14 @@ do
                 if FDJ.RefreshQuestTracker then FDJ.RefreshQuestTracker() end
             end)
             box:SetScript("OnEnter", function(self)
+                local window = self:GetParent() and self:GetParent():GetParent()
+                local routedHere = window and window.dungeon and RouteOn(window.dungeon)
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                GameTooltip:SetText(T(self:GetChecked() and "ROUTE_BOX_ON" or "ROUTE_BOX_OFF"), 1, 1, 1, 1, true)
+                if routedHere then
+                    GameTooltip:SetText(T(self:GetChecked() and "ROUTE_BOX_ON" or "ROUTE_BOX_OFF"), 1, 1, 1, 1, true)
+                else
+                    GameTooltip:SetText(T(self:GetChecked() and "TRACK_BOX_ON" or "TRACK_BOX_OFF"), 1, 1, 1, 1, true)
+                end
                 GameTooltip:Show()
             end)
             box:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2715,11 +2750,47 @@ do
         local textX = (extra == 0 and TEXT_X) or DOOR_TEXT_X + (extra - 1) * ICON_STEP
         local routed = RouteOn(name)
         local routeSkip = routed and RouteSkips(name) or nil
-        local textW = rowWidth - textX - (routed and 18 or 0)
+
+
+
+
+
+
+        local doneAll = 0
+        for i = 1, #quests do
+            local state = infos[i].state
+            if state == "done" or state == "ready" then doneAll = doneAll + 1 end
+        end
+        local hiddenSet = (not routed) and FDJ.TrackerUntracked(name) or {}
+        local shownOrder, hiddenOrder = {}, {}
+        for _, i in ipairs(order) do
+            local info = infos[i]
+            if info.state ~= "done" then
+                if info.quest and info.quest.id ~= nil and hiddenSet[info.quest.id] then
+                    info.untracked = true
+                    hiddenOrder[#hiddenOrder + 1] = i
+                else
+                    info.untracked = nil
+                    shownOrder[#shownOrder + 1] = i
+                end
+            end
+        end
+        local untrackedOpen = FDJ.TrackerUntrackedOpen()[name] == true
+        local hiddenFrom = #shownOrder + 1
+        order = shownOrder
+        if untrackedOpen then
+            for _, i in ipairs(hiddenOrder) do order[#order + 1] = i end
+        end
+        local barPlaced = false
+        local textW = rowWidth - textX - 18
         local y = ROWS_TOP
         local done = 0
         for n, i in ipairs(order) do
             local info = infos[i]
+            if n == hiddenFrom and #hiddenOrder > 0 then
+                y = FDJ.TrackerUntrackedBar(f, y, #hiddenOrder, untrackedOpen, collapsed)
+                barPlaced = true
+            end
 
             if info.state == "done" or info.state == "ready" then done = done + 1 end
             local row = f.rows[n]
@@ -2784,10 +2855,15 @@ do
             mark.glow:SetTexture(info.icon)
             mark.glow:SetShown(clickable and not questButton and not item)
             if row.routeBox then
-                local boxed = routed and info.state ~= "done" and info.quest and info.quest.id ~= nil
+                local boxed = info.state ~= "done" and info.quest and info.quest.id ~= nil
                 row.routeBox:SetShown(boxed and true or false)
-                if boxed then row.routeBox:SetChecked(not routeSkip[info.quest.id] and not OptedOut(info.quest, routeSkip)) end
+                if boxed and routed then
+                    row.routeBox:SetChecked(not routeSkip[info.quest.id] and not OptedOut(info.quest, routeSkip))
+                elseif boxed then
+                    row.routeBox:SetChecked(not info.untracked)
+                end
             end
+            row:SetAlpha(info.untracked and 0.6 or 1)
             row.title:ClearAllPoints()
             row.title:SetPoint("TOPLEFT", row, "TOPLEFT", textX, 0)
             row.title:SetWidth(textW)
@@ -2862,7 +2938,11 @@ do
             row:SetShown(not collapsed)
             y = y + height + ROW_GAP
         end
-        for i = #quests + 1, #f.rows do
+        if not barPlaced then
+            y = FDJ.TrackerUntrackedBar(f, y, #hiddenOrder, untrackedOpen, collapsed)
+        end
+        done = doneAll
+        for i = #order + 1, #f.rows do
             f.rows[i].info = nil
             f.rows[i]:Hide()
         end
@@ -2881,6 +2961,51 @@ do
         f:SetHeight(height)
         f.grip:SetShown(not collapsed)
         FitArt(f, height, collapsed)
+    end
+
+
+
+
+    function FDJ.TrackerUntrackedBar(f, y, count, open, collapsed)
+        local bar = f.untrackedBar
+        if count == 0 or collapsed then
+            if bar then bar:Hide() end
+            return y
+        end
+        if not bar then
+            bar = CreateFrame("Button", nil, f)
+            f.untrackedBar = bar
+            bar:SetHeight(16)
+            bar:RegisterForClicks("LeftButtonUp")
+            bar:RegisterForDrag("LeftButton")
+            bar:SetScript("OnDragStart", MoveStart)
+            bar:SetScript("OnDragStop", MoveStop)
+            bar.sign = bar:CreateTexture(nil, "ARTWORK")
+            bar.sign:SetSize(14, 14)
+            bar.sign:SetPoint("LEFT", bar, "LEFT", 1, 0)
+            bar.text = bar:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontDisableSmall")
+            bar.text:SetPoint("LEFT", bar.sign, "RIGHT", 4, 0)
+            bar.text:SetJustifyH("LEFT")
+            local lit = bar:CreateTexture(nil, "HIGHLIGHT")
+            lit:SetTexture("Interface\\Buttons\\UI-PlusButton-Hilight")
+            lit:SetBlendMode("ADD")
+            lit:SetAllPoints(bar.sign)
+            bar:SetScript("OnClick", function(self)
+                if JustDragged() then return end
+                local name = self:GetParent() and self:GetParent().dungeon
+                if not name then return end
+                local list = FDJ.TrackerUntrackedOpen()
+                list[name] = (not list[name]) or nil
+                if FDJ.RefreshQuestTracker then FDJ.RefreshQuestTracker() end
+            end)
+        end
+        bar.sign:SetTexture(open and "Interface\\Buttons\\UI-MinusButton-Up" or "Interface\\Buttons\\UI-PlusButton-Up")
+        bar.text:SetText(T("TRACK_UNTRACKED"))
+        bar:ClearAllPoints()
+        bar:SetPoint("TOPLEFT", f, "TOPLEFT", SIDE, -y)
+        bar:SetWidth(WIDTH - SIDE * 2)
+        bar:Show()
+        return y + 16 + ROW_GAP
     end
 
 
