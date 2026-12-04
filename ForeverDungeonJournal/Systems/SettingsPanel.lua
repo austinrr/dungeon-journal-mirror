@@ -532,6 +532,19 @@ local OPTIONS = {
     },
 
 
+
+
+    {
+        label = "OPT_LIVE_POSITION_OFF",
+        tip = "OPT_LIVE_POSITION_OFF_TIP",
+        get = function() return Store().livePositionOff == true end,
+        set = function(on)
+            Store().livePositionOff = on or nil
+            if FDJ.DungeonPosLiveChanged then pcall(FDJ.DungeonPosLiveChanged) end
+        end,
+    },
+
+
     { header = "QUESTS" },
     {
         label = "OPT_SHOW_ALL_CLASS",
@@ -2485,6 +2498,31 @@ do
         zhTW = { OPT_MAPS = "地圖",
             OPT_HIDE_MAP_BOSS_BUTTON = "隱藏「首領圖示」按鈕", OPT_HIDE_MAP_BOSS_BUTTON_TIP = "隱藏地城地圖左下角的「首領圖示」框（- 和 +）。首領圖示保持你設定的大小。",
             OPT_HIDE_MAP_QUESTS_BUTTON = "隱藏「隱藏任務」按鈕", OPT_HIDE_MAP_QUESTS_BUTTON_TIP = "隱藏地城地圖上的「隱藏任務」框。任務保持你上次設定的顯示或隱藏狀態。" },
+    }
+    strings.esMX = strings.esES
+    for locale, entries in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(entries) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+end
+
+
+do
+    local strings = {
+        enUS = { OPT_LIVE_POSITION_OFF = "Disable Live Position", OPT_LIVE_POSITION_OFF_TIP = "Your position is no longer shown on the dungeon maps." },
+        deDE = { OPT_LIVE_POSITION_OFF = "Live-Position deaktivieren", OPT_LIVE_POSITION_OFF_TIP = "Deine Position wird auf den Dungeonkarten nicht mehr angezeigt." },
+        frFR = { OPT_LIVE_POSITION_OFF = "Désactiver la position en direct", OPT_LIVE_POSITION_OFF_TIP = "Votre position n'est plus affichée sur les cartes de donjon." },
+        esES = { OPT_LIVE_POSITION_OFF = "Desactivar la posición en directo", OPT_LIVE_POSITION_OFF_TIP = "Tu posición ya no se muestra en los mapas de mazmorra." },
+        itIT = { OPT_LIVE_POSITION_OFF = "Disattiva la posizione in tempo reale", OPT_LIVE_POSITION_OFF_TIP = "La tua posizione non viene più mostrata sulle mappe delle spedizioni." },
+        ptBR = { OPT_LIVE_POSITION_OFF = "Desativar a posição ao vivo", OPT_LIVE_POSITION_OFF_TIP = "Sua posição não é mais mostrada nos mapas de masmorra." },
+        ruRU = { OPT_LIVE_POSITION_OFF = "Отключить позицию в реальном времени", OPT_LIVE_POSITION_OFF_TIP = "Ваше положение больше не отображается на картах подземелий." },
+        koKR = { OPT_LIVE_POSITION_OFF = "실시간 위치 끄기", OPT_LIVE_POSITION_OFF_TIP = "던전 지도에 내 위치가 더 이상 표시되지 않습니다." },
+        zhCN = { OPT_LIVE_POSITION_OFF = "禁用实时位置", OPT_LIVE_POSITION_OFF_TIP = "地下城地图上不再显示你的位置。" },
+        zhTW = { OPT_LIVE_POSITION_OFF = "停用即時位置", OPT_LIVE_POSITION_OFF_TIP = "地城地圖上不再顯示你的位置。" },
     }
     strings.esMX = strings.esES
     for locale, entries in pairs(strings) do

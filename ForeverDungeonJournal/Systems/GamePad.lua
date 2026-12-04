@@ -621,9 +621,26 @@ local function PassPressToMap(key)
     if C_Timer and C_Timer.After then C_Timer.After(0, ReleaseMapKey) end
 end
 
+
+
+
+
+
+
+local function ConsolePortOn()
+    if rawget(_G, "ConsolePort") ~= nil then return true end
+    local loaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or _G.IsAddOnLoaded
+    if type(loaded) == "function" then
+        local ok, on = pcall(loaded, "ConsolePort")
+        if ok and on then return true end
+    end
+    return false
+end
+FDJ.GamePadStepsAside = ConsolePortOn
+
 local function Capture(on)
     if not catcher then return end
-    local padOn = on and (not GetCVarBool or GetCVarBool("GamePadEnable"))
+    local padOn = on and not ConsolePortOn() and (not GetCVarBool or GetCVarBool("GamePadEnable"))
     if catcher.EnableGamePadButton then pcall(catcher.EnableGamePadButton, catcher, padOn and true or false) end
     local keys = on and FDJ.fakePad and not (InCombatLockdown and InCombatLockdown())
     pcall(catcher.EnableKeyboard, catcher, keys and true or false)
@@ -631,7 +648,7 @@ end
 
 
 local function RegisterWithGame()
-    if registered or InCombatLockdown() then return end
+    if registered or InCombatLockdown() or ConsolePortOn() then return end
     if not (InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled()) then return end
     local fcm = GamepadMode and GamepadMode.FrameControlsManager
     if not (fcm and fcm.FrameShown) then return end

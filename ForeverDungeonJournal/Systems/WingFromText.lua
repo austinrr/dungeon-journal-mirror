@@ -133,6 +133,10 @@ local function Room(id)
     local ok, sub = pcall(GetSubZoneText)
     if not ok or type(sub) ~= "string" or sub == "" or (type(issecretvalue) == "function" and issecretvalue(sub)) then return end
     local wing = FDJ.WingFromText(sub)
+
+
+
+    if id == 229 and wing == LBRS and FDJ.RunLogUpperSpireSure and FDJ.RunLogUpperSpireSure() then wing = UBRS end
     for _, one in ipairs(Shared(id) or {}) do
         if one == wing then FDJ.InstanceWing(id, wing) end
     end

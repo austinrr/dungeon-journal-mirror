@@ -12105,3 +12105,137 @@ do
     end
 end
 
+
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Enter through the city sewers"] = {
+            "Durch die Kanalisation der Stadt hinein", "Entrez par les égouts de la ville", "Entra por las alcantarillas de la ciudad",
+            "Entra dalle fogne della città", "Entre pelos esgotos da cidade", "Вход через городскую канализацию",
+            "도시 하수도를 통해 들어가세요", "从城市下水道进入", "從城市下水道進入" },
+        ["Take the elevator down"] = {
+            "Nehmt den Aufzug nach unten", "Prenez l'ascenseur pour descendre", "Baja en el ascensor",
+            "Prendi l'ascensore per scendere", "Desça pelo elevador", "Спуститесь на лифте",
+            "승강기를 타고 내려가세요", "乘电梯下去", "搭電梯下去" },
+        ["Take the teleport from Booty Bay"] = {
+            "Nehmt den Teleporter in Beutebucht", "Prenez le téléporteur de Baie-du-Butin", "Usa el teletransportador de Bahía del Botín",
+            "Usa il teletrasporto da Baia del Bottino", "Use o teleporte de Angra do Butim", "Воспользуйтесь телепортом в Пиратской Бухте",
+            "무법항에서 순간이동기를 이용하세요", "使用藏宝海湾的传送器", "使用藏寶海灣的傳送器" },
+        ["Far south of the Barrens: through the thorny tunnel to the entrance"] = {
+            "Ganz im Süden des Brachlands: durch den Dornentunnel zum Eingang",
+            "À l'extrême sud des Tarides : par le tunnel épineux jusqu'à l'entrée",
+            "En el extremo sur de Los Baldíos: por el túnel de espinas hasta la entrada",
+            "Nell'estremo sud delle Savane: attraverso il tunnel di rovi fino all'ingresso",
+            "No extremo sul dos Sertões: pelo túnel de espinhos até a entrada",
+            "Крайний юг Степей: через тернистый туннель ко входу",
+            "불모의 땅 최남단: 가시덤불 터널을 지나 입구로", "贫瘠之地最南端：穿过荆棘隧道到入口", "貧瘠之地最南端：穿過荊棘隧道到入口" },
+        ["Scarlet Monastery Graveyard"] = {
+            "Scharlachrotes Kloster - Friedhof", "Monastère Écarlate - cimetière", "Monasterio Escarlata: Cementerio",
+            "Monastero Scarlatto: Cimitero", "Monastério Escarlate - Cemitério", "Монастырь Алого ордена: кладбище",
+            "붉은십자군 수도원 - 묘지", "血色修道院 - 墓地", "血色修道院 - 墓園" },
+        ["The graveyard is the portal on the left"] = {
+            "Der Friedhof ist das linke Portal", "Le cimetière est le portail de gauche", "El cementerio es el portal de la izquierda",
+            "Il cimitero è il portale a sinistra", "O cemitério é o portal da esquerda", "Кладбище — это левый портал",
+            "묘지는 왼쪽 차원문입니다", "墓地是左边的传送门", "墓園是左邊的傳送門" },
+        ["Scarlet Monastery Library"] = {
+            "Scharlachrotes Kloster - Bibliothek", "Monastère Écarlate - bibliothèque", "Monasterio Escarlata: Biblioteca",
+            "Monastero Scarlatto: Biblioteca", "Monastério Escarlate - Biblioteca", "Монастырь Алого ордена: библиотека",
+            "붉은십자군 수도원 - 도서관", "血色修道院 - 图书馆", "血色修道院 - 圖書館" },
+        ["The library is the portal on the right"] = {
+            "Die Bibliothek ist das rechte Portal", "La bibliothèque est le portail de droite", "La biblioteca es el portal de la derecha",
+            "La biblioteca è il portale a destra", "A biblioteca é o portal da direita", "Библиотека — это правый портал",
+            "도서관은 오른쪽 차원문입니다", "图书馆是右边的传送门", "圖書館是右邊的傳送門" },
+        ["Northern Riverglades, on the hill above Sunnyglade"] = {
+            "Nördliches Riverglades, auf dem Hügel über Sunnyglade", "Nord de Riverglades, sur la colline au-dessus de Sunnyglade",
+            "Norte de Riverglades, en la colina sobre Sunnyglade", "Nord di Riverglades, sulla collina sopra Sunnyglade",
+            "Norte de Riverglades, na colina acima de Sunnyglade", "Север Riverglades, на холме над Sunnyglade",
+            "Riverglades 북부, Sunnyglade 위쪽 언덕", "Riverglades北部，Sunnyglade上方的山丘上", "Riverglades北部，Sunnyglade上方的山丘上" },
+        ["Through the excavation cave"] = {
+            "Durch die Ausgrabungshöhle", "Par la grotte des fouilles", "Por la cueva de la excavación",
+            "Attraverso la grotta degli scavi", "Pela caverna da escavação", "Через пещеру раскопок",
+            "발굴 동굴을 통해", "穿过挖掘场洞穴", "穿過挖掘場洞穴" },
+        ["Dungeon entrance in Tanaris"] = {
+            "Dungeoneingang in Tanaris", "Entrée du donjon à Tanaris", "Entrada de la mazmorra en Tanaris",
+            "Ingresso spedizione a Tanaris", "Entrada da masmorra em Tanaris", "Вход в подземелье в Танарисе",
+            "타나리스의 던전 입구", "塔纳利斯的地下城入口", "塔納利斯的地城入口" },
+        ["Western Desolace: through the Valley of Spears into the cave"] = {
+            "Westliches Desolace: durch das Tal der Speere in die Höhle",
+            "Ouest de Désolace : par la vallée des Lances jusque dans la grotte",
+            "Oeste de Desolace: por el Valle de las Lanzas hasta la cueva",
+            "Desolace occidentale: attraverso la Valle delle Lance fino alla grotta",
+            "Oeste de Desolação: pelo Vale das Lanças até a caverna",
+            "Запад Пустошей: через Долину Копий в пещеру",
+            "잊혀진 땅 서부: 창의 계곡을 지나 동굴로", "凄凉之地西部：穿过长矛谷进入洞穴", "淒涼之地西部：穿過長矛谷進入洞穴" },
+        ["From the dock take the path up the hill to the prison building at the north end; the portal is in its cellar"] = {
+            "Vom Steg den Pfad den Hügel hinauf zum Gefängnisgebäude am Nordende; das Portal ist in seinem Keller",
+            "Depuis le quai, prenez le chemin qui monte la colline jusqu'à la prison au nord ; le portail est dans sa cave",
+            "Desde el muelle, sube por el camino de la colina hasta la prisión del extremo norte; el portal está en su sótano",
+            "Dal molo prendi il sentiero su per la collina fino alla prigione all'estremità nord; il portale è nella sua cantina",
+            "Do cais, suba a trilha da colina até a prisão no extremo norte; o portal fica no porão",
+            "От причала поднимитесь по тропе на холм к тюрьме на северной оконечности; портал в её подвале",
+            "부두에서 언덕 위 길을 따라 북쪽 끝의 감옥 건물로 가세요. 차원문은 그 지하실에 있습니다",
+            "从码头沿山路上坡，到北端的监狱建筑；传送门在它的地下室里",
+            "從碼頭沿山路上坡，到北端的監獄建築；傳送門在它的地下室裡" },
+        ["Swamp of Sorrows"] = {
+            "Sümpfe des Elends", "Marais des Chagrins", "Pantano de las Penas", "Palude del Dolore", "Pântano das Mágoas",
+            "Болото Печали", "슬픔의 늪", "悲伤沼泽", "悲傷沼澤" },
+        ["Take the chain down from the Blackrock Spire ledge and follow the lower path to the Depths portal"] = {
+            "Nehmt die Kette von der Plattform der Schwarzfelsspitze nach unten und folgt dem unteren Weg zum Portal der Schwarzfelstiefen",
+            "Descendez par la chaîne depuis la corniche du pic Rochenoire et suivez le chemin du bas jusqu'au portail des Profondeurs de Rochenoire",
+            "Baja por la cadena desde la cornisa de la Cumbre de Roca Negra y sigue el camino inferior hasta el portal de las Profundidades de Roca Negra",
+            "Scendi con la catena dalla sporgenza in alto e segui il sentiero inferiore fino al portale delle Profondità di Roccianera",
+            "Desça pela corrente a partir da saliência do Pico da Rocha Negra e siga o caminho de baixo até o portal do Abismo Rocha Negra",
+            "Спуститесь по цепи с уступа Пика Черной горы и идите по нижней тропе к порталу Глубин Черной горы",
+            "검은바위 첨탑 바위턱에서 사슬을 타고 내려가 아래쪽 길을 따라 검은바위 나락 차원문으로 가세요",
+            "从黑石塔的平台顺着锁链下去，沿下方的小路走到黑石深渊的传送门",
+            "從黑石塔的平台順著鎖鏈下去，沿下方的小路走到黑石深淵的傳送門" },
+        ["Climb to the upper ledge to the Blackrock Spire portal"] = {
+            "Klettert auf die obere Plattform zum Portal der Schwarzfelsspitze",
+            "Montez jusqu'à la corniche supérieure, au portail du pic Rochenoire",
+            "Sube a la cornisa superior, hasta el portal de la Cumbre de Roca Negra",
+            "Sali sulla sporgenza in alto fino al portale",
+            "Suba até a saliência superior, no portal do Pico da Rocha Negra",
+            "Поднимитесь на верхний уступ к порталу Пика Черной горы",
+            "위쪽 바위턱으로 올라가 검은바위 첨탑 차원문으로 가세요",
+            "爬上上层平台，到黑石塔的传送门", "爬上上層平台，到黑石塔的傳送門" },
+        ["Climb to the upper ledge to the Blackrock Spire portal, then through Lower Blackrock Spire to the sealed door"] = {
+            "Klettert auf die obere Plattform zum Portal der Schwarzfelsspitze, dann durch die Untere Schwarzfelsspitze zur versiegelten Tür",
+            "Montez jusqu'à la corniche supérieure, au portail du pic Rochenoire, puis traversez le bas du pic jusqu'à la porte scellée",
+            "Sube a la cornisa superior, hasta el portal de la Cumbre de Roca Negra, y luego cruza la Cumbre de Roca Negra Inferior hasta la puerta sellada",
+            "Sali sulla sporgenza in alto fino al portale, poi attraversa la parte inferiore fino alla porta sigillata",
+            "Suba até a saliência superior, no portal do Pico da Rocha Negra, e depois atravesse o Pico da Rocha Negra Inferior até a porta selada",
+            "Поднимитесь на верхний уступ к порталу Пика Черной горы, затем пройдите через нижнюю часть пика к запечатанной двери",
+            "위쪽 바위턱으로 올라가 검은바위 첨탑 차원문으로 간 다음, 검은바위 첨탑 하층을 지나 봉인된 문으로 가세요",
+            "爬上上层平台到黑石塔的传送门，然后穿过黑石塔下层到封印的大门",
+            "爬上上層平台到黑石塔的傳送門，然後穿過黑石塔下層到封印的大門" },
+        ["The service entrance on the east side of the city"] = {
+            "Der Dienstboteneingang auf der Ostseite der Stadt", "L'entrée de service, du côté est de la ville",
+            "La entrada de servicio, en el lado este de la ciudad", "L'ingresso di servizio, sul lato est della città",
+            "A entrada de serviço, no lado leste da cidade", "Служебный вход на восточной стороне города",
+            "도시 동쪽의 뒷문", "城市东侧的后门", "城市東側的後門" },
+        ["The main gate of Stratholme"] = {
+            "Das Haupttor von Stratholme", "La grande porte de Stratholme", "La puerta principal de Stratholme",
+            "Il portone principale di Stratholme", "O portão principal de Stratholme", "Главные ворота Стратхольма",
+            "스트라솔름 정문", "斯坦索姆的正门", "斯坦索姆的正門" },
+        ["The crypt door at the back of the keep"] = {
+            "Die Gruftür hinten in der Burg", "La porte de la crypte au fond du donjon", "La puerta de la cripta al fondo del torreón",
+            "La porta della cripta in fondo al maniero", "A porta da cripta nos fundos da fortaleza", "Дверь склепа в глубине крепости",
+            "성채 안쪽의 묘실 문", "城堡后面的墓穴之门", "城堡後面的墓穴之門" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            local value = list[i]
+            if value and value ~= english then content.places[english] = value end
+        end
+    end
+end
+

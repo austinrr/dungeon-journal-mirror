@@ -393,6 +393,35 @@ local MEASURED = {
 
 
 
+
+
+
+
+
+
+
+
+
+
+    ["Upper Blackrock Spire|1"] = { parts = {
+        { zMax = 85, m = { -0.238180, -0.001330239, 1.153711, -0.002366904 } },
+        { zMax = 103, m = { -0.257256, -0.001493654, 0.575944, -0.001979433 } },
+        { m = { 0.057042, -0.001326833, 0.746561, -0.002002499 } },
+    } },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     [221] = { 0.570169, -0.001159807, -0.172379, -0.001739743 },
     [222] = { 0.348806, -0.001113531, -0.554957, -0.001670213 },
 
@@ -465,6 +494,18 @@ local MEASURED = {
 
 
 
+
+
+
+    [300] = { 1.819179, -0.001423282, 5.727437, -0.002134878 },
+
+
+
+
+
+
+
+
     [317] = { -4.105180, -0.001411056, 8.065143, -0.002116511 },
 
 
@@ -524,6 +565,61 @@ local MEASURED = {
 
 
 
+
+
+
+
+
+
+
+    [305] = { 2.472351, -0.001416283, 2.725900, -0.002124364 },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    [310] = { 6.642267, -0.002807846, -0.030385, -0.004022859, 0.000100179, -0.000131858 },
+
+
+
+
+
+
+
+
+
+
+
+    [316] = { 8.282116, -0.003597527, -0.180090, -0.005606078, 0.000051690, -0.000174539 },
+
+
+
+
+
+
+    [313] = { 14.686400, -0.006507356, -0.899159, -0.009761038 },
+
+
+
+
+
+
+    [315] = { 11.565853, -0.005075630, -0.389878, -0.007613424 },
+
+
+
+
+
+
     [306] = { 0.799538, -0.003282652, 1.544097, -0.004923953 },
 
 
@@ -560,6 +656,24 @@ local MEASURED = {
 
 
     ["Sunken Temple|1"] = { 0.639636, -0.001442548, -0.554423, -0.002163850 },
+
+
+
+
+
+
+
+
+    [242] = { 0.369557, -0.000698690, 1.256980, -0.001047840 },
+
+
+
+
+
+
+
+
+    [243] = { 0.381842, -0.000658725, 1.482239, -0.000988170 },
 }
 
 
@@ -579,6 +693,10 @@ local BY_HEIGHT = {
 
 
 local PART_AREA = {
+    ["Upper Blackrock Spire|1"] = {
+        { x = { 93, 245 }, y = { -366, -249 } },
+        { x = { 31, 234 }, y = { -359, -178 } },
+    },
 }
 local STAY, CONFIRM = 4, 3
 local shownPart, nextPart = {}, {}
@@ -837,6 +955,107 @@ local LEVEL_BY_PLACE = {
 
 
     ["Alcaz Prison"] = { list = { { floor = 2, sub = "Maximum Security", confirm = 1 }, { floor = 1, confirm = 1 } } },
+
+
+
+
+
+
+
+    ["Blackrock Depths"] = { list = {
+        { floor = 1, sub = "Detention Block", confirm = 1 },
+        { floor = 2, sub = "Ring of the Law", confirm = 1 },
+        { floor = 2, sub = "East Garrison", confirm = 1 },
+        { floor = 2, sub = "Hall of Crafting", confirm = 1 },
+        {},
+    } },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ["Shadowfang Keep"] = {
+        current = true,
+        list = { { floor = 2, zMin = 88, zMax = 125, stay = 2, areaStay = 1, confirm = 1 }, { floor = 1, zMin = -1000, zMax = 125, stay = 1, areaStay = 1, confirm = 1 },
+            { floor = 2, zMin = 88, zMax = 125, stay = 2, areaStay = 1 }, { floor = 2, zMin = 88, zMax = 125, stay = 2, areaStay = 1 },
+            { floor = 2, zMin = 86, zMax = 125, stay = 2, areaStay = 1 },
+            { floor = 4, zMin = 145, zMax = 180, stay = 2, areaStay = 12, confirm = 1 }, { floor = 3, zMin = 125, zMax = 160, stay = 2, confirm = 1 },
+            { floor = 1, zMin = -1000, zMax = 125, stay = 1, areaStay = 1, confirm = 1 },
+            { floor = 3, zMin = 125, zMax = 149, stay = 2 }, { floor = 4, zMin = 149, zMax = 180, stay = 2, confirm = 1 },
+            { floor = 2, zMin = 92, zMax = 125, stay = 1 }, { floor = 1, zMin = -1000, zMax = 92, stay = 1 }, { zMin = -1000, zMax = 1000 } },
+        areas = {
+            { x = { -256, -232 }, y = { 2218, 2242 }, past = { -243.3, 2229.95, 0.837, -0.547 } },
+            { x = { -256, -232 }, y = { 2218, 2242 }, past = { -243.3, 2229.95, -0.837, 0.547 } },
+            { x = { -258, -228 }, y = { 2160, 2224 }, past = { -226.48, 2227.44, -0.960, 0.280 } },
+            { x = { -270, -248.5 }, y = { 2135, 2166 } },
+            { x = { -184.5, -100 }, y = { 2140, 2205 } },
+            { x = { -180, -60 }, y = { 2140, 2190 }, past = { -165.8, 2180.5, 0.413, -0.910 } },
+            { x = { -185, -125 }, y = { 2172, 2215 }, past = { -165.8, 2180.5, -0.413, 0.910 } },
+            { x = { -277, -216 }, y = { 2226, 2276 }, past = { -220.5, 2250.4, -0.310, 0.951 } },
+        },
+    },
 }
 local levelNow = {}
 
@@ -849,6 +1068,19 @@ local levelNow = {}
 
 
 local NEAR = {
+
+
+    [243] = {
+        { x = 595.6, y = -188.9, du = -0.002614036, dv = 0.002059019, full = 0, r = 68 },
+        { x = 583.8, y = -121.1, du = -0.004854065, dv = -0.005500083, full = 0, r = 43 },
+        { x = 627.2, y = -119.2, du = 0.001998021, dv = 0.001381016, full = 0, r = 43 },
+        { x = 896.8, y = -354.1, du = 0.005469052, dv = 0.002060056, full = 0, r = 343 },
+    },
+
+
+    [242] = {
+        { x = 396.9, y = -123.5, du = 0.004293053, dv = -0.002746011, full = 0, r = 88 },
+    },
 
 
     ["The Drowned City|2"] = {
@@ -885,6 +1117,23 @@ local NEAR = {
     [302] = {
         { x = 1758.8, y = 1103.1, du = -0.001400064, dv = -0.005374083, full = 0, r = 29 },
         { x = 1797.2, y = 1173.3, du = -0.001096028, dv = -0.005063000, full = 0, r = 56 },
+    },
+
+
+    [300] = {
+        { x = 2549.8, y = 1007.5, du = -0.001422943, dv = 0.001276524, full = 0, r = 66 },
+        { x = 2580.4, y = 949.5, du = 0.003927942, dv = -0.008199077, full = 0, r = 66 },
+        { x = 2593.0, y = 767.9, du = 0.001760898, dv = 0.006502669, full = 0, r = 42 },
+        { x = 2609.8, y = 729.9, du = -0.002727032, dv = 0.003666613, full = 0, r = 42 },
+        { x = 2447.5, y = 1000.1, du = -0.004354773, dv = -0.006523118, full = 0, r = 103 },
+    },
+
+
+    [305] = {
+        { x = 858.9, y = 1321.9, du = 0.001074840, dv = 0.001161648, full = 0, r = 81 },
+        { x = 881.0, y = 1399.4, du = 0.000530333, dv = -0.003292287, full = 0, r = 81 },
+        { x = 967.5, y = 1379.5, du = -0.001352101, dv = 0.003060227, full = 0, r = 89 },
+        { x = 1070.7, y = 1399.0, du = -0.000036285, dv = -0.000812021, full = 0, r = 105 },
     },
 
 
@@ -1065,6 +1314,49 @@ local NEAR = {
     },
 
 
+
+    ["Upper Blackrock Spire|1"] = {
+        { x = 228.0, y = -301.6, z = 76.8, dz = 8, du = -0.000121185, dv = 0.008514020, full = 0, r = 21 },
+        { x = 213.3, y = -286.2, z = 76.9, dz = 8, du = 0.000064402, dv = -0.009979522, full = 0, r = 21 },
+    },
+
+
+    [310] = {
+        { x = -245.8, y = 2110.5, du = 0.002225249, dv = -0.005542052, full = 0, r = 13 },
+        { x = -241.5, y = 2157.9, du = -0.010215, dv = 0.001303887, full = 0, r = 18 },
+        { x = -224.3, y = 2151.1, du = 0.008914158, dv = -0.000441901, full = 0, r = 7 },
+        { x = -217.8, y = 2149.8, du = -0.008975807, dv = 0.004718337, full = 0, r = 7 },
+        { x = -224.0, y = 2239.2, du = -0.008649182, dv = -0.012500, full = 0, r = 10 },
+        { x = -229.7, y = 2246.9, du = 0.002455359, dv = -0.016927, full = 0, r = 10 },
+        { x = -177.6, y = 2224.7, du = -0.004651303, dv = 0.001966080, full = 0, r = 43 },
+        { x = -201.5, y = 2259.9, du = 0.011062, dv = 0.015207, full = 0, r = 27 },
+        { x = -242.0, y = 2229.1, du = 0.000251011, dv = 0.007077383, full = 0, r = 11 },
+        { x = -249.1, y = 2237.6, du = 0.000028251, dv = 0.022863, full = 0, r = 11 },
+        { x = -227.3, y = 2266.1, du = 0.000559083, dv = -0.016464, full = 0, r = 19 },
+    },
+    [316] = {
+        { x = -233.2, y = 2229.4, du = -0.001375628, dv = 0.001662261, full = 0, r = 11 },
+        { x = -252.1, y = 2164.6, du = 0.003182501, dv = -0.002400702, full = 0, r = 21 },
+        { x = -247.3, y = 2188.0, du = -0.003599857, dv = 0.003690938, full = 0, r = 7 },
+        { x = -244.6, y = 2230.8, du = 0.001349532, dv = -0.005101520, full = 0, r = 11 },
+        { x = -215.6, y = 2101.9, du = 0.005335131, dv = 0.000273943, full = 0, r = 43 },
+        { x = -242.4, y = 2183.4, du = -0.000169526, dv = 0.003959896, full = 0, r = 7 },
+        { x = -163.0, y = 2167.4, du = -0.003944507, dv = -0.006622972, full = 0, r = 21 },
+        { x = -135.4, y = 2169.8, du = -0.004735859, dv = 0.003124121, full = 0, r = 28 },
+        { x = -177.8, y = 2182.1, du = -0.001628911, dv = -0.001835651, full = 0, r = 7 },
+        { x = -175.5, y = 2188.5, du = 0.011780, dv = 0.004002366, full = 0, r = 7 },
+    },
+    [313] = {
+        { x = -166.4, y = 2180.4, du = -0.000435452, dv = 0.000238065, full = 0, r = 22 },
+        { x = -128.5, y = 2165.9, du = 0.002909501, dv = -0.010975, full = 0, r = 16 },
+        { x = -115.2, y = 2174.5, du = -0.000929809, dv = 0.007606180, full = 0, r = 16 },
+    },
+    [315] = {
+        { x = -165.8, y = 2180.5, du = 0.000215063, dv = -0.009007587, full = 0, r = 24 },
+        { x = -153.2, y = 2200.4, du = -0.002987029, dv = 0.010365, full = 0, r = 24 },
+    },
+
+
     [306] = {
         { x = 201.2, y = 61.5, du = -0.000354413, dv = -0.014406, full = 0, r = 39 },
         { x = 238.2, y = 50.7, du = -0.001608132, dv = -0.001506173, full = 0, r = 39 },
@@ -1104,6 +1396,10 @@ local NEAR = {
 
 
         { x = 3965.4, y = -3392.9, du = 0.012713, dv = 0.000064006, full = 0, r = 81 },
+
+
+
+        { x = 3918.8, y = -3546.2, du = 0.006906645, dv = -0.000719162, full = 0, r = 53 },
     },
 }
 
@@ -1404,6 +1700,7 @@ local shownFor
 driver:SetScript("OnUpdate", function(_, elapsed)
     local uiMapID = Floor()
     if not uiMapID and not state.probe then Stop() return end
+    if not state.probe and FDJ.LivePositionOff and FDJ.LivePositionOff() then Stop() return end
     local now = (GetTime and GetTime()) or 0
 
     if dot and state.gu and state.du and view and view.holder and dot:IsShown() and dot:GetParent() == view.holder then
@@ -1552,8 +1849,14 @@ driver:SetScript("OnUpdate", function(_, elapsed)
     shownFor = uiMapID
 end)
 
+
+
+
+function FDJ.LivePositionOff()
+    return type(ForeverDungeonJournalDB) == "table" and ForeverDungeonJournalDB.livePositionOff == true
+end
 local function Start()
-    if running or not Available() or not Floor() then return end
+    if running or not Available() or not Floor() or FDJ.LivePositionOff() then return end
     running = true
     Keep()
     state = { readings = {}, index = 0 }
@@ -1596,5 +1899,14 @@ do
         if event == "PLAYER_LOGOUT" then Stop() return end
         if not running then Start() end
     end)
+end
+
+
+function FDJ.DungeonPosLiveChanged()
+    if FDJ.LivePositionOff() then
+        if running and not state.probe then Stop() end
+    elseif not running then
+        Start()
+    end
 end
 

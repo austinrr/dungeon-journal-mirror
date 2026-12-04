@@ -6013,7 +6013,12 @@ do
     local TORCH_TEXT = "Torch of Retribution, Searing Gorge (39.1, 39.1)"
     local FIRE = { markerType = "location", mapID = 1427, x = 0.515, y = 0.455, label = "Fire elementals and war golems \226\128\148 Searing Gorge" }
     local DARKIRON = { markerType = "location", mapID = 1427, x = 0.410, y = 0.365, label = "Dark Iron dwarves \226\128\148 Searing Gorge" }
-    local TWILIGHT = { markerType = "location", mapID = 1427, x = 0.230, y = 0.340, label = "Twilight's Hammer camp \226\128\148 Searing Gorge" }
+
+
+
+
+
+    local TWILIGHT = { markerType = "location", mapID = 1427, x = 0.223, y = 0.338, label = "Twilight's Hammer camp \226\128\148 Searing Gorge", goalNear = 180 }
     local HEART_FROM = "Dropped by the fire elementals in the area"
     local OIL_FROM = "Dropped by the war golems and the magma elementals in the area"
     local DAGGER_FROM = "Dropped by the Dark Iron dwarves and their slaves all over the gorge"
@@ -6719,6 +6724,9 @@ do
         pickup = "Rugged Traveler, on a hidden ledge above the lava, Blackrock Depths",
         objective = "Speak with the Rugged Traveler.",
         turnin = "Rugged Traveler, Blackrock Depths",
+
+
+        turninNoteKey = "QUEST_TIP_BRD_EVERAFTER",
         liveXPFallback = 8400,
 
 

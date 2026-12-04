@@ -7416,6 +7416,10 @@ FDJ.DB["Sunken Temple"] = {
             name = "Altar Bosses",
             children = { 5713, 5715, 5714, 5717, 5712, 5716 },
             deadWith = "Atal'alarion",
+
+
+
+            deadWithAlso = { "Jammal'an the Prophet" },
             portraitNpcID = 5713,
             description = "The six Atal'ai troll guardians on the balconies round the ring: Gasher, Hukku, Loro, Mijan, Zolo and Zul'Lor. All six must die before Jammal'an the Prophet comes down. They share one loot table.",
             loot = {
@@ -7593,6 +7597,7 @@ FDJ.DB["Sunken Temple"] = {
 
             aliases = {"Dreamscythe", "Traumsense", "Fauche-rêve", "Guadañasueños", "Darquimeros", "Жнец Снов", "드림사이드", "德姆塞卡尔", "德姆塞卡爾"},
             killWith = { {"Weaver", 5720, "Wirker", "Tisserand", "Sastrón", "Tecelão", "Ткачик", "위버", "德拉维沃尔", "德拉維沃爾"} },
+            partnerEvents = true,
             description = "Two green dragons encountered after Jammal'an the Prophet. Both must be defeated to complete the encounter.",
             loot = {
 
@@ -11045,8 +11050,8 @@ FDJ.DB["Blackrock Depths"] = {
                 {11745, "Fists of Phalanx", "Hands, Plate", 3},
                 {11744, "Bloodfist", "Main Hand, Fist Weapon", 3},
                 {22212, "Golem Fitted Pauldrons", "Shoulder, Mail", 3},
-                {11746, "Golem Skull Helm", "Head, Plate", 3},
-                {11743, "Rockfist", "One-Hand, Fist Weapon", 2},
+
+
 
                 {276879, "Backroom Bulwark", "Off Hand, Shield", 3},
             },
@@ -11404,6 +11409,7 @@ FDJ.DB["Upper Blackrock Spire"] = {
         rewardSummary = "",
         id = 5047,
         name = "Finkle Einhorn, At Your Service!",
+        unavailable = true,
         faction = "Both",
         pickup = "From The Beast's corpse, Upper Blackrock Spire",
         startsInDungeon = true,

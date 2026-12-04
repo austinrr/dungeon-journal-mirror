@@ -333,6 +333,9 @@ FDJ.DUNGEON_MAPS = {
             { name = "Blackmaw Behemoth",      floor = 6, x = 0.558661, y = 0.347525 },
 
 
+            { name = "Gortek the Apprentice",  floor = 6, x = 0.545349, y = 0.547442 },
+
+
             { name = "Varrox Bleakhoof",       floor = 7, x = 0.638101, y = 0.586847 },
         },
     },
@@ -360,6 +363,10 @@ FDJ.DUNGEON_MAPS = {
             { name = "Nar'gurk",                   floor = 1, x = 0.375316, y = 0.571385 },
             { name = "Bossman Toof",               floor = 1, x = 0.617241, y = 0.432417 },
             { name = "Overlord Mugg",              floor = 1, x = 0.684507, y = 0.204428 },
+
+
+
+            { name = "Kroog",                      floor = 1, x = 0.506858, y = 0.386765 },
 
 
 
@@ -481,12 +488,18 @@ FDJ.DUNGEON_MAPS = {
         entrance = { floor = 1, x = 0.71487, y = 0.84063, angle = 180 },
 
 
+
+
+
         transitions = {
             { floor = 1, x = 0.62616, y = 0.56294, note = true, labelKey = "MAP_RFK_VINE" },
         },
         bosses = {
 
-            { name = "Roogug",                 x = 0.646886, y = 0.430508 },
+
+
+
+            { name = "Roogug",                 x = 0.434882, y = 0.580008 },
             { name = "Aggem Thorncurse",       x = 0.808941, y = 0.521645 },
             { name = "Death Speaker Jargba",   x = 0.876997, y = 0.419765 },
             { name = "Earthcaller Halmgar",    x = 0.498826, y = 0.473506 },
@@ -545,7 +558,25 @@ FDJ.DUNGEON_MAPS = {
     ["Blackrock Depths"] = {
         floors = {
             { uiMapID = 242, tiles = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths1_" },
-            { uiMapID = 243, tiles = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths2_" },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            { uiMapID = 243, tiles = "Interface\\WorldMap\\BlackrockDepths\\BlackrockDepths2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s1", x0 = 0.3483, y0 = 0.6213, x1 = 0.3822, y1 = 0.6751 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s2", x0 = 0.4770, y0 = 0.6033, x1 = 0.5160, y1 = 0.6677 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s3", x0 = 0.7834, y0 = 0.0883, x1 = 0.8194, y1 = 0.1467 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s4", x0 = 0.8952, y0 = 0.0883, x1 = 0.9311, y1 = 0.1482 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackrockDepths2_s5", x0 = 0.5749, y0 = 0.6228, x1 = 0.6118, y1 = 0.6856 } } },
         },
 
 
@@ -774,7 +805,15 @@ FDJ.DUNGEON_MAPS = {
         floors = {
             { uiMapID = 310, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep1_",
                 texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep1Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 },
-            { uiMapID = 316, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep7_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\ShadowfangKeep7_s1", x0 = 0.5659, y0 = 0.8024, x1 = 0.5998, y1 = 0.8533 } } },
+
+
+
+
+
+
+
+
+            { uiMapID = 316, tiles = "Interface\\WorldMap\\ShadowfangKeep\\ShadowfangKeep7_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\ShadowfangKeep7_s1", x0 = 0.5539, y0 = 0.7859, x1 = 0.6228, y1 = 0.8937 } } },
             { uiMapID = 313, texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\ShadowfangKeep313Fresh", texRight = 1002 / 1024, texBottom = 668 / 1024 },
 
 
@@ -1078,6 +1117,66 @@ FDJ.DUNGEON_MAPS = {
             { name = "Darkmaster Gandling",      floor = 4, x = 0.682908, y = 0.302712 },
         },
     },
+    ["Lower Blackrock Spire"] = {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        floors = {
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire1", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire2", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire3", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire4", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire5", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire6", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+        },
+        bosses = {
+            { name = "Spirestone Butcher",       floor = 2, x = 0.499317, y = 0.582381 },
+            { name = "Spirestone Battle Lord",   floor = 2, x = 0.356029, y = 0.576434 },
+            { name = "Spirestone Lord Magus",    floor = 2, x = 0.378363, y = 0.632344 },
+            { name = "Highlord Omokk",           floor = 2, x = 0.386629, y = 0.590617 },
+            { name = "Shadow Hunter Vosh'gajin", floor = 3, x = 0.553575, y = 0.692944 },
+            { name = "War Master Voone",         floor = 4, x = 0.524849, y = 0.545465 },
+            { name = "Mor Grayhoof",             floor = 4, x = 0.525029, y = 0.600488 },
+            { name = "Mother Smolderweb",        floor = 3, x = 0.621093, y = 0.741758 },
+            { name = "Crystal Fang",             floor = 3, x = 0.665202, y = 0.712429 },
+            { name = "Urok Doomhowl",            floor = 1, x = 0.454946, y = 0.557899 },
+            { name = "Bannok Grimaxe",           floor = 3, x = 0.525357, y = 0.752035 },
+            { name = "Burning Felguard",         floor = 1, x = 0.520053, y = 0.345374 },
+            { name = "Quartermaster Zigris",     floor = 5, x = 0.539988, y = 0.844724 },
+            { name = "Halycon",                  floor = 5, x = 0.379805, y = 0.840669 },
+            { name = "Gizrul the Slavener",      floor = 5, x = 0.395112, y = 0.793057 },
+            { name = "Ghok Bashguud",            floor = 6, x = 0.358221, y = 0.600039 },
+            { name = "Overlord Wyrmthalak",      floor = 6, x = 0.575115, y = 0.600776 },
+        },
+    },
     ["Upper Blackrock Spire"] = {
 
 
@@ -1087,7 +1186,12 @@ FDJ.DUNGEON_MAPS = {
 
 
 
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\UpperBlackrockSpireMap", texBottom = 683 / 1024 } },
+
+
+
+
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\UpperBlackrockSpireMap", texBottom = 683 / 1024,
+            watermark = { x = 0.532076, y = 0.273166, size = 0.027, alpha = 0.14 } } },
         entrance = { floor = 1, x = 0.18657, y = 0.85541, angle = 0 },
 
 
@@ -1109,7 +1213,9 @@ FDJ.DUNGEON_MAPS = {
             { name = "Gyth",                    x = 0.615955, y = 0.394491 },
             { name = "Warchief Rend Blackhand", x = 0.615629, y = 0.433996 },
             { name = "The Beast",               x = 0.794356, y = 0.506141 },
-            { name = "Lord Valthalak",          x = 0.807926, y = 0.564933 },
+
+
+            { name = "Lord Valthalak",          x = 0.765196, y = 0.661514 },
             { name = "General Drakkisath",      x = 0.459642, y = 0.730397 },
         },
     },
@@ -2684,6 +2790,20 @@ local function CurrentDungeon()
         local byID = FDJ.INSTANCE_ID_TO_DUNGEON[tonumber(instanceID) or -1]
         if byID and byID ~= "Scarlet Monastery" and DB[byID] then
             return byID
+        end
+    end
+
+
+
+
+
+
+
+    if FDJ.RunLogUpperSpireSure and DB["Upper Blackrock Spire"] then
+        local okSure, sure = pcall(FDJ.RunLogUpperSpireSure)
+        if okSure and sure then
+            if FDJ.InstanceWing then FDJ.InstanceWing(229, "Upper Blackrock Spire") end
+            return "Upper Blackrock Spire"
         end
     end
 
@@ -5177,6 +5297,7 @@ end
 
 local function PositionPrimaryItemTooltip(owner)
     if not itemTooltip or not owner then return end
+    if owner.fdjKeepTipPlace then return end
 
 
 
@@ -5261,12 +5382,16 @@ local function PositionTooltipGroup(owner, comparisons)
 
 
 
-    if itemTooltip.SetClampedToScreen then
-        itemTooltip:SetClampedToScreen(true)
+
+
+    if not owner.fdjKeepTipPlace then
+        if itemTooltip.SetClampedToScreen then
+            itemTooltip:SetClampedToScreen(true)
+        end
+        itemTooltip:ClearAllPoints()
+        local anchor = owner.icon or owner
+        itemTooltip:SetPoint("BOTTOMLEFT", anchor, "TOPRIGHT", 4, 4)
     end
-    itemTooltip:ClearAllPoints()
-    local anchor = owner.icon or owner
-    itemTooltip:SetPoint("BOTTOMLEFT", anchor, "TOPRIGHT", 4, 4)
 
     local previous = itemTooltip
     for _, tooltip in ipairs(comparisons) do
@@ -5435,18 +5560,19 @@ local function FillComparisonTooltip(tooltip, owner, comparison, newLink)
 end
 
 local function ShowComparisonTooltips(owner)
-    if not itemTooltip or not owner or not owner.item then return end
+    local item = owner and (owner.item or owner.fdjCompareItem)
+    if not itemTooltip or not item then return end
 
     HideComparisonTooltips()
 
-    local comparisons = GetEquippedComparisonEntries(owner.item[1])
+    local comparisons = GetEquippedComparisonEntries(item[1])
     if #comparisons == 0 then
         PositionPrimaryItemTooltip(owner)
         return
     end
 
-    local _, newLink = ItemInfo(owner.item[1])
-    newLink = newLink or ("item:" .. owner.item[1])
+    local _, newLink = ItemInfo(item[1])
+    newLink = newLink or ("item:" .. item[1])
 
     local shown = {}
     if comparisons[1] and FillComparisonTooltip(compareTooltip1, owner, comparisons[1], newLink) then
@@ -5460,7 +5586,7 @@ local function ShowComparisonTooltips(owner)
 end
 
 local function UpdateItemComparison(owner)
-    if not itemTooltip or not owner or not owner.item then return end
+    if not itemTooltip or not owner or not (owner.item or owner.fdjCompareItem) then return end
     if not itemTooltip.IsOwned or not itemTooltip:IsOwned(owner) then return end
 
     local compare = WantsItemComparison()
@@ -5473,6 +5599,69 @@ local function UpdateItemComparison(owner)
         HideComparisonTooltips()
         PositionPrimaryItemTooltip(owner)
     end
+end
+
+
+
+
+
+
+
+
+
+function FDJ.WatchItemComparison(owner)
+    if not owner then return end
+    local w = FDJ.itemCompareWatch
+    if not w then
+        w = CreateFrame("Frame")
+        FDJ.itemCompareWatch = w
+        w:SetScript("OnUpdate", function(self)
+            local o = self.fdjOwner
+            if not (o and itemTooltip and itemTooltip:IsShown()) then
+                self.fdjOwner = nil
+                self:Hide()
+                HideComparisonTooltips()
+                return
+            end
+            if not (itemTooltip.IsOwned and itemTooltip:IsOwned(o)) then
+                self.fdjOwner = nil
+                self:Hide()
+                return
+            end
+            UpdateItemComparison(o)
+        end)
+    end
+    w.fdjOwner = owner
+    w:Show()
+end
+
+
+function FDJ.GameTooltipShiftCompare(owner)
+    if not (owner and GameTooltip) then return end
+    local w = FDJ.gameCompareWatch
+    if not w then
+        w = CreateFrame("Frame")
+        FDJ.gameCompareWatch = w
+        w:SetScript("OnUpdate", function(self)
+            local o = self.fdjOwner
+            if not (o and GameTooltip:IsShown() and GameTooltip:GetOwner() == o) then
+                self.fdjOwner, self.fdjShift = nil, nil
+                self:Hide()
+                return
+            end
+            local shift = (IsShiftKeyDown and IsShiftKeyDown())
+                or (ForeverDungeonJournalDB and ForeverDungeonJournalDB.autoCompare == true) or false
+            if shift then
+                if not self.fdjShift and GameTooltip_ShowCompareItem then pcall(GameTooltip_ShowCompareItem, GameTooltip) end
+            elseif self.fdjShift then
+                if ShoppingTooltip1 and ShoppingTooltip1:IsShown() then ShoppingTooltip1:Hide() end
+                if ShoppingTooltip2 and ShoppingTooltip2:IsShown() then ShoppingTooltip2:Hide() end
+            end
+            self.fdjShift = shift
+        end)
+    end
+    w.fdjOwner, w.fdjShift = owner, nil
+    w:Show()
 end
 
 
@@ -5675,6 +5864,7 @@ local function ShowItemTooltip(row)
 
 
     UpdateItemComparison(row)
+    FDJ.WatchItemComparison(row)
 end
 
 
@@ -5966,6 +6156,10 @@ do
         itemTooltip:Show()
         if FDJ.RefreshTooltipBacking then FDJ.RefreshTooltipBacking() end
         FDJ.PlaceSetStripTooltip()
+
+        cell.fdjCompareItem, cell.fdjKeepTipPlace, cell.fdjComparing = { cell.id }, true, nil
+        UpdateItemComparison(cell)
+        FDJ.WatchItemComparison(cell)
     end
     local function Cell(i)
         local c = strip.cells[i]
@@ -8383,6 +8577,10 @@ FDJ.PlaceItemLocationHint = function(img, show)
     if not show or type(img) ~= "table" or not frame.questDetailContent then return end
 
     local want = type(img.marks) == "table" and type(img.marks[1]) == "table" and tonumber(img.marks[1].item) or nil
+
+
+    local mapOnly = tonumber(img.mapItem)
+    if mapOnly then want = mapOnly end
     local cards = {}
     if frame.questRequiredItemButton and frame.questRequiredItemButton:IsShown() and frame.questRequiredItemButton.item then
         cards[#cards + 1] = frame.questRequiredItemButton
@@ -8395,7 +8593,8 @@ FDJ.PlaceItemLocationHint = function(img, show)
         if want and tonumber(card.item[1]) == want then target = card break end
     end
     if not target then return end
-    target.fdjNoteImageClick = true
+    if mapOnly and tonumber(target.item[1]) ~= mapOnly then return end
+    if not mapOnly then target.fdjNoteImageClick = true end
     if not hint then
         local strings = {
             enUS = "Click the item to see location",
@@ -8451,6 +8650,182 @@ FDJ.PlaceItemLocationHint = function(img, show)
     hint:ClearAllPoints()
     hint:SetPoint("LEFT", target, "RIGHT", 6, 0)
     hint:Show()
+end
+
+
+
+
+
+
+
+
+
+
+
+function FDJ.EnableTextItemLinks(fs)
+    if not fs or fs.fdjLinkHolder or not fs.GetParent then return end
+    local holder = CreateFrame("Frame", nil, fs:GetParent())
+    if not (holder and holder.SetHyperlinksEnabled) then return end
+    fs.fdjLinkHolder = holder
+    holder:SetPoint("TOPLEFT", fs, "TOPLEFT", 0, 0)
+    holder:SetPoint("BOTTOMRIGHT", fs, "BOTTOMRIGHT", 0, 0)
+    fs:SetParent(holder)
+    holder:SetHyperlinksEnabled(true)
+    holder:EnableMouse(false)
+    local owner = CreateFrame("Frame", nil, holder)
+    owner:SetSize(16, 16)
+    holder.fdjTipOwner = owner
+
+
+
+
+
+
+
+
+
+
+
+
+    local glow = CreateFrame("Frame", nil, holder, "BackdropTemplate")
+    glow:EnableMouse(false)
+    SetBackdrop(glow, "Interface\\Buttons\\WHITE8X8", "Interface\\Tooltips\\UI-Tooltip-Border", 9, 2)
+    if glow.SetBackdropColor then glow:SetBackdropColor(1.00, 0.78, 0.08, 0.10) end
+    if glow.SetBackdropBorderColor then glow:SetBackdropBorderColor(1.00, 0.82, 0.12, 1.00) end
+    glow.tex = glow:CreateTexture(nil, "OVERLAY")
+    glow.tex:SetTexture("Interface\\Buttons\\ButtonHilight-Square")
+    glow.tex:SetBlendMode("ADD")
+    glow.tex:SetAlpha(1)
+    glow.tex:SetPoint("TOPLEFT", glow, "TOPLEFT", 3, -3)
+    glow.tex:SetPoint("BOTTOMRIGHT", glow, "BOTTOMRIGHT", -3, 3)
+    glow:Hide()
+    holder.fdjLinkGlow = glow
+
+
+
+
+    local function LinkBox(region, left, bottom, width, height)
+        local sc = holder:GetEffectiveScale() or 1
+        local cx, cy = GetCursorPosition()
+        cx, cy = (cx or 0) / sc, (cy or 0) / sc
+        left, bottom, width, height = tonumber(left), tonumber(bottom), tonumber(width), tonumber(height)
+        local L0 = region and region.GetLeft and region:GetLeft()
+        local T0 = region and region.GetTop and region:GetTop()
+
+
+
+
+
+
+
+
+        local function Square(l, b, w, h)
+            if h < w and w <= 60 then
+                local mid = b + h / 2
+                return l, mid - w / 2, w, w
+            end
+            return l, b, w, h
+        end
+
+
+
+
+
+
+
+        local first
+        if L0 and T0 and left and bottom and width and height and width > 0 and height > 0 then
+            for _, k in ipairs({ 1, 1 / sc }) do
+                local l, w, h = L0 + left * k, width * k, height * k
+                local sl, sb, sw, sh = Square(l, T0 - math.abs(bottom) * k - h, w, h)
+                first = first or { sl, sb, sw, sh }
+                if cx >= sl - 2 and cx <= sl + sw + 2 and cy >= sb - 2 and cy <= sb + sh + 2 then return sl, sb, sw, sh end
+            end
+        end
+        if first then return first[1], first[2], first[3], first[4] end
+        return cx - 14, cy - 14, 28, 28
+    end
+    local function Refresh()
+        local text = fs.GetText and fs:GetText()
+        local linked = type(text) == "string" and text:find("|Hitem:", 1, true) and fs:IsShown()
+        holder:EnableMouse(linked and true or false)
+    end
+    hooksecurefunc(fs, "SetText", Refresh)
+    hooksecurefunc(fs, "Show", Refresh)
+    hooksecurefunc(fs, "Hide", Refresh)
+    local function LinkItem(link)
+        local id = tonumber(type(link) == "string" and link:match("^item:(%d+)") or nil)
+        if not id then return nil end
+        local name = ItemInfo(id)
+        return { id, name, 1 }
+    end
+    holder:SetScript("OnHyperlinkEnter", function(self, link, text, region, left, bottom, width, height)
+        local item = LinkItem(link)
+        if not (item and itemTooltip) then return end
+
+
+        local l, b, w, h = LinkBox(region or fs, left, bottom, width, height)
+
+
+        owner:ClearAllPoints()
+        owner:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l, b)
+        owner:SetSize(w, h)
+        owner.item = item
+        owner.fdjComparing = nil
+        owner.fdjMapLocation = FDJ.TEXT_ITEM_MAP and FDJ.TEXT_ITEM_MAP[item[1]] or nil
+        glow:Hide()
+        if owner.fdjMapLocation then
+            glow:SetFrameStrata(holder:GetFrameStrata() or "MEDIUM")
+            glow:SetFrameLevel((holder:GetFrameLevel() or 1) + 10)
+            glow:ClearAllPoints()
+            glow:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", l - 3, b - 3)
+            glow:SetSize(w + 6, h + 6)
+            glow:Show()
+        end
+        ShowItemTooltip(owner)
+    end)
+    holder:SetScript("OnHyperlinkLeave", function()
+        glow:Hide()
+        owner.fdjComparing = nil
+        if itemTooltip and itemTooltip.IsOwned and itemTooltip:IsOwned(owner) then itemTooltip:Hide() end
+        HideComparisonTooltips()
+    end)
+    holder:SetScript("OnHyperlinkClick", function(self, link, text, mouseButton)
+        local item = LinkItem(link)
+        if not item then return end
+        if mouseButton == "RightButton" then
+            if FDJ.ShowItemFavouriteMenu then
+                local quests = DB[selectedDungeon] and DB[selectedDungeon].quests or {}
+                local quest = quests[selectedQuest]
+                FDJ.ShowItemFavouriteMenu(owner, { item[1], item[2], nil, 1 }, selectedDungeon, nil,
+                    quest and { id = quest.id, name = quest.name } or nil)
+            end
+            return
+        end
+
+
+        local src = FDJ.TEXT_ITEM_MAP and FDJ.TEXT_ITEM_MAP[item[1]]
+        if src and not (IsModifiedClick and (IsModifiedClick("CHATLINK") or IsModifiedClick("DRESSUP"))) then
+            if itemTooltip then itemTooltip:Hide() end
+            HideComparisonTooltips()
+            glow:Hide()
+            local loc = {
+                mapID = src.mapID, x = src.x, y = src.y, markerType = src.markerType,
+                label = FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(src.label) or src.label,
+                detail = FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(src.detail) or src.detail,
+            }
+            ShowRecordedLocationOnMap(loc, loc.label)
+            return
+        end
+        local _, itemLink = ItemInfo(item[1])
+        if itemLink and IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink then
+            if ChatEdit_InsertLink(itemLink) then return end
+        end
+        if itemLink and IsModifiedClick and IsModifiedClick("DRESSUP") and DressUpItemLink then
+            DressUpItemLink(itemLink)
+        end
+    end)
+    Refresh()
 end
 
 FDJ.ShowNoteImageLocation = function()
@@ -9260,6 +9635,7 @@ FDJ.HideStepItemButtons = function()
     if frame.questProvidedItemHeader then frame.questProvidedItemHeader:Hide() end
     if frame.questChainNotice then frame.questChainNotice:Hide() end
     if frame.questWarningText then frame.questWarningText:Hide() end
+    if frame.questTurninNoteText then frame.questTurninNoteText:Hide() end
     if FDJ.HideSubWarning then FDJ.HideSubWarning() end
 end
 
@@ -9607,6 +9983,7 @@ local function RefreshPrerequisiteQuestDetail(step)
     if topWarning and topWarning ~= "" then
         if not frame.questWarningText then
             frame.questWarningText = frame.questDetailContent:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+            FDJ.EnableTextItemLinks(frame.questWarningText)
             frame.questWarningText:SetJustifyH("LEFT")
         end
         frame.questWarningText:ClearAllPoints()
@@ -9711,7 +10088,7 @@ local function RefreshPrerequisiteQuestDetail(step)
             frame.questRequiredItemsHeader:Hide()
         end
     end
-    FDJ.PlaceItemLocationHint(details.noteImage, true)
+    FDJ.PlaceItemLocationHint(details.noteImage or details.itemHint, true)
     if details.providedItem and frame.questProvidedItemHeader then
         frame.questProvidedItemHeader:ClearAllPoints()
         frame.questProvidedItemHeader:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
@@ -9869,6 +10246,7 @@ local function RefreshPrerequisiteQuestDetail(step)
     elseif prereqWarning and prereqWarning ~= "" then
         if not frame.questWarningText then
             frame.questWarningText = frame.questDetailContent:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+            FDJ.EnableTextItemLinks(frame.questWarningText)
             frame.questWarningText:SetJustifyH("LEFT")
         end
         frame.questWarningText:ClearAllPoints()
@@ -10286,6 +10664,7 @@ RefreshQuestDetail = function()
     if crumbNote or (quest.warning and quest.warning ~= "") then
         if not frame.questWarningText then
             frame.questWarningText = frame.questDetailContent:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+            FDJ.EnableTextItemLinks(frame.questWarningText)
             frame.questWarningText:SetJustifyH("LEFT")
         end
         frame.questWarningText:ClearAllPoints()
@@ -10667,6 +11046,24 @@ RefreshQuestDetail = function()
         turninButton:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
         turninButton:Show()
         cursorY = cursorY + 26
+    end
+
+
+
+    if type(quest.turninNoteKey) == "string" then
+        if not frame.questTurninNoteText then
+            frame.questTurninNoteText = frame.questDetailContent:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+            frame.questTurninNoteText:SetJustifyH("LEFT")
+        end
+        frame.questTurninNoteText:ClearAllPoints()
+        frame.questTurninNoteText:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -(cursorY + 10))
+        frame.questTurninNoteText:SetWidth(math.max(120, (frame.questDetailContent:GetWidth() or 360) - 8))
+        frame.questTurninNoteText:SetText(L(quest.turninNoteKey))
+        FDJ.WarningFont(frame.questTurninNoteText)
+        frame.questTurninNoteText:Show()
+        cursorY = cursorY + 10 + (frame.questTurninNoteText:GetStringHeight() or 28)
+    elseif frame.questTurninNoteText then
+        frame.questTurninNoteText:Hide()
     end
 
     for _, button in ipairs(questNoteRewardButtons) do
@@ -11435,15 +11832,29 @@ FDJ.SetupDungeonMapZoom = function()
     local function StopDrag(self)
         if not self.fdjDrag then return end
         self.fdjDrag = nil
-        if ResetCursor then pcall(ResetCursor) end
     end
-    panel:SetScript("OnMouseDown", function(self, button)
+    local function StartDrag(button)
         if button ~= "LeftButton" or (frame.dungeonMapZoom or 1) <= 1.001 then return end
-        local scale = self:GetEffectiveScale()
+        local scale = panel:GetEffectiveScale()
         local cx, cy = GetCursorPosition()
-        self.fdjDrag = { x = cx / scale, y = cy / scale, px = frame.dungeonMapPanX or 0, py = frame.dungeonMapPanY or 0 }
-        if SetCursor then pcall(SetCursor, "Interface\\CURSOR\\UI-Cursor-Move") end
-    end)
+        panel.fdjDrag = { x = cx / scale, y = cy / scale, px = frame.dungeonMapPanX or 0, py = frame.dungeonMapPanY or 0 }
+
+
+
+    end
+    panel:SetScript("OnMouseDown", function(_, button) StartDrag(button) end)
+
+
+
+
+
+
+    for _, layer in ipairs({ frame.dungeonMapCanvas, frame.dungeonMapArtHolder }) do
+        if layer and layer.HookScript then
+            if layer.EnableMouse then layer:EnableMouse(true) end
+            layer:HookScript("OnMouseDown", function(_, button) StartDrag(button) end)
+        end
+    end
     panel:HookScript("OnMouseUp", function(self, button)
         if button == "LeftButton" then StopDrag(self) end
     end)
@@ -12128,6 +12539,9 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
         t:SetTexture(floorData.texture)
         t:SetTexCoord(0, floorData.texRight or 1, 0, floorData.texBottom or 1)
         t:Show()
+
+
+        if floorData.watermark and FDJ.DrawMapWatermark then pcall(FDJ.DrawMapWatermark, holder, floorData, artW, artH) end
     else
 
 
@@ -12345,6 +12759,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
                 marker:SetScript("OnEnter", function(self)
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                     GameTooltip:SetText(self.bossName or "")
+                    if self.rareText then GameTooltip:AddLine(self.rareText, 1, 0.82, 0) end
                     if self.altSpawn then GameTooltip:AddLine(L("MAP_ALT_SPAWN"), 0.85, 0.85, 0.85) end
                     if self.questTitle then
                         GameTooltip:AddLine(self.questTitle, 1, 0.82, 0)
@@ -12398,6 +12813,16 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
             end
             marker.bossName = rpgHidden and "???" or (bossRecord and BossName(bossRecord.name) or mapBoss.name)
             if not bossRecord and FDJ.LocalizeFreeText then marker.bossName = FDJ.LocalizeFreeText(marker.bossName) or marker.bossName end
+
+
+
+
+
+
+            marker.rareText = nil
+            if bossRecord and bossRecord.rare == true and not rpgHidden then
+                marker.rareText = (bossRecord.rareLabel and FDJ.RareLabelText and FDJ.RareLabelText(bossRecord.rareLabel)) or bossRecord.rareLabel or L("MAP_PIN_RARE")
+            end
             local markerDungeon = selectedDungeon
             local markerQuest = (not bossRecord) and mapQuest or nil
             marker:SetScript("OnClick", function()
@@ -16024,9 +16449,16 @@ local function CreateGlobalSearchUI()
             if FDJ.RefreshTooltipBacking then FDJ.RefreshTooltipBacking() end
             itemTooltip:ClearAllPoints()
             itemTooltip:SetPoint("TOPLEFT", searchResults, "TOPRIGHT", 4, 0)
+
+            if (tonumber(result.itemID) or 0) > 0 then
+                self.fdjCompareItem, self.fdjKeepTipPlace, self.fdjComparing = { result.itemID }, true, nil
+                UpdateItemComparison(self)
+                FDJ.WatchItemComparison(self)
+            end
         end)
         row:SetScript("OnLeave", function()
             if itemTooltip then itemTooltip:Hide() end
+            HideComparisonTooltips()
         end)
 
         searchRows[index] = row

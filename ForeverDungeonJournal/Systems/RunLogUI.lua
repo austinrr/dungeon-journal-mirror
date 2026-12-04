@@ -2195,7 +2195,11 @@ local function CreateWindow()
         if acc < 1 then return end
         acc = 0
         local run = win.selected
-        if run and not run.closed and not run.completed then
+
+
+
+
+        if run and not win.statsOn and not run.closed and not run.completed then
             RefreshDetail(win)
         end
     end)
@@ -3528,18 +3532,28 @@ function FDJ.TrackerGroupEntry(run, d, group)
 
 
 
-    if type(group.deadWith) == "string" then
+
+
+
+    local with = {}
+    if type(group.deadWith) == "string" then with[group.deadWith] = true end
+    for _, name in ipairs(type(group.deadWithAlso) == "table" and group.deadWithAlso or {}) do
+        if type(name) == "string" then with[name] = true end
+    end
+    if next(with) then
+        local first
         for _, k in ipairs(run.kills or {}) do
-            if type(k) == "table" and k.b == group.deadWith then
-                for _, c in ipairs(e.children) do
-                    if not c.kill then
-                        c.kill = { t = k.t, m = c.boss.name, n = c.boss.npcID }
-                        e.dead = e.dead + 1
-                    end
+            if type(k) == "table" and k.b and with[k.b] and (not first or (tonumber(k.t) or 0) < (tonumber(first.t) or 0)) then first = k end
+        end
+        if first then
+            local k = first
+            for _, c in ipairs(e.children) do
+                if not c.kill then
+                    c.kill = { t = k.t, m = c.boss.name, n = c.boss.npcID }
+                    e.dead = e.dead + 1
                 end
-                if not last or (tonumber(k.t) or 0) > (tonumber(last.t) or 0) then last = k end
-                break
             end
+            if not last or (tonumber(k.t) or 0) > (tonumber(last.t) or 0) then last = k end
         end
     end
     if #e.children > 0 and e.dead == #e.children then

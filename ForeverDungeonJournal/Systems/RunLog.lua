@@ -905,6 +905,16 @@ local function PartnerDied(run, kill, dungeon, mark)
     return false
 end
 
+
+local function PartnerHere(dungeon, name)
+    if type(name) ~= "string" then return false end
+    local d = dungeon and FDJ.DB and FDJ.DB[dungeon]
+    for _, b in ipairs((d and d.bosses) or {}) do
+        if type(b) == "table" and type(b.killWith) == "table" and IsPartner(b, { m = name }) then return true end
+    end
+    return false
+end
+
 local function ClassifyKill(run, kill)
     local dungeon = run.dungeon or insideDungeon
     local boss = BossFor(dungeon, kill.n, kill.m)
@@ -940,7 +950,16 @@ local function FixBossKills(run)
     if not dungeon or type(run.kills) ~= "table" then return false end
     local changed, lastBoss = false, nil
     for _, k in ipairs(run.kills) do
-        if k.b then
+        if k.b and not BossFor(dungeon, k.n, k.b) and not (k.m and BossFor(dungeon, k.n, k.m))
+            and not FightGroup(dungeon, k.b) and PartnerHere(dungeon, k.b) then
+
+
+
+            k.m = k.m or k.b
+            k.b, k.p = nil, 1
+            PartnerDied(run, k, dungeon, true)
+            changed = true
+        elseif k.b then
             local boss = BossFor(dungeon, k.n, k.b) or (k.m and BossFor(dungeon, k.n, k.m))
             if boss and boss.name ~= k.b then
                 k.b = boss.name
@@ -1035,6 +1054,10 @@ function FDJ.RunLogEncounterName(id, name)
     end
 
 
+
+    if type(hit.partner) == "string" then return hit.partner end
+
+
     local othersName = false
     if type(name) == "string" and name ~= "" then
         for _, b in ipairs(d.bosses or {}) do
@@ -1067,6 +1090,29 @@ end
 function FDJ.RunLogEncounterAlso(id)
     local hit = tonumber(id) and FDJ.RUNLOG_ENCOUNTERS and FDJ.RUNLOG_ENCOUNTERS[tonumber(id)]
     return type(hit) == "table" and type(hit.also) == "table" and hit.also or nil
+end
+
+
+
+
+
+
+local UPPER_SURE = { [10429] = true, [10430] = true, ["Warchief Rend Blackhand"] = true, ["The Beast"] = true }
+local sureRun, sureNo, sureAt
+function FDJ.RunLogUpperSpireSure()
+    local run = current
+    if not (inside and insideMap == 229 and run) or run.closed then return false end
+    if sureRun == run then return true end
+    local now = type(GetTime) == "function" and GetTime() or 0
+    if sureNo == run and now - (sureAt or 0) < 1 then return false end
+    for _, k in ipairs(run.kills or {}) do
+        if UPPER_SURE[k.n] or UPPER_SURE[k.b] then
+            sureRun = run
+            return true
+        end
+    end
+    sureNo, sureAt = run, now
+    return false
 end
 function FDJ.RunLogKilledThisVisit(run, bossName)
     if not run or type(bossName) ~= "string" then return false end
@@ -1491,7 +1537,7 @@ local function AddKill(guid, name, how)
 
 
 
-    if how == "boss" and name and not boss and not FightGroup(dungeon, name) then
+    if how == "boss" and name and not boss and not FightGroup(dungeon, name) and not PartnerHere(dungeon, name) then
         local at = Now()
         for i = #run.kills, 1, -1 do
             local k = run.kills[i]
@@ -1579,15 +1625,21 @@ local function AddKill(guid, name, how)
 
 
 
-            if how == "boss" and not k.b and name then
-                k.b, k.wb = name, nil
+
+
+
+
+
+            if how == "boss" and not k.b and name and not k.p
+                and not (boss and boss.partnerEvents and k.wb == boss.name) then
+                k.b, k.wb = (boss and boss.name) or name, nil
                 RefineFightKill(run, dungeon, k)
                 SetKillTimes(run, k)
             elseif how == "boss" and k.b then
                 RefineFightKill(run, dungeon, k)
             end
 
-            if how == "boss" and boss and type(boss.killWith) == "table" and (k.wb == boss.name or k.b == boss.name) then
+            if how == "boss" and boss and type(boss.killWith) == "table" and not boss.partnerEvents and (k.wb == boss.name or k.b == boss.name) then
                 local waiting = k.wb == boss.name
                 EventEndsFight(run, k, boss)
                 if waiting and k.b then SetKillTimes(run, k) end
@@ -1628,7 +1680,13 @@ local function AddKill(guid, name, how)
     if how == "party" and not npc and not name then kill.a = 1 end
     ClassifyKill(run, kill)
     if how == "boss" and not kill.b and name then
-        if not boss and not FightGroup(dungeon, name) and C_Timer and C_Timer.After then
+        if kill.p then
+
+
+        elseif boss and boss.partnerEvents and kill.wb == boss.name then
+
+
+        elseif not boss and not FightGroup(dungeon, name) and C_Timer and C_Timer.After then
 
 
 
@@ -1646,7 +1704,7 @@ local function AddKill(guid, name, how)
                 end
             end)
         else
-            kill.b = name kill.wb = nil
+            kill.b = (boss and boss.name) or name kill.wb = nil
         end
     end
     if how == "boss" then kill.ev = 1 end

@@ -55,6 +55,14 @@
 
 
 
+
+
+
+
+
+
+
+
 local FDJ = _G.ForeverDungeonJournal_NS
 if not FDJ then return end
 
@@ -305,16 +313,47 @@ local function QualityRGB(q)
     return 1, 1, 1
 end
 
+
+
+
+
+
+
+
+local function Remembered()
+    if type(ForeverDungeonJournalDB) ~= "table" then return nil end
+    if type(ForeverDungeonJournalDB.realItems) ~= "table" then ForeverDungeonJournalDB.realItems = {} end
+    return ForeverDungeonJournalDB.realItems
+end
+local function ClientLocale()
+    local ok, loc = pcall(GetLocale)
+    return (ok and type(loc) == "string" and loc) or "enUS"
+end
 local function ItemData(id)
     local name, link, quality
-    if type(GetItemInfo) == "function" then
-        local ok, n, l, q = pcall(GetItemInfo, id)
+
+    local get = (C_Item and type(C_Item.GetItemInfo) == "function" and C_Item.GetItemInfo)
+        or (type(GetItemInfo) == "function" and GetItemInfo) or nil
+    if get then
+        local ok, n, l, q = pcall(get, id)
         if ok then name, link, quality = n, l, q end
     end
     if not name and C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
     if quality == nil and C_Item and C_Item.GetItemQualityByID then
         local ok, q = pcall(C_Item.GetItemQualityByID, id)
         if ok then quality = q end
+    end
+    local saved = Remembered()
+    if saved then
+        local mine = saved[id]
+        if type(name) == "string" and name ~= "" and tonumber(quality) then
+            if type(mine) ~= "table" then mine = {}; saved[id] = mine end
+            mine.q = tonumber(quality)
+            mine[ClientLocale()] = name
+        elseif type(mine) == "table" then
+            if not tonumber(quality) then quality = mine.q end
+            if not name then name = mine[ClientLocale()] end
+        end
     end
     return name, link, quality
 end
@@ -414,6 +453,7 @@ local function MakeRewardRow(parent)
     row.slot:SetJustifyH("LEFT")
     row.slot:SetWordWrap(false)
     row:SetScript("OnEnter", function(self)
+        self.fdjHover = true
         local c = Theme().rowSelected or { 0.36, 0.22, 0.08, 0.95 }
         self:SetBackdropColor(c[1], c[2], c[3], 1)
         if not GameTooltip or not self.itemID then return end
@@ -422,10 +462,12 @@ local function MakeRewardRow(parent)
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function(self)
+        self.fdjHover = nil
         local c = Theme().lootRow or { 0.17, 0.11, 0.06, 0.94 }
         self:SetBackdropColor(c[1], c[2], c[3], c[4] or 0.94)
         if GameTooltip then GameTooltip:Hide() end
     end)
+    row:SetScript("OnHide", function(self) self.fdjHover = nil end)
 
     row:SetScript("OnClick", function(self)
         if not self.itemID then return end
@@ -515,7 +557,18 @@ local function Layout()
         row.slot:SetTextColor(0.82, 0.74, 0.60)
         row.cost:SetText(tostring(cost))
         row.coin:SetTexture(coin)
-        row:SetBackdropColor(back[1], back[2], back[3], back[4] or 0.94)
+
+
+
+
+
+
+        if row.fdjHover then
+            local c = theme.rowSelected or { 0.36, 0.22, 0.08, 0.95 }
+            row:SetBackdropColor(c[1], c[2], c[3], 1)
+        else
+            row:SetBackdropColor(back[1], back[2], back[3], back[4] or 0.94)
+        end
         row:SetBackdropBorderColor(border[1], border[2], border[3], border[4] or 1)
         local col = (i - 1) % cols
         local line = math.floor((i - 1) / cols)
@@ -651,6 +704,7 @@ local function Build(f)
     local pending
     panel:RegisterEvent("GET_ITEM_INFO_RECEIVED")
     panel:RegisterEvent("CURRENCY_DISPLAY_UPDATE")
+    pcall(panel.RegisterEvent, panel, "ITEM_DATA_LOAD_RESULT")
     panel:SetScript("OnEvent", function(self)
         if pending or not self:IsVisible() then return end
         pending = true
@@ -658,7 +712,7 @@ local function Build(f)
             pending = nil
             if self:IsVisible() then Layout() end
         end
-        if C_Timer and C_Timer.After then C_Timer.After(0.3, redraw) else redraw() end
+        if C_Timer and C_Timer.After then C_Timer.After(0.05, redraw) else redraw() end
     end)
     panel:Hide()
     return panel
@@ -894,6 +948,37 @@ Place = function(frame, raid, size)
             other:HookScript("OnHide", Replace)
         end
     end
+end
+
+
+
+
+
+do
+    local warm = CreateFrame("Frame")
+    warm:RegisterEvent("PLAYER_ENTERING_WORLD")
+    warm:SetScript("OnEvent", function(self)
+        self:UnregisterAllEvents()
+        if not (C_Item and type(C_Item.RequestLoadItemDataByID) == "function") then return end
+        local function Missing()
+            local saved, loc, list = Remembered(), ClientLocale(), {}
+            for _, entry in ipairs(REWARDS) do
+                local mine = saved and saved[entry[1]]
+                if not (type(mine) == "table" and mine.q and mine[loc]) then list[#list + 1] = entry[1] end
+            end
+            return list
+        end
+        local function Keep()
+            for _, id in ipairs(Missing()) do pcall(ItemData, id) end
+        end
+        local function Ask()
+            local list = Missing()
+            if #list == 0 then return end
+            for _, id in ipairs(list) do pcall(C_Item.RequestLoadItemDataByID, id) end
+            if C_Timer and C_Timer.After then C_Timer.After(5, Keep) end
+        end
+        if C_Timer and C_Timer.After then C_Timer.After(3, Ask) else Ask() end
+    end)
 end
 
 

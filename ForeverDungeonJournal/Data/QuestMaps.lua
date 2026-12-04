@@ -365,7 +365,11 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 7604, name = "A Binding Contract", dungeon = "Blackrock Depths", acts = { "end" } },
             } },
         } },
-        { floor = 2, x = 0.63249, y = 0.73242, spots = {
+
+
+
+
+        { floor = 2, x = 0.614698, y = 0.685493, spots = {
             { name = "Heart of the Mountain", quests = {
                 { id = 4123, name = "The Heart of the Mountain", dungeon = "Blackrock Depths", acts = { "loot" }, item = 11309, itemName = "The Heart of the Mountain" },
             } },
@@ -376,6 +380,16 @@ FDJ.MAP_QUEST_PINS = {
         { floor = 2, x = 0.61591, y = 0.95035, spots = {
             { name = "Monument of Franclorn Forgewright", quests = {
                 { id = 3802, name = "Dark Iron Legacy", dungeon = "Blackrock Depths", acts = { "end" } },
+            } },
+        } },
+
+
+
+
+
+        { floor = 2, x = 0.557562, y = 0.780567, spots = {
+            { quests = {
+                { id = 82062, name = "Ever After", dungeon = "Blackrock Depths", acts = { "start", "end" }, textKey = "MAP_OBJ_BRD_EVERAFTER" },
             } },
         } },
     },
@@ -596,6 +610,14 @@ FDJ.MAP_QUEST_PINS = {
         { floor = 6, x = 0.47454, y = 0.51375, spots = {
             { name = "Totem of Ursoc", quests = {
                 { id = 92066, name = "The Twin Bears", dungeon = "Blackmaw Hold", acts = { "loot" }, item = 249694, itemName = "Totem of Ursoc" },
+            } },
+        } },
+
+
+
+        { floor = 6, x = 0.567625, y = 0.728302, spots = {
+            { name = "Flesh-Eating Lasher", quests = {
+                { id = 92067, name = "Feeding Time!", dungeon = "Blackmaw Hold", acts = { "start", "end" } },
             } },
         } },
     },
