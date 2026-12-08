@@ -296,6 +296,7 @@ FDJ.DUNGEON_MAPS = {
 
         transitions = {
             { floor = 1, to = 2, x = 0.71074, y = 0.32827 },
+            { floor = 1, to = 4, x = 0.777935, y = 0.532236 },
             { floor = 2, to = 3, x = 0.57896, y = 0.79182 },
             { floor = 3, to = 4, x = 0.78726, y = 0.51294 },
             { floor = 4, to = 5, x = 0.31349, y = 0.29876 },
@@ -595,14 +596,19 @@ FDJ.DUNGEON_MAPS = {
             { name = "Fineous Darkvire",           floor = 1, x = 0.635228, y = 0.211189 },
 
 
-            { name = "Gorosh the Dervish",         floor = 2, x = 0.530231, y = 0.868932, group = "ring" },
-            { name = "Grizzle",                    floor = 2, x = 0.547442, y = 0.883224, group = "ring" },
-            { name = "Eviscerator",                floor = 2, x = 0.547347, y = 0.913591, group = "ring" },
-            { name = "Ok'thor the Breaker",        floor = 2, x = 0.530514, y = 0.928367, group = "ring" },
-            { name = "Anub'shiah",                 floor = 2, x = 0.513869, y = 0.913499, group = "ring" },
-            { name = "Hedrum the Creeper",         floor = 2, x = 0.513398, y = 0.883864, group = "ring" },
+            { name = "Gorosh the Dervish",         floor = 1, x = 0.517563, y = 0.620609, group = "ring" },
+            { name = "Grizzle",                    floor = 1, x = 0.534702, y = 0.634904, group = "ring" },
+            { name = "Eviscerator",                floor = 1, x = 0.534686, y = 0.665378, group = "ring" },
+            { name = "Ok'thor the Breaker",        floor = 1, x = 0.517889, y = 0.680074, group = "ring" },
+            { name = "Anub'shiah",                 floor = 1, x = 0.501122, y = 0.665202, group = "ring" },
+            { name = "Hedrum the Creeper",         floor = 1, x = 0.500754, y = 0.635544, group = "ring" },
             { name = "Pyromancer Loregrain",       floor = 2, x = 0.549868, y = 0.948451 },
             { name = "Warder Stilgiss",            floor = 2, x = 0.602454, y = 0.659797 },
+
+
+
+            { name = "Lord Incendius",             floor = 2, x = 0.564061, y = 0.602133 },
+            { name = "Fineous Darkvire",           floor = 2, x = 0.613217, y = 0.514293 },
             { name = "General Angerforge",         floor = 2, x = 0.363401, y = 0.823973 },
             { name = "Golem Lord Argelmach",       floor = 2, x = 0.364932, y = 0.651735 },
 
@@ -619,10 +625,17 @@ FDJ.DUNGEON_MAPS = {
 
 
             { name = "Princess Moira Bronzebeard", floor = 2, x = 0.948608, y = 0.118561 },
-            { name = "Emperor Dagran Thaurissan",  floor = 2, x = 0.880547, y = 0.118561 },
+
+
+
+            { name = "Emperor Dagran Thaurissan",  floor = 2, x = 0.898672, y = 0.118561 },
         },
         groups = {
-            ring = { floor = 2, x = 0.52734, y = 0.88672, nameKey = "MAP_RING_OF_LAW" },
+
+
+
+
+            ring = { floor = 1, x = 0.514667, y = 0.638466, nameKey = "MAP_RING_OF_LAW" },
         },
     },
     ["Uldaman"] = {
@@ -769,6 +782,12 @@ FDJ.DUNGEON_MAPS = {
 
         bosses = {
             { name = "Lady Anacondra",        x = 0.310598, y = 0.430248 },
+
+
+
+            { name = "Lady Anacondra",        x = 0.279795, y = 0.328638, alt = true },
+            { name = "Lady Anacondra",        x = 0.433373, y = 0.322698, alt = true },
+            { name = "Lady Anacondra",        x = 0.471761, y = 0.455825, alt = true },
             { name = "Kresh",                 x = 0.385647, y = 0.350486 },
             { name = "Lord Cobrahn",          x = 0.155649, y = 0.570975 },
             { name = "Lord Pythas",           x = 0.856895, y = 0.289102 },
@@ -2871,7 +2890,8 @@ local function CurrentDungeon()
         local wanted = Same(instanceName)
         for _, content in pairs(FDJ.ContentLocales or {}) do
             for internal, entry in pairs(content.dungeons or {}) do
-                if DB[internal] and type(entry.name) == "string" and Same(entry.name) == wanted then return internal end
+                if DB[internal] and not DB[internal].raidPage
+                    and type(entry.name) == "string" and Same(entry.name) == wanted then return internal end
             end
         end
     end
@@ -2930,9 +2950,11 @@ function FDJ.DungeonFromInstanceName(name)
     if type(issecretvalue) == "function" and issecretvalue(name) then return nil end
     local function Bare(x) return (x:lower():gsub("^the%s+", ""):gsub("[%s%p]", "")) end
     local wanted = Bare(name)
-    if DB[name] then return name end
+
+
+    if DB[name] and not DB[name].raidPage then return name end
     for key in pairs(DB) do
-        if type(key) == "string" and Bare(key) == wanted then return key end
+        if type(key) == "string" and Bare(key) == wanted and not DB[key].raidPage then return key end
     end
 end
 
@@ -7375,6 +7397,25 @@ local function CreateModeButton(parent, label, x)
     return button
 end
 
+
+
+
+
+FDJ.GreyRaidTabs = function()
+    if not frame then return end
+    local raid = DB[selectedDungeon] and DB[selectedDungeon].raidPage
+    for _, tab in ipairs({ frame.mapTab, frame.questsTab }) do
+        if tab and raid then
+            tab:Disable()
+            tab:SetAlpha(0.55)
+            if tab.text then tab.text:SetTextColor(0.55, 0.55, 0.55) end
+            if tab.fdjIcon and tab.fdjIcon.SetDesaturated then tab.fdjIcon:SetDesaturated(true) end
+        elseif tab and tab == frame.questsTab and tab.fdjIcon and tab.fdjIcon.SetDesaturated then
+            tab.fdjIcon:SetDesaturated(false)
+        end
+    end
+end
+
 local function UpdateModeTabs()
     if not frame or not frame.bossesTab or not frame.questsTab then return end
     local theme = THEMES[selectedDungeon] or THEMES["Hall of Thanes"]
@@ -7401,6 +7442,7 @@ local function UpdateModeTabs()
 
     local mapOf = DB[selectedDungeon] and DB[selectedDungeon].questChainPage and DB[selectedDungeon].parentDungeon or selectedDungeon
     if FDJ.RPGStyleMapTab then FDJ.RPGStyleMapTab(frame.mapTab, mapOf) end
+    FDJ.GreyRaidTabs()
 end
 
 local function UpdateDungeonHeaderTabs()
@@ -7458,7 +7500,7 @@ local function UpdateDungeonHeaderTabs()
 
     if frame.dungeonMapPanel then frame.dungeonMapPanel:Hide() end
     if frame.mapTab then
-        if FDJ.DUNGEON_MAPS[chainParent or selectedDungeon] then
+        if FDJ.DUNGEON_MAPS[chainParent or selectedDungeon] or (currentDungeon and currentDungeon.raidPage) then
             frame.mapTab:ClearAllPoints()
             frame.mapTab:SetSize(108, 30)
 
@@ -7564,6 +7606,7 @@ local function UpdateDungeonHeaderTabs()
 
     local mapOf = DB[selectedDungeon] and DB[selectedDungeon].questChainPage and DB[selectedDungeon].parentDungeon or selectedDungeon
     if FDJ.RPGStyleMapTab then FDJ.RPGStyleMapTab(frame.mapTab, mapOf) end
+    FDJ.GreyRaidTabs()
 end
 
 local function UpdateFactionButtons()
@@ -9478,7 +9521,8 @@ function FDJ.DrawChoiceHeader(button, quest, chain, first, last, lineHeight)
             elseif IsQuestInLog(s.id) then inLog = true end
         end
     end
-    h.fullText = tostring(FDJ.ChainStepNumber(chain, first)) .. ". " .. L("CHAIN_PICK_ONE")
+    local given = type(chain[first]) == "table" and FDJ.CHAIN_CHOICE_GIVEN and FDJ.CHAIN_CHOICE_GIVEN[chain[first].choice]
+    h.fullText = tostring(FDJ.ChainStepNumber(chain, first)) .. ". " .. L(given and "CHAIN_GIVEN_ONE" or "CHAIN_PICK_ONE")
     h.text:SetWidth(0)
     h.text:SetText(h.fullText)
     if done then
@@ -9895,6 +9939,12 @@ local function RefreshPrerequisiteQuestDetail(step)
     local requiredLevel = step.requires or details.requires
     local description = QuestField(questID, "description", details.description)
     local objectiveText = hubPlaceholder and details.objective or QuestField(questID, "objective", details.objective)
+
+
+
+
+
+    frame.fdjAddonObjective, frame.fdjObjectiveSwapped = objectiveText, false
     if hubPlaceholder or details.suppressDescription then description = nil end
     local canUseClientQuestText = not FDJ.CanUseClientLocalizedText or FDJ.CanUseClientLocalizedText()
 
@@ -9909,7 +9959,7 @@ local function RefreshPrerequisiteQuestDetail(step)
             local ok, desc, obj = pcall(GetQuestLogQuestText, logIndex)
             if ok then
 
-                if not IsSecret(obj) and type(obj) == "string" and obj ~= "" then objectiveText = obj end
+                if not IsSecret(obj) and type(obj) == "string" and obj ~= "" then objectiveText = obj; frame.fdjObjectiveSwapped = true end
             end
         end
     end
@@ -9925,7 +9975,7 @@ local function RefreshPrerequisiteQuestDetail(step)
                     parts[#parts + 1] = FDJ.ObjectiveDoneText and FDJ.ObjectiveDoneText(objective.text, FDJ.ObjectiveDone(questID, i, objective)) or objective.text
                 end
             end
-            if #parts > 0 then objectiveText = table.concat(parts, "\n") end
+            if #parts > 0 then objectiveText = table.concat(parts, "\n"); frame.fdjObjectiveSwapped = true end
         end
     end
 
@@ -10380,6 +10430,9 @@ local function RefreshPrerequisiteQuestDetail(step)
     end
 
     local usefulNote = QuestField(questID, "note", details.note)
+    if details.objectiveNote and frame.fdjObjectiveSwapped and type(frame.fdjAddonObjective) == "string" and frame.fdjAddonObjective ~= "" then
+        usefulNote = frame.fdjAddonObjective .. ((usefulNote and usefulNote ~= "") and ("\n\n" .. usefulNote) or "")
+    end
     if (usefulNote and usefulNote ~= "") or details.noteImage then
         frame.questNotesHeader:ClearAllPoints()
         frame.questNotesHeader:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
@@ -13371,6 +13424,7 @@ end
 
 SetMode = function(mode)
     if mode ~= "bosses" and mode ~= "quests" then return end
+    if mode == "quests" and DB[selectedDungeon] and DB[selectedDungeon].raidPage then mode = "bosses" end
     if mode == "bosses" and not FDJ.PageHasBosses(selectedDungeon) then mode = "quests" end
 
     if mode == "quests" and FDJ.ResetChainSheen then FDJ.ResetChainSheen() end
@@ -13940,6 +13994,7 @@ RefreshHomeDungeonCards = function()
         local crop = DUNGEON_HOME_TEXCOORD[dungeonName] or { 0.03, 0.97, 0.05, 0.95 }
         card.art:SetTexCoord(crop[1], crop[2], crop[3], crop[4])
         if FDJ.ApplyHomeBottomBand then pcall(FDJ.ApplyHomeBottomBand, card, dungeonName) end
+        if FDJ.ApplyRealCardMark then pcall(FDJ.ApplyRealCardMark, card, dungeonName) end
         if card.previewIcon then card.previewIcon:Hide() end
 
         if dungeon.previewOnly and not card.comingSoon then
@@ -14289,6 +14344,9 @@ RefreshBossList = function()
                 button.name:SetPoint("RIGHT", button.fdjFactionIcon, "LEFT", -4, 0)
             end
             if FDJ.ApplyResultQuestMark then FDJ.ApplyResultQuestMark(button, boss) end
+            if FDJ.ApplyBossRealMark then
+                pcall(FDJ.ApplyBossRealMark, button, dungeon.bosses[i], (type(dungeon.bosses[i]) == "table" and rawget(dungeon.bosses[i], "fdjDungeon")) or selectedDungeon, compact)
+            end
 
             if textList then
 

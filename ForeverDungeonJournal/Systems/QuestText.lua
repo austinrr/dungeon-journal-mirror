@@ -1606,7 +1606,7 @@ do
             if type(step) == "table" then
                 local id = step.id
                 local details = (id and FDJ.QUEST_PREREQ_DETAILS and FDJ.QUEST_PREREQ_DETAILS[id]) or {}
-                local entry = { step = step, index = index, details = details, name = combined and T("CHAIN_PICK_ONE") or Field(id, "name", step.name or ""), combined = combined ~= nil }
+                local entry = { step = step, index = index, details = details, name = combined and T((FDJ.CHAIN_CHOICE_GIVEN and type(chain[index]) == "table" and FDJ.CHAIN_CHOICE_GIVEN[chain[index].choice]) and "CHAIN_GIVEN_ONE" or "CHAIN_PICK_ONE") or Field(id, "name", step.name or ""), combined = combined ~= nil }
                 if combined then entry.arrowName = combined[1] end
                 entry.label = ((FDJ.ChainStepNumber and FDJ.ChainStepNumber(chain, index)) or index) .. ". "
                 if step.itemStep or type(id) ~= "number" then
@@ -3252,6 +3252,38 @@ do
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+    FDJ.ChainHoldTurnIn = function(steps, i)
+        local ready = steps[i]
+        local who = ready and ready.details and ready.details.turnin
+        if type(who) ~= "string" or who == "" then return nil end
+        local function YardsTo(spot)
+            if not (FDJ.YardsToSpot and type(spot) == "table") then return nil end
+            local ok, yards = pcall(FDJ.YardsToSpot, spot)
+            return ok and tonumber(yards) or nil
+        end
+        local near = YardsTo(ready.turnin)
+        if near and near <= 400 then return nil end
+        local best, bestYards
+        for k = i + 1, #steps do
+            local e = steps[k]
+            if e.state == "log" and e.goTo and e.details and e.details.turnin == who then
+                local yards = YardsTo(e.turnin)
+                if not best or (yards and (not bestYards or yards < bestYards)) then best, bestYards = e, yards end
+            end
+        end
+        return best
+    end
     local followed = {}
     local function ArrowChains()
         local db = CharDB()
@@ -3283,11 +3315,13 @@ do
                         spot, title, turnIn, goTo = info.turnin, info.name, not info.goTo, info.goTo
                     elseif info.state == "todo" then
                         local pending = false
-                        for _, entry in ipairs(ChainSteps(info)) do
+                        local steps = ChainSteps(info)
+                        for i, entry in ipairs(steps) do
                             if entry.state == "next" then
                                 pending, spot, title, goTo = true, entry.start, (entry.arrowName or entry.name), entry.goTo
                                 break
                             elseif entry.state == "log" or entry.state == "ready" then
+                                if entry.state == "ready" then entry = FDJ.ChainHoldTurnIn(steps, i) or entry end
                                 pending, spot, title, turnIn, goTo = true, entry.turnin, (entry.arrowName or entry.name), not entry.goTo, entry.goTo
                                 break
                             end
@@ -3464,6 +3498,9 @@ do
         local on = not IsTracked(name)
         if on then
             list[#list + 1] = name
+
+
+            if FDJ.ResetWaypointDone then FDJ.ResetWaypointDone(name) end
 
 
             if FDJ.DB[name].questChainPage then

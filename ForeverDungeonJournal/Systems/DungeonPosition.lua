@@ -202,7 +202,7 @@ FDJ.DungeonPosSolveMoving = SolveMoving
 
 
 
-local MarkStep, MarkReset, MarkInfo
+local MarkStep, MarkReset, MarkInfo, MarkIdle
 do
 local MARKS = {
     { 10, 478.9, 1536.6, 131.1 },
@@ -627,7 +627,49 @@ end
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local function MarkWake()
+    local pause = mk.pause
+    mk.pause = nil
+    if not pause then return end
+    local gap = (pause.seen or pause.from) - pause.from
+    if not (gap > 0) then return end
+    if mk.fix then mk.fix.at = mk.fix.at + gap end
+    if mk.run then mk.run.at = mk.run.at + gap end
+    for _, key in ipairs({ "camAt", "stepAt", "stillAt" }) do
+        if mk[key] then mk[key] = mk[key] + gap end
+    end
+    if (pause.crept or 0) > 0.15 then return end
+    for _, r in pairs(mk.read) do
+        r.at = r.at + gap
+        if r.out then r.out = r.out + gap end
+    end
+    for i, t in pairs(mk.tried or {}) do mk.tried[i] = t + gap end
+    for _, e in ipairs(mk.trail or {}) do e[3] = e[3] + gap end
+    for _, e in ipairs(mk.feetLog or {}) do e[2] = e[2] + gap end
+    if mk.tiltWas then mk.tiltWas[2] = mk.tiltWas[2] + gap end
+    for _, key in ipairs({ "swungAt", "tryAt", "searchAt", "backRest", "walkOff", "walkBad" }) do
+        if mk[key] then mk[key] = mk[key] + gap end
+    end
+end
+
+
+
 MarkStep = function(now)
+    if mk.pause then MarkWake() end
 
 
     mk.t0 = type(debugprofilestop) == "function" and debugprofilestop() or nil
@@ -890,7 +932,7 @@ MarkStep = function(now)
         mk.cam = { p[1], p[2], p[3], p[4], p[5] }
         mk.camAt = now
         mk.vx, mk.vy = p[6], p[7]
-        if not moving then mk.still = true end
+        if not moving then mk.stillAt = mk.still and mk.stillAt or now mk.still = true end
         mk.rest = nil
         if rms <= 0.05 then turned = true end
 
@@ -1064,11 +1106,61 @@ MarkReset = function()
     mk.still, mk.pend, mk.ori, mk.run, mk.trail, mk.stepAt = nil, nil, nil, nil, nil, nil
     mk.rest, mk.tryAt, mk.tryMany, mk.swungAt = nil, nil, nil, nil
     mk.feet, mk.feetLog, mk.tiltWas, mk.camAt, mk.backSearchAt = nil, nil, nil, nil, nil
+    mk.pause, mk.stillAt = nil, nil
+end
+
+
+MarkIdle = function(now, placed)
+    local standing
+    if type(GetUnitSpeed) == "function" then
+        local ok, s = pcall(GetUnitSpeed, "player")
+        if ok and not MarkSecret(s) then standing = (tonumber(s) or 0) == 0 end
+    end
+    if standing == nil then
+        standing = mk.walk == false and (mk.walkSeen or 0) >= 2 and now - (mk.walkBad or -1e9) > 60
+    end
+    local x, y, clamped
+    if placed and standing and mk.cur then
+        local _, h = MarkScreen()
+        if h then x, y, clamped = MarkRead(h) end
+        if clamped then x = nil end
+    end
+    local pause = mk.pause
+    if pause then
+        local off = x and pause.cur == mk.cur and math.max(math.abs(x - pause.x), math.abs(y - pause.y))
+        if off and off <= 0.3 then
+            pause.seen = now
+
+
+            pause.ex = pause.ex + (x - pause.x - pause.ex) * 0.1
+            pause.ey = pause.ey + (y - pause.y - pause.ey) * 0.1
+            pause.crept = math.max(pause.crept, math.abs(pause.ex), math.abs(pause.ey))
+            return true
+        end
+        MarkWake()
+        return false
+    end
+    if not x then return false end
+
+
+
+
+
+    local r, fix = mk.read[mk.cur], mk.fix
+    if not (r and fix and mk.still and mk.stillAt and now - mk.stillAt >= 3 and mk.feet
+        and mk.stepAt and fix.at == mk.stepAt and (mk.rms or 1) <= MARK_FIT
+        and not mk.tryN and not mk.hold and now - (mk.swungAt or -10) > MARK_WINDOW
+        and not r.clamped and now - r.at < 1
+        and math.abs(r.x - x) <= 0.3 and math.abs(r.y - y) <= 0.3) then
+        return false
+    end
+    mk.pause = { cur = mk.cur, x = x, y = y, from = mk.stepAt, seen = now, crept = 0, ex = 0, ey = 0 }
+    return true
 end
 MarkInfo = function()
     local known = 0
     for _, n in ipairs(MarkNodes()) do if n[4] then known = known + 1 end end
-    return string.format("markers on screen %s, fit %s px, standing on the last fit %s, flight masters with a height %d of %d", tostring(mk.count), mk.rms and string.format("%.3f", mk.rms) or "-", tostring(mk.still == true), known, #MarkNodes())
+    return string.format("markers on screen %s, fit %s px, standing on the last fit %s%s, flight masters with a height %d of %d", tostring(mk.count), mk.rms and string.format("%.3f", mk.rms) or "-", tostring(mk.still == true), mk.pause and " (resting: you stand still)" or "", known, #MarkNodes())
 end
 FDJ.DungeonPosMarkInfo = MarkInfo
 end
@@ -2948,6 +3040,11 @@ driver:SetScript("OnUpdate", function(_, elapsed)
         dot:SetPoint("CENTER", view.holder, "TOPLEFT", state.du * view.w, -state.dv * view.h)
     end
     if QuestLogBusy() then return end
+
+
+    local placed = not state.probe and dot ~= nil and view ~= nil and dot:IsShown() and (dot:GetAlpha() or 0) >= 1
+        and dot:GetParent() == view.holder and shownFor == uiMapID and last.x ~= nil and last.uiMapID == uiMapID
+    if MarkIdle(now, placed) then return end
 
 
     local points = {}

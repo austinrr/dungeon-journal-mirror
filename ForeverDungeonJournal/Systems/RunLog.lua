@@ -552,6 +552,13 @@ local function InDungeon()
 
 
     if tonumber(map) == 229 then dungeon = nil end
+
+
+
+
+
+
+    if kind == "raid" and tonumber(map) ~= 229 and not dungeon then return false end
     return true, tonumber(map), dungeon, Plain(name)
 end
 
@@ -1237,12 +1244,34 @@ end
 
 
 
+
+
+
+
+
+
+
+local function ZoneNames()
+    local names = {}
+    for _, getter in ipairs({ GetRealZoneText, GetZoneText, GetInstanceInfo }) do
+        if type(getter) == "function" then
+            local ok, text = pcall(getter)
+            local n = ok and Lower(text)
+            if n then names[n] = true end
+        end
+    end
+    return names
+end
 local function RoomHere()
+    local zone
     for _, getter in ipairs({ GetSubZoneText, GetMinimapZoneText }) do
         if type(getter) == "function" then
             local ok, text = pcall(getter)
             local room = ok and Lower(text)
-            if room then return room end
+            if room then
+                zone = zone or ZoneNames()
+                if not zone[room] then return room end
+            end
         end
     end
     return nil
@@ -2066,10 +2095,21 @@ local function OnUnit(unit)
                 for _, b in ipairs(found) do
                     if SpotRare(run, b.name) then new = true end
                 end
-                if new then
-                    if FDJ.RunLogRareSpotted then pcall(FDJ.RunLogRareSpotted, run, found[1], name) end
-                    Changed()
+
+
+
+
+
+
+                local mine, acked = unit == "target", false
+                if mine then
+                    run.rareAck = run.rareAck or {}
+                    for _, b in ipairs(found) do
+                        if not run.rareAck[b.name] then run.rareAck[b.name], acked = true, true end
+                    end
                 end
+                if new and not mine and FDJ.RunLogRareSpotted then pcall(FDJ.RunLogRareSpotted, run, found[1], name) end
+                if new or acked then Changed() end
             end
         end
     end
@@ -2453,9 +2493,71 @@ local function OnLootWindow()
         if type(link) == "string" and GetLootSourceInfo then
             local okS, guid = pcall(GetLootSourceInfo, slot)
             local npc = ParseGUID(okS and guid or nil)
+            if npc and FDJ.RunLogRealLoot then FDJ.RunLogRealLoot(link, npc) end
             if npc then AddBossLoot(link, npc) else KillFromLoot(link) end
         elseif type(link) == "string" then
             KillFromLoot(link)
+        end
+    end
+end
+
+
+
+
+
+
+
+
+
+function FDJ.IsRealText(text)
+    if type(text) ~= "string" then return false end
+    return text:find("item:226404[:|]") ~= nil or text:find("currency:3469[:|]") ~= nil
+end
+function FDJ.RunLogRealLoot(link, npc)
+    local run = current
+    if not (run and npc and FDJ.IsRealText(link)) then return end
+    FDJ.realPendingNpc, FDJ.realPendingAt = npc, Now()
+    for i = #run.kills, 1, -1 do
+        local k = run.kills[i]
+        if k.b and k.n == npc then
+            if not k.real then k.real = true Changed() end
+            return
+        end
+    end
+end
+function FDJ.RunLogRealChat(text)
+    text = Plain(text)
+    local run = current
+    if not (inside and run and FDJ.IsRealText(text)) then return end
+
+
+
+
+    if FDJ.IsMyLootLine and FDJ.IsMyLootLine(text) and FDJ.RealRecord then
+        local pick
+        if FDJ.realPendingNpc and Now() - (FDJ.realPendingAt or 0) <= 120 then
+            for i = #run.kills, 1, -1 do
+                local k = run.kills[i]
+                if k.b and k.n == FDJ.realPendingNpc then pick = k break end
+            end
+        end
+        if not pick then
+            for i = #run.kills, 1, -1 do
+                local k = run.kills[i]
+                if k.b then
+                    if Now() - (k.t or 0) <= 900 then pick = k end
+                    break
+                end
+            end
+        end
+        if pick and run.dungeon then pcall(FDJ.RealRecord, run.dungeon, pick.b) end
+        FDJ.realPendingNpc = nil
+    end
+    for i = #run.kills, 1, -1 do
+        local k = run.kills[i]
+        if k.b then
+            if Now() - (k.t or 0) <= 900 and not k.real then k.real = true Changed() end
+            return
         end
     end
 end
@@ -2791,7 +2893,12 @@ end
 
 
 local function RefreshDungeon()
-    if not inside then return end
+
+
+    if not inside then
+        if InDungeon() then OnWorld() end
+        return
+    end
     local isIn, map, dungeon = InDungeon()
     if isIn and map == insideMap and dungeon then
         ApplyWing(dungeon, false)
@@ -2868,6 +2975,7 @@ for _, e in ipairs({
     "ENCOUNTER_END", "BOSS_KILL", "PARTY_KILL", "UNIT_DIED", "GOSSIP_SHOW", "UNIT_TARGET",
     "ENCOUNTER_START",
     "CHAT_MSG_COMBAT_XP_GAIN", "CHAT_MSG_COMBAT_HOSTILE_DEATH", "CHAT_MSG_LOOT",
+    "CHAT_MSG_CURRENCY",
     "START_LOOT_ROLL", "CANCEL_LOOT_ROLL", "LOOT_OPENED", "LOOT_READY", "PLAYER_MONEY", "CHAT_MSG_SYSTEM",
     "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "MERCHANT_SHOW", "MERCHANT_CLOSED",
     "CHAT_MSG_COMBAT_FACTION_CHANGE",
@@ -3070,7 +3178,10 @@ events:SetScript("OnEvent", function(_, event, ...)
             if args and type(args[1]) == "string" then AddKill(nil, args[1], "death") end
         end
     elseif event == "CHAT_MSG_LOOT" then
+        if FDJ.RunLogRealChat then pcall(FDJ.RunLogRealChat, (...)) end
         OnLootChat((...))
+    elseif event == "CHAT_MSG_CURRENCY" then
+        if FDJ.RunLogRealChat then pcall(FDJ.RunLogRealChat, (...)) end
     elseif event == "CHAT_MSG_SYSTEM" then
         OnInstanceReset((...))
     elseif event == "CHAT_MSG_COMBAT_FACTION_CHANGE" then

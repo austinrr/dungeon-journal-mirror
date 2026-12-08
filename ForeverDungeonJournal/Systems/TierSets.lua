@@ -375,8 +375,8 @@ local function KeepAway(b)
 
 
 
-        local pvp = _G.ForeverDungeonJournalPvPPanel
-        local up = (panel and panel:IsVisible()) or (pvp and pvp:IsVisible())
+
+        local up = panel and panel:IsVisible()
         if up and f and f.currentView == "home" then self:Hide() end
     end
     hooksecurefunc(b, "Show", Again)
@@ -396,6 +396,7 @@ local function ShowTop(f)
     if f.lootFilterButton then f.lootFilterButton:Show() end
     if f.runLogButton then f.runLogButton:SetShown(not (FDJ.IsRunLogButtonHidden and FDJ.IsRunLogButtonHidden())) end
 end
+
 
 function FDJ.HideHomeTop(f)
     for _, b in ipairs(TopParts(f)) do
@@ -1327,6 +1328,7 @@ PaintTabs = function()
     Light(f.sleepingBagButton, tab == "sleepingbag")
     Light(f.realsButton, tab == "reals")
     Light(f.pvpButton, tab == "pvp")
+    Light(f.foreverRaidButton, tab == "raids")
     if FDJ.PaintForeverEmblem then pcall(FDJ.PaintForeverEmblem) end
 end
 FDJ.PaintHomeTabs = function() PaintTabs() end

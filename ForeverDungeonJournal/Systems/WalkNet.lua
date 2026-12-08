@@ -107,10 +107,20 @@ do
         local A, B, L, C, F, m = {}, {}, {}, {}, {}, 0
         local at = {}
         local buckets = {}
+
+
+        local closed = {}
+        for _, pair in ipairs((FDJ.WALKNET_CLOSED and FDJ.WALKNET_CLOSED[c]) or {}) do
+            local a, b = string.match(pair, "(%d+) (%d+)")
+            if a then
+                closed[tonumber(a) * 100000 + tonumber(b)] = true
+                closed[tonumber(b) * 100000 + tonumber(a)] = true
+            end
+        end
         for _, chunk in ipairs(data.edges) do
             for a, b, l, cost, f in string.gmatch(chunk, "(%d+) (%d+) (%d+) (%d+) (%d+) ") do
                 a, b = tonumber(a), tonumber(b)
-                if X[a] and X[b] then
+                if X[a] and X[b] and not closed[a * 100000 + b] then
                     m = m + 1
                     A[m], B[m], L[m], C[m], F[m] = a, b, tonumber(l), tonumber(cost), tonumber(f)
                     at[a] = at[a] or {}

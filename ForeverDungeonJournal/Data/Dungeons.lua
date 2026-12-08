@@ -6908,7 +6908,7 @@ FDJ.DB["Shaper's Terrace"] = {
 
             name = "Izha'Rel and Tor'Rel",
             npcID = 253218,
-            aliases = {"Izha'Rel and Tor'Rel", "Izha'Rel", "Tor'Rel"},
+            aliases = {"Izha'Rel and Tor'Rel", "Izha'Rel", "Tor'Rel", "Ravasaur Hunters"},
             description = "Two raptors, fought together. Not elite.",
             loot = {
 
@@ -7701,9 +7701,53 @@ FDJ.DB["Scholomance"] = {
     fullItemsTBD = true,
     level = "58-60",
     location = "Western Plaguelands",
-    description = "The Barov family crypt on Caer Darrow, turned into the Cult of the Damned's school of necromancy. Darkmaster Gandling rules the halls; the Skeleton Key from the Barov quests opens the doors.",
+    description = "The Barov family crypt on Caer Darrow, turned into the Cult of the Damned's school of necromancy. Darkmaster Gandling rules the halls; the Skeleton Key from The Key to Scholomance quest chain opens the doors.",
     icon = "Interface\\Icons\\INV_Misc_Bone_HumanSkull_01",
     quests = {
+
+
+
+
+
+
+    {
+        objective = "Speak with Alchemist Arbington at Chillwind Camp, Western Plaguelands, to receive the completed Skeleton Key.",
+        rewardSummary = "Stormwind +200",
+        id = 5505,
+        name = "The Key to Scholomance",
+        faction = "Alliance",
+
+        routeNoRun = true,
+        routeGate = true,
+        pickup = "Alchemist Arbington, Chillwind Camp, Western Plaguelands",
+        level = 60,
+        requires = 55,
+        rewardItems = {{13704, "Skeleton Key", 1}},
+
+        warning = "The Key is not a requirement to enter, just to open the door. Most of the time it will be open and you can even die nearby and res through.",
+        note = "The Skeleton Key opens the Scholomance gate.",
+        turnin = "Alchemist Arbington, Chillwind Camp, Western Plaguelands",
+        liveXPFallback = 9950,
+    },
+    {
+        objective = "Speak with Apothecary Dithers at the Bulwark, Western Plaguelands, to receive the completed Skeleton Key.",
+        rewardSummary = "Undercity +200",
+        id = 5511,
+        name = "The Key to Scholomance",
+        faction = "Horde",
+
+        routeNoRun = true,
+        routeGate = true,
+        pickup = "Apothecary Dithers, The Bulwark, Tirisfal Glades",
+        level = 60,
+        requires = 55,
+        rewardItems = {{13704, "Skeleton Key", 1}},
+
+        warning = "The Key is not a requirement to enter, just to open the door. Most of the time it will be open and you can even die nearby and res through.",
+        note = "The Skeleton Key opens the Scholomance gate.",
+        turnin = "Apothecary Dithers, The Bulwark, Tirisfal Glades",
+        liveXPFallback = 9950,
+    },
     {
         objective = "Return to the Scholomance with the Blood of Innocents. Find the porch and place the Blood of Innocents in the brazier. Kirtonos will come to feast upon your soul. Fight valiantly, do not give an inch! Destroy Kirtonos and return to Eva Sarkhoff.",
         rewardSummary = "",

@@ -180,6 +180,10 @@ FDJ.QUEST_START_MAPS = {
     [5382] = { mapID = 1422, x = 0.702, y = 0.738, label = "Eva Sarkhoff — Western Plaguelands", targetName = "Eva Sarkhoff" },
     [5384] = { mapID = 1422, x = 0.702, y = 0.738, label = "Eva Sarkhoff — Western Plaguelands", targetName = "Eva Sarkhoff" },
     [5466] = { mapID = 1422, x = 0.704, y = 0.740, label = "Magistrate Marduke — Western Plaguelands", targetName = "Magistrate Marduke" },
+
+
+    [5505] = { mapID = 1422, x = 0.426, y = 0.838, label = "Alchemist Arbington — Western Plaguelands", targetName = "Alchemist Arbington" },
+    [5511] = { mapID = 1420, x = 0.832, y = 0.692, label = "Apothecary Dithers — Tirisfal Glades", targetName = "Apothecary Dithers" },
     [5515] = { mapID = 1422, x = 0.702, y = 0.738, label = "Eva Sarkhoff — Western Plaguelands", targetName = "Eva Sarkhoff" },
     [5529] = { mapID = 1423, x = 0.737, y = 0.505, label = "Betina Bigglezink — Eastern Plaguelands", targetName = "Betina Bigglezink" },
     [5848] = { mapID = 1422, x = 0.656, y = 0.754, label = "Artist Renfray — Western Plaguelands", targetName = "Artist Renfray" },
@@ -377,7 +381,10 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 4083, name = "The Spectral Chalice", dungeon = "Blackrock Depths", acts = { "loot" }, item = 7910, itemName = "Star Ruby" },
             } },
         } },
-        { floor = 2, x = 0.61591, y = 0.95035, spots = {
+
+
+
+        { floor = 2, x = 0.538704, y = 0.972648, spots = {
             { name = "Monument of Franclorn Forgewright", quests = {
                 { id = 3802, name = "Dark Iron Legacy", dungeon = "Blackrock Depths", acts = { "end" } },
             } },

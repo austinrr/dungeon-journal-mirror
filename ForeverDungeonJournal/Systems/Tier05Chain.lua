@@ -27,16 +27,16 @@ end
 
 do
     local strings = {
-        enUS = { "Tier 0.5 Quest Chain", "The whole Tier 0.5 questline for your class and faction, step by step." },
-        deDE = { "Tier-0.5-Questreihe", "Die ganze Tier-0.5-Questreihe für deine Klasse und Fraktion, Schritt für Schritt." },
-        frFR = { "Suite de quêtes Tier 0.5", "Toute la suite de quêtes Tier 0.5 pour votre classe et votre faction, étape par étape." },
-        esES = { "Cadena de misiones Tier 0.5", "Toda la cadena de misiones Tier 0.5 para tu clase y facción, paso a paso." },
-        itIT = { "Catena di missioni Tier 0.5", "L'intera catena di missioni Tier 0.5 per la tua classe e fazione, passo dopo passo." },
-        ptBR = { "Cadeia de missões Tier 0.5", "Toda a cadeia de missões Tier 0.5 para sua classe e facção, passo a passo." },
-        ruRU = { "Цепочка заданий Tier 0.5", "Вся цепочка заданий Tier 0.5 для вашего класса и фракции, шаг за шагом." },
-        koKR = { "티어 0.5 연계 퀘스트", "직업과 진영에 맞는 티어 0.5 연계 퀘스트 전체를 단계별로 보여 줍니다." },
-        zhCN = { "T0.5 系列任务", "按你的职业和阵营逐步列出完整的T0.5系列任务。" },
-        zhTW = { "T0.5 系列任務", "按你的職業和陣營逐步列出完整的T0.5系列任務。" },
+        enUS = { "Tier 0.5 Quest Chain", "The whole Tier 0.5 questline for your class and faction, step by step.", "You will be given 1 of the following quests:" },
+        deDE = { "Tier-0.5-Questreihe", "Die ganze Tier-0.5-Questreihe für deine Klasse und Fraktion, Schritt für Schritt.", "Du bekommst 1 der folgenden Quests:" },
+        frFR = { "Suite de quêtes Tier 0.5", "Toute la suite de quêtes Tier 0.5 pour votre classe et votre faction, étape par étape.", "Vous recevrez une des quêtes suivantes :" },
+        esES = { "Cadena de misiones Tier 0.5", "Toda la cadena de misiones Tier 0.5 para tu clase y facción, paso a paso.", "Recibirás 1 de estas misiones:" },
+        itIT = { "Catena di missioni Tier 0.5", "L'intera catena di missioni Tier 0.5 per la tua classe e fazione, passo dopo passo.", "Ti verrà data 1 delle seguenti missioni:" },
+        ptBR = { "Cadeia de missões Tier 0.5", "Toda a cadeia de missões Tier 0.5 para sua classe e facção, passo a passo.", "Você receberá 1 destas missões:" },
+        ruRU = { "Цепочка заданий Tier 0.5", "Вся цепочка заданий Tier 0.5 для вашего класса и фракции, шаг за шагом.", "Вам дадут 1 из следующих заданий:" },
+        koKR = { "티어 0.5 연계 퀘스트", "직업과 진영에 맞는 티어 0.5 연계 퀘스트 전체를 단계별로 보여 줍니다.", "다음 퀘스트 중 1개를 받게 됩니다:" },
+        zhCN = { "T0.5 系列任务", "按你的职业和阵营逐步列出完整的T0.5系列任务。", "你将获得以下任务中的1个：" },
+        zhTW = { "T0.5 系列任務", "按你的職業和陣營逐步列出完整的T0.5系列任務。", "你將獲得以下任務中的1個：" },
     }
     strings.esMX = strings.esES
     for locale, pair in pairs(strings) do
@@ -44,9 +44,15 @@ do
         if t then
             if t.TIER05_CHAIN == nil then t.TIER05_CHAIN = pair[1] end
             if t.TIER05_CHAIN_TIP == nil then t.TIER05_CHAIN_TIP = pair[2] end
+            if t.CHAIN_GIVEN_ONE == nil then t.CHAIN_GIVEN_ONE = pair[3] end
         end
     end
 end
+
+
+
+
+FDJ.CHAIN_CHOICE_GIVEN = { t05relic1 = true, t05left = true, t05relic2 = true, t05right = true }
 
 
 local function Spot(mapID, x, y, label, target, detail)
@@ -454,6 +460,7 @@ for id, s in pairs(SUMMONS) do
         pickup = AT_BODLEY, turnin = AT_BODLEY, map = BODLEY, turninMap = BODLEY,
         requiredItems = { right and { 22046, "Right Piece of Lord Valthalak's Amulet", 1, "Dropped by " .. s[1] } or { 21984, "Left Piece of Lord Valthalak's Amulet", 1, "Dropped by " .. s[1] } },
         note = "Bodley names one of four summons: the one in your quest log is yours.",
+        objectiveNote = true,
     })
 end
 Step(8970, {
@@ -477,6 +484,7 @@ Step(8994, {
 Step(8995, {
     objective = "In Upper Blackrock Spire, clear The Beast's room, use the Brazier of Beckoning to summon Lord Valthalak and kill him. Use Lord Valthalak's Amulet on his corpse, then speak with his spirit before you leave.",
     pickup = AT_BODLEY, turnin = AT_VALTHALAK, map = BODLEY,
+    objectiveNote = true,
 })
 Step(8996, {
     objective = "Return to Bodley and give him the Brazier of Beckoning.",

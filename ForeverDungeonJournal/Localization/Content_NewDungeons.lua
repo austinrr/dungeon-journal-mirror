@@ -12504,3 +12504,566 @@ do
     end
 end
 
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "esMX", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Dropped by Scryer, in a cave in Winterspring near 53, 56"] = {
+            "Beute von Scryer, in einer Höhle in Winterquell bei 53, 56",
+            "Butin de Clairvoyant, dans une grotte du Berceau-de-l'Hiver vers 53, 56",
+            "Botín de Arúspice, en una cueva de Cuna del Invierno cerca de 53, 56",
+            "Botín de Arúspice, en una cueva de Cuna del Invierno cerca de 53, 56",
+            "Bottino di Scryer, in una grotta a Winterspring vicino a 53, 56",
+            "Saque do Áugure, em uma caverna em Hibérnia perto de 53, 56",
+            "Добыча с Провидца, в пещере в Зимних Ключах около 53, 56",
+            "여명의 설원 53, 56 근처 동굴에 있는 스크라이어에게서 얻습니다",
+            "冬泉谷53, 56附近洞穴中的斯克利尔掉落",
+            "冬泉谷53, 56附近洞穴中的斯克利爾掉落",
+        },
+        ["Dropped by Somnus, who wanders round the Pool of Tears in the Swamp of Sorrows"] = {
+            "Beute von Somnus, der um den Tränenteich in den Sümpfen des Elends streift",
+            "Butin de Somnus, qui erre autour du bassin des Larmes, dans le Marais des Chagrins",
+            "Botín de Somnus, que deambula alrededor de la Poza de las Lágrimas, en el Pantano de las Penas",
+            "Botín de Somnus, que deambula alrededor de la Poza de las Lágrimas, en el Pantano de las Penas",
+            "Bottino di Somnus, che si aggira intorno alla Pozza delle Lacrime nella Palude Maledetta",
+            "Saque de Somnus, que vagueia ao redor do Poço das Lágrimas, no Pântano das Mágoas",
+            "Добыча с Сомнуса, который бродит вокруг Озера Слез на Болоте Печали",
+            "슬픔의 늪의 눈물의 웅덩이 주변을 배회하는 솜누스에게서 얻습니다",
+            "在悲伤沼泽的泪水之池周围游荡的索姆努斯掉落",
+            "在悲傷沼澤的淚水之池周圍遊蕩的索姆努斯掉落",
+        },
+        ["Dropped by Chronalis, who guards the Caverns of Time in Tanaris near 64, 49"] = {
+            "Beute von Chronalis, der die Höhlen der Zeit in Tanaris bewacht, bei 64, 49",
+            "Butin de Chronalis, qui garde les Grottes du temps, à Tanaris, vers 64, 49",
+            "Botín de Chronalis, que custodia las Cavernas del Tiempo en Tanaris, cerca de 64, 49",
+            "Botín de Chronalis, que custodia las Cavernas del Tiempo en Tanaris, cerca de 64, 49",
+            "Bottino di Chronalis, che sorveglia le Caverne del Tempo a Tanaris, vicino a 64, 49",
+            "Saque de Chronalis, que guarda as Cavernas do Tempo em Tanaris, perto de 64, 49",
+            "Добыча с Хроналиса, охраняющего Пещеры Времени в Танарисе, около 64, 49",
+            "타나리스 64, 49 근처에서 시간의 동굴을 지키는 크로날리스에게서 얻습니다",
+            "在塔纳利斯64, 49附近守卫时光之穴的克鲁纳里斯掉落",
+            "在塔納利斯64, 49附近守衛時光之穴的克魯納里斯掉落",
+        },
+        ["Dropped by Axtroz, who guards the way to Grim Batol in the Wetlands near 82, 48"] = {
+            "Beute von Axtroz, der den Weg nach Grim Batol im Sumpfland bewacht, bei 82, 48",
+            "Butin d'Axtroz, qui garde le chemin de Grim Batol, dans les Paluns, vers 82, 48",
+            "Botín de Axtroz, que custodia el camino a Grim Batol en Los Humedales, cerca de 82, 48",
+            "Botín de Axtroz, que custodia el camino a Grim Batol en Los Humedales, cerca de 82, 48",
+            "Bottino di Axtroz, che sorveglia la via per Grim Batol nelle Paludi, vicino a 82, 48",
+            "Saque de Axtroz, que guarda o caminho para Grim Batol no Pantanal, perto de 82, 48",
+            "Добыча с Акстроза, охраняющего путь к Грим Батолу на Болотине, около 82, 48",
+            "저습지 82, 48 근처에서 그림 바톨로 가는 길을 지키는 악트로즈에게서 얻습니다",
+            "在湿地82, 48附近守卫通往格瑞姆巴托之路的埃克托兹掉落",
+            "在濕地82, 48附近守衛通往格瑞姆巴託之路的埃克托茲掉落",
+        },
+        ["Scryer \226\128\148 Winterspring"] = { "Scryer \226\128\148 Winterquell", "Clairvoyant \226\128\148 Berceau-de-l'Hiver",
+            "Arúspice \226\128\148 Cuna del Invierno", "Arúspice \226\128\148 Cuna del Invierno", "Scryer \226\128\148 Winterspring",
+            "Áugure \226\128\148 Hibérnia", "Провидец \226\128\148 Зимние Ключи", "스크라이어 \226\128\148 여명의 설원",
+            "斯克利尔 \226\128\148 冬泉谷", "斯克利爾 \226\128\148 冬泉谷" },
+        ["Somnus \226\128\148 Swamp of Sorrows"] = { "Somnus \226\128\148 Sümpfe des Elends", "Somnus \226\128\148 Marais des Chagrins",
+            "Somnus \226\128\148 Pantano de las Penas", "Somnus \226\128\148 Pantano de las Penas", "Somnus \226\128\148 Palude Maledetta",
+            "Somnus \226\128\148 Pântano das Mágoas", "Сомнус \226\128\148 Болото Печали", "솜누스 \226\128\148 슬픔의 늪",
+            "索姆努斯 \226\128\148 悲伤沼泽", "索姆努斯 \226\128\148 悲傷沼澤" },
+        ["Chronalis \226\128\148 Tanaris"] = { "Chronalis \226\128\148 Tanaris", "Chronalis \226\128\148 Tanaris",
+            "Chronalis \226\128\148 Tanaris", "Chronalis \226\128\148 Tanaris", "Chronalis \226\128\148 Tanaris",
+            "Chronalis \226\128\148 Tanaris", "Хроналис \226\128\148 Танарис", "크로날리스 \226\128\148 타나리스",
+            "克鲁纳里斯 \226\128\148 塔纳利斯", "克魯納里斯 \226\128\148 塔納利斯" },
+        ["Axtroz \226\128\148 Wetlands"] = { "Axtroz \226\128\148 Sumpfland", "Axtroz \226\128\148 Les Paluns",
+            "Axtroz \226\128\148 Los Humedales", "Axtroz \226\128\148 Los Humedales", "Axtroz \226\128\148 Paludi",
+            "Axtroz \226\128\148 Pantanal", "Акстроз \226\128\148 Болотина", "악트로즈 \226\128\148 저습지",
+            "埃克托兹 \226\128\148 湿地", "埃克托茲 \226\128\148 濕地" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local SEP = { ", ", ", ", ", ", ", ", ", ", ", ", ", ", "，", "，" }
+    local DASH = " — "
+    local ASHLAM = { "Kommandant Ashlam Valorfist", "Commandant Ashlam Valorfist", "Comandante Ashlam Puñovalor", "Comandante Ashlam Valorfist", "Comandante Ashlam Punhobom", "Командир Ашлам Отважный Кулак", "사령관 아쉬람 발러피스트", "指挥官阿什拉姆·瓦罗菲斯特", "指揮官阿胥拉姆·瓦羅菲斯特" }
+    local DERRINGTON = { "Hochexekutor Derrington", "Grand exécuteur Derrington", "Sumo Ejecutor Derrington", "Alto Esecutore Derrington", "Alto-executor Arcabuz", "Верховный палач Деррингтон", "고위집행관 델링턴", "高级执行官德灵顿", "高級執行官德靈頓" }
+    local ARBINGTON = { "Alchimist Arbington", "Alchimiste Arbington", "Alquimista Arbington", "Alchimista Arbington", "Alquimista Arvignon", "Алхимик Арбингтон", "연금술사 알빙턴", "化学家阿尔比顿", "化學家阿爾比頓" }
+    local DITHERS = { "Apotheker Dithers", "Apothicaire Dithers", "Boticario Dithers", "Speziale Dithers", "Boticário Trépido", "Аптекарь Дитерс", "연금술사 디더스", "药剂师迪瑟斯", "藥劑師迪瑟斯" }
+    local KRINKLE = { "Krinkle Goodsteel", "Krinkle Goodsteel", "Krinkle Buenacero", "Krinkle Goodsteel", "Rugov A. Massoaço", "Кринкель Сталлер", "크린클 굿스틸", "克林科·古德斯迪尔", "克林科·古德斯迪爾" }
+    local ARAJ = { "Araj der Beschwörer", "Araj l'Invocateur", "Araj el Invocador", "Araj l'Evocatore", "Araj, o Evocador", "Араж Призыватель", "소환사 아라즈", "召唤者阿拉基", "召喚者阿拉基" }
+    local CAMP = { "Chillwindspitze", "Camp du Noroît", "Campamento del Orvallo", "Accampamento di Chillwind", "Acampamento Ventogelante", "Лагерь Промозглого Ветра", "서리바람 야영지", "冰风岗", "冰風崗" }
+    local BULWARK = { "Das Bollwerk", "La Barricade", "El Baluarte", "Il Baluardo", "Baluarte", "Бастион", "보루", "亡灵壁垒", "亡靈壁壘" }
+    local WPL = { "Westliche Pestländer", "Maleterres de l'Ouest", "Tierras de la Peste del Oeste", "Terre Infette Occidentali", "Terras Pestilentas Ocidentais", "Западные Чумные земли", "서부 역병지대", "西瘟疫之地", "西瘟疫之地" }
+    local TIRISFAL = { "Tirisfal", "Clairières de Tirisfal", "Claros de Tirisfal", "Radure di Tirisfal", "Clareiras de Tirisfal", "Тирисфальские леса", "티리스팔 숲", "提瑞斯法林地", "提里斯法林地" }
+    local TANARIS = { "Tanaris", "Tanaris", "Tanaris", "Tanaris", "Tanaris", "Танарис", "타나리스", "塔纳利斯", "塔納利斯" }
+    local GADGETZAN = { "Gadgetzan", "Gadgetzan", "Gadgetzan", "Gadgetzan", "Geringontzan", "Прибамбасск", "가젯잔", "加基森", "加基森" }
+    local UNGORO = { "Krater von Un'Goro", "Cratère d'Un'Goro", "Cráter de Un'Goro", "Cratere di Un'Goro", "Cratera Un'Goro", "Кратер Ун'Горо", "운고로 분화구", "安戈洛环形山", "安戈洛環形山" }
+    local ANDORHAL = { "Andorhal", "Andorhal", "Andorhal", "Andorhal", "Andorhal", "Андорал", "안돌할", "安多哈尔", "安多哈爾" }
+    local SORROW = { "Sorrow Hill", "Colline des chagrins", "Colina de las Penas", "Colle del Dolore", "Colina do Pesar", "Холм Печали", "슬픔의 언덕", "悔恨岭", "悔恨嶺" }
+    local TOWERS = { "Die vier Türme", "Les quatre tours", "Las cuatro torres", "Le quattro torri", "As quatro torres", "Четыре башни", "네 개의 감시탑", "四座哨塔", "四座哨塔" }
+    local SKELETONS = { "Skelette", "Squelettes", "Esqueletos", "Scheletri", "Esqueletos", "Скелеты", "해골", "骷髅", "骷髏" }
+    local function Join(sep, ...)
+        local parts, out = { ... }, {}
+        for i = 1, #LANGS do
+            local list = {}
+            for _, p in ipairs(parts) do list[#list + 1] = p[i] end
+            out[i] = table.concat(list, type(sep) == "table" and sep[i] or sep)
+        end
+        return out
+    end
+    local function Comma(...) return Join(SEP, ...) end
+    local function Dash(a, b) return Join(DASH, a, b) end
+
+    local KEY_NAME = { "Der Schlüssel zur Scholomance", "La clé de Scholomance", "La llave de Scholomance", "La chiave della Scholomance", "A chave para Scolomântia", "Ключ от Некроситета", "스칼로맨스로 가는 열쇠", "通灵学院的钥匙", "通靈學院的鑰匙" }
+    local KEY_NOTE = {
+        "Der Skelettschlüssel öffnet das Tor der Scholomance.",
+        "La Clé squelette ouvre la grille de Scholomance.",
+        "La Llave esqueleto abre la puerta de Scholomance.",
+        "La Chiave Scheletrica apre il cancello della Scholomance.",
+        "A Chave-mestra abre o portão de Scolomântia.",
+        "Отмычка открывает ворота Некроситета.",
+        "해골 열쇠로 스칼로맨스의 문을 엽니다.",
+        "骷髅钥匙可以打开通灵学院的大门。",
+        "骷髏鑰匙可以打開通靈學院的大門。",
+    }
+
+
+    local KEY_WARNING = {
+        "Der Schlüssel ist keine Voraussetzung, um hineinzukommen, er öffnet nur die Tür. Meistens ist sie offen, und Ihr könnt sogar in der Nähe sterben und Euch drinnen wiederbeleben.",
+        "La clé n'est pas nécessaire pour entrer, seulement pour ouvrir la porte. La plupart du temps, elle est ouverte, et vous pouvez même mourir à proximité et ressusciter à l'intérieur.",
+        "La llave no es un requisito para entrar, solo para abrir la puerta. La mayoría de las veces estará abierta, e incluso puedes morir cerca y resucitar dentro.",
+        "La Chiave non è un requisito per entrare, serve solo ad aprire la porta. Il più delle volte sarà aperta, e puoi anche morire nelle vicinanze e resuscitare dentro.",
+        "A chave não é um requisito para entrar, só para abrir a porta. Na maioria das vezes ela estará aberta, e você pode até morrer por perto e ressuscitar lá dentro.",
+        "Отмычка не нужна, чтобы войти, — только чтобы открыть дверь. Чаще всего дверь открыта, а еще можно умереть рядом и воскреснуть внутри.",
+        "열쇠는 입장 조건이 아니라 문을 여는 데만 필요합니다. 대부분은 문이 열려 있으며, 근처에서 죽은 뒤 안에서 부활할 수도 있습니다.",
+        "钥匙不是进入的必要条件，只是用来开门。大多数时候门是开着的，你甚至可以在附近死亡，然后在里面复活。",
+        "鑰匙不是進入的必要條件，只是用來開門。大多數時候門是開著的，你甚至可以在附近死亡，然後在裡面復活。",
+    }
+    local TOWER_NAME = { "Turm um Turm", "Tout au long des tours de guet", "Todas las torres", "Lungo le torri di guardia", "Você não vê as torres?", "Сторожевые башни", "감시탑 공격 준비", "标记哨塔", "標記哨塔" }
+    local TOWER_NOTE = {
+        "Die Signalfackel hat 2 Minuten Abklingzeit. Spieler markieren einen Turm auch knapp außerhalb des Eingangs, ohne die Elite darin anzulocken.",
+        "La Torche-balise a un temps de recharge de 2 minutes. Des joueurs marquent aussi une tour juste devant son entrée, sans attirer l'élite à l'intérieur.",
+        "La Antorcha de aviso tiene 2 minutos de reutilización. Los jugadores también marcan una torre justo fuera de la entrada, sin atraer al élite de dentro.",
+        "La Torcia di Segnalazione ha un tempo di ricarica di 2 minuti. I giocatori segnano una torre anche appena fuori dalla soglia, senza attirare l'élite all'interno.",
+        "A Tocha Sinalizadora tem 2 minutos de recarga. Jogadores também marcam a torre logo do lado de fora da entrada, sem atrair o elite lá dentro.",
+        "У сигнального факела 2 минуты восстановления. Игроки отмечают башню и стоя снаружи, сразу у дверного проема, не привлекая элитного противника внутри.",
+        "신호 횃불은 재사용 대기시간이 2분입니다. 플레이어들은 입구 바로 바깥에서도 탑을 표시해, 안에 있는 정예 몬스터를 끌어들이지 않습니다.",
+        "信号火炬有2分钟的冷却时间。玩家们也会站在哨塔门口外侧进行标记，不会引来里面的精英怪。",
+        "信號火炬有2分鐘的冷卻時間。玩家們也會站在哨塔門口外側進行標記，不會引來裡面的精英怪。",
+    }
+    local SCHOLO_NAME = { "Scholomance", "Scholomance", "Scholomance", "Scholomance", "Scolomântia", "Некроситет", "스칼로맨스", "通灵学院", "通靈學院" }
+    local FRAGMENTS_NAME = { "Skelettfragmente", "Fragments de squelette", "Fragmentos esqueléticos", "Frammenti di scheletro", "Fragmentos de Ossos", "Фрагменты скелетов", "뼈조각", "骸骨碎片", "骸骨碎片" }
+    local MOLD_NAME = { "Sold reimt sich auf...", "Moisissure rime avec…", "Molde rima con... ¿oro?", "Stampo fa rima con...", "Um molde que vale ouro", "Форма денег стоит", "거푸집과 뼈조각", "昂贵的模具", "昂貴的模具" }
+    local FORGED_NAME = { "Feuerfeder geschmiedet", "Forgée dans la Fournaise", "La forja del Penacho en Llamas", "Forgiata nel Pennacchio di Fuoco", "A forja do Pico Penacho de Fogo", "Кузня Пламенного хребта", "불기둥 용광로", "火羽山", "火羽山" }
+    local SCARAB_NAME = { "Arajs Skarabäus", "Le Scarabée d'Araj", "El escarabajo de Araj", "Lo scarabeo di Araj", "O escaravelho de Araj", "Скарабей Араджи", "아라즈의 스카라베", "阿拉基的圣甲虫", "阿拉基的聖甲蟲" }
+    local SCARAB_NOTE = {
+        "Araj ist ein Elitegegner. Der Skarabäus ist keine Beute: Wenn Araj stirbt, klickt auf Arajs Phylakterium am Boden.",
+        "Araj est un élite. Le scarabée n'est pas un butin : quand Araj meurt, cliquez sur le Phylactère d'Araj au sol.",
+        "Araj es un élite. El escarabajo no es botín: cuando Araj muere, haz clic en la Filacteria de Araj del suelo.",
+        "Araj è un élite. Lo scarabeo non è un bottino: quando Araj muore, clicca sul Filatterio di Araj a terra.",
+        "Araj é um elite. O escaravelho não é saque: quando Araj morrer, clique no Filactério de Araj no chão.",
+        "Араж — элитный противник. Скарабей не выпадает с него: когда Араж умрет, щелкните по Оберегу Араджа на земле.",
+        "아라즈는 정예 몬스터입니다. 스카라베는 전리품이 아닙니다. 아라즈가 죽으면 바닥에 있는 아라즈의 성물함을 클릭하십시오.",
+        "阿拉基是精英怪。圣甲虫不是掉落物品：阿拉基死后，点击地上的阿拉基的护符匣。",
+        "阿拉基是精英怪。聖甲蟲不是掉落物品：阿拉基死後，點擊地上的阿拉基的骨匣。",
+    }
+
+    local QUESTS = {
+        [5505] = {
+            name = KEY_NAME,
+            objective = {
+                "Sprecht mit Alchimist Arbington an der Chillwindspitze, Westliche Pestländer, um den fertigen Skelettschlüssel zu erhalten.",
+                "Parler à l’alchimiste Arbington au camp du Noroît, dans les Maleterres de l’ouest, pour recevoir la Clé squelette achevée.",
+                "Habla con el alquimista Arbington en el Campamento del Orvallo, en las Tierras de la Peste del Oeste, para recibir la Llave esqueleto terminada.",
+                "Parla con l'Alchimista Arbington all'Accampamento di Chillwind, Terre Infette Occidentali, per ricevere la Chiave Scheletrica completa.",
+                "Fale com o Alquimista Arvignon no Acampamento Ventogelante, nas Terras Pestilentas Ocidentais, para receber a Chave-mestra pronta.",
+                "Поговорите с алхимиком Арбингтоном в лагере Промозглого Ветра в Западных Чумных землях, чтобы получить готовую отмычку.",
+                "서부 역병지대의 서리바람 야영지에 있는 연금술사 알빙턴과 대화하여 완성된 해골 열쇠를 받으십시오.",
+                "和西瘟疫之地冰风岗的化学家阿尔比顿谈一谈，领取完工的骷髅钥匙。",
+                "和西瘟疫之地冰風崗的化學家阿爾比頓談一談，領取完工的骷髏鑰匙。",
+            },
+            note = KEY_NOTE,
+            warning = KEY_WARNING,
+        },
+        [5511] = {
+            name = KEY_NAME,
+            objective = {
+                "Sprecht mit Apotheker Dithers am Bollwerk, Westliche Pestländer, um den fertigen Skelettschlüssel zu erhalten.",
+                "Parler à l’apothicaire Dithers à la Barricade, dans les Maleterres de l’ouest, pour recevoir la Clé squelette achevée.",
+                "Habla con el boticario Dithers en El Baluarte, en las Tierras de la Peste del Oeste, para recibir la Llave esqueleto terminada.",
+                "Parla con lo Speziale Dithers al Baluardo, Terre Infette Occidentali, per ricevere la Chiave Scheletrica completa.",
+                "Fale com o Boticário Trépido no Baluarte, nas Terras Pestilentas Ocidentais, para receber a Chave-mestra pronta.",
+                "Поговорите с аптекарем Дитерсом в Бастионе в Западных Чумных землях, чтобы получить готовую отмычку.",
+                "서부 역병지대의 보루에 있는 연금술사 디더스와 대화하여 완성된 해골 열쇠를 받으십시오.",
+                "和西瘟疫之地亡灵壁垒的药剂师迪瑟斯谈一谈，领取完工的骷髅钥匙。",
+                "和西瘟疫之地亡靈壁壘的藥劑師迪瑟斯談一談，領取完工的骷髏鑰匙。",
+            },
+            note = KEY_NOTE,
+            warning = KEY_WARNING,
+        },
+        [5092] = {
+            name = { "Den Weg räumen", "Nettoyer le passage", "Despejando el camino", "Sgombrare la strada", "Abrindo caminho", "Зачистка территории", "통로 확보", "扫清道路", "掃清道路" },
+            objective = {
+                "Tötet 10 Skelettschinder und 10 sabbernde Ghuls in Sorrow Hill. Kehrt zu Kommandant Ashlam Valorfist an der Chillwindspitze, Westliche Pestländer, zurück.",
+                "Tuer 10 Ecorcheurs Squelettes et 10 Goules écumantes sur la Colline des chagrins. Retourner auprès du commandant Ashlam Valorfist au camp du Noroît, dans les Maleterres de l’ouest.",
+                "Mata 10 despellejadores esqueléticos y 10 necrófagos esclavizantes en la Colina de las Penas. Vuelve con el comandante Ashlam Puñovalor en el Campamento del Orvallo, en las Tierras de la Peste del Oeste.",
+                "Uccidi 10 Scorticatori Scheletrici e 10 Ghoul Bavosi sul Colle del Dolore. Torna dal Comandante Ashlam Valorfist all'Accampamento di Chillwind, Terre Infette Occidentali.",
+                "Mate 10 Esfoladores Descarnados e 10 Carniçais Salivantes na Colina do Pesar. Fale novamente com o Comandante Ashlam Punhobom no Acampamento Ventogelante, que fica nas Terras Pestilentas Ocidentais.",
+                "Убейте 10 скелетов-свежевателей и 10 слюнявых вурдалаков на холме Печали. Вернитесь к командиру Ашламу Отважному Кулаку в лагерь Промозглого Ветра в Западных Чумных землях.",
+                "슬픔의 언덕에 있는 해골 타작꾼 10마리와 걸신들린 구울 10마리를 처치해야 합니다. 그런 다음 서부 역병지대의 서리바람 야영지에 있는 사령관 아쉬람 발러피스트에게 돌아가십시오.",
+                "杀掉悔恨岭中的10个骷髅剥皮者和10个被奴役的食尸鬼。然后向西瘟疫之地冰风岗的指挥官阿什拉姆·瓦罗菲斯特复命。",
+                "殺掉悔恨嶺中的10個骷髏剝皮者和10個被奴役的食屍鬼。然後向西瘟疫之地冰風崗的指揮官阿胥拉姆·瓦羅菲斯特復命。",
+            },
+        },
+        [5096] = {
+            name = { "Scharlachrote Ablenkung", "Diversions écarlates", "Desvío Escarlata", "Diversivi Scarlatti", "Distrações escarlate", "Вылазка в стан Алого Марша", "붉은십자군의 주의 끌기", "误导血色十字军", "誤導血色十字軍" },
+            objective = {
+                "Zieht zum Basislager des Scharlachroten Kreuzzugs zwischen dem Teufelssteinfeld und Dalsons Tränenfeld und zerstört sein Kommandozelt. Lasst das Banner der Geißel im Lager wehen und kehrt dann zu Hochexekutor Derrington am Bollwerk in den Westlichen Pestländern zurück.",
+                "Se rendre au camp de base de la Croisade écarlate situé entre le Champ de Felstone et les Larmes de Dalson et détruire leur tente d’état-major. Placer la bannière du Fléau sur le camp, puis revenir auprès du Grand exécuteur Derrington à la Barricade, dans les Maleterres de l’ouest.",
+                "Adéntrate en el campamento base de la Cruzada Escarlata entre el Campo de Piedra Mácula y el Llanto de Dalson y destruye su tienda de mando. Coloca el estandarte de la Plaga en el campamento y vuelve con el sumo ejecutor Derrington en El Baluarte, en las Tierras de la Peste del Oeste.",
+                "Raggiungi l'accampamento della Crociata Scarlatta tra il Campo di Felstone e le Lacrime di Dalson e distruggi la tenda di comando. Pianta lo Stendardo del Flagello nell'accampamento, poi torna dall'Alto Esecutore Derrington al Baluardo, Terre Infette Occidentali.",
+                "Vá até a base de operações da Cruzada Escarlate, que fica entre o Campo Pedravil e as Lágrimas de Dalson, e destrua a Tenda de Comando. Plante a bandeira do Flagelo no acampamento e fale novamente com o Alto-executor Arcabuz no Baluarte, nas Terras Pestilentas Ocidentais.",
+                "Отправляйтесь в лагерь Алого ордена между полем Джанис и Слезами Далсона и уничтожьте командный шатер. Разместите в лагере знамя Плети и возвращайтесь к верховному палачу Деррингтону в Бастион, в Западные Чумные земли.",
+                "펠스톤 농장과 달슨의 눈물 사이에 있는 붉은십자군의 야영지로 가서 지휘 막사를 파괴하십시오. 기지에 스컬지 깃발을 세운 후, 서부 역병지대의 보루에 있는 고위집행관 델링턴에게 돌아가야 합니다.",
+                "到血色十字军建在费尔斯通农场和达尔松之泪之间的营地去，摧毁他们的指挥帐篷。将亡灵天灾的战旗插在营地中，然后回到西瘟疫之地亡灵壁垒的高级执行官德灵顿那儿。",
+                "到血色十字軍建在費爾斯通農場和達爾松之淚之間的營地去，摧毀他們的指揮帳篷。將天譴軍團的戰旗插在營地中，然後回到西瘟疫之地亡靈壁壘的高級執行官德靈頓那兒。",
+            },
+            note = {
+                "Nehmt die Flaschenflamme aus dem Kasten mit Anzündern neben Hochexekutor Derrington. Seid außerhalb des Kampfes, wenn Ihr das Zelt anzündet: Im Kampf verliert Ihr die Flamme und müsst die Quest abbrechen und neu annehmen.",
+                "Prenez les Flammes en bouteille dans les Boîtes d'inflammables à côté du Grand exécuteur Derrington. Soyez hors combat quand vous brûlez la tente : en combat, vous perdez la flamme et devez abandonner la quête puis la reprendre.",
+                "Coge la Llama en una botella de la Caja de bombas incendiarias junto al sumo ejecutor Derrington. Quema la tienda fuera de combate: en combate pierdes la llama y tienes que abandonar la misión y volver a aceptarla.",
+                "Prendi la Fiamma in Bottiglia dalla Cassa di Incendiari accanto all'Alto Esecutore Derrington. Brucia la tenda fuori dal combattimento: in combattimento perdi la fiamma e devi abbandonare la missione e riprenderla.",
+                "Pegue a Chama Engarrafada na Caixa de Incendiários ao lado do Alto-executor Arcabuz. Esteja fora de combate ao queimar a tenda: em combate você perde a chama e precisa abandonar a missão e pegá-la de novo.",
+                "Возьмите Пламя в бутылке из Ящика с зажигательной смесью рядом с верховным палачом Деррингтоном. Поджигайте шатер вне боя: в бою пламя пропадает, и задание придется отменить и взять заново.",
+                "고위집행관 델링턴 옆의 화염병 상자에서 화염병을 꺼내십시오. 막사는 전투 중이 아닐 때 불태우십시오. 전투 중에는 화염병이 사라져 퀘스트를 포기하고 다시 받아야 합니다.",
+                "从高级执行官德灵顿旁边的火岩箱里拿取瓶中火。烧帐篷时要处于非战斗状态：战斗中瓶中火会消失，只能放弃任务再重新接。",
+                "從高級執行官德靈頓旁邊的火岩箱裡拿取瓶中火。燒帳篷時要處於非戰鬥狀態：戰鬥中瓶中火會消失，只能放棄任務再重新接。",
+            },
+        },
+        [5097] = {
+            name = TOWER_NAME,
+            objective = {
+                "Markiert mit der Signalfackel jeden Turm in Andorhal; Ihr müsst im Eingang jedes Turmes stehen, um ihn erfolgreich zu markieren. Wenn alle vier Türme markiert sind, bringt Ihr die Signalfackel zu Kommandant Ashlam Valorfist an der Chillwindspitze, Westliche Pestländer, zurück.",
+                "À l’aide de la Torche-balise, marquer chaque tour à Andorhal ; il faut se tenir dans l’embrasure de la porte de la tour pour pouvoir la marquer. Quand les quatre tours seront marquées, rapporter la Torche-balise au commandant Ashlam Valorfist au camp du Noroît, dans les Maleterres de l’ouest.",
+                "Con la Antorcha de aviso, marca las torres de Andorhal. Tendrás que estar en la entrada de la torre para poder marcarla. Cuando estén marcadas las cuatro torres, devuelve la Antorcha de aviso al comandante Ashlam Puñovalor del Campamento del Orvallo, en las Tierras de la Peste del Oeste.",
+                "Con la Torcia di Segnalazione, segna ogni torre di Andorhal; per segnarla devi stare sulla soglia della torre. Quando avrai segnato tutte e quattro le torri, riporta la Torcia di Segnalazione al Comandante Ashlam Valorfist all'Accampamento di Chillwind, Terre Infette Occidentali.",
+                "Usando a Tocha Sinalizadora, marque cada torre em Andorhal. Você tem que ficar na entrada da torre para conseguir marcá-la. Depois de marcar as quatro torres, leve a Tocha Sinalizadora de volta para o Comandante Ashlam Punhobom no Acampamento Ventogelante, que fica nas Terras Pestilentas Ocidentais.",
+                "Отметьте все башни Андорала при помощи сигнального факела; задействовать факел следует, находясь в дверном проеме каждой из башен. Отметив все четыре башни, следует вернуть сигнальный факел командиру Ашламу Отважному Кулаку в лагерь Промозглого Ветра в Западных Чумных землях.",
+                "신호 횃불로 안돌할의 각 탑을 표시해야 합니다. 성공적으로 표시하려면 탑의 입구에 서야 합니다. 네 개의 감시탑에 모두 표시했으면 신호 횃불을 서부 역병지대의 서리바람 야영지에 있는 사령관 아쉬람 발러피스트에게 가져가십시오.",
+                "使用信号火炬为安多哈尔城中的四座哨塔做上标记，你必须站在哨塔门口才能成功地进行标记。在做完了标记之后，将信号火炬还给西瘟疫之地冰风岗的指挥官阿什拉姆·瓦罗菲斯特。",
+                "使用信號火炬為安多哈爾城中的四座哨塔做上標記，你必須站在哨塔門口才能成功地進行標記。在做完了標記之後，將信號火炬還給西瘟疫之地冰風崗的指揮官阿胥拉姆·瓦羅菲斯特。",
+            },
+            note = TOWER_NOTE,
+        },
+        [5098] = {
+            name = TOWER_NAME,
+            objective = {
+                "Markiert mit der Signalfackel jeden Turm in Andorhal; Ihr müsst im Eingang jedes Turmes stehen, um ihn erfolgreich zu markieren. Wenn alle vier Türme markiert sind, bringt Ihr die Signalfackel zu Hochexekutor Derrington am Bollwerk, Westliche Pestländer, zurück.",
+                "À l’aide de la Torche-balise, marquer chaque tour à Andorhal ; il faut se tenir dans l’embrasure de la porte de la tour pour pouvoir la marquer. Quand les quatre tours seront marquées, rapporter la Torche-balise au Grand exécuteur Derrington à la Barricade, dans les Maleterres de l’ouest.",
+                "Con la Antorcha de aviso, marca las torres de Andorhal. Tendrás que estar en la entrada de la torre para poder marcarla. Cuando estén marcadas las cuatro torres, devuelve la Antorcha de aviso al sumo ejecutor Derrington en El Baluarte, en las Tierras de la Peste del Oeste.",
+                "Con la Torcia di Segnalazione, segna ogni torre di Andorhal; per segnarla devi stare sulla soglia della torre. Quando avrai segnato tutte e quattro le torri, riporta la Torcia di Segnalazione all'Alto Esecutore Derrington al Baluardo, Terre Infette Occidentali.",
+                "Usando a Tocha Sinalizadora, marque cada torre em Andorhal. Você tem que ficar na entrada da torre para conseguir marcá-la. Depois de marcar as quatro torres, leve a Tocha Sinalizadora de volta para o Alto-executor Arcabuz no Baluarte, nas Terras Pestilentas Ocidentais.",
+                "Отметьте все башни Андорала при помощи сигнального факела; задействовать факел следует, находясь в дверном проеме каждой из башен. Отметив все четыре башни, следует вернуть сигнальный факел верховному палачу Деррингтону в Бастион в Западных Чумных землях.",
+                "신호 횃불로 안돌할의 각 탑을 표시해야 합니다. 성공적으로 표시하려면 탑의 입구에 서야 합니다. 네 개의 감시탑에 모두 표시했으면 신호 횃불을 서부 역병지대의 보루에 있는 고위집행관 델링턴에게 가져가십시오.",
+                "使用信号火炬为安多哈尔城中的四座哨塔做上标记，你必须站在哨塔门口才能成功地进行标记。在做完了标记之后，将信号火炬还给西瘟疫之地亡灵壁垒的高级执行官德灵顿。",
+                "使用信號火炬為安多哈爾城中的四座哨塔做上標記，你必須站在哨塔門口才能成功地進行標記。在做完了標記之後，將信號火炬還給西瘟疫之地亡靈壁壘的高級執行官德靈頓。",
+            },
+            note = TOWER_NOTE,
+        },
+        [5533] = {
+            name = SCHOLO_NAME,
+            objective = {
+                "Sprecht mit Alchimist Arbington an der Chillwindspitze, Westliche Pestländer.",
+                "Parler à l’alchimiste Arbington à la pointe du Noroît, dans les Maleterres de l’ouest.",
+                "Habla con el alquimista Arbington en el Alto del Orvallo, en las Tierras de la Peste del Oeste.",
+                "Parla con l'Alchimista Arbington all'Accampamento di Chillwind, Terre Infette Occidentali.",
+                "Fale com o Alquimista Arvignon no Morro do Ventogelante, que fica nas Terras Pestilentas Ocidentais.",
+                "Поговорите с алхимиком Арбингтоном с вершины Холодной Скалы, что в Западных Чумных землях.",
+                "서부 역병지대의 서리바람 거점에 있는 연금술사 알빙턴과 대화해야 합니다.",
+                "和西瘟疫之地冰风岗的化学家阿尔比顿谈一谈。",
+                "和西瘟疫之地冰風崗的化學家阿爾比頓談一談。",
+            },
+        },
+        [838] = {
+            name = SCHOLO_NAME,
+            objective = {
+                "Sprecht mit Apotheker Dithers am Bollwerk, Westliche Pestländer.",
+                "Parler au Pharmacien Dithers à la Barricade, dans les Maleterres de l'ouest.",
+                "Habla con el boticario Dithers en el Baluarte, en las Tierras de la Peste del Oeste.",
+                "Parla con lo Speziale Dithers al Baluardo, Terre Infette Occidentali.",
+                "Fale com o Boticário Trépido no Baluarte das Terras Pestilentas Ocidentais.",
+                "Поговорите с аптекарем Дитерсом из Бастиона, что в Западных Чумных землях.",
+                "서부 역병지대의 보루에 있는 연금술사 디더스와 대화하십시오.",
+                "和西瘟疫之地亡灵壁垒的药剂师迪瑟斯谈一谈。",
+                "與西瘟疫之地亡靈壁壘的藥劑師迪瑟斯談話。",
+            },
+        },
+        [5537] = {
+            name = FRAGMENTS_NAME,
+            objective = {
+                "Bringt 15 Skelettfragmente zu Alchimist Arbington an der Chillwindspitze, Westliche Pestländer.",
+                "Apporter 15 Fragments de squelette à l’alchimiste Arbington à la pointe du Noroît, dans les Maleterres de l’ouest.",
+                "Lleva 15 fragmentos esqueléticos al alquimista Arbington, en el Alto del Orvallo, en las Tierras de la Peste del Oeste.",
+                "Porta 15 Frammenti di Scheletro all'Alchimista Arbington all'Accampamento di Chillwind, Terre Infette Occidentali.",
+                "Leve 15 Fragmentos de Ossos para o Alquimista Arvignon no Morro do Ventogelante, que fica nas Terras Pestilentas Ocidentais.",
+                "Принесите 15 фрагментов скелетов алхимику Арбингтону в Берег Промозглого Ветра в Западных Чумных землях.",
+                "서부 역병지대에 서리바람 거점에 있는 연금술사 알빙턴에게 뼈조각 15개를 가져가야 합니다.",
+                "将15块骷髅碎片交给西瘟疫之地冰风岗的化学家阿尔比顿。",
+                "將15塊骷髏碎片交給西瘟疫之地冰風崗的化學家阿爾比頓。",
+            },
+        },
+        [964] = {
+            name = FRAGMENTS_NAME,
+            objective = {
+                "Bringt 15 Skelettfragmente zu Apotheker Dithers am Bollwerk, Westliche Pestländer.",
+                "Apporter 15 Fragments de squelette au Pharmacien Dithers à la Barricade, dans les Maleterres de l'ouest.",
+                "Lleva 15 fragmentos esqueléticos al boticario Dithers en El Baluarte, en las Tierras de la Peste del Oeste.",
+                "Porta 15 Frammenti di Scheletro allo Speziale Dithers al Baluardo, Terre Infette Occidentali.",
+                "Leve 15 Fragmentos de Ossos para o Boticário Trépido no Baluarte, que fica nas Terras Pestilentas Ocidentais.",
+                "Принесите 15 фрагментов скелетов аптекарю Дитерсу в Бастион в Западных Чумных землях.",
+                "서부 역병지대의 보루에 있는 연금술사 디더스에게 뼈조각 15개를 가져가야 합니다.",
+                "将15块骸骨碎片交给西瘟疫之地亡灵壁垒的药剂师迪瑟斯。",
+                "將15塊骸骨碎片交給西瘟疫之地亡靈壁壘的藥劑師迪瑟斯。",
+            },
+        },
+        [5538] = {
+            name = MOLD_NAME,
+            objective = {
+                "Bringt die magieerfüllten Skelettfragmente sowie 15 Goldstücke zu Krinkle Goodsteel in Gadgetzan.",
+                "Apporter les Fragments de squelette imprégnés et 15 pièces d’or à Krinkle Goodsteel à Gadgetzan.",
+                "Lleva los Fragmentos esqueléticos imbuidos y 15 piezas de oro a Krinkle Buenacero en Gadgetzan.",
+                "Porta i Frammenti di Scheletro Infusi e 15 monete d'oro a Krinkle Goodsteel a Gadgetzan.",
+                "Leve os Fragmentos de Ossos Imbuídos e 15 moedas de ouro para Rugov A. Massoaço em Geringontzan.",
+                "Отнесите Кринкелю Сталлеру из Прибамбасска прочные фрагменты скелета и 15 золотых монет.",
+                "가젯잔에 있는 크린클 굿스틸에게 15골드를 지급하고 마력 깃든 뼈조각을 가져가야 합니다.",
+                "把灌魔的骸骨碎片和15枚金币交给加基森的克林科·古德斯迪尔。",
+                "把灌魔的骸骨碎片和15枚金幣交給加基森的克林科·古德斯迪爾。",
+            },
+        },
+        [5514] = {
+            name = MOLD_NAME,
+            objective = {
+                "Bringt die magieerfüllten Skelettfragmente sowie 15 Goldstücke zu Krinkle Goodsteel in Gadgetzan.",
+                "Apporter les Fragments de squelette imprégnés et 15 pièces d’or à Krinkle Goodsteel à Gadgetzan.",
+                "Lleva los Fragmentos esqueléticos imbuidos y 15 piezas de oro a Krinkle Buenacero en Gadgetzan.",
+                "Porta i Frammenti di Scheletro Infusi e 15 monete d'oro a Krinkle Goodsteel a Gadgetzan.",
+                "Leve os Fragmentos de Ossos Imbuídos e 15 moedas de ouro para Rugov A. Massoaço em Geringontzan.",
+                "Отнесите Кринкелю Сталлеру из Прибамбасска прочные фрагменты скелета и 15 золотых монет.",
+                "가젯잔에 있는 크린클 굿스틸에게 15골드와 함께 마력 깃든 뼈조각을 가져가야 합니다.",
+                "把灌魔的骸骨碎片和15枚金币交给加基森的克林科·古德斯迪尔。",
+                "把灌魔的骸骨碎片和15枚金幣交給加基森的克林科·古德斯迪爾。",
+            },
+        },
+        [5801] = {
+            name = FORGED_NAME,
+            objective = {
+                "Bringt die Skelettschlüsselform und 2 Barren Thorium zur Spitze des Feuerfedergrats im Un'Goro Krater. Benutzt die Skelettschlüsselform am Lavasee, um den unvollendeten Skelettschlüssel zu schmieden. Bringt den unvollendeten Skelettschlüssel dann zum Alchimisten Arbington an der Chillwindspitze in den Westlichen Pestländern.",
+                "Emporter le Moule de Clé squelette et 2 Barres de thorium au sommet de la crête de la Fournaise dans le cratère d’Un'Goro. Utiliser le Moule de Clé squelette au lac de lave pour forger la Clé squelette inachevée. Apporter la Clé squelette inachevée à l’alchimiste Arbington à la pointe du Noroît, dans les Maleterres de l’ouest.",
+                "Lleva el molde para llave esqueleto y 2 barras de torio a la cima de la Cresta del Penacho en Llamas en el Cráter de Un'Goro. Utiliza el molde para llave esqueleto en el lago de lava para forjar la llave esqueleto incompleta. Llévale la llave esqueleto incompleta al alquimista Arbington al Alto del Orvallo, en las Tierras de la Peste del Oeste.",
+                "Porta lo Stampo per Chiave Scheletrica e 2 Barre di Torio in cima alla Cresta del Pennacchio di Fuoco, nel Cratere di Un'Goro. Usa lo stampo vicino al lago di lava per forgiare la Chiave Scheletrica Incompleta. Porta la Chiave Scheletrica Incompleta all'Alchimista Arbington all'Accampamento di Chillwind, Terre Infette Occidentali.",
+                "Leve o Molde de Chave-mestra e 2 Barras de Tório para o topo do Pico Penacho de Fogo, na Cratera Un'Goro. Use o Molde de Chave-mestra no lago de lava para forjar a Chave-mestra Inacabada. Leve a Chave-mestra Inacabada para o Alquimista Arvignon no Morro do Ventogelante, que fica nas Terras Pestilentas Ocidentais.",
+                "Отнесите форму для отливки отмычек и 2 ториевых слитка на вершину Вулкана Огненного Венца в Кратере Ун'Горо. Окуните форму для отливки отмычки в озеро лавы. Получится недоделанная отмычка. Отнесите недоделанную отмычку алхимику Арбингтону на Берег Промозглого Ветра в Западные Чумные земли.",
+                "운고로 분화구에 있는 불기둥 마루의 꼭대기로 해골 열쇠 거푸집과 토륨 주괴 2개를 가져가야 합니다. 용암의 강에서 해골 열쇠 거푸집을 이용해서 불완전한 해골 열쇠를 만들어야 합니다. 불완전한 해골 열쇠를 서부 역병지대의 서리바람 거점에 있는 연금술사 알빙턴에게 가져가야 합니다.",
+                "把骷髅钥匙模具和2块瑟银锭带到安戈洛尔环形山地区的火羽山顶部。在熔岩湖旁使用骷髅钥匙模具，铸造出一把未完工的骷髅钥匙。把未完工的骷髅钥匙交给西瘟疫之地冰风岗的化学家阿尔比顿。",
+                "把骷髏鑰匙模具和2塊瑟銀錠帶到安戈洛環形山地區的火羽山頂部。在熔岩湖旁使用骷髏鑰匙模具，鑄造出一把未完工的骷髏鑰匙。把未完工的骷髏鑰匙交給西瘟疫之地冰風崗的化學家阿爾比頓。",
+            },
+        },
+        [5802] = {
+            name = FORGED_NAME,
+            objective = {
+                "Bringt die Skelettschlüsselform und 2 Barren Thorium zur Spitze des Feuerfedergrats im Un'Goro Krater. Benutzt die Skelettschlüsselform am Lavasee, um den unvollendeten Skelettschlüssel zu schmieden. Bringt den unvollendeten Skelettschlüssel zu Apotheker Dithers im Bollwerk, Westliche Pestländer.",
+                "Prendre le moule de la Clé squelette et deux barres de thorium au sommet de la crête de la Fournaise dans le cratère d'Un'Goro. Se servir du moule de la Clé squelette pour forger la Clé squelette inachevée. Apporter la Clé squelette inachevée à l'Apothicaire Dithers à la Barricade, Maleterres de l'Ouest.",
+                "Lleva el molde para llave esqueleto y 2 barras de torio a la cima de la Cresta del Penacho en Llamas en el Cráter de Un'Goro. Utiliza el molde para llave esqueleto en el lago de lava para forjar la llave esqueleto incompleta. Llévale la llave esqueleto incompleta al boticario Dithers a El Baluarte, en las Tierras de la Peste del Oeste.",
+                "Porta lo Stampo per Chiave Scheletrica e 2 Barre di Torio in cima alla Cresta del Pennacchio di Fuoco, nel Cratere di Un'Goro. Usa lo stampo vicino al lago di lava per forgiare la Chiave Scheletrica Incompleta. Porta la Chiave Scheletrica Incompleta allo Speziale Dithers al Baluardo, Terre Infette Occidentali.",
+                "Leve o Molde de Chave-mestra e 2 Barras de Tório para o topo do Pico Penacho de Fogo, na Cratera Un'Goro. Use o Molde de Chave-mestra no lago de lava para forjar a Chave-mestra Inacabada. Leve a Chave-mestra Inacabada para o Boticário Trépido no Baluarte, que fica nas Terras Pestilentas Ocidentais.",
+                "Отнесите форму для отливки отмычек и 2 ториевых слитка на вершину Вулкана Огненного Венца в Кратере Ун'Горо. Окуните форму для отливки отмычки в озеро лавы. Получится недоделанная отмычка. Отнесите недоделанную отмычку аптекарю Дитерсу в Бастион, что в Западных Чумных землях.",
+                "운고로 분화구에 있는 불기둥 마루 꼭대기로 해골 열쇠 거푸집과 토륨 주괴 2개를 가져가야 합니다. 용암의 강에서 해골 열쇠 거푸집으로 불완전한 해골 열쇠를 만들어야 합니다. 불완전한 해골 열쇠를 서부 역병지대의 보루에 있는 연금술사 디더스에게 가져가야 합니다.",
+                "把骷髅钥匙模具和2块瑟银锭带到安戈洛尔环形山地区的火羽山顶部。在熔岩湖旁使用骷髅钥匙模具，铸造出一把未完工的骷髅钥匙。把未完工的骷髅钥匙交给西瘟疫之地亡灵壁垒的药剂师迪瑟斯。",
+                "把骷髏鑰匙模具和2塊瑟銀錠帶到安戈洛環形山地區的火羽山頂部。在熔岩湖旁使用骷髏鑰匙模具，鑄造出一把未完工的骷髏鑰匙。把未完工的骷髏鑰匙交給西瘟疫之地亡靈壁壘的藥劑師迪瑟斯。",
+            },
+        },
+        [5803] = {
+            name = SCARAB_NAME,
+            objective = {
+                "Zerstört Araj den Beschwörer und bringt Arajs Skarabäus zum Alchimisten Arbington an der Chillwindspitze in den westlichen Pestländern.",
+                "Vaincre Araj l'Invocateur et apporter le Scarabée d'Araj à l’alchimiste Arbington à la pointe du Noroît, dans les Maleterres de l’ouest.",
+                "Destruye a Araj el Invocador y lleva el Escarabeo de Araj al alquimista Arbington en el Alto del Orvallo, en las Tierras de la Peste del Oeste.",
+                "Distruggi Araj l'Evocatore e porta lo Scarabeo di Araj all'Alchimista Arbington all'Accampamento di Chillwind, Terre Infette Occidentali.",
+                "Destrua Araj, o Evocador e leve o Escaravelho de Araj para o Alquimista Arvignon no Morro do Ventogelante, que fica nas Terras Pestilentas Ocidentais.",
+                "Убейте Аража Призывателя и отнесите его скарабея алхимику Арбингтону на Берег Промозглого Ветра, что в Западных Чумных землях.",
+                "소환사 아라즈를 처치하고 아라즈의 스카라베를 서부 역병지대의 서리바람 거점에 있는 연금술사 알빙턴에게 가져가야 합니다.",
+                "杀掉召唤者阿拉基，并将阿拉基的圣甲虫交给西瘟疫之地冰风岗的化学家阿尔比顿。",
+                "殺掉召喚者阿拉基，並將阿拉基的聖甲蟲交給西瘟疫之地冰風崗的化學家阿爾比頓。",
+            },
+            note = SCARAB_NOTE,
+        },
+        [5804] = {
+            name = SCARAB_NAME,
+            objective = {
+                "Vernichtet Araj den Beschwörer und bringt Arajs Skarabäus zum Apotheker Dithers im Bollwerk, in den westlichen Pestländern.",
+                "Vaincre Araj l'Invocateur et apporter le Scarabée d'Araj à l’apothicaire Dithers à la Barricade, dans les Maleterres de l’ouest.",
+                "Destruye a Araj el Invocador y lleva el Escarabeo de Araj al boticario Dithers en El Baluarte, en las Tierras de la Peste del Oeste.",
+                "Distruggi Araj l'Evocatore e porta lo Scarabeo di Araj allo Speziale Dithers al Baluardo, Terre Infette Occidentali.",
+                "Destrua Araj, o Evocador e leve o Escaravelho de Araj para o Boticário Trépido no Baluarte, que fica nas Terras Pestilentas Ocidentais.",
+                "Убейте Аража Призывателя и отнесите его скарабея аптекарю Дитерсу в Бастион, что в Западных Чумных землях.",
+                "소환사 아라즈를 처치하고 아라즈의 스카라베를 서부 역병지대의 보루에 있는 연금술사 디더스에게 가져가야 합니다.",
+                "杀掉召唤者阿拉基，并将阿拉基的圣甲虫交给西瘟疫之地亡灵壁垒的药剂师迪瑟斯。",
+                "殺掉召喚者阿拉基，並將阿拉基的聖甲蟲交給西瘟疫之地亡靈壁壘的藥劑師迪瑟斯。",
+            },
+            note = SCARAB_NOTE,
+        },
+    }
+
+    local PLACES = {
+
+        ["Alchemist Arbington, Chillwind Camp, Western Plaguelands"] = Comma(ARBINGTON, CAMP, WPL),
+        ["Apothecary Dithers, The Bulwark, Tirisfal Glades"] = Comma(DITHERS, BULWARK, TIRISFAL),
+        ["Commander Ashlam Valorfist, Chillwind Camp, Western Plaguelands"] = Comma(ASHLAM, CAMP, WPL),
+        ["High Executor Derrington, The Bulwark, Tirisfal Glades"] = Comma(DERRINGTON, BULWARK, TIRISFAL),
+        ["Krinkle Goodsteel, Gadgetzan, Tanaris"] = Comma(KRINKLE, GADGETZAN, TANARIS),
+
+        ["Commander Ashlam Valorfist — Western Plaguelands"] = Dash(ASHLAM, WPL),
+        ["Alchemist Arbington — Western Plaguelands"] = Dash(ARBINGTON, WPL),
+        ["High Executor Derrington — Tirisfal Glades"] = Dash(DERRINGTON, TIRISFAL),
+        ["Apothecary Dithers — Tirisfal Glades"] = Dash(DITHERS, TIRISFAL),
+        ["Krinkle Goodsteel — Tanaris"] = Dash(KRINKLE, TANARIS),
+        ["Sorrow Hill — Western Plaguelands"] = Dash(SORROW, WPL),
+        ["The four towers — Andorhal, Western Plaguelands"] = Dash(TOWERS, Comma(ANDORHAL, WPL)),
+        ["Skeletons — Andorhal, Western Plaguelands"] = Dash(SKELETONS, Comma(ANDORHAL, WPL)),
+        ["Araj the Summoner — Andorhal, Western Plaguelands"] = Dash(ARAJ, Comma(ANDORHAL, WPL)),
+        ["Scarlet Crusade camp — between Felstone Field and Dalson's Tears, Western Plaguelands"] = {
+            "Lager des Scharlachroten Kreuzzugs — zwischen dem Teufelssteinfeld und Dalsons Tränenfeld, Westliche Pestländer",
+            "Camp de la Croisade écarlate — entre le Champ de Felstone et les Larmes de Dalson, Maleterres de l'Ouest",
+            "Campamento de la Cruzada Escarlata — entre el Campo de Piedra Mácula y el Llanto de Dalson, Tierras de la Peste del Oeste",
+            "Accampamento della Crociata Scarlatta — tra il Campo di Felstone e le Lacrime di Dalson, Terre Infette Occidentali",
+            "Acampamento da Cruzada Escarlate — entre o Campo Pedravil e as Lágrimas de Dalson, Terras Pestilentas Ocidentais",
+            "Лагерь Алого ордена — между полем Джанис и Слезами Далсона, Западные Чумные земли",
+            "붉은십자군 야영지 — 펠스톤 농장과 달슨의 눈물 사이, 서부 역병지대",
+            "血色十字军营地 — 费尔斯通农场和达尔松之泪之间，西瘟疫之地",
+            "血色十字軍營地 — 費爾斯通農場和達爾松之淚之間，西瘟疫之地",
+        },
+        ["Lava lake — top of Fire Plume Ridge, Un'Goro Crater"] = {
+            "Lavasee — Spitze des Feuerfedergrats, Krater von Un'Goro",
+            "Lac de lave — sommet de la crête de la Fournaise, Cratère d'Un'Goro",
+            "Lago de lava — cima de la Cresta del Penacho en Llamas, Cráter de Un'Goro",
+            "Lago di lava — in cima alla Cresta del Pennacchio di Fuoco, Cratere di Un'Goro",
+            "Lago de lava — topo do Pico Penacho de Fogo, Cratera Un'Goro",
+            "Озеро лавы — вершина Вулкана Огненного Венца, Кратер Ун'Горо",
+            "용암 호수 — 불기둥 마루 꼭대기, 운고로 분화구",
+            "熔岩湖 — 火羽山顶部，安戈洛环形山",
+            "熔岩湖 — 火羽山頂部，安戈洛環形山",
+        },
+        ["Stand in each tower's doorway"] = {
+            "Stellt Euch in den Eingang jedes Turms",
+            "Placez-vous dans l'embrasure de chaque tour",
+            "Ponte en la entrada de cada torre",
+            "Mettiti sulla soglia di ogni torre",
+            "Fique na entrada de cada torre",
+            "Встаньте в дверной проем каждой башни",
+            "각 탑의 입구에 서십시오",
+            "站在每座哨塔的门口",
+            "站在每座哨塔的門口",
+        },
+        ["Use the Skeleton Key Mold here"] = {
+            "Benutzt hier die Skelettschlüsselform",
+            "Utilisez ici le Moule de clé squelette",
+            "Usa aquí el Molde de llave esqueleto",
+            "Usa qui lo Stampo per Chiave Scheletrica",
+            "Use o Molde de Chave-mestra aqui",
+            "Используйте здесь форму для отливки отмычек",
+            "여기서 해골 열쇠 거푸집을 사용하십시오",
+            "在这里使用骷髅钥匙模具",
+            "在這裡使用骷髏鑰匙模具",
+        },
+
+        ["Box of Incendiaries, next to High Executor Derrington"] = {
+            "Kasten mit Anzündern, neben Hochexekutor Derrington",
+            "Boîtes d'inflammables, à côté du Grand exécuteur Derrington",
+            "Caja de bombas incendiarias, junto al sumo ejecutor Derrington",
+            "Cassa di Incendiari, accanto all'Alto Esecutore Derrington",
+            "Caixa de Incendiários, ao lado do Alto-executor Arcabuz",
+            "Ящик с зажигательной смесью, рядом с верховным палачом Деррингтоном",
+            "화염병 상자, 고위집행관 델링턴 옆",
+            "火岩箱，高级执行官德灵顿旁边",
+            "火岩箱，高級執行官德靈頓旁邊",
+        },
+        ["Given by High Executor Derrington"] = { "Von Hochexekutor Derrington erhalten", "Remis par le Grand exécuteur Derrington", "Te lo da el sumo ejecutor Derrington", "Te lo dà l'Alto Esecutore Derrington", "Dado pelo Alto-executor Arcabuz", "Выдает верховный палач Деррингтон", "고위집행관 델링턴에게 받음", "由高级执行官德灵顿提供", "由高級執行官德靈頓提供" },
+        ["Given by Commander Ashlam Valorfist"] = { "Von Kommandant Ashlam Valorfist erhalten", "Remis par le commandant Ashlam Valorfist", "Te lo da el comandante Ashlam Puñovalor", "Te lo dà il Comandante Ashlam Valorfist", "Dado pelo Comandante Ashlam Punhobom", "Выдает командир Ашлам Отважный Кулак", "사령관 아쉬람 발러피스트에게 받음", "由指挥官阿什拉姆·瓦罗菲斯特提供", "由指揮官阿胥拉姆·瓦羅菲斯特提供" },
+        ["Given by Alchemist Arbington"] = { "Von Alchimist Arbington erhalten", "Remis par l'alchimiste Arbington", "Te lo da el alquimista Arbington", "Te lo dà l'Alchimista Arbington", "Dado pelo Alquimista Arvignon", "Выдает алхимик Арбингтон", "연금술사 알빙턴에게 받음", "由化学家阿尔比顿提供", "由化學家阿爾比頓提供" },
+        ["Given by Apothecary Dithers"] = { "Von Apotheker Dithers erhalten", "Remis par l'apothicaire Dithers", "Te lo da el boticario Dithers", "Te lo dà lo Speziale Dithers", "Dado pelo Boticário Trépido", "Выдает аптекарь Дитерс", "연금술사 디더스에게 받음", "由药剂师迪瑟斯提供", "由藥劑師迪瑟斯提供" },
+        ["Given by Krinkle Goodsteel"] = { "Von Krinkle Goodsteel erhalten", "Remis par Krinkle Goodsteel", "Te lo da Krinkle Buenacero", "Te lo dà Krinkle Goodsteel", "Dado por Rugov A. Massoaço", "Выдает Кринкель Сталлер", "크린클 굿스틸에게 받음", "由克林科·古德斯迪尔提供", "由克林科·古德斯迪爾提供" },
+        ["Skeletons in Andorhal, Western Plaguelands"] = {
+            "Skelette in Andorhal, Westliche Pestländer",
+            "Squelettes d'Andorhal, Maleterres de l'Ouest",
+            "Esqueletos de Andorhal, Tierras de la Peste del Oeste",
+            "Scheletri di Andorhal, Terre Infette Occidentali",
+            "Esqueletos de Andorhal, Terras Pestilentas Ocidentais",
+            "Скелеты в Андорале, Западные Чумные земли",
+            "안돌할의 해골, 서부 역병지대",
+            "安多哈尔的骷髅，西瘟疫之地",
+            "安多哈爾的骷髏，西瘟疫之地",
+        },
+        ["Mining, or the Auction House"] = { "Bergbau oder das Auktionshaus", "Minage, ou l'hôtel des ventes", "Minería, o la casa de subastas", "Estrazione, o la casa d'aste", "Mineração, ou a casa de leilões", "Горное дело или аукцион", "채광 또는 경매장", "采矿或拍卖行", "採礦或拍賣場" },
+        ["Araj's Phylactery, on the ground after Araj dies"] = {
+            "Arajs Phylakterium, am Boden, wenn Araj tot ist",
+            "Phylactère d'Araj, au sol après la mort d'Araj",
+            "Filacteria de Araj, en el suelo cuando Araj muere",
+            "Filatterio di Araj, a terra dopo la morte di Araj",
+            "Filactério de Araj, no chão depois que Araj morre",
+            "Оберег Араджа, на земле после смерти Аража",
+            "아라즈의 성물함, 아라즈가 죽은 뒤 바닥에",
+            "阿拉基的护符匣，阿拉基死后在地上",
+            "阿拉基的骨匣，阿拉基死後在地上",
+        },
+    }
+
+
+
+
+    local DESCRIPTION = {
+        "Die Familiengruft der Barovs auf Caer Darrow, vom Kult der Verdammten zur Schule der Nekromantie gemacht. Dunkelmeister Gandling herrscht über die Hallen; der Skelettschlüssel aus der Questreihe „Der Schlüssel zur Scholomance“ öffnet die Türen.",
+        "La crypte de la famille Barov sur Caer Darrow, devenue l'école de nécromancie du culte des Damnés. Le Sombre Maître Gandling règne sur les salles ; la Clé squelette de la suite de quêtes « La clé de Scholomance » ouvre les portes.",
+        "La cripta de la familia Barov en Castel Darrow, convertida por el Culto de los Malditos en su escuela de nigromancia. El Maestro oscuro Gandling gobierna sus salas; la Llave esqueleto de la cadena de misiones «La llave de Scholomance» abre las puertas.",
+        "La cripta della famiglia Barov a Caer Darrow, trasformata dal Culto dei Dannati nella sua scuola di negromanzia. Il Maestro Oscuro Gandling regna sulle sale; la Chiave Scheletrica della catena di missioni «La chiave della Scholomance» apre le porte.",
+        "A cripta da família Barov em Castro das Flechas, transformada pelo Culto dos Malditos em sua escola de necromancia. O Umbromestre Gandling governa os salões; a Chave-mestra da sequência de missões “A chave para Scolomântia” abre as portas.",
+        "Фамильный склеп Баровых на Каэр Дарроу, превращенный Культом Проклятых в школу некромантии. Залами правит Темный магистр Гандлинг; двери открывает отмычка из цепочки заданий «Ключ от Некроситета».",
+        "카엘 다로우에 있는 바로브 가문의 납골당으로, 저주받은 자의 교단이 강령술 학교로 만든 곳입니다. 암흑스승 간들링이 이곳을 다스리며, '스칼로맨스로 가는 열쇠' 퀘스트 연계에서 얻는 해골 열쇠로 문을 엽니다.",
+        "凯尔达隆岛上的巴罗夫家族墓穴，被诅咒神教改建成了通灵术学校。黑暗院长加丁统治着这里；“通灵学院的钥匙”任务线获得的骷髅钥匙可以打开这里的大门。",
+        "凱爾達隆島上的巴羅夫家族墓穴，被詛咒神教改建成了通靈術學校。黑暗院長加丁統治著這裡；「通靈學院的鑰匙」任務線獲得的骷髏鑰匙可以打開這裡的大門。",
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        content.places = content.places or {}
+        for id, fields in pairs(QUESTS) do
+            local q = content.quests[id] or {}
+            content.quests[id] = q
+            for field, list in pairs(fields) do
+                if q[field] == nil then q[field] = list[i] end
+            end
+        end
+        for english, list in pairs(PLACES) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+        content.dungeons = content.dungeons or {}
+        local page = content.dungeons["Scholomance"] or {}
+        content.dungeons["Scholomance"] = page
+        if page.description == nil then page.description = DESCRIPTION[i] end
+    end
+end
+

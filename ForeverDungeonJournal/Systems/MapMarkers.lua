@@ -313,6 +313,9 @@ do
     end
 end
 
+
+FDJ.RAID_PORTAL_COLOR = FDJ.RAID_PORTAL_COLOR or { 0x4D / 255, 0xBD / 255, 0x62 / 255 }
+
 local function CreateMapMarker(key)
     local parent = GetWorldMapCanvasChild()
     if not parent then return nil end
@@ -443,6 +446,20 @@ local function CreateMapMarker(key)
         marker.dungeonIcon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
     end
     marker.dungeonIcon:Hide()
+
+
+
+
+
+    marker.raidShine = marker:CreateTexture(nil, "OVERLAY", nil, 1)
+    marker.raidShine:SetAllPoints(marker.dungeonIcon)
+    if not (atlasOK and pcall(marker.raidShine.SetAtlas, marker.raidShine, "Dungeon", false)) then
+        marker.raidShine:SetTexture("Interface\\Icons\\INV_Misc_Rune_01")
+        marker.raidShine:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    end
+    marker.raidShine:SetDesaturated(true)
+    marker.raidShine:SetBlendMode("ADD")
+    marker.raidShine:Hide()
 
     marker.dungeonGlow = marker:CreateTexture(nil, "BACKGROUND")
     marker.dungeonGlow:SetPoint("CENTER")
@@ -596,6 +613,22 @@ local function PositionMarker(marker, target, parent)
     local showX = not isDungeon and not isTurnIn
     marker.dungeonIcon:SetShown(isDungeon)
     marker.dungeonGlow:SetShown(isDungeon)
+    do
+        local raid = isDungeon and target.raid == true
+        local c = FDJ.RAID_PORTAL_COLOR
+        marker.dungeonIcon:SetDesaturated(raid)
+        if raid then
+            marker.dungeonIcon:SetVertexColor(c[1], c[2], c[3], 1)
+            marker.dungeonGlow:SetVertexColor(c[1], c[2], c[3], 0.42)
+        else
+            marker.dungeonIcon:SetVertexColor(1, 1, 1, 1)
+            marker.dungeonGlow:SetVertexColor(1.00, 0.86, 0.35, 0.42)
+        end
+        if marker.raidShine then
+            marker.raidShine:SetShown(raid)
+            if raid then marker.raidShine:SetVertexColor(c[1], c[2], c[3], 1) end
+        end
+    end
     if marker.turnInButton then marker.turnInButton:SetShown(isTurnIn and true or false) end
     marker.glow:SetShown(showX)
     marker.x:SetShown(showX)
@@ -607,6 +640,7 @@ local function PositionMarker(marker, target, parent)
             if isDungeon then marker.pulseAnim:Stop() elseif not marker.pulseAnim:IsPlaying() then marker.pulseAnim:Play() end
         end
     end
+    if FDJ.MapMarkers and FDJ.MapMarkers.Flash then FDJ.MapMarkers.Flash(marker, target, isDungeon) end
 
     marker:Show()
 end
@@ -1598,6 +1632,7 @@ local function ShowRecordedLocationOnMap(loc, fallbackText)
         target.raidMarkIndex = RaidMarkIndexForTarget(target)
     end
     mapTargets[key] = target
+    target.fdjFlash = true
 
     if FDJ.SetWaypointArrow then FDJ.SetWaypointArrow(target) end
 
@@ -1748,6 +1783,65 @@ end
 
 FDJ.MapMarkers = FDJ.MapMarkers or {}
 FDJ.MapMarkers.ShowRecordedLocationOnMap = ShowRecordedLocationOnMap
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+do
+    local GROW, IN, REST, TIMES = 1.8, 0.45, 0.7, 1
+    local TIME = (GROW + REST) * (TIMES - 1) + GROW
+    local function Stop(f)
+        f.ring:Hide()
+        f.target = nil
+        f:Hide()
+    end
+    function FDJ.MapMarkers.Flash(marker, target, isDungeon)
+        local f = marker.fdjFlasher
+        if f and f.target and f.target ~= target then Stop(f) end
+        if not (isDungeon and target and target.fdjFlash) then return end
+        if not (WorldMapFrame and WorldMapFrame.IsVisible and WorldMapFrame:IsVisible()) then return end
+        target.fdjFlash = nil
+        if not f then
+            f = CreateFrame("Frame", nil, marker)
+            f.ring = marker:CreateTexture(nil, "BACKGROUND", nil, -4)
+            f.ring:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask")
+            f.ring:SetBlendMode("ADD")
+            f.ring:SetPoint("CENTER")
+            f.ring:Hide()
+            f:SetScript("OnUpdate", function(self, elapsed)
+                self.t = (self.t or 0) + elapsed
+                if self.t >= TIME then Stop(self) return end
+                local m = self:GetParent()
+                local c = self.t % (GROW + REST)
+                if c >= GROW then self.ring:SetAlpha(0) return end
+                local base = math.max(32, (m.dungeonIcon and m.dungeonIcon:GetWidth() or 24) + 4)
+                local size = base * (0.9 + 1.1 * c / GROW)
+                self.ring:SetSize(size, size)
+                self.ring:SetAlpha(c < IN and 0.55 * c / IN or 0.55 * (1 - (c - IN) / (GROW - IN)))
+            end)
+            marker.fdjFlasher = f
+        end
+        local c = target.raid == true and FDJ.RAID_PORTAL_COLOR or { 1.00, 0.82, 0.30 }
+        f.ring:SetVertexColor(c[1], c[2], c[3], 1)
+        f.ring:SetAlpha(0)
+        f.ring:Show()
+        f.target, f.t = target, 0
+        f:Show()
+    end
+end
 
 
 
@@ -6575,12 +6669,27 @@ do
     end
     local Choose
 
+
+
+
+
+
+
+
+
+
+
+
+
+    function Way.DoneKey(entry)
+        return tostring(entry and entry.key) .. "|q|" .. tostring(entry and entry.spot and entry.spot.questTitle or "")
+    end
     local function Reached(entry)
         if not entry then return end
         if entry.source == "manual" then
             if manual == entry then manual = nil end
         else
-            Done()[entry.source] = entry.key
+            Done()[entry.source] = Way.DoneKey(entry)
         end
         Choose()
     end
@@ -7828,7 +7937,7 @@ do
             local done = Done()
             local bestRank, bestSeq
             for source, entry in pairs(follows) do
-                if done[source] ~= entry.key then
+                if not done[source] then
                     local rank = (FDJ.IsRouteOn and FDJ.IsRouteOn(source)) and 1 or 2
                     local seq = entry.seq or 0
                     if not pick or rank < bestRank or (rank == bestRank and seq > bestSeq) then
@@ -8474,7 +8583,7 @@ do
             .. " inside=" .. tostring(InInstance()) .. " showing=" .. tostring(shown and (shown.spot.questTitle or shown.spot.label) or "nothing")
         for source, entry in pairs(follows) do
             out[#out + 1] = "follows " .. tostring(source) .. ": " .. tostring(entry.spot.questTitle or entry.spot.label) .. " key=" .. tostring(entry.key)
-                .. (done[source] == entry.key and " (HIDDEN: shift+right-clicked away)" or "")
+                .. (done[source] and " (HIDDEN: shift+right-clicked away)" or "")
         end
         if manual then out[#out + 1] = "manual: " .. tostring(manual.spot.label) end
         out[#out + 1] = "last error: " .. tostring(FDJ.arrowError or "none")
