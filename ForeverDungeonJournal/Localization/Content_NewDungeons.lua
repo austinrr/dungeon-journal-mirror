@@ -13067,3 +13067,36 @@ do
     end
 end
 
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local NOTE = {
+        [5047] = {
+            "Er erscheint erst, nachdem jemand den Kadaver der Bestie gehäutet hat. Malyfous bietet dann die Tauschgeschäfte für den Makellosen Balg der Bestie an.",
+            "Il n'apparaît qu'une fois que quelqu'un a dépecé le cadavre de La Bête. Malyfous propose ensuite les échanges contre la Peau de la Bête en parfait état.",
+            "Solo aparece cuando alguien desuella el cadáver de La Bestia. Malyfous ofrece después los intercambios del Pellejo de bestia prístino.",
+            "Appare solo dopo che qualcuno ha scuoiato il cadavere di The Beast. Malyfous offre poi gli scambi per la Pristine Hide of the Beast.",
+            "Ele só aparece depois que alguém esfola o cadáver de A Fera. Málifus então oferece as trocas pelo Pelego Imaculado da Fera.",
+            "Он появляется только после того, как кто-нибудь снимет шкуру с трупа Зверя. Затем Малифой предлагает обмены на Нетронутую звериную шкуру.",
+            "누군가 괴수의 시체에서 가죽을 벗겨야만 나타납니다. 그 후 말리퍼스가 온전한 괴수의 가죽 교환을 제안합니다.",
+            "只有在有人对比斯巨兽的尸体剥皮后，他才会出现。之后玛雷弗斯会提供比斯巨兽的皮的兑换。",
+            "只有在有人對比斯巨獸的屍體剝皮後，他才會出現。之後瑪雷弗斯會提供比斯巨獸的皮的兌換。",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for id, list in pairs(NOTE) do
+            local q = content.quests[id] or {}
+            content.quests[id] = q
+            if list[i] then q.note = list[i] end
+        end
+    end
+end
+

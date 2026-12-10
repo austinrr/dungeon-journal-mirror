@@ -1353,6 +1353,10 @@ do
         ["Upper Blackrock Spire"] = { "Solakar Flamewreath", "Goraluk Anvilcrack", "Gyth" },
         ["Dire Maul: North"] = { "Guard Mol'dar", "Stomper Kreeg", "Guard Fengus", "Guard Slip'kik", "Captain Kromcrush", "Cho'Rush the Observer" },
         ["Shaper's Terrace"] = { "Cinder", "Bolt", "Snowtalon", "Vitrix" },
+
+
+
+        ["Stratholme: Undead"] = { "Black Guard Swordsmith" },
         ["Sunken Temple"] = { "Gasher", "Hukku", "Loro", "Mijan", "Zolo", "Zul'Lor" },
         ["Blackrock Depths"] = { "High Interrogator Gerstahn", "Lord Roccor", "Houndmaster Grebmar",
             "Gorosh the Dervish", "Grizzle", "Eviscerator", "Ok'thor the Breaker", "Anub'shiah", "Hedrum the Creeper",
@@ -1505,7 +1509,11 @@ do
         local fs = card.fdjReals
         local n, all = 0, 0
         if FDJ.RealTrackOn() and FDJ.RealDungeon(dungeonName) then n, all = FDJ.RealCount(dungeonName) end
-        if n == 0 then
+
+
+
+
+        if all == 0 then
             if fs then fs:Hide() end
             if card.fdjRealsCoin then card.fdjRealsCoin:Hide() end
             return

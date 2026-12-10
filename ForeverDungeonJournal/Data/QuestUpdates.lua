@@ -2402,6 +2402,13 @@ do
     end
 
 
+    function FDJ.QuestStandIn(quest)
+        if type(quest) == "table" and type(quest.id) == "number" and quest.id < 0 and quest.learnTitle then
+            pending[quest.id] = quest
+        end
+    end
+
+
 
 
 
@@ -2481,6 +2488,14 @@ do
             end
         end
         for _, t in ipairs({ FDJ.QUEST_PREREQ_DETAILS, FDJ.FOREVER_QUEST_XP_FALLBACK, FDJ.QUEST_SHAREABILITY_AUDIT }) do
+            if type(t) == "table" and t[standIn] ~= nil then
+                if t[real] == nil then t[real] = t[standIn] end
+                t[standIn] = nil
+            end
+        end
+
+        for _, content in pairs(FDJ.ContentLocales or {}) do
+            local t = type(content) == "table" and content.quests
             if type(t) == "table" and t[standIn] ~= nil then
                 if t[real] == nil then t[real] = t[standIn] end
                 t[standIn] = nil
@@ -9788,6 +9803,90 @@ do
             c.quests = c.quests or {}
             c.quests[5527] = c.quests[5527] or {}
             if c.quests[5527].warning == nil then c.quests[5527].warning = text end
+        end
+    end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+do
+    local C = FDJ.QUEST_PREREQ_CHAINS or {}
+    local function Door(dungeon)
+        local e = FDJ.DB and FDJ.DB[dungeon] and FDJ.DB[dungeon].entrance
+        if type(e) ~= "table" then return nil end
+        local t = {}
+        for k, v in pairs(e) do t[k] = v end
+        t.markerType = t.markerType or "dungeon"
+        t.questNamed = true
+        t.noteKey, t.noteArg, t.noteArgDungeon = "ONY_ENTER_DUNGEON", dungeon, true
+        return t
+    end
+    local function Spot(m, x, y, label, who, kill)
+        return { markerType = "location", mapID = m, x = x, y = y, label = label, targetName = who, kill = kill or nil }
+    end
+
+    local function Own(questID, stepID)
+        for i, step in ipairs(C[questID] or {}) do
+            if type(step) == "table" and step.id == stepID then
+                if not step.fdjOwn then
+                    local copy = {}
+                    for k, v in pairs(step) do copy[k] = v end
+                    copy.fdjOwn = true
+                    C[questID][i] = copy
+                    step = copy
+                end
+                return step
+            end
+        end
+    end
+    local function Places(questID, list)
+        for stepID, places in pairs(list) do
+            local step = Own(questID, stepID)
+            if step and step.details == nil then step.details = places end
+        end
+    end
+    local LBRS, UBRS = "Lower Blackrock Spire", "Upper Blackrock Spire"
+    local function Ember()
+        local t = { mapID = 1445, x = 0.562, y = 0.880, label = "Emberstrife \226\128\148 Dustwallow Marsh", targetName = "Emberstrife" }
+        t.equipItem = { 16787, "Amulet of Draconic Subversion" }
+        return t
+    end
+    Places(6602, {
+        [4903] = { objectiveMap = Door(LBRS) },
+        [4974] = { objectiveMap = Door(UBRS) },
+        [6569] = { objectiveMap = Door(UBRS) },
+        [6570] = { turninMap = Ember() },
+        [6582] = { objectiveMap = Spot(1452, 0.527, 0.559, "Scryer \226\128\148 Winterspring", "Scryer", true), map = Ember(), turninMap = Ember() },
+        [6583] = { objectiveMap = Spot(1435, 0.760, 0.666, "Somnus \226\128\148 Swamp of Sorrows", "Somnus", true), map = Ember(), turninMap = Ember() },
+        [6584] = { objectiveMap = Spot(1446, 0.642, 0.485, "Chronalis \226\128\148 Tanaris", "Chronalis", true), map = Ember(), turninMap = Ember() },
+        [6585] = { objectiveMap = Spot(1437, 0.818, 0.482, "Axtroz \226\128\148 Wetlands", "Axtroz", true), map = Ember(), turninMap = Ember() },
+        [6601] = { map = Ember() },
+    })
+    local page = FDJ.ONYXIA_PAGE and FDJ.DB and FDJ.DB[FDJ.ONYXIA_PAGE]
+    if type(page) == "table" and type(page.noArrow) == "table" then page.noArrow.Horde = nil end
+    local e = FDJ.DB and FDJ.DB[UBRS] and FDJ.DB[UBRS].entrance
+    for _, quest in ipairs((page and page.quests) or {}) do
+        if quest.id == 6602 and type(e) == "table" then
+            if quest.objectiveMap == nil then
+                local door = {}
+                for k, v in pairs(e) do door[k] = v end
+                door.markerType = door.markerType or "dungeon"
+                door.questNamed = true
+                door.noteKey, door.noteArg, door.noteArgDungeon = "ONY_KILL_DRAKKISATH", UBRS, true
+                quest.objectiveMap = door
+            end
+            quest.logNoteKey, quest.logNoteDungeon = "ONY_KILL_DRAKKISATH", UBRS
         end
     end
 end

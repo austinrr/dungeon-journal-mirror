@@ -11479,13 +11479,18 @@ FDJ.DB["Upper Blackrock Spire"] = {
         rewardSummary = "",
         id = 5047,
         name = "Finkle Einhorn, At Your Service!",
-        unavailable = true,
+
+
+
+
+
+
         faction = "Both",
         pickup = "From The Beast's corpse, Upper Blackrock Spire",
         startsInDungeon = true,
         level = 60,
         requires = 57,
-        note = "He appears from The Beast's corpse after the fight. Malyfous then offers the Pristine Hide of the Beast exchanges.",
+        note = "He only appears once someone skins The Beast's corpse. Malyfous then offers the Pristine Hide of the Beast exchanges.",
         turnin = "Malyfous Darkhammer, Everlook, Winterspring",
         liveXPFallback = 6600,
     },

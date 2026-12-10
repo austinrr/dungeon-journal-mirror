@@ -4032,13 +4032,11 @@ end
 
 
 FDJ.TRACKER_REAL = { x = -1, y = 35, size = 14 }
+
+
+
 function FDJ.TrackerRealLooted(kill)
-    if type(kill) ~= "table" then return false end
-    if kill.real then return true end
-    for _, e in ipairs(type(kill.loot) == "table" and kill.loot or {}) do
-        if tonumber(e.id) == 226404 then return true end
-    end
-    return false
+    return type(kill) == "table" and kill.real == true
 end
 function FDJ.TrackerRealMark(f, kill)
     local c = f.fdjReal

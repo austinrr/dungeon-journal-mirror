@@ -536,17 +536,302 @@ do
             PLACES[e.detail] = list
         end
     end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local LOOT = {
+        ["Bandalar"] = {
+            {278209, "Bandalar's Grasp", "One-Hand, Fist Weapon", 4},
+            {278205, "Longwatch Handguards", "Hands, Mail", 4},
+            {278215, "Drape of the Black Thorn", "Back", 4},
+            {278204, "Wildkeeper's Cord", "Waist, Leather", 4},
+            {278208, "Seed of Eternity", "Trinket", 4},
+            {278519, "Votive Ring", "Finger", 4},
+            {278202, "Dreampiercer", "Two-Hand, Polearm", 4},
+            {278213, "Stormroot Bindings", "Wrist, Mail", 4},
+            {278496, "Starbreaker Gauntlets", "Hands, Mail", 4},
+            {278509, "Vest of the Lightless Sky", "Chest, Leather", 4},
+            {278513, "Belt of Fallen Kingdoms", "Waist, Plate", 4},
+            {278203, "Moonwoven Leggings", "Legs, Cloth", 4},
+        },
+        ["Old Gloomlurker"] = {
+            {278508, "Last Seer's Handwraps", "Hands, Cloth", 4},
+            {278227, "Dreadmire Hatchet", "One-Hand, Axe", 4},
+            {278419, "Old Gloomlurker Eye", "Trinket", 4},
+            {278416, "Belt of Faded Steps", "Waist, Mail", 4},
+        },
+        ["Elder Minderel"] = {
+            {278319, "Leggings of the White Summit", "Legs", 4},
+            {278313, "Cowl of Winter's Grace", "Head, Leather", 4},
+            {278541, "Vest of Unshackled Beasts", "Chest", 4},
+        },
+        ["Anara Chillwind"] = {
+            {278302, "Crown of the Crescent Hunt", "Head, Mail", 4},
+            {278305, "Wand of Pale Light", "Ranged, Wand", 4},
+
+
+            {278300, "Astral Bindings", "", 4},
+            {278538, "Oath of Elune", "", 4},
+            {278299, "Robe of Veiled Stars", "Chest, Cloth", 4},
+            {278306, "Moonstep Slippers", "Feet", 4},
+            {278221, "Eventide Blade", "Main Hand, Sword", 4},
+            {278500, "Convergence Plate", "", 4},
+        },
+        ["Tracker Stillwind"] = {
+            {279042, "Corrupted Boots of the Harbinger", "", 4},
+            {279040, "Corrupted Boots of the Warden", "", 4},
+            {278410, "Spaulders of the King's Hunt", "Shoulder", 4},
+            {278412, "Cloak of the Unerring", "Back", 4},
+            {0, "Tome of Tranquilizing Shot", "", 2},
+        },
+
+        ["Chillhowl"] = {
+            {277172, "Corrupted Chillhowl Shard", "", 3},
+            {18204, "Eskhandar's Pelt", "Back", 4},
+            {278616, "Winterhide Cinch", "Waist, Leather", 4},
+        },
+        ["Khalith the Dreadspinner"] = {
+            {277174, "Corrupted Dreadspinner Shard", "", 3},
+            {278664, "Gallowsbough", "Two-Hand, Staff", 4},
+        },
+        ["Well of Sorrow"] = {
+            {277178, "Corrupted Sorrowful Shard", "", 3},
+            {278932, "Undertow Legplates", "Legs, Plate", 4},
+        },
+        ["Amethrax"] = {
+            {277179, "Corrupted Amethrax Shard", "", 3},
+            {278920, "Talusguard Legplates", "Legs, Plate", 4},
+        },
+        ["Sylvestris Dusksong"] = {
+            {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
+            {278280, "Tempestwing Circlet", "Head", 4},
+        },
+        ["Ancient of Decay"] = {
+            {278216, "Bulwark of Lost Seasons", "Off Hand, Shield", 4},
+            {278511, "Kaldorei Resistance Leggings", "Legs", 4},
+            {278238, "Thornrot Treads", "Feet, Mail", 4},
+            {278271, "Seed of Unreason", "Neck", 4},
+            {278270, "Decayer's Drape", "Back", 4},
+            {279486, "Dynastic Breastplate", "Chest, Plate", 4},
+            {0, "Gloves of Unbound Thought", "Hands", 4},
+            {278240, "Rootbound Girdle", "Waist, Plate", 4},
+            {278253, "Fallen Grove Sabatons", "Feet, Plate", 4},
+        },
+        ["Time-Lost Battalion"] = {
+            {278259, "Phantom Commander Cloak", "Back", 4},
+            {278539, "Astral Veil", "Back", 4},
+            {278264, "Vaelorian's Clutches", "Hands, Leather", 4},
+            {278260, "Wraithfang Knives", "", 4},
+            {278218, "Rumination", "One-Hand, Sword", 4},
+            {278267, "Legguards of the Last Stand", "Legs, Plate", 4},
+            {278266, "Legionstriders", "Feet, Mail", 4},
+            {0, "Footwraps of the Fallen Watch", "Feet, Cloth", 4},
+        },
+        ["Kathris the Haunted"] = {
+            {279030, "Corrupted Pauldrons of the Harbinger", "", 4},
+            {279029, "Corrupted Pauldrons of the Sentinel", "", 4},
+            {279028, "Corrupted Pauldrons of the Warden", "", 4},
+            {278229, "Soulrip Staff", "Two-Hand, Staff", 4},
+            {278474, "Legplates of Mourning", "Legs", 4},
+            {278463, "Shriekstep Slippers", "Feet", 4},
+            {0, "Tunic of the Restless", "Chest", 4},
+        },
+        ["Gharalis the Abyssal"] = {
+            {280206, "Abysswalker Greathammer", "Two-Hand, Mace", 4},
+            {278434, "Specterskin Bracers", "Wrist", 4},
+            {278432, "Helm of the Empty Vessel", "Head, Plate", 4},
+            {278545, "Dawnbloom Bracers", "Wrist, Plate", 4},
+            {278431, "Pauldrons of the Hollow God", "Shoulder, Mail", 4},
+            {279491, "Stagspeaker Sash", "Waist", 4},
+            {278440, "Totem of The Undergrove", "Relic, Totem", 4},
+        },
+
+
+        ["Onyxia"] = {
+            {278548, "Sash of the Broodmother", "Waist, Cloth", 4},
+            {278550, "Regent's Veil", "Back", 4},
+            {278551, "Matron's Call", "Main Hand, Mace", 4},
+            {278553, "Prestor's Stride", "Legs, Mail", 4},
+
+
+
+
+
+
+            {17067, "Ancient Cornerstone Grimoire", "Held In Off-hand", 4},
+            {279032, "Corrupted Helm of the Sentinel", "", 4},
+            {279033, "Corrupted Helm of the Harbinger", "", 4},
+            {279031, "Corrupted Helm of the Warden", "", 4},
+            {18423, "Head of Onyxia", "Quest Item", 4, byFaction = { Alliance = 18423, Horde = 18422 }},
+            {17966, "Onyxia Hide Backpack", "Bag", 2},
+            {17064, "Shard of the Scale", "Finger", 4},
+            {17075, "Vis'kag the Bloodletter", "One-Hand, Sword", 4},
+            {17068, "Deathbringer", "One-Hand, Axe", 4},
+        },
+    }
+
+
+    do
+        local sideFrame = CreateFrame("Frame")
+        sideFrame:RegisterEvent("PLAYER_LOGIN")
+        sideFrame:SetScript("OnEvent", function()
+            local side = UnitFactionGroup and UnitFactionGroup("player")
+            if not side then return end
+            for _, list in pairs(LOOT) do
+                for _, item in ipairs(list) do
+                    if type(item.byFaction) == "table" and item.byFaction[side] then item[1] = item.byFaction[side] end
+                end
+            end
+        end)
+    end
+
+
+
+
+
+
+
+
+
+
+    local RAID_NPCS = {
+        ["Well of Sorrow"] = 272679,
+        ["Sonya Darkhallow"] = 278397,
+        ["Anara Chillwind"] = 249787,
+        ["Nythus the Dreambound"] = 250078,
+        ["Ancient of Decay"] = 250076,
+        ["Sylvestris Dusksong"] = 257638,
+        ["Bandalar"] = 249790,
+        ["Old Gloomlurker"] = 250070,
+        ["Gharalis the Abyssal"] = 250075,
+        ["Kathris the Haunted"] = 250077,
+        ["Elder Minderel"] = 253861,
+        ["Tracker Stillwind"] = 250074,
+        ["The Wild King"] = 256409,
+        ["Time-Lost Battalion"] = 250081,
+        ["Onyxia"] = 10184,
+
+
+
+        ["Chillhowl"] = 259867,
+        ["Khalith the Dreadspinner"] = 259902,
+        ["Elder Tangleclaw"] = 259904,
+        ["Ravus and Darlissa"] = 259905,
+        ["Amethrax"] = 259907,
+        ["Del'lynar Songwood"] = 259911,
+    }
+
+
+
+
+
+
+    local QUESTS = {
+        ["Hyjal Summit"] = {
+            {
+                id = -97401,
+                learnTitle = "The Gods of the Summit",
+                name = "The Gods of the Summit",
+                level = 60,
+                requires = 60,
+                faction = "Both",
+                startsInDungeon = true,
+                pickup = "Jereman, inside Hyjal Summit",
+                objective = "Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit.",
+                rewardSummary = "",
+            },
+        },
+    }
+
+
+
+
+
+    local RAID_TRASH = {
+        ["Barrow Deeps"] = {
+            {275985, "Unsullied Owl Statuette", "Quest Item", 3},
+            {279511, "Rootsilk Cuffs", "Wrist, Cloth", 4},
+            {279302, "Pattern: Outlaw's Collar", "Recipe, Leatherworking", 4},
+        },
+        ["Hyjal Summit"] = {
+            {0, "Overgrowth Leggings", "Legs", 4},
+        },
+    }
     FDJ.DB = FDJ.DB or {}
     for _, raid in ipairs(RAIDS) do
         if FDJ.DB[raid.page] == nil then
             local bosses = {}
-            for i, name in ipairs(raid.bosses) do bosses[i] = { name = name, customIcon = SKULL, loot = {} } end
+            for i, name in ipairs(raid.bosses) do
+
+
+
+                bosses[i] = { name = name, npcID = RAID_NPCS[name], customIcon = (not RAID_NPCS[name]) and SKULL or nil, loot = LOOT[name] or {} }
+            end
+            if RAID_TRASH[raid.page] then
+                bosses[#bosses + 1] = { name = "Trash Drops", trash = true, loot = RAID_TRASH[raid.page] }
+            end
+
+
             FDJ.DB[raid.page] = {
                 raidPage = true, raidKey = raid.key,
                 level = "60", location = "", description = "",
-                bosses = bosses, quests = {},
+                bosses = bosses, quests = QUESTS[raid.page] or {},
                 entrance = ENTRANCES[raid.key],
             }
+            if FDJ.BuildRecipeTab then FDJ.BuildRecipeTab(FDJ.DB[raid.page]) end
+            for _, q in ipairs(FDJ.DB[raid.page].quests) do
+                if FDJ.QuestStandIn then FDJ.QuestStandIn(q) end
+            end
+        end
+    end
+
+
+
+    local QUEST_TEXT = {
+        [-97401] = {
+            objective = {
+                "Erkundet die Gebiete Verdant Labyrinth, Undergrove und Southern Peaks des Hyjalgipfels vollständig.",
+                "Explorez entièrement les zones Verdant Labyrinth, Undergrove et Southern Peaks du Sommet d'Hyjal.",
+                "Explora por completo las zonas Verdant Labyrinth, Undergrove y Southern Peaks de la Cima Hyjal.",
+                "Esplora completamente le zone Verdant Labyrinth, Undergrove e Southern Peaks della Vetta di Hyjal.",
+                "Explore completamente as áreas Verdant Labyrinth, Undergrove e Southern Peaks do Pico Hyjal.",
+                "Полностью исследуйте области Verdant Labyrinth, Undergrove и Southern Peaks на горе Хиджал.",
+                "하이잘 정상의 Verdant Labyrinth, Undergrove, Southern Peaks 지역을 모두 탐험하십시오.",
+                "完整探索海加尔峰的Verdant Labyrinth、Undergrove和Southern Peaks区域。",
+                "完整探索海加爾峰的Verdant Labyrinth、Undergrove和Southern Peaks區域。",
+            },
+            pickup = {
+                "Jereman, im Hyjalgipfel", "Jereman, dans le Sommet d'Hyjal", "Jereman, dentro de la Cima Hyjal",
+                "Jereman, dentro la Vetta di Hyjal", "Jereman, dentro do Pico Hyjal", "Jereman, на горе Хиджал",
+                "Jereman, 하이잘 정상 안", "Jereman，海加尔峰内", "Jereman，海加爾峰內",
+            },
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for id, fields in pairs(QUEST_TEXT) do
+            local q = content.quests[id] or {}
+            content.quests[id] = q
+            for field, list in pairs(fields) do
+                if q[field] == nil then q[field] = list[i] end
+            end
         end
     end
 
@@ -694,6 +979,21 @@ function FDJ.RaidOpenCountText()
     if left <= 0 then return nil end
     return CountText(left)
 end
+
+
+
+local LOOT_TBD = {
+    enUS = "Full Item Loot TBD",
+    deDE = "Vollständige Beute folgt",
+    frFR = "Butin complet : à venir",
+    esES = "Botín completo: próximamente",
+    itIT = "Bottino completo: in arrivo",
+    ptBR = "Saque completo: em breve",
+    ruRU = "Полный список добычи: позже",
+    koKR = "전체 전리품: 추후 공개",
+    zhCN = "完整掉落：待定",
+    zhTW = "完整掉落：待定",
+}
 local openEU, openUS, count
 local function UpdateOpenNote()
     local f = Journal()
@@ -715,13 +1015,15 @@ local function UpdateOpenNote()
         if hooksecurefunc then hooksecurefunc(meta, "SetText", function() UpdateOpenNote() end) end
     end
     local page = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
-    local on = page ~= nil and FDJ.DB and FDJ.DB[page] ~= nil and FDJ.DB[page].raidPage == true
-    on = on and OpenLeft() > 0
+    local raidPage = page ~= nil and FDJ.DB and FDJ.DB[page] ~= nil and FDJ.DB[page].raidPage == true
+    local on = raidPage and OpenLeft() > 0
     if on then
         openEU:SetText(OPEN_EU[Lang()] or OPEN_EU.enUS)
         openUS:SetText(OPEN_US[Lang()] or OPEN_US.enUS)
+    elseif raidPage then
+        openEU:SetText(LOOT_TBD[Lang()] or LOOT_TBD.enUS)
     end
-    openEU:SetShown(on)
+    openEU:SetShown(raidPage)
     openUS:SetShown(on)
 
     local right = f.rightPanel

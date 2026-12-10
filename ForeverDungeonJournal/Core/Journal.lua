@@ -7404,8 +7404,11 @@ end
 FDJ.GreyRaidTabs = function()
     if not frame then return end
     local raid = DB[selectedDungeon] and DB[selectedDungeon].raidPage
+
+
+    local raidQuests = raid and type(DB[selectedDungeon].quests) == "table" and #DB[selectedDungeon].quests > 0
     for _, tab in ipairs({ frame.mapTab, frame.questsTab }) do
-        if tab and raid then
+        if tab and raid and not (tab == frame.questsTab and raidQuests) then
             tab:Disable()
             tab:SetAlpha(0.55)
             if tab.text then tab.text:SetTextColor(0.55, 0.55, 0.55) end
@@ -13424,7 +13427,8 @@ end
 
 SetMode = function(mode)
     if mode ~= "bosses" and mode ~= "quests" then return end
-    if mode == "quests" and DB[selectedDungeon] and DB[selectedDungeon].raidPage then mode = "bosses" end
+    if mode == "quests" and DB[selectedDungeon] and DB[selectedDungeon].raidPage
+        and not (type(DB[selectedDungeon].quests) == "table" and #DB[selectedDungeon].quests > 0) then mode = "bosses" end
     if mode == "bosses" and not FDJ.PageHasBosses(selectedDungeon) then mode = "quests" end
 
     if mode == "quests" and FDJ.ResetChainSheen then FDJ.ResetChainSheen() end

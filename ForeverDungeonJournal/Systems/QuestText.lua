@@ -1606,6 +1606,19 @@ do
             if type(step) == "table" then
                 local id = step.id
                 local details = (id and FDJ.QUEST_PREREQ_DETAILS and FDJ.QUEST_PREREQ_DETAILS[id]) or {}
+
+
+
+
+                if type(step.details) == "table" then
+                    if not step.fdjDetails or step.fdjDetailsOf ~= details then
+                        local merged = {}
+                        for k, v in pairs(details) do merged[k] = v end
+                        for k, v in pairs(step.details) do merged[k] = v end
+                        step.fdjDetails, step.fdjDetailsOf = merged, details
+                    end
+                    details = step.fdjDetails
+                end
                 local entry = { step = step, index = index, details = details, name = combined and T((FDJ.CHAIN_CHOICE_GIVEN and type(chain[index]) == "table" and FDJ.CHAIN_CHOICE_GIVEN[chain[index].choice]) and "CHAIN_GIVEN_ONE" or "CHAIN_PICK_ONE") or Field(id, "name", step.name or ""), combined = combined ~= nil }
                 if combined then entry.arrowName = combined[1] end
                 entry.label = ((FDJ.ChainStepNumber and FDJ.ChainStepNumber(chain, index)) or index) .. ". "

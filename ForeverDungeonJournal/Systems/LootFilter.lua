@@ -815,8 +815,12 @@ function FDJ.RecipeTabProfessions(tab)
 end
 
 FDJ.RECIPE_TAB_NAME = "Recipes & Patterns"
-do
-    for dungeonName, dungeon in pairs(FDJ.DB or {}) do
+
+
+
+
+function FDJ.BuildRecipeTab(dungeon)
+    do
         if type(dungeon) == "table" and type(dungeon.bosses) == "table" and not dungeon.fdjRecipeTabBuilt then
             dungeon.fdjRecipeTabBuilt = true
             local order, byID = {}, {}
@@ -878,6 +882,7 @@ do
         end
     end
 end
+for _, dungeon in pairs(FDJ.DB or {}) do FDJ.BuildRecipeTab(dungeon) end
 
 function FDJ.FilterBossLoot(boss)
     FDJ.lootFilterHidden = 0

@@ -58,7 +58,7 @@ local function AllQuestsDone(dungeon)
     if not FDJ.QuestTurnedIn then return false end
     local faction, class = PlayerFaction(), PlayerClass()
     if not faction then return false end
-    local count = 0
+    local count, any = 0, 0
     for _, quest in ipairs(dungeon.quests or {}) do
         local forFaction = quest.faction == nil or quest.faction == "Both"
             or quest.faction == "Neutral" or quest.faction == faction
@@ -68,12 +68,23 @@ local function AllQuestsDone(dungeon)
             or (class and FDJ.QuestClassMatches(quest.classOnly, class))
         local forProfession = not quest.profession
             or not FDJ.PlayerHasProfession or FDJ.PlayerHasProfession(quest.profession)
-        if forFaction and forClass and forProfession and not quest.hideFromMainList and not quest.repeatable and quest.id
+        if forFaction and forClass and forProfession and not quest.hideFromMainList and not quest.repeatable
             and not (FDJ.IsQuestLost and FDJ.IsQuestLost(quest)) then
-            count = count + 1
-            if not FDJ.QuestTurnedIn(quest.id) then return false end
+            any = any + 1
+            if quest.id then
+                count = count + 1
+                if not FDJ.QuestTurnedIn(quest.id) then return false end
+            end
         end
     end
+
+
+
+
+
+
+
+    if any == 0 then return not dungeon.raidPage and not dungeon.questChainPage end
     return count > 0
 end
 

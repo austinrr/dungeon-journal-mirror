@@ -1347,6 +1347,37 @@ local function ApplyWing(wing, confirmed)
     end
 end
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+local function SwitchSide(wing)
+    local run = current
+    if run and not run.closed and run.dungeon and run.dungeon ~= wing then
+        local last = type(run.exits) == "table" and run.exits[#run.exits] or nil
+        local since = (last and (last.back or last.t)) or 0
+        local keep = run.wingConfirmed and true or false
+        for _, k in ipairs(run.kills or {}) do
+            if k.b or (k.t or 0) < since then keep = true break end
+        end
+        if keep then
+            CloseRun(run)
+            recent = {}
+        end
+    end
+    ApplyWing(wing, false)
+end
+
 local function ExcludedType(ctype)
     if type(ctype) ~= "string" then return false end
 
@@ -1527,6 +1558,15 @@ local function AddKill(guid, name, how)
         if not current and not insideDungeon then
             local roomWing = RoomWing(insideMap)
             if roomWing then ApplyWing(roomWing, false) end
+        end
+
+        if insideMap == 229 then
+            local roomWing = RoomWing(insideMap)
+            local side = (current and not current.closed and current.dungeon) or insideDungeon
+            if roomWing and side and roomWing ~= side
+                and not (roomWing == "Lower Blackrock Spire" and FDJ.RunLogUpperSpireSure and FDJ.RunLogUpperSpireSure()) then
+                SwitchSide(roomWing)
+            end
         end
 
 
@@ -1958,6 +1998,34 @@ end
 
 
 
+function FDJ.RunLogRareOtherSide(unit, side)
+    local okC, cls = pcall(UnitClassification, unit)
+    cls = okC and Plain(cls)
+    if cls ~= "rare" and cls ~= "rareelite" then return nil end
+    local okL, lvl = pcall(UnitLevel, unit)
+    lvl = okL and Plain(lvl)
+    if type(lvl) ~= "number" or not side then return nil end
+    local function Has(wing)
+        local d = FDJ.DB and FDJ.DB[wing]
+        local levels = (FDJ.BOSS_LEVELS and FDJ.BOSS_LEVELS[wing]) or {}
+        for _, b in ipairs((d and d.bosses) or {}) do
+            if type(b) == "table" and b.rare and not b.trackerHidden and tonumber(levels[b.name]) == lvl then return true end
+        end
+        return false
+    end
+    if Has(side) then return nil end
+    local pick
+    for _, wing in ipairs(FDJ.RunLogWingGroups and FDJ.RunLogWingGroups[insideMap] or {}) do
+        if wing ~= side and Has(wing) then
+            if pick then return nil end
+            pick = wing
+        end
+    end
+    return pick
+end
+
+
+
 
 
 
@@ -2081,6 +2149,19 @@ local function OnUnit(unit)
     if boss and not boss.trackerHidden and (boss.rare or test) then
         found[1] = boss
     elseif not boss and not npc and not players then
+
+
+
+
+
+
+        if insideMap == 229 and not test then
+            local other = FDJ.RunLogRareOtherSide and FDJ.RunLogRareOtherSide(unit, dungeon)
+            if other and not (other == "Lower Blackrock Spire" and FDJ.RunLogUpperSpireSure and FDJ.RunLogUpperSpireSure()) then
+                SwitchSide(other)
+                dungeon = (current and not current.closed and current.dungeon) or insideDungeon
+            end
+        end
 
 
 
@@ -2385,6 +2466,19 @@ local function KillFromLoot(link)
     if not inside or not run or run.closed or not id then return nil end
     local dungeon = run.dungeon or insideDungeon
     local boss = LootOwner(dungeon, id)
+
+
+    if not boss and insideMap == 229 then
+        for _, wing in ipairs(FDJ.RunLogWingGroups and FDJ.RunLogWingGroups[229] or {}) do
+            if wing ~= dungeon and LootOwner(wing, id) then
+                SwitchSide(wing)
+                run = EnsureRun()
+                if not run or run.dungeon ~= wing then return nil end
+                dungeon, boss = wing, LootOwner(wing, id)
+                break
+            end
+        end
+    end
     if not boss then return nil end
     RunSets(run)
 
@@ -2513,17 +2607,17 @@ function FDJ.IsRealText(text)
     if type(text) ~= "string" then return false end
     return text:find("item:226404[:|]") ~= nil or text:find("currency:3469[:|]") ~= nil
 end
+
+
+
+
+
+
+
 function FDJ.RunLogRealLoot(link, npc)
     local run = current
     if not (run and npc and FDJ.IsRealText(link)) then return end
     FDJ.realPendingNpc, FDJ.realPendingAt = npc, Now()
-    for i = #run.kills, 1, -1 do
-        local k = run.kills[i]
-        if k.b and k.n == npc then
-            if not k.real then k.real = true Changed() end
-            return
-        end
-    end
 end
 function FDJ.RunLogRealChat(text)
     text = Plain(text)
@@ -2531,35 +2625,32 @@ function FDJ.RunLogRealChat(text)
     if not (inside and run and FDJ.IsRealText(text)) then return end
 
 
+    if not (FDJ.IsMyLootLine and FDJ.IsMyLootLine(text)) then return end
 
 
-    if FDJ.IsMyLootLine and FDJ.IsMyLootLine(text) and FDJ.RealRecord then
-        local pick
-        if FDJ.realPendingNpc and Now() - (FDJ.realPendingAt or 0) <= 120 then
-            for i = #run.kills, 1, -1 do
-                local k = run.kills[i]
-                if k.b and k.n == FDJ.realPendingNpc then pick = k break end
-            end
-        end
-        if not pick then
-            for i = #run.kills, 1, -1 do
-                local k = run.kills[i]
-                if k.b then
-                    if Now() - (k.t or 0) <= 900 then pick = k end
-                    break
-                end
-            end
-        end
-        if pick and run.dungeon then pcall(FDJ.RealRecord, run.dungeon, pick.b) end
-        FDJ.realPendingNpc = nil
-    end
-    for i = #run.kills, 1, -1 do
-        local k = run.kills[i]
-        if k.b then
-            if Now() - (k.t or 0) <= 900 and not k.real then k.real = true Changed() end
-            return
+
+
+    local pick
+    if FDJ.realPendingNpc and Now() - (FDJ.realPendingAt or 0) <= 120 then
+        for i = #run.kills, 1, -1 do
+            local k = run.kills[i]
+            if k.b and k.n == FDJ.realPendingNpc then pick = k break end
         end
     end
+    if not pick then
+        for i = #run.kills, 1, -1 do
+            local k = run.kills[i]
+            if k.b then
+                if Now() - (k.t or 0) <= 900 then pick = k end
+                break
+            end
+        end
+    end
+    if pick then
+        if not pick.real then pick.real = true Changed() end
+        if run.dungeon and FDJ.RealRecord then pcall(FDJ.RealRecord, run.dungeon, pick.b) end
+    end
+    FDJ.realPendingNpc = nil
 end
 
 local function PlayerName()

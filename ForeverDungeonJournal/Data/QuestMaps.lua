@@ -821,6 +821,19 @@ do
             Kit(0.5125, 0.2946, "Regrowth Vestibule"),
             Kit(0.477, 0.506, "Achromatic Crystal"),
             Kit(0.7303, 0.5905, "Pillar of Assimilation"),
+
+
+
+
+
+
+
+
+            { floor = 1, x = 0.466076, y = 0.512039, itemIcon = 271771, spots = {
+                { name = "Achromatic Crystal", quests = {
+                    { id = 95926, name = "The Dark Crystal", dungeon = "Shaper's Terrace", acts = { "loot" }, item = 271771, itemName = "Drained Crystal Fragment" },
+                } },
+            } },
         }
     end
 end
