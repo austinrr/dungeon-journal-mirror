@@ -14876,6 +14876,26 @@ RefreshLoot = function()
         frame.bossLootNoteText:Show()
     end
 
+
+
+
+
+    if frame.bossLootStepsText then frame.bossLootStepsText:Hide() end
+    if boss.lootSteps and #(boss.loot or {}) == 0 then
+        if not frame.bossLootStepsText then
+            frame.bossLootStepsText = frame.lootScroll:GetParent():CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+            frame.bossLootStepsText:SetJustifyH("LEFT")
+            frame.bossLootStepsText:SetJustifyV("TOP")
+            frame.bossLootStepsText:SetWordWrap(true)
+            if frame.bossLootStepsText.SetSpacing then frame.bossLootStepsText:SetSpacing(7) end
+        end
+        frame.bossLootStepsText:ClearAllPoints()
+        frame.bossLootStepsText:SetPoint("TOPLEFT", frame.lootScroll, "TOPLEFT", 4, -4)
+        frame.bossLootStepsText:SetPoint("RIGHT", frame.lootScroll, "RIGHT", -4, 0)
+        frame.bossLootStepsText:SetText(L(boss.lootSteps))
+        frame.bossLootStepsText:Show()
+    end
+
     if FDJ.RPGDoneButton then pcall(FDJ.RPGDoneButton, frame, boss.fdjRPGHint and selectedDungeon or nil) end
     frame.lootTitle:SetText("")
     frame.lootTitle:Hide()
@@ -16275,19 +16295,33 @@ local function CreateGlobalSearchUI()
         end
 
 
-        for _, dungeonName in ipairs(ORDER or {}) do
+
+
+
+
+
+        local searchPages = {}
+        for _, name in ipairs(ORDER or {}) do searchPages[#searchPages + 1] = name end
+        for _, raid in ipairs(type(FDJ.RAIDS) == "table" and FDJ.RAIDS or {}) do
+            if raid.page and DB[raid.page] then searchPages[#searchPages + 1] = raid.page end
+        end
+
+
+        for _, dungeonName in ipairs(searchPages) do
             local dungeon = DB[dungeonName]
             if dungeon and not SearchSkipsDungeon(dungeonName) then
                 local localizedDungeon = DungeonName(dungeonName)
                 local aliases = DUNGEON_SEARCH_ALIASES[dungeonName]
                 local aliasText = aliases and table.concat(aliases, " ") or ""
+                local raidArt, raidCoord, raidSub
+                if dungeon.raidPage and FDJ.RaidSearchLook then raidArt, raidCoord, raidSub = FDJ.RaidSearchLook(dungeonName) end
                 AddSearchCandidate(results, {
                     kind = "dungeon",
                     dungeonName = dungeonName,
                     displayName = localizedDungeon,
-                    subText = DungeonField(dungeonName, "location", dungeon.location or ""),
-                    icon = DUNGEON_HOME_ART[dungeonName] or dungeon.icon,
-                    texCoord = DUNGEON_HOME_TEXCOORD[dungeonName],
+                    subText = raidSub or DungeonField(dungeonName, "location", dungeon.location or ""),
+                    icon = DUNGEON_HOME_ART[dungeonName] or dungeon.icon or raidArt,
+                    texCoord = DUNGEON_HOME_TEXCOORD[dungeonName] or raidCoord,
                 }, query, -30, localizedDungeon, dungeonName, aliasText)
 
 

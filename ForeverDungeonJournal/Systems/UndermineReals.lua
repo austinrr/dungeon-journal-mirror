@@ -1372,6 +1372,17 @@ do
     local TOGETHER = {
         ["Sunken Temple"] = { ["Jammal'an the Prophet"] = "Jammal'an & Ogom", ["Ogom the Wretched"] = "Jammal'an & Ogom" },
     }
+
+
+
+    local WORTH = {
+        ["Lower Blackrock Spire"] = { ["Overlord Wyrmthalak"] = 3 },
+
+
+        ["Blackrock Depths"] = { ["Emperor Dagran Thaurissan"] = 2 },
+
+        ["Stratholme: Undead"] = { ["Baron Rivendare"] = 2 },
+    }
     local none = {}
     for dungeon, list in pairs(NONE) do
         none[dungeon] = {}
@@ -1407,6 +1418,7 @@ do
         local faction = UnitFactionGroup and UnitFactionGroup("player")
         local skip = none[name] or {}
         local together = TOGETHER[name] or {}
+        local worth = WORTH[name] or {}
         for _, b in ipairs(type(d) == "table" and d.bosses or {}) do
             if type(b) == "table" and type(b.name) == "string" and not skip[b.name] and not b.trash and not b.recipeTab and not b.rare
                 and not b.childOf and not b.children and not b.runLogHidden and not b.trackerHidden
@@ -1420,8 +1432,9 @@ do
                         list[#list + 1] = g
                     end
                     g.members[#g.members + 1] = b.name
+                    if worth[b.name] and worth[b.name] > (g.worth or 1) then g.worth = worth[b.name] end
                 else
-                    list[#list + 1] = { key = b.name, members = { b.name } }
+                    list[#list + 1] = { key = b.name, members = { b.name }, worth = worth[b.name] }
                 end
             end
         end
@@ -1474,11 +1487,13 @@ do
         return EntryLooted(dungeon, EntryOf(dungeon, boss), FDJ.RealDayStart())
     end
     function FDJ.RealCount(dungeon)
-        local list, since, n = FDJ.RealEntries(dungeon), FDJ.RealDayStart(), 0
+        local list, since, n, all = FDJ.RealEntries(dungeon), FDJ.RealDayStart(), 0, 0
         for _, e in ipairs(list) do
-            if EntryLooted(dungeon, e, since) then n = n + 1 end
+            local w = tonumber(e.worth) or 1
+            all = all + w
+            if EntryLooted(dungeon, e, since) then n = n + w end
         end
-        return n, #list
+        return n, all
     end
 
 
@@ -1551,6 +1566,7 @@ do
             and FDJ.RealDungeon(dungeonName) and EntryOf(dungeonName, name) ~= nil
         if not show then
             if m then m:Hide() end
+            if button.fdjRealTimes then button.fdjRealTimes:Hide() end
             return
         end
         if not m then
@@ -1573,7 +1589,31 @@ do
         m:SetDesaturated(looted and true or false)
         m:SetAlpha(looted and 0.35 or 1)
         m:Show()
-        button.name:SetPoint("RIGHT", m, "LEFT", -6, 0)
+
+
+
+
+        local e = EntryOf(dungeonName, name)
+        local worth = tonumber(e and e.worth) or 1
+        local x = button.fdjRealTimes
+        if worth > 1 then
+            if not x then
+                x = button:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
+                x:SetTextColor(1.00, 0.95, 0.82)
+                x:SetShadowColor(0, 0, 0, 1)
+                x:SetShadowOffset(1, -1)
+                button.fdjRealTimes = x
+            end
+            x:SetText(worth .. "x")
+            x:ClearAllPoints()
+            x:SetPoint("RIGHT", m, "LEFT", -2, 0)
+            x:SetAlpha(looted and 0.35 or 1)
+            x:Show()
+            button.name:SetPoint("RIGHT", x, "LEFT", -6, 0)
+        else
+            if x then x:Hide() end
+            button.name:SetPoint("RIGHT", m, "LEFT", -6, 0)
+        end
     end
 end
 

@@ -87,6 +87,168 @@ end
 
 
 
+
+
+
+
+
+
+
+
+do
+    local strings = {
+        enUS = { FUNNY_ITEMS = "Funny Items", FUNNY_COUNT = "%d Items", BACK_TO_FUNNY = "Back to Funny Items" },
+        deDE = { FUNNY_ITEMS = "Lustige Gegenstände", FUNNY_COUNT = "%d Gegenstände", BACK_TO_FUNNY = "Zurück zu den lustigen Gegenständen" },
+        frFR = { FUNNY_ITEMS = "Objets amusants", FUNNY_COUNT = "%d objets", BACK_TO_FUNNY = "Retour aux objets amusants" },
+        esES = { FUNNY_ITEMS = "Objetos divertidos", FUNNY_COUNT = "%d objetos", BACK_TO_FUNNY = "Volver a los objetos divertidos" },
+        itIT = { FUNNY_ITEMS = "Oggetti divertenti", FUNNY_COUNT = "%d oggetti", BACK_TO_FUNNY = "Torna agli oggetti divertenti" },
+        ptBR = { FUNNY_ITEMS = "Itens engraçados", FUNNY_COUNT = "%d itens", BACK_TO_FUNNY = "Voltar aos itens engraçados" },
+        ruRU = { FUNNY_ITEMS = "Забавные предметы", FUNNY_COUNT = "Предметов: %d", BACK_TO_FUNNY = "Назад к забавным предметам" },
+        koKR = { FUNNY_ITEMS = "재미있는 아이템", FUNNY_COUNT = "아이템 %d개", BACK_TO_FUNNY = "재미있는 아이템으로 돌아가기" },
+        zhCN = { FUNNY_ITEMS = "趣味物品", FUNNY_COUNT = "%d件物品", BACK_TO_FUNNY = "返回趣味物品" },
+        zhTW = { FUNNY_ITEMS = "趣味物品", FUNNY_COUNT = "%d件物品", BACK_TO_FUNNY = "返回趣味物品" },
+    }
+    strings.esMX = strings.esES
+    for locale, entries in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(entries) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+end
+
+
+local FUNNY = {
+}
+
+
+
+local FUNNY_ON = false
+
+
+
+
+
+
+
+
+
+
+
+do
+    local lock = {
+        enUS = "Requires Honored reputation with The Watchers to unlock.",
+        deDE = "Erfordert den Ruf Wohlwollend bei den Behütern zum Freischalten.",
+        frFR = "Nécessite la réputation Honoré auprès des Guetteurs pour être débloqué.",
+        esES = "Requiere reputación Honorable con Los Observadores para desbloquearse.",
+        itIT = "Richiede reputazione Onorato con The Watchers per lo sblocco.",
+        ptBR = "Requer reputação Honrado com Os Observadores para desbloquear.",
+        ruRU = "Для открытия нужна репутация «Уважение» у Дозорных.",
+        koKR = "잠금을 해제하려면 감시자 평판 우호적이 필요합니다.",
+        zhCN = "需要守望者声望达到尊敬才能解锁。",
+        zhTW = "需要看守者聲望達到尊敬才能解鎖。",
+    }
+    local steps = {
+        enUS = {
+            "Farm trash until Friendly (3,000 reputation).",
+            "Kill the first five bosses and collect their brooch fragments.",
+            "Earn the remaining 6,000 reputation through bosses and owl statuettes.",
+            "Reach Honored with The Watchers.",
+            "Purchase the Intricate Filigree and reforge the Brooch of the Wardens.",
+            "Unlock the final three bosses.",
+        },
+        deDE = {
+            "Trash farmen bis Freundlich (3.000 Ruf).",
+            "Die ersten fünf Bosse töten und ihre Broschenfragmente sammeln.",
+            "Die restlichen 6.000 Ruf durch Bosse und Eulenstatuetten verdienen.",
+            "Wohlwollend bei den Behütern erreichen.",
+            "Aufwendige Filigranarbeit kaufen und die Brosche der Wächterinnen neu schmieden.",
+            "Die letzten drei Bosse freischalten.",
+        },
+        frFR = {
+            "Farmer les trash jusqu'à Amical (3 000 points de réputation).",
+            "Tuer les cinq premiers boss et récupérer leurs fragments de broche.",
+            "Gagner les 6 000 points de réputation restants grâce aux boss et aux statuettes de chouette.",
+            "Atteindre Honoré auprès des Guetteurs.",
+            "Acheter le Filigrane raffiné et reforger la Broche des Gardiennes.",
+            "Débloquer les trois derniers boss.",
+        },
+        esES = {
+            "Farmea enemigos menores hasta Amistoso (3.000 de reputación).",
+            "Mata a los cinco primeros jefes y recoge sus fragmentos de broche.",
+            "Consigue los 6.000 de reputación restantes con jefes y estatuillas de búho.",
+            "Alcanza Honorable con Los Observadores.",
+            "Compra la Filigrana intrincada y reforja el Broche de las Celadoras.",
+            "Desbloquea los tres últimos jefes.",
+        },
+        itIT = {
+            "Farma i trash fino ad Amichevole (3.000 di reputazione).",
+            "Uccidi i primi cinque boss e raccogli i loro frammenti di spilla.",
+            "Ottieni i restanti 6.000 di reputazione con i boss e le statuette di gufo.",
+            "Raggiungi Onorato con The Watchers.",
+            "Acquista l'Intricate Filigree e riforgia la Brooch of the Wardens.",
+            "Sblocca gli ultimi tre boss.",
+        },
+        ptBR = {
+            "Farme os inimigos comuns até Respeitado (3.000 de reputação).",
+            "Mate os cinco primeiros chefes e colete os fragmentos de broche deles.",
+            "Ganhe os 6.000 de reputação restantes com chefes e estatuetas de coruja.",
+            "Alcance Honrado com Os Observadores.",
+            "Compre a Filigrana Trabalhada e reforje o Broche dos Guardiões.",
+            "Desbloqueie os três últimos chefes.",
+        },
+        ruRU = {
+            "Фармите трэш до «Дружелюбия» (3000 репутации).",
+            "Убейте первых пять боссов и соберите фрагменты брошей.",
+            "Наберите оставшиеся 6000 репутации за боссов и статуэтки сов.",
+            "Достигните «Уважения» у Дозорных.",
+            "Купите «Изощренная филигрань» и перекуйте «Брошь Стражей».",
+            "Откройте трёх последних боссов.",
+        },
+        koKR = {
+            "약간 우호적(평판 3,000)이 될 때까지 일반 몹을 처치하세요.",
+            "처음 다섯 우두머리를 처치하고 브로치 조각을 모으세요.",
+            "남은 평판 6,000은 우두머리와 올빼미 조각상으로 얻으세요.",
+            "감시자 평판 우호적에 도달하세요.",
+            "정교한 세공 장식을 구매하고 감시관의 브로치를 다시 제작하세요.",
+            "마지막 세 우두머리를 해제하세요.",
+        },
+        zhCN = {
+            "刷小怪直到友善（3000点声望）。",
+            "击败前五个首领并收集它们的胸针碎片。",
+            "通过首领和猫头鹰雕像获得剩余的6000点声望。",
+            "达到守望者尊敬。",
+            "购买精致的花丝饰物并重铸守望者胸针。",
+            "解锁最后三个首领。",
+        },
+        zhTW = {
+            "刷小怪直到友善（3000點聲望）。",
+            "擊敗前五個首領並收集它們的胸針碎片。",
+            "透過首領與貓頭鷹雕像取得剩餘的6000點聲望。",
+            "達到看守者尊敬。",
+            "購買繁複絲紋並重鑄看守者胸針。",
+            "解鎖最後三個首領。",
+        },
+    }
+    lock.esMX, steps.esMX = lock.esES, steps.esES
+    for locale, text in pairs(lock) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            if t.RAID_REP_LOCK == nil then t.RAID_REP_LOCK = text end
+            if t.RAID_REP_STEPS == nil then
+                local out = {}
+                for i, line in ipairs(steps[locale] or steps.enUS) do out[i] = i .. ". " .. line end
+                t.RAID_REP_STEPS = table.concat(out, "\n")
+            end
+        end
+    end
+end
+local REP_LOCKED = { ["Del'lynar Songwood"] = true, ["Ravus and Darlissa"] = true, ["Sonya Darkhallow"] = true }
+
+
+
 local RAIDS = {
 
 
@@ -342,6 +504,7 @@ local function MakeCard(parent)
     end)
     c:SetScript("OnClick", function(self)
         if GameTooltip then GameTooltip:Hide() end
+        if self.fdjFunny then if FDJ.OpenFunnyItems then FDJ.OpenFunnyItems() end return end
         if self.fdjRaid and FDJ.OpenRaid then FDJ.OpenRaid(self.fdjRaid.key) end
     end)
     return c
@@ -387,9 +550,113 @@ local function Layout()
             c.meta:SetTextColor(1.00, 0.95, 0.82)
         end
         c.counts:SetText(#raid.bosses .. " " .. L("BOSSES"))
+        c.fdjFunny = nil
         c:Show()
     end
-    for i = #RAIDS + 1, #cards do cards[i]:Hide() end
+
+    local n = #RAIDS
+    if FUNNY_ON then
+        n = n + 1
+        local c = cards[n] or MakeCard(panel.cards)
+        cards[n] = c
+        local col, row = (n - 1) % cols, math.floor((n - 1) / cols)
+        c:SetWidth(cardW)
+        c:ClearAllPoints()
+        c:SetPoint("TOPLEFT", panel.cards, "TOPLEFT", col * (cardW + gap), -row * rowStep)
+        c.fdjRaid, c.fdjFunny = nil, true
+        c.art:SetTexture(ROCK)
+        c.art:SetTexCoord(0, 1, 0, 1)
+        c.art:SetVertexColor(0.42, 0.36, 0.28, 1)
+        c.title:SetText(L("FUNNY_ITEMS"))
+        c.meta:SetText("")
+        c.counts:SetText(L("FUNNY_COUNT", #FUNNY))
+        c:Show()
+    end
+    for i = n + 1, #cards do cards[i]:Hide() end
+end
+
+
+local funnyScroll = 0
+local function FillFunny()
+    local box = panel and panel.funny
+    local T = FDJ.TierCells
+    if not (box and T and T.Make and T.Fill) then return end
+    box.title:SetText(L("FUNNY_ITEMS"))
+    local width = math.max(400, math.floor(Num(box.scroll:GetWidth(), 760) - 4))
+    box.content:SetWidth(width)
+    local gap, icon = T.GAP or 8, T.ICON or 44
+    local cols = math.max(4, math.floor((width + gap) / (110 + gap)))
+    local cellW = math.floor((width - gap * (cols - 1)) / cols)
+    local y, tallest = 4, 0
+    for i, id in ipairs(FUNNY) do
+        local cell = box.cells[i]
+        if not cell then
+            cell = T.Make(box.content)
+            box.cells[i] = cell
+
+            cell.fdjBack = {
+                text = function() return L("BACK_TO_FUNNY") end,
+                open = function() if FDJ.OpenFunnyItems then FDJ.OpenFunnyItems(true) end end,
+            }
+            local function Keep() funnyScroll = box.scroll.GetVerticalScroll and box.scroll:GetVerticalScroll() or 0 end
+            cell:HookScript("OnMouseDown", Keep)
+            if cell.sourceHit then cell.sourceHit:HookScript("OnMouseDown", Keep) end
+        end
+        local col = (i - 1) % cols
+        if col == 0 and i > 1 then
+            y = y + tallest + (T.ROW_GAP or 18)
+            tallest = 0
+        end
+        cell:ClearAllPoints()
+        cell:SetPoint("TOPLEFT", box.content, "TOPLEFT", col * (cellW + gap), -y)
+        local sources = FDJ.ItemDropSources and FDJ.ItemDropSources(id) or {}
+        local h = T.Fill(cell, id, icon, cellW, false, sources, nil, false)
+        if h > tallest then tallest = h end
+        cell:Show()
+    end
+    y = y + tallest + 4
+    for i = #FUNNY + 1, #box.cells do box.cells[i]:Hide() end
+    box.content:SetHeight(math.max(1, y))
+    local bar = rawget(box.scroll, "ScrollBar") or _G["ForeverDungeonJournalFunnyScrollScrollBar"]
+    if type(bar) == "table" and bar.SetShown then bar:SetShown(y > Num(box.scroll:GetHeight(), 0) + 1) end
+end
+local function BuildFunny()
+    if panel.funny then return panel.funny end
+    local box = CreateFrame("Frame", nil, panel)
+    panel.funny = box
+    box:SetPoint("TOPLEFT", 4, -6)
+    box:SetPoint("BOTTOMRIGHT", -1, 0)
+    box.title = box:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalLarge")
+    box.title:SetPoint("TOPLEFT", 2, -2)
+    box.title:SetJustifyH("LEFT")
+    box.title:SetTextColor(1.00, 0.82, 0.27)
+    box.scroll = CreateFrame("ScrollFrame", "ForeverDungeonJournalFunnyScroll", box, "UIPanelScrollFrameTemplate")
+    box.scroll:SetPoint("TOPLEFT", 0, -32)
+    box.scroll:SetPoint("BOTTOMRIGHT", -22, 2)
+    box.content = CreateFrame("Frame", nil, box.scroll)
+    box.content:SetSize(700, 1)
+    box.scroll:SetScrollChild(box.content)
+    box.cells = {}
+    box:SetScript("OnSizeChanged", function(self) if self:IsShown() then FillFunny() end end)
+
+    box:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+    pcall(box.RegisterEvent, box, "ITEM_DATA_LOAD_RESULT")
+    box:SetScript("OnEvent", function(self)
+        if not self:IsShown() or self.fdjPending then return end
+        self.fdjPending = true
+        local function again() self.fdjPending = nil if self:IsShown() then FillFunny() end end
+        if C_Timer and C_Timer.After then C_Timer.After(0.2, again) else again() end
+    end)
+    box:Hide()
+    return box
+end
+local function IsFunnyShown()
+    return panel ~= nil and panel.funny ~= nil and panel.funny:IsShown() and panel:IsShown()
+end
+local function ShowCards()
+    if not panel then return end
+    if panel.funny then panel.funny:Hide() end
+    panel.cards:Show()
 end
 
 
@@ -472,9 +739,41 @@ function FDJ.OpenRaidsPage()
     if FDJ.HideRealsPage then FDJ.HideRealsPage() end
     if FDJ.HidePvPPage then FDJ.HidePvPPage() end
     panel:Show()
+    ShowCards()
     HideList(f)
     Layout()
     if FDJ.PaintHomeTabs then pcall(FDJ.PaintHomeTabs) end
+end
+
+
+
+function FDJ.OpenFunnyItems(keep)
+    if not FUNNY_ON then return end
+    if FDJ.OpenRaidsPage then FDJ.OpenRaidsPage() end
+    if not (panel and panel:IsShown()) then return end
+    local box = BuildFunny()
+    panel.cards:Hide()
+    box:Show()
+    FillFunny()
+    local offset = keep and funnyScroll or 0
+    if not keep then funnyScroll = 0 end
+    if box.scroll.SetVerticalScroll then pcall(box.scroll.SetVerticalScroll, box.scroll, 0) end
+    if offset > 0 and C_Timer and C_Timer.After then
+        C_Timer.After(0.05, function()
+            if box:IsShown() and box.scroll.SetVerticalScroll then pcall(box.scroll.SetVerticalScroll, box.scroll, offset) end
+        end)
+    end
+end
+FDJ.IsFunnyItemsShown = IsFunnyShown
+
+
+
+function FDJ.RaidSearchLook(page)
+    for _, raid in ipairs(RAIDS) do
+        if raid.page == page then
+            return raid.art, { 0.1, 0.9, 0, 1 }, raid.size and L("RAID_SIZE", raid.size) or nil
+        end
+    end
 end
 
 
@@ -575,9 +874,18 @@ do
             {278416, "Belt of Faded Steps", "Waist, Mail", 4},
         },
         ["Elder Minderel"] = {
-            {278319, "Leggings of the White Summit", "Legs", 4},
+            {278319, "Leggings of the White Summit", "Legs, Leather", 4},
             {278313, "Cowl of Winter's Grace", "Head, Leather", 4},
-            {278541, "Vest of Unshackled Beasts", "Chest", 4},
+            {278541, "Vest of Unshackled Beasts", "Chest, Cloth", 4},
+            {0, "Shroud of Vitality", "Back", 4},
+            {278312, "Frozen Shoulderpads", "Shoulder, Cloth", 4},
+            {278480, "Foreststalker Treads", "Feet, Leather", 4},
+        },
+        ["Council of Thorns"] = {
+            {278269, "Basaltus' Seal", "Finger", 4},
+            {278259, "Phantom Commander Cloak", "Back", 4},
+            {0, "Rootbinder's Boots", "Feet, Leather", 4},
+            {0, "Leggings of Ancient Council", "Legs, Mail", 4},
         },
         ["Anara Chillwind"] = {
             {278302, "Crown of the Crescent Hunt", "Head, Mail", 4},
@@ -597,24 +905,63 @@ do
             {278410, "Spaulders of the King's Hunt", "Shoulder", 4},
             {278412, "Cloak of the Unerring", "Back", 4},
             {0, "Tome of Tranquilizing Shot", "", 2},
+            {279041, "Corrupted Boots of the Sentinel", "", 4},
+            {0, "Godhunter Grips", "Hands, Leather", 4},
+        },
+        ["Nythus the Dreambound"] = {
+            {0, "Despair's End", "Held In Off-hand", 4},
+            {0, "Gorget of Remorse", "Neck", 4},
+            {0, "Dreambound Husk", "Chest, Leather", 4},
+            {0, "Sky-Shorn Bracers", "Wrist, Mail", 4},
+        },
+        ["The Wild King"] = {
+            {0, "Sorlandris, Branch of a Thousand Shapes", "Two-Hand, Staff", 4},
+            {0, "Darkened Apotheosis Signet", "Finger", 4},
+
+            {279024, "Corrupted Chestguard of the Warden", "", 4},
+            {279025, "Corrupted Chestguard of the Sentinel", "", 4},
+            {279026, "Corrupted Chestguard of the Harbinger", "", 4},
         },
 
         ["Chillhowl"] = {
             {277172, "Corrupted Chillhowl Shard", "", 3},
             {18204, "Eskhandar's Pelt", "Back", 4},
             {278616, "Winterhide Cinch", "Waist, Leather", 4},
+            {0, "Crystalstring Hornbow", "Ranged, Bow", 4},
+            {0, "Legguards of Bitter Cold", "Legs, Mail", 4},
+            {0, "Snowrunners", "Feet, Mail", 4},
+            {0, "Deepwell Armguards", "Wrist, Plate", 4},
+            {0, "Auroral Epaulets", "Shoulder, Leather", 4},
+            {0, "Crown of the Hollow Queen", "Head, Cloth", 4},
         },
         ["Khalith the Dreadspinner"] = {
             {277174, "Corrupted Dreadspinner Shard", "", 3},
             {278664, "Gallowsbough", "Two-Hand, Staff", 4},
+            {0, "Dreadspun Legwraps", "Legs, Cloth", 4},
+            {0, "Venomclasp Gauntlets", "Hands, Plate", 4},
+            {0, "Broodweaver's Sabatons", "Feet, Plate", 4},
+            {0, "Twin Fang Mantle", "Shoulder, Leather", 4},
+            {278659, "Webwoven Sash", "Waist, Cloth", 4},
         },
         ["Well of Sorrow"] = {
             {277178, "Corrupted Sorrowful Shard", "", 3},
             {278932, "Undertow Legplates", "Legs, Plate", 4},
+            {0, "Manaflow Bracers", "Wrist", 4},
+            {0, "Breastplate of the Drowned Moon", "Chest, Mail", 4},
+        },
+        ["Elder Tangleclaw"] = {
+            {277175, "Corrupted Tangleclaw Shard", "", 3},
+            {0, "Blackmaw Chopper", "Two-Hand, Axe", 4},
+            {0, "The Tangleclaw", "Main Hand, Fist Weapon", 4},
+            {0, "Totem of Elders", "Relic, Totem", 4},
+            {0, "Omenfur Pelt", "Back", 4},
+            {0, "Hands of the Ancestors", "Hands, Leather", 4},
+            {0, "Earthshaker Sabatons", "Feet, Plate", 4},
         },
         ["Amethrax"] = {
             {277179, "Corrupted Amethrax Shard", "", 3},
             {278920, "Talusguard Legplates", "Legs, Plate", 4},
+            {278919, "Pulsewalker Boots", "Feet, Mail", 4},
         },
         ["Sylvestris Dusksong"] = {
             {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
@@ -627,9 +974,11 @@ do
             {278271, "Seed of Unreason", "Neck", 4},
             {278270, "Decayer's Drape", "Back", 4},
             {279486, "Dynastic Breastplate", "Chest, Plate", 4},
-            {0, "Gloves of Unbound Thought", "Hands", 4},
+            {279485, "Gloves of Unbound Thought", "Hands", 4},
             {278240, "Rootbound Girdle", "Waist, Plate", 4},
             {278253, "Fallen Grove Sabatons", "Feet, Plate", 4},
+            {0, "Blightbark Hauberk", "Chest", 4},
+            {0, "Shawl of the Seventh Vision", "", 4},
         },
         ["Time-Lost Battalion"] = {
             {278259, "Phantom Commander Cloak", "Back", 4},
@@ -639,7 +988,7 @@ do
             {278218, "Rumination", "One-Hand, Sword", 4},
             {278267, "Legguards of the Last Stand", "Legs, Plate", 4},
             {278266, "Legionstriders", "Feet, Mail", 4},
-            {0, "Footwraps of the Fallen Watch", "Feet, Cloth", 4},
+            {278254, "Footwraps of the Fallen Watch", "Feet, Cloth", 4},
         },
         ["Kathris the Haunted"] = {
             {279030, "Corrupted Pauldrons of the Harbinger", "", 4},
@@ -648,16 +997,20 @@ do
             {278229, "Soulrip Staff", "Two-Hand, Staff", 4},
             {278474, "Legplates of Mourning", "Legs", 4},
             {278463, "Shriekstep Slippers", "Feet", 4},
-            {0, "Tunic of the Restless", "Chest", 4},
+            {278449, "Tunic of the Restless", "Chest, Leather", 4},
+            {0, "Phantomspeaker Mask", "Head, Mail", 4},
+            {0, "Vambraces of Bound Spirit", "Wrist", 4},
         },
         ["Gharalis the Abyssal"] = {
             {280206, "Abysswalker Greathammer", "Two-Hand, Mace", 4},
+            {278228, "Halberd of Regret", "Two-Hand, Polearm", 4},
             {278434, "Specterskin Bracers", "Wrist", 4},
             {278432, "Helm of the Empty Vessel", "Head, Plate", 4},
             {278545, "Dawnbloom Bracers", "Wrist, Plate", 4},
             {278431, "Pauldrons of the Hollow God", "Shoulder, Mail", 4},
             {279491, "Stagspeaker Sash", "Waist", 4},
             {278440, "Totem of The Undergrove", "Relic, Totem", 4},
+            {0, "Gharalis' Nightmare", "", 4},
         },
 
 
@@ -681,6 +1034,7 @@ do
             {17064, "Shard of the Scale", "Finger", 4},
             {17075, "Vis'kag the Bloodletter", "One-Hand, Sword", 4},
             {17068, "Deathbringer", "One-Hand, Axe", 4},
+            {228162, "Deceit", "Main Hand, Dagger", 4},
         },
     }
 
@@ -709,7 +1063,11 @@ do
 
 
     local RAID_NPCS = {
-        ["Well of Sorrow"] = 272679,
+
+
+
+
+        ["Well of Sorrow"] = 259866,
         ["Sonya Darkhallow"] = 278397,
         ["Anara Chillwind"] = 249787,
         ["Nythus the Dreambound"] = 250078,
@@ -766,9 +1124,13 @@ do
             {275985, "Unsullied Owl Statuette", "Quest Item", 3},
             {279511, "Rootsilk Cuffs", "Wrist, Cloth", 4},
             {279302, "Pattern: Outlaw's Collar", "Recipe, Leatherworking", 4},
+            {279304, "Pattern: Eternity Pauldrons", "Recipe, Leatherworking", 4},
+            {279321, "Schematic: SAF-T Ultra Precision Scope", "Recipe, Engineering", 4},
+            {0, "Barrow Bastion", "Off Hand, Shield", 4},
+            {0, "Ring of Feral Hunger", "Finger", 4},
         },
         ["Hyjal Summit"] = {
-            {0, "Overgrowth Leggings", "Legs", 4},
+            {279516, "Overgrowth Leggings", "Legs", 4},
         },
     }
     FDJ.DB = FDJ.DB or {}
@@ -780,6 +1142,9 @@ do
 
 
                 bosses[i] = { name = name, npcID = RAID_NPCS[name], customIcon = (not RAID_NPCS[name]) and SKULL or nil, loot = LOOT[name] or {} }
+                if raid.key == "BARROW" and REP_LOCKED[name] then
+                    bosses[i].lootNote, bosses[i].lootSteps = "RAID_REP_LOCK", "RAID_REP_STEPS"
+                end
             end
             if RAID_TRASH[raid.page] then
                 bosses[#bosses + 1] = { name = "Trash Drops", trash = true, loot = RAID_TRASH[raid.page] }
@@ -793,6 +1158,15 @@ do
                 entrance = ENTRANCES[raid.key],
             }
             if FDJ.BuildRecipeTab then FDJ.BuildRecipeTab(FDJ.DB[raid.page]) end
+
+
+
+
+
+
+            for _, b in ipairs(FDJ.DB[raid.page].bosses or {}) do
+                if type(b) == "table" and b.lootNote == nil then b.lootNote = "RAID_LOOT_TBD" end
+            end
             for _, q in ipairs(FDJ.DB[raid.page].quests) do
                 if FDJ.QuestStandIn then FDJ.QuestStandIn(q) end
             end
@@ -994,6 +1368,12 @@ local LOOT_TBD = {
     zhCN = "完整掉落：待定",
     zhTW = "完整掉落：待定",
 }
+
+LOOT_TBD.esMX = LOOT_TBD.esES
+for locale, text in pairs(LOOT_TBD) do
+    local t = FDJ.Locales and FDJ.Locales[locale]
+    if t and t.RAID_LOOT_TBD == nil then t.RAID_LOOT_TBD = text end
+end
 local openEU, openUS, count
 local function UpdateOpenNote()
     local f = Journal()
@@ -1093,9 +1473,202 @@ FDJ.GreyRaidTabs = function(...)
 end
 
 
+
+
+
+
+
+
+
+do
+    local strings = {
+        enUS = "Rep", deDE = "Ruf", frFR = "Réput.", esES = "Reput.", itIT = "Reput.", ptBR = "Reput.",
+        ruRU = "Репут.", koKR = "평판", zhCN = "声望", zhTW = "聲望",
+    }
+    strings.esMX = strings.esES
+    for locale, text in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.REP_TAB == nil then t.REP_TAB = text end
+    end
+    local REP_PAGES = { ["Barrow Deeps"] = true }
+
+
+
+
+
+
+
+
+
+
+    FDJ.FACTION_PAGES = FDJ.FACTION_PAGES or {}
+    do
+        local watchers = {
+            faction = 2819, factionName = "The Watchers",
+            vendor = { mapID = 1452, x = 0.528, y = 0.404, label = "Nelanna Keeneye — Winterspring", targetName = "Nelanna Keeneye", display = 144275 },
+            [5] = {
+                { "Initiate's Signet of Ferocity", 3, 275968, 0 },
+                { "Initiate's Signet of Brilliance", 3, 275969, 0 },
+                { "Initiate's Signet of Resolve", 3, 275970, 0 },
+                { "Initiate's Signet of Vigilance", 3, 275971, 0 },
+            },
+            [6] = {
+                { "Tracker's Signet of Ferocity", 3, 275972, 0 },
+                { "Tracker's Signet of Brilliance", 3, 275973, 0 },
+                { "Tracker's Signet of Resolve", 3, 275974, 0 },
+                { "Tracker's Signet of Vigilance", 3, 275975, 0 },
+                { "Intricate Filigree", 1, 277153, 0 },
+                { "Nelanna's Enchanted Jewel", 3, 277519, 0 },
+            },
+            [7] = {
+                { "Watcher's Signet of Ferocity", 4, 275976, 0 },
+                { "Watcher's Signet of Brilliance", 4, 275977, 0 },
+                { "Watcher's Signet of Resolve", 4, 275979, 0 },
+                { "Watcher's Signet of Vigilance", 4, 275980, 0 },
+            },
+            [8] = {
+                { "Warden's Signet of Ferocity", 4, 275981, 0 },
+                { "Warden's Signet of Brilliance", 4, 275982, 0 },
+                { "Warden's Signet of Resolve", 4, 275983, 0 },
+                { "Warden's Signet of Vigilance", 4, 275984, 0 },
+                { "Gray Warden Saber Mount", 4, 280579, 0 },
+            },
+        }
+
+
+
+
+        FDJ.FACTION_PAGES.WATCHERS = { Alliance = watchers, Horde = watchers, source = "Barrow Deeps" }
+    end
+
+
+
+    local REP_ICON = 8197103
+    local repButton, repPanel, repPage
+    local function Page() return FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon() end
+
+
+
+
+
+    local function Panels(f)
+        return { f.leftPanel, f.rightPanel, f.questLeftPanel, f.questRightPanel }
+    end
+    local function HidePanels(f)
+        for _, p in ipairs(Panels(f)) do if p then p:Hide() end end
+    end
+    local function CloseRep()
+        repPage = nil
+        if repPanel then repPanel:Hide() end
+    end
+    local function Make(f)
+        if repButton or not (f and f.bossesTab and f.mapTab) then return repButton end
+        local header = f.bossesTab:GetParent()
+        local b = CreateFrame("Button", nil, header, "UIPanelButtonTemplate")
+        if FDJ.OwnFonts then FDJ.OwnFonts(b) end
+
+
+
+        b:SetSize(108, 30)
+        b:SetPoint("RIGHT", f.mapTab, "LEFT", -6, 0)
+        b:SetText(L("REP_TAB"))
+        b.text = b.GetFontString and b:GetFontString() or nil
+        if b.SetNormalFontObject then b:SetNormalFontObject("ForeverDJ_GameFontNormal") end
+        if b.SetHighlightFontObject then b:SetHighlightFontObject("ForeverDJ_GameFontNormal") end
+        if b.SetDisabledFontObject then b:SetDisabledFontObject("ForeverDJ_GameFontNormal") end
+        if b.text then
+            b.text:SetFontObject("ForeverDJ_GameFontNormal")
+            b.text:ClearAllPoints()
+            b.text:SetPoint("CENTER", b, "CENTER", 7, 0)
+            b.text:SetTextColor(1.00, 0.82, 0.27)
+        end
+        b.fdjIcon = b:CreateTexture(nil, "OVERLAY")
+        b.fdjIcon:SetSize(24, 24)
+        b.fdjIcon:SetPoint("LEFT", 5, 0)
+        b.fdjIcon:SetTexture(REP_ICON)
+        b.fdjIcon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+        b.fdjIconBorder = b:CreateTexture(nil, "ARTWORK", nil, 7)
+        b.fdjIconBorder:SetColorTexture(0, 0, 0, 1)
+        b.fdjIconBorder:SetPoint("TOPLEFT", b.fdjIcon, "TOPLEFT", -1.5, 1.5)
+        b.fdjIconBorder:SetPoint("BOTTOMRIGHT", b.fdjIcon, "BOTTOMRIGHT", 1.5, -1.5)
+        b:SetScript("OnClick", function()
+            if not repPanel then
+                local content = f.dungeonMapPanel and f.dungeonMapPanel:GetParent()
+                if not content then return end
+                repPanel = CreateFrame("Frame", nil, content, "BackdropTemplate")
+                repPanel:SetPoint("TOPLEFT", 14, -84)
+                repPanel:SetPoint("BOTTOMRIGHT", -14, 14)
+                repPanel:SetBackdrop({ bgFile = WHITE, edgeFile = EDGE, tile = true, tileSize = 16, edgeSize = 12,
+                    insets = { left = 3, right = 3, top = 3, bottom = 3 } })
+                repPanel:SetBackdropColor(0.055, 0.04, 0.025, 0.98)
+                repPanel:SetBackdropBorderColor(0.52, 0.34, 0.13, 1)
+                local top = f.dungeonMapPanel:GetFrameLevel() or 1
+                for _, p in ipairs(Panels(f)) do top = math.max(top, (p and p:GetFrameLevel()) or 1) end
+                repPanel:SetFrameLevel(top + 20)
+                repPanel:EnableMouse(true)
+
+                repPanel.host = CreateFrame("Frame", nil, repPanel)
+                repPanel.host:SetPoint("TOPLEFT", 8, -8)
+                repPanel.host:SetPoint("BOTTOMRIGHT", -8, 8)
+                repPanel:Hide()
+            end
+
+
+
+            local look = f.rightPanel
+            if look and look.GetBackdrop then
+                local bd = look:GetBackdrop()
+                if type(bd) == "table" then repPanel:SetBackdrop(bd) end
+                local r, g, bl, al = look:GetBackdropColor()
+                if r then repPanel:SetBackdropColor(r, g, bl, al or 1) end
+                local br, bg2, bb, ba = look:GetBackdropBorderColor()
+                if br then repPanel:SetBackdropBorderColor(br, bg2, bb, ba or 1) end
+            end
+            if f.dungeonMapPanel and f.dungeonMapPanel:IsShown() then f.dungeonMapPanel:Hide() end
+            HidePanels(f)
+            repPage = Page()
+            repPanel:Show()
+            if FDJ.OpenFactionRewards then FDJ.OpenFactionRewards("WATCHERS", repPanel.host) end
+        end)
+
+
+        for _, tab in ipairs({ f.bossesTab, f.questsTab, f.mapTab }) do
+            if tab.HookScript then tab:HookScript("PreClick", CloseRep) end
+        end
+        repButton = b
+        return b
+    end
+    local greyRep = FDJ.GreyRaidTabs
+    FDJ.GreyRaidTabs = function(...)
+        local r = greyRep and greyRep(...)
+        local f = Journal()
+        local page = Page()
+        local on = f ~= nil and f.currentView == "dungeon" and page ~= nil and REP_PAGES[page] == true
+        if on then Make(f) end
+        if repButton then
+            repButton:SetShown(on)
+            if on then
+                local w, h = f.mapTab:GetWidth(), f.mapTab:GetHeight()
+                if (tonumber(w) or 0) > 0 and (tonumber(h) or 0) > 0 then repButton:SetSize(w, h) end
+                repButton:SetText(L("REP_TAB"))
+                repButton:Enable()
+                repButton:SetAlpha(1)
+                if repButton.text then repButton.text:SetTextColor(1.00, 0.82, 0.27) end
+            end
+        end
+        if repPage and repPage ~= page then CloseRep() end
+
+
+        if repPage and f and repPanel and repPanel:IsShown() then HidePanels(f) end
+        return r
+    end
+end
+
+
 local backBefore = FDJ.GoBackPage
 if backBefore then
     FDJ.GoBackPage = function(...)
+        if IsFunnyShown() then ShowCards() Layout() return end
         local from = OnRaidPage()
         local r = backBefore(...)
         local f = Journal()

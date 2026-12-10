@@ -2630,17 +2630,27 @@ function FDJ.RunLogRealChat(text)
 
 
 
+
+
+
+
+
+
+    local function CanReal(k)
+        if not (run.dungeon and FDJ.RealDungeon and FDJ.RealBossEntry and FDJ.RealDungeon(run.dungeon)) then return true end
+        return FDJ.RealBossEntry(run.dungeon, k.b) ~= nil
+    end
     local pick
     if FDJ.realPendingNpc and Now() - (FDJ.realPendingAt or 0) <= 120 then
         for i = #run.kills, 1, -1 do
             local k = run.kills[i]
-            if k.b and k.n == FDJ.realPendingNpc then pick = k break end
+            if k.b and k.n == FDJ.realPendingNpc and CanReal(k) then pick = k break end
         end
     end
     if not pick then
         for i = #run.kills, 1, -1 do
             local k = run.kills[i]
-            if k.b then
+            if k.b and CanReal(k) then
                 if Now() - (k.t or 0) <= 900 then pick = k end
                 break
             end

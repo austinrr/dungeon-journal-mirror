@@ -94,6 +94,98 @@ for token, set in pairs(SETS2) do
     for i = 1, 8 do first[i] = set[1][i] end
     SETS2_NAME[token] = first
 end
+
+
+
+
+
+
+
+
+
+local SETS3 = {
+    WARRIOR = {
+        { name = "Battlegear of Glory", role = "MELEE", 280904, 280903, 280902, 280899, 280901, 280900 },
+        { name = "Battleplate of Glory", role = "TANK", 280910, 280909, 280908, 280905, 280907, 280906 },
+    },
+    PALADIN = {
+        { name = "Justice Battlegear", role = "MELEE", 280930, 280929, 280928, 280925, 280927, 280926 },
+
+        { name = "Justice Armor", role = "HEALER", 280936, 280935, 280934, 280931, 280933, 280932 },
+        { name = "Justice Battleplate", role = "TANK", 280937, 280942, 280941, 280938, 280940, 280939 },
+    },
+    HUNTER = {
+        { name = "Wildstalker Armor", 280898, 280897, 280896, 280893, 280895, 280894 },
+    },
+    ROGUE = {
+        { name = "Grimstitch Armor", 280877, 280876, 280879, 280875, 280872, 280878 },
+    },
+    PRIEST = {
+        { name = "Vestments of Conviction", role = "HEALER", 280918, 280917, 280912, 280913, 280915, 280914 },
+        { name = "Raiments of Conviction", role = "CASTER", 280924, 280923, 280919, 280920, 280922, 280921 },
+    },
+    SHAMAN = {
+        { name = "The Spiritcaller", role = "HEALER", 280951, 280944, 280950, 280949, 280947, 280945 },
+        { name = "The Spiritcaller's Rage", role = "MELEE", 280957, 280956, 280955, 280952, 280954, 280953 },
+        { name = "The Spiritcaller's Storm", role = "CASTER", 280963, 280962, 280961, 280958, 280960, 280959 },
+    },
+    MAGE = {
+        { name = "Manaflare Regalia", 280455, 280454, 280450, 280451, 280453, 280452 },
+    },
+    WARLOCK = {
+        { name = "Demonheart Raiment", 280887, 280882, 280883, 280888, 280886, 280889 },
+    },
+    DRUID = {
+        { name = "Grovekeeper Raiment", role = "HEALER", 280977, 280976, 280974, 280965, 280971, 280967 },
+        { name = "Grovekeeper Rage", role = "TANK", 280986, 280987, 280988, 280991, 280989, 280990 },
+        { name = "Grovekeeper Eclipse", role = "CASTER", 280998, 280999, 281000, 281003, 281001, 281002 },
+        { name = "Grovekeeper Ferocity", role = "MELEE", 280992, 280993, 280994, 280997, 280995, 280996 },
+    },
+}
+
+
+
+
+
+
+
+
+
+local T1_CHEST, T1_HEAD = 3, 1
+
+
+
+
+
+
+
+
+
+local T1_TOKENS = {
+    { 279031, 279032, 279033 },
+    { 279028, 279029, 279030 },
+    { 279024, 279025, 279026 },
+    { 279034, 279035, 279036 },
+    { 279037, 279038, 279039 },
+    { 279040, 279041, 279042 },
+}
+local T1_GROUP = { HUNTER = 1, MAGE = 1, DRUID = 1, PALADIN = 2, ROGUE = 2, PRIEST = 2, WARRIOR = 3, SHAMAN = 3, WARLOCK = 3 }
+do
+    local strings = {
+        enUS = { TIER_1 = "Tier 1" }, deDE = { TIER_1 = "Tier 1" }, frFR = { TIER_1 = "Tier 1" }, esES = { TIER_1 = "Tier 1" },
+        itIT = { TIER_1 = "Tier 1" }, ptBR = { TIER_1 = "Tier 1" }, ruRU = { TIER_1 = "Тир 1" }, koKR = { TIER_1 = "티어 1" },
+        zhCN = { TIER_1 = "T1" }, zhTW = { TIER_1 = "T1" },
+    }
+    strings.esMX = strings.esES
+    for locale, entries in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(entries) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+end
 local PIECE_QUEST = { 4, 3, 4, 1, 2, 2, 3, 3 }
 local QUEST05 = { 8909, 8934, 8955, 9003 }
 local QUEST05_EN = { "An Earnest Proposition", "Just Compensation", "Anthion's Parting Words", "Saving the Best for Last" }
@@ -235,8 +327,12 @@ local function ItemIcon(id)
 end
 
 local function ItemInfo(id)
-    if type(GetItemInfo) ~= "function" then return nil end
-    local ok, name, link, quality = pcall(GetItemInfo, id)
+
+
+
+    local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    if type(get) ~= "function" then return nil end
+    local ok, name, link, quality = pcall(get, id)
     if not ok then return nil end
     return name, link, quality
 end
@@ -263,6 +359,7 @@ end
 
 
 local setNames, scanTip = {}, nil
+local ReadSetName
 local function SetName(token, sets)
     sets = sets or SETS
     local cache = setNames[sets] or {}
@@ -270,6 +367,17 @@ local function SetName(token, sets)
     if cache[token] then return cache[token] end
     local set = sets[token]
     if not set then return "" end
+    local name = ReadSetName(set[CHEST])
+    if name then
+        cache[token] = name
+        return name
+    end
+    return set.name
+end
+
+local readNames = {}
+ReadSetName = function(itemID)
+    if readNames[itemID] then return readNames[itemID] end
     if CreateFrame and not scanTip then
         local ok, tip = pcall(CreateFrame, "GameTooltip", "ForeverDungeonJournalTierScanTip", nil, "GameTooltipTemplate")
         if ok then scanTip = tip end
@@ -278,19 +386,19 @@ local function SetName(token, sets)
         pcall(function()
             scanTip:SetOwner(UIParent or WorldFrame, "ANCHOR_NONE")
             scanTip:ClearLines()
-            scanTip:SetHyperlink("item:" .. set[CHEST])
+            scanTip:SetHyperlink("item:" .. itemID)
         end)
         for i = 1, (scanTip.NumLines and scanTip:NumLines()) or 0 do
             local line = _G["ForeverDungeonJournalTierScanTipTextLeft" .. i]
             local text = line and line.GetText and Plain(line:GetText())
             local name = type(text) == "string" and text:match("^(.-)%s*%(%d+/%d+%)%s*$")
             if name and name ~= "" then
-                cache[token] = name
+                readNames[itemID] = name
                 return name
             end
         end
     end
-    return set.name
+    return nil
 end
 
 
@@ -309,6 +417,30 @@ local function Sources(id)
                             list[#list + 1] = { dungeon = dungeonName, index = bossIndex, boss = boss.name, item = item }
                             break
                         end
+                    end
+                end
+            end
+        end
+    end
+    return list
+end
+
+
+
+
+local function T1Sources(token, slot)
+    local list = {}
+    local group, ids = T1_GROUP[token], T1_TOKENS[slot]
+    local id = group and ids and ids[group]
+    if not id then return list end
+    for _, raid in ipairs(FDJ.RAIDS or {}) do
+        local page = FDJ.DB and FDJ.DB[raid.page]
+        for bossIndex, boss in ipairs(page and page.bosses or {}) do
+            if type(boss) == "table" and not boss.recipeTab then
+                for _, item in ipairs(boss.loot or {}) do
+                    if type(item) == "table" and tonumber(item[1]) == id then
+                        list[#list + 1] = { dungeon = raid.page, index = bossIndex, boss = boss.name, focus = id }
+                        break
                     end
                 end
             end
@@ -376,20 +508,35 @@ local function KeepAway(b)
 
 
 
-        local up = panel and panel:IsVisible()
+
+
+        local up = false
         if up and f and f.currentView == "home" then self:Hide() end
     end
     hooksecurefunc(b, "Show", Again)
     hooksecurefunc(b, "SetShown", function(self, shown) if shown then Again(self) end end)
 end
+
+
+
+
+
+
 local function HideList(f)
     local parts = ListParts(f)
-    for i = 1, 4 do
+    for i = 1, 3 do
         if parts[i] then parts[i]:Hide() end
     end
-    for _, b in ipairs(TopParts(f)) do
-        if b then KeepAway(b) b:Hide() end
+    if FDJ.IsRealsPageShown and FDJ.IsRealsPageShown() then
+        if parts[4] then parts[4]:Hide() end
+        for _, b in ipairs(TopParts(f)) do
+            if b then KeepAway(b) b:Hide() end
+        end
+        return
     end
+    if FDJ.IsHomeEditMode and FDJ.IsHomeEditMode() and FDJ.SetHomeEditMode then pcall(FDJ.SetHomeEditMode, false, true) end
+    ShowTop(f)
+    if parts[4] then parts[4]:Show() end
 end
 local function ShowTop(f)
     if f.favouritesButton then f.favouritesButton:Show() end
@@ -457,13 +604,14 @@ local function OpenSource(cell)
     local source = cell.sources and cell.sources[1]
     if not source then return end
     local scroll = panel and panel.scroll and panel.scroll.GetVerticalScroll and panel.scroll:GetVerticalScroll() or 0
-    tierReturn = { dungeon = source.dungeon, scroll = scroll }
+
+    tierReturn = { dungeon = source.dungeon, scroll = scroll, back = type(cell.fdjBack) == "table" and cell.fdjBack or nil }
     if FDJ.OpenBossPage then FDJ.OpenBossPage(source.dungeon, source.index) end
     if tierReturn then
         tierReturn.armed = true
         if FDJ.UpdateDungeonArrows then pcall(FDJ.UpdateDungeonArrows) end
     end
-    local id = cell.itemID
+    local id = source.focus or cell.itemID
     if FDJ.FocusBossLootItem then
         if C_Timer and C_Timer.After then
             C_Timer.After(0.05, function() FDJ.FocusBossLootItem(id) end)
@@ -652,7 +800,7 @@ QuestTitle = function(i)
     return QUEST05_EN[i]
 end
 
-local function FillCell(cell, id, size, cellW, compact, sources, questIndex, own)
+local function FillCell(cell, id, size, cellW, compact, sources, questIndex, own, blank)
     cell.itemID = id
     cell.sources = sources or {}
     cell.questIndex = questIndex
@@ -697,7 +845,9 @@ local function FillCell(cell, id, size, cellW, compact, sources, questIndex, own
     cell.name:SetText(name)
     cell.name:SetTextColor(r, g, b)
     cell.source:SetWidth(cellW)
-    if questIndex then
+    if blank then
+        cell.source:SetText("")
+    elseif questIndex then
         cell.source:SetText("|TInterface\\GossipFrame\\AvailableQuestIcon:0|t" .. QuestTitle(questIndex))
     elseif first then
         local boss, dungeon = BossText(first)
@@ -712,8 +862,8 @@ local function FillCell(cell, id, size, cellW, compact, sources, questIndex, own
     cell.sourceHit:SetPoint("TOPLEFT", cell.source, "TOPLEFT", 0, 2)
     cell.sourceHit:SetPoint("BOTTOMRIGHT", cell.source, "BOTTOMRIGHT", 0, -2)
     cell.sourceHit:SetFrameLevel((cell:GetFrameLevel() or 1) + 2)
-    cell.sourceHit:Show()
-    local h = size + 4 + 4 + (cell.name:GetStringHeight() or 24) + 3 + (cell.source:GetStringHeight() or 24)
+    cell.sourceHit:SetShown(not blank)
+    local h = size + 4 + 4 + (cell.name:GetStringHeight() or 24) + 3 + (blank and 0 or (cell.source:GetStringHeight() or 24))
     cell:SetSize(cellW, h)
     return h
 end
@@ -779,8 +929,7 @@ end
 
 
 
-local function SpecIcon(row, v, token, role)
-    local holder = v == 1 and row or row.extra[v]
+local function SpecIconOn(holder, row, token, role)
     local f = holder.specIcon
     if not f then
         f = CreateFrame("Frame", nil, row)
@@ -801,6 +950,9 @@ local function SpecIcon(row, v, token, role)
     f.specKey = "TIER05_SPEC_" .. token .. "_" .. role
     return f
 end
+local function SpecIcon(row, v, token, role)
+    return SpecIconOn(v == 1 and row or row.extra[v], row, token, role)
+end
 local function HideVersions(row, from)
     if from <= 1 and row.specIcon then row.specIcon:Hide() end
     for v, extra in pairs(row.extra or {}) do
@@ -811,6 +963,87 @@ local function HideVersions(row, from)
             if extra.specIcon then extra.specIcon:Hide() end
         end
     end
+end
+
+
+
+
+
+
+local SECTION_GAP = 10
+local function TierOpen(token, key)
+    local c = ForeverDungeonJournalCharacterDB
+    return type(c) == "table" and type(c.tierOpen) == "table" and c.tierOpen[token .. ":" .. key] == true
+end
+local function ToggleTier(token, key)
+    ForeverDungeonJournalCharacterDB = type(ForeverDungeonJournalCharacterDB) == "table" and ForeverDungeonJournalCharacterDB or {}
+    local c = ForeverDungeonJournalCharacterDB
+    if type(c.tierOpen) ~= "table" then c.tierOpen = {} end
+    local k = token .. ":" .. key
+    c.tierOpen[k] = (c.tierOpen[k] ~= true) or nil
+    if Refresh then Refresh() end
+end
+local function Head(row, key)
+    row.heads = row.heads or {}
+    local h = row.heads[key]
+    if not h then
+        h = CreateFrame("Button", nil, row)
+        h:SetHeight(20)
+        h:RegisterForClicks("LeftButtonUp")
+        h.sign = h:CreateTexture(nil, "ARTWORK")
+        h.sign:SetSize(14, 14)
+        h.sign:SetPoint("LEFT", 2, 0)
+        h.text = h:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+        h.text:SetPoint("LEFT", h.sign, "RIGHT", 6, 0)
+        h.text:SetJustifyH("LEFT")
+        h.text:SetTextColor(1.00, 0.82, 0.27)
+        h.hl = h:CreateTexture(nil, "HIGHLIGHT")
+        h.hl:SetTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
+        h.hl:SetBlendMode("ADD")
+        h.hl:SetAllPoints()
+        h:SetScript("OnClick", function(self) ToggleTier(self.token, self.key) end)
+        row.heads[key] = h
+    end
+    return h
+end
+local function PlaceHead(row, key, text, y, open, token)
+    local h = Head(row, key)
+    h.token, h.key = token, key
+    h.sign:SetTexture(open and "Interface\\Buttons\\UI-MinusButton-Up" or "Interface\\Buttons\\UI-PlusButton-Up")
+    h.text:SetText(text)
+    h:ClearAllPoints()
+    h:SetPoint("TOPLEFT", row, "TOPLEFT", 0, -y)
+    h:SetPoint("RIGHT", row, "RIGHT", -2, 0)
+    h:Show()
+    return y + 24
+end
+local function HideHeads(row)
+    for _, h in pairs(row.heads or {}) do h:Hide() end
+end
+
+
+local function T1(row, v)
+    row.t1 = row.t1 or {}
+    local t = row.t1[v]
+    if not t then
+        t = { cells = {} }
+        for i = 1, 6 do t.cells[i] = MakeCell(row) end
+        t.name = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
+        t.name:SetJustifyH("LEFT")
+        t.name:SetTextColor(1.00, 0.82, 0.00)
+        row.t1[v] = t
+    end
+    return t
+end
+local function HideT1(row, from)
+    for v, t in pairs(row.t1 or {}) do
+        if v >= from then
+            for i = 1, 6 do t.cells[i]:Hide() end
+            t.name:Hide()
+            if t.specIcon then t.specIcon:Hide() end
+        end
+    end
+    if from <= 1 and row.t1lab then row.t1lab:Hide() end
 end
 
 
@@ -843,6 +1076,7 @@ local function FillRow(row, token, width, compact)
         row.t05:Hide()
         row.lab0:Hide()
         row.lab05:Hide()
+        HideHeads(row)
     else
         row.classIcon:SetSize(20, 20)
         row.classIcon:SetPoint("TOPLEFT", 2, 0)
@@ -911,7 +1145,55 @@ local function FillRow(row, token, width, compact)
         end
         HideVersions(row, count + 1)
         if count == 0 and row.specIcon then row.specIcon:Hide() end
-        local height = ROW_H_C * (count > 1 and (count + 1) or 1)
+
+
+
+
+
+        local lines = count > 1 and (count + 1) or 1
+        local set3 = SETS3[token]
+        if set3 then
+            if not row.t1lab then
+                row.t1lab = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
+                row.t1lab:SetJustifyH("LEFT")
+                row.t1lab:SetTextColor(1.00, 0.82, 0.27)
+            end
+            for v, one in ipairs(set3) do
+                local t = T1(row, v)
+                t.name:Hide()
+                local yv = y - (lines + v - 1) * ROW_H_C
+                for i = 1, 6 do
+                    local cell3 = t.cells[i]
+                    cell3:ClearAllPoints()
+                    cell3:SetPoint("TOPLEFT", row, "TOPLEFT", LABEL_W + (i - 1) * step, yv)
+                    FillCell(cell3, one[i], size, nil, true, T1Sources(token, i), nil, own, true)
+                    cell3:Show()
+                end
+                local mid = yv - math.floor((size + 4) / 2)
+                local role = one.role and SPEC_ICONS[token] and SPEC_ICONS[token][one.role] and one.role
+                if role then
+                    local spec = SpecIconOn(t, row, token, role)
+                    local sz = math.max(16, size - 6)
+                    spec:SetSize(sz, sz)
+                    spec:ClearAllPoints()
+                    spec:SetPoint("RIGHT", row, "TOPLEFT", LABEL_W - 8, mid)
+                    spec:Show()
+                elseif t.specIcon then
+                    t.specIcon:Hide()
+                end
+                if v == 1 then
+                    row.t1lab:SetText(L("TIER_1"))
+                    row.t1lab:ClearAllPoints()
+                    row.t1lab:SetPoint("LEFT", row, "TOPLEFT", 34, mid)
+                    row.t1lab:Show()
+                end
+            end
+            HideT1(row, #set3 + 1)
+            lines = lines + #set3
+        else
+            HideT1(row, 1)
+        end
+        local height = ROW_H_C * lines
         row:SetSize(width, height)
         return height
     end
@@ -919,76 +1201,115 @@ local function FillRow(row, token, width, compact)
 
 
 
+
+
     local left = TIER_LABEL_W
     local cellW = math.max(56, math.floor((width - left - GAP * 7) / 8))
-    row.lab0:ClearAllPoints()
-    row.lab0:SetPoint("LEFT", row, "TOPLEFT", 2, -(32 + math.floor((ICON_SIZE + 4) / 2)))
-    row.lab0:SetWidth(left - 6)
-    row.lab0:SetText(L("TIER_0"))
-    row.lab0:Show()
-    local tallest = 0
-    for i = 1, 8 do
-        local cell = row.cells[i]
-        cell:ClearAllPoints()
-        cell:SetPoint("TOPLEFT", row, "TOPLEFT", left + (i - 1) * (cellW + GAP), -32)
-        local h = FillCell(cell, set[i], ICON_SIZE, cellW, false, Sources(set[i]), nil, own)
-        cell:Show()
-        if h > tallest then tallest = h end
-    end
-    if not set2 then
-        row.lab05:Hide()
-        for i = 1, 8 do row.arrows[i]:Hide() row.cells2[i]:Hide() end
-        HideVersions(row, 1)
-        local height = 32 + tallest
-        row:SetSize(width, height)
-        return height
-    end
-    local arrowY = 32 + tallest + 2
-    local y2 = arrowY + 18
-    for i = 1, 8 do
-        local arrow = row.arrows[i]
-        arrow:ClearAllPoints()
-        arrow:SetPoint("TOP", row, "TOPLEFT", left + (i - 1) * (cellW + GAP) + math.floor(cellW / 2), -arrowY)
-        arrow:Show()
-    end
+    row.lab0:Hide()
+    row.lab05:Hide()
+    for i = 1, 8 do row.arrows[i]:Hide() end
+    local y = 30
 
-
-    for v, version in ipairs(set2) do
-        local cells, lab = Version(row, v)
-        local tallest2 = 0
+    local open0 = TierOpen(token, "t0")
+    y = PlaceHead(row, "t0", L("TIER_0"), y, open0, token)
+    if open0 then
+        local tallest = 0
         for i = 1, 8 do
-            local cell2 = cells[i]
-            cell2:ClearAllPoints()
-            cell2:SetPoint("TOPLEFT", row, "TOPLEFT", left + (i - 1) * (cellW + GAP), -y2)
-            local h = FillCell(cell2, version[i], ICON_SIZE, cellW, false, nil, PIECE_QUEST[i], own)
-            cell2:Show()
-            if h > tallest2 then tallest2 = h end
+            local cell = row.cells[i]
+            cell:ClearAllPoints()
+            cell:SetPoint("TOPLEFT", row, "TOPLEFT", left + (i - 1) * (cellW + GAP), -y)
+            local h = FillCell(cell, set[i], ICON_SIZE, cellW, false, Sources(set[i]), nil, own)
+            cell:Show()
+            if h > tallest then tallest = h end
         end
-        lab:ClearAllPoints()
-        lab:SetJustifyH("LEFT")
-        lab:SetText(L("TIER_05"))
-        lab:Show()
-        local icon = version.role and SPEC_ICONS[token] and SPEC_ICONS[token][version.role]
-        if icon then
-
-
-            lab:SetPoint("TOPLEFT", row, "TOPLEFT", 2, -(y2 + 1))
-            lab:SetWidth(0)
-            local spec = SpecIcon(row, v, token, version.role)
-            spec:SetSize(30, 30)
-            spec:ClearAllPoints()
-            spec:SetPoint("TOP", lab, "BOTTOM", 0, -3)
-            spec:Show()
-        else
-            lab:SetPoint("LEFT", row, "TOPLEFT", 2, -(y2 + math.floor((ICON_SIZE + 4) / 2)))
-            lab:SetWidth(left - 6)
-            if v == 1 and row.specIcon then row.specIcon:Hide() end
-        end
-        y2 = y2 + tallest2 + (v < #set2 and ROW_GAP or 0)
+        y = y + tallest + SECTION_GAP
+    else
+        for i = 1, 8 do row.cells[i]:Hide() end
     end
-    HideVersions(row, #set2 + 1)
-    row:SetSize(width, y2)
-    return y2
+
+    if set2 and TierOpen(token, "t05") then
+        y = PlaceHead(row, "t05", L("TIER_05"), y, true, token)
+        for v, version in ipairs(set2) do
+            local cells, lab = Version(row, v)
+            lab:Hide()
+            local tallest2 = 0
+            for i = 1, 8 do
+                local cell2 = cells[i]
+                cell2:ClearAllPoints()
+                cell2:SetPoint("TOPLEFT", row, "TOPLEFT", left + (i - 1) * (cellW + GAP), -y)
+                local h = FillCell(cell2, version[i], ICON_SIZE, cellW, false, nil, PIECE_QUEST[i], own)
+                cell2:Show()
+                if h > tallest2 then tallest2 = h end
+            end
+            local icon = version.role and SPEC_ICONS[token] and SPEC_ICONS[token][version.role]
+            if icon then
+                local spec = SpecIcon(row, v, token, version.role)
+                spec:SetSize(30, 30)
+                spec:ClearAllPoints()
+                spec:SetPoint("TOP", row, "TOPLEFT", math.floor((left - 6) / 2), -(y + 8))
+                spec:Show()
+            elseif v == 1 and row.specIcon then
+                row.specIcon:Hide()
+            end
+            y = y + tallest2 + (v < #set2 and ROW_GAP or 0)
+        end
+        HideVersions(row, #set2 + 1)
+        y = y + SECTION_GAP
+    else
+        if set2 then
+            y = PlaceHead(row, "t05", L("TIER_05"), y, false, token)
+        elseif row.heads and row.heads.t05 then
+            row.heads.t05:Hide()
+        end
+        for i = 1, 8 do row.cells2[i]:Hide() end
+        HideVersions(row, 1)
+    end
+
+    local set3 = SETS3[token]
+    if set3 and TierOpen(token, "t1") then
+        y = PlaceHead(row, "t1", L("TIER_1"), y, true, token)
+        for v, one in ipairs(set3) do
+            local t = T1(row, v)
+            t.name:ClearAllPoints()
+            t.name:SetPoint("TOPLEFT", row, "TOPLEFT", left, -y)
+            t.name:SetText(ReadSetName(one[T1_CHEST]) or one.name)
+            t.name:Show()
+            y = y + 18
+            local role = one.role and SPEC_ICONS[token] and SPEC_ICONS[token][one.role] and one.role
+            if role then
+                local spec = SpecIconOn(t, row, token, role)
+                spec:SetSize(30, 30)
+                spec:ClearAllPoints()
+                spec:SetPoint("TOP", row, "TOPLEFT", math.floor((left - 6) / 2), -(y + 8))
+                spec:Show()
+            elseif t.specIcon then
+                t.specIcon:Hide()
+            end
+            local tallest3 = 0
+            for i = 1, 6 do
+                local cell3 = t.cells[i]
+                cell3:ClearAllPoints()
+                cell3:SetPoint("TOPLEFT", row, "TOPLEFT", left + (i - 1) * (cellW + GAP), -y)
+                local src = T1Sources(token, i)
+                local h = FillCell(cell3, one[i], ICON_SIZE, cellW, false, src, nil, own, #src == 0)
+                cell3:Show()
+                if h > tallest3 then tallest3 = h end
+            end
+            y = y + tallest3 + (v < #set3 and ROW_GAP or 0)
+        end
+        HideT1(row, #set3 + 1)
+        if row.t1lab then row.t1lab:Hide() end
+        y = y + SECTION_GAP
+    else
+        if set3 then
+            y = PlaceHead(row, "t1", L("TIER_1"), y, false, token)
+        elseif row.heads and row.heads.t1 then
+            row.heads.t1:Hide()
+        end
+        HideT1(row, 1)
+    end
+    row:SetSize(width, y)
+    return y
 end
 
 
@@ -1190,6 +1511,10 @@ local function Build(journal)
     end)
 
     home:HookScript("OnHide", function() panel:Hide() end)
+
+    if journal.hideDungeonsButton and journal.hideDungeonsButton.HookScript then
+        journal.hideDungeonsButton:HookScript("PreClick", function() if panel:IsShown() then panel:Hide() end end)
+    end
 
     home:HookScript("OnShow", function()
         tierReturn = nil
@@ -1631,7 +1956,19 @@ local function Place(frame, raid, size)
     local glow = math.floor(inner * 1.92 + 0.5)
     b.halo:SetSize(glow, glow)
     local own = OwnClass()
-    b.icon:SetTexture(ItemIcon(SETS[own][CHEST]))
+
+
+
+
+    local set3 = SETS3[own] and SETS3[own][1]
+    local helm = set3 and set3[T1_HEAD] or SETS[own][CHEST]
+    local icon = ItemIcon(helm)
+    b.icon:SetTexture(icon)
+    if icon == "Interface\\Icons\\INV_Misc_QuestionMark" and (b.fdjIconTries or 0) < 5 and C_Timer and C_Timer.After then
+        b.fdjIconTries = (b.fdjIconTries or 0) + 1
+        if C_Item and type(C_Item.RequestLoadItemDataByID) == "function" then pcall(C_Item.RequestLoadItemDataByID, helm) end
+        C_Timer.After(2, function() if placed then pcall(Place, placed[1], placed[2], placed[3]) end end)
+    end
     local onyxia, bag = frame.onyxiaButton, frame.sleepingBagButton
     local anchor = (onyxia and onyxia:IsShown()) and onyxia or ((bag and bag:IsShown()) and bag or raid)
     b:ClearAllPoints()
@@ -1771,4 +2108,33 @@ do
         local function again() if placed then pcall(Place, placed[1], placed[2], placed[3]) end end
         if C_Timer and C_Timer.After then C_Timer.After(1, again) else again() end
     end)
+end
+
+
+
+
+
+
+
+
+
+FDJ.TierCells = { Make = MakeCell, Fill = FillCell, ICON = ICON_SIZE, GAP = GAP, ROW_GAP = ROW_GAP }
+function FDJ.ItemDropSources(id)
+    id = tonumber(id)
+    local list = id and Sources(id) or {}
+    if not id or id <= 0 then return list end
+    for _, raid in ipairs(FDJ.RAIDS or {}) do
+        local page = FDJ.DB and FDJ.DB[raid.page]
+        for bossIndex, boss in ipairs(page and page.bosses or {}) do
+            if type(boss) == "table" and not boss.recipeTab then
+                for _, item in ipairs(boss.loot or {}) do
+                    if type(item) == "table" and tonumber(item[1]) == id then
+                        list[#list + 1] = { dungeon = raid.page, index = bossIndex, boss = boss.name, item = item }
+                        break
+                    end
+                end
+            end
+        end
+    end
+    return list
 end

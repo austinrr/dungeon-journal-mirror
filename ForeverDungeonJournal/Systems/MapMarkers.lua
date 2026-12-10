@@ -484,6 +484,10 @@ local function CreateMapMarker(key)
 
         marker:SetScript("PostClick", function(self, button)
             if button == "RightButton" then
+
+
+
+                if self.target and self.target.markerType == "dungeon" and not (IsShiftKeyDown and IsShiftKeyDown()) then return end
                 RemoveTarget(self.target)
             elseif button == "LeftButton" and self.target and self.target.markerType == "dungeon" and FDJ.PeekDungeonMap then
                 FDJ.PeekDungeonMap(FDJ.EntranceDungeonName(self.target))
@@ -492,6 +496,10 @@ local function CreateMapMarker(key)
     else
         marker:SetScript("OnClick", function(self, button)
             if button == "RightButton" then
+
+
+
+                if self.target and self.target.markerType == "dungeon" and not (IsShiftKeyDown and IsShiftKeyDown()) then return end
                 RemoveTarget(self.target)
             elseif button == "LeftButton" and self.target and self.target.markerType == "dungeon" and FDJ.PeekDungeonMap then
                 FDJ.PeekDungeonMap(FDJ.EntranceDungeonName(self.target))
@@ -544,7 +552,7 @@ local function CreateMapMarker(key)
         if target.markerType == "dungeon" and FDJ.PeekDungeonMap and FDJ.EntranceDungeonName(target) then
             GameTooltip:AddLine(L("MAP_LEFT_DUNGEON_MAP"), 0.35, 1.00, 0.35)
         end
-        GameTooltip:AddLine(L("MAP_RIGHT_REMOVE"), 1, 1, 1)
+        GameTooltip:AddLine(L(target.markerType == "dungeon" and "MAP_SHIFT_RIGHT_REMOVE" or "MAP_RIGHT_REMOVE"), 1, 1, 1)
         GameTooltip:Show()
     end)
     marker:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -2768,6 +2776,22 @@ do
             ruRU = "Он патрулирует западную часть зоны", koKR = "지역 서쪽을 순찰합니다", zhCN = "它在区域西侧巡逻", zhTW = "牠在區域西側巡邏" }
         for locale, text in pairs(patrol) do
             if strings[locale] then strings[locale].ARROW_ROKALIM_PATROL = text end
+        end
+
+        local shiftRemove = {
+            enUS = "Shift + Right Click to remove marker",
+            deDE = "Umschalt + Rechtsklick zum Entfernen der Markierung",
+            frFR = "Maj + clic droit pour retirer le marqueur",
+            esES = "Mayús + clic derecho para quitar el marcador",
+            itIT = "Maiusc + clic destro per rimuovere il segnalino",
+            ptBR = "Shift + clique direito para remover o marcador",
+            ruRU = "Shift + ПКМ — удалить метку",
+            koKR = "Shift + 오른쪽 클릭: 표시 제거",
+            zhCN = "Shift+右键：移除标记",
+            zhTW = "Shift+右鍵：移除標記",
+        }
+        for locale, text in pairs(shiftRemove) do
+            if strings[locale] then strings[locale].MAP_SHIFT_RIGHT_REMOVE = text end
         end
         for locale, entries in pairs(strings) do
             local t = FDJ.Locales and FDJ.Locales[locale]
