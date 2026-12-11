@@ -70,6 +70,35 @@ local VOLCANIC = Loc(1428, 0.591, 0.436, "Volcanic Ash — Burning Steppes", "As
 local SCORCHED = Loc(1451, 0.621, 0.526, "Southwind Village — Silithus", "Tortured Druids and Sentinels: Scorched Ectoplasm")
 local BOKK = Spot(1428, 0.354, 0.578, "Magma Lord Bokk — Burning Steppes", "Magma Lord Bokk", "Magma Lord Bokk: Burning Steppes")
 
+
+
+
+
+
+
+local FROZEN = Loc(1452, 0.530, 0.433, "Lake Kel'Theril — Winterspring", "")
+local STABLE = Loc(1423, 0.525, 0.584, "Corin's Crossing — Eastern Plaguelands", "")
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local PLACES = {
+        ["Lake Kel'Theril"] = { "Kel'Theril-See", "Lac Kel'Theril", "Lago Kel'Theril", "Lake Kel'Theril", "Lago Kel'Theril",
+            "Озеро Кел'Терил", "켈테릴 호수", "凯斯利尔湖", "凱斯利爾湖" },
+        ["Corin's Crossing"] = { "Corins Kreuzung", "Croisée de Corin", "Cruce de Corin", "Corin's Crossing", "Cruzamento de Corin",
+            "Перекресток Корина", "코린 삼거리", "考林路口", "考林路口" },
+        ["Eastern Plaguelands"] = { "Östliche Pestländer", "Maleterres de l'Est", "Tierras de la Peste del Este", "Eastern Plaguelands",
+            "Terras Pestilentas Orientais", "Восточные Чумные земли", "동부 역병지대", "东瘟疫之地", "東瘟疫之地" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(PLACES) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
 local VIEL = Spot(1452, 0.588, 0.784, "Vi'el — Darkwhisper Gorge, Winterspring", "Vi'el", "Vi'el: an imp in a cave at the entrance of Darkwhisper Gorge")
 
 
@@ -318,10 +347,13 @@ Step(8924, {
     objective = "Use the Ectoplasmic Distiller near ghosts: 12 Scorched Ectoplasm in Silithus, 12 Frozen Ectoplasm in Winterspring and 12 Stable Ectoplasm in the Eastern Plaguelands. Bring them to Mux Manascrambler.",
     pickup = AT_MUX, turnin = AT_MUX, map = MUX, turninMap = MUX, objectiveMap = SCORCHED,
     requiredItems = {
-        { 21937, "Scorched Ectoplasm", 1, "Tortured Druids and Sentinels, Southwind Village, Silithus (12 needed)" },
-        { 21936, "Frozen Ectoplasm", 1, "Suffering and Anguished Highborne, Winterspring (12 needed)" },
-        { 21935, "Stable Ectoplasm", 1, "Ghosts in the Eastern Plaguelands (12 needed)" },
+        { 21937, "Scorched Ectoplasm", 1, "Tortured Druids and Sentinels, Southwind Village, Silithus (12 needed)", map = SCORCHED },
+        { 21936, "Frozen Ectoplasm", 1, "Suffering and Anguished Highborne, Winterspring (12 needed)", map = FROZEN },
+        { 21935, "Stable Ectoplasm", 1, "Ghosts in the Eastern Plaguelands (12 needed)", map = STABLE },
     },
+
+
+
 
 
 
@@ -340,7 +372,8 @@ Step(8924, {
 Step(8925, {
     objective = "Kill Magma Lord Bokk in the Burning Steppes and bring his Magma Core to Mux Manascrambler in Gadgetzan.",
     pickup = AT_MUX, turnin = AT_MUX, map = MUX, turninMap = MUX, objectiveMap = BOKK,
-    requiredItems = { { 21938, "Magma Core", 1, "Dropped by Magma Lord Bokk" } },
+    requiredItems = { { 21938, "Magma Core", 1, "Dropped by Magma Lord Bokk", map = BOKK } },
+    itemHint = { mapItem = 21938 },
 })
 Step(8928, {
     objective = "Buy a Fel Elemental Rod for 40 gold from Vi'el, an imp in a cave at the entrance of Darkwhisper Gorge in southern Winterspring, and bring it to Mux Manascrambler.",

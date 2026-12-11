@@ -11571,7 +11571,7 @@ FDJ.DB["Upper Blackrock Spire"] = {
             aliases = {"Gyth"},
             description = "Blackrock Stadium: Rend's black dragon, released after the arena waves.",
             loot = {
-                {12952, "Gyth's Skull", "Head, Plate", 3},
+                {12952, "Gyth's Skull", "Head, Plate", 3, "", "RANDOM_ENCHANT"},
                 {12953, "Dragoneye Coif", "Head, Mail", 3},
                 {12960, "Tribal War Feathers", "Head, Leather", 3},
                 {16669, "Pauldrons of Elements", "Shoulder, Mail", 3},

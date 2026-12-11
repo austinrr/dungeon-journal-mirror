@@ -52,6 +52,7 @@ local function Settings()
     for key in pairs(db.armorTypes) do
         if key ~= "Cloth" and key ~= "Leather" and key ~= "Mail" and key ~= "Plate"
             and key ~= "Cloak" and key ~= "Ring" and key ~= "Neck" and key ~= "Trinket"
+            and key ~= "Idol" and key ~= "Libram" and key ~= "Totem"
             and key ~= "Head" and key ~= "Shoulder" and key ~= "Chest" and key ~= "Wrist"
             and key ~= "Hands" and key ~= "Waist" and key ~= "Legs" and key ~= "Feet" then db.armorTypes[key] = nil end
     end
@@ -137,16 +138,28 @@ end
 
 
 
-local JEWELRY_TYPES = { "Cloak", "Ring", "Neck", "Trinket" }
+
+
+
+
+
+
+local JEWELRY_TYPES = { "Cloak", "Ring", "Neck", "Trinket", "Idol", "Libram", "Totem" }
 local JEWELRY_SLOT = { Back = "Cloak", Finger = "Ring", Neck = "Neck", Trinket = "Trinket" }
-local ARMOR_CHOICES = { "Cloth", "Leather", "Mail", "Plate", "Cloak", "Ring", "Neck", "Trinket" }
+local RELIC_KIND = { Idol = "Idol", Libram = "Libram", Totem = "Totem" }
+local ARMOR_CHOICES = { "Cloth", "Leather", "Mail", "Plate", "Cloak", "Ring", "Neck", "Trinket", "Idol", "Libram", "Totem" }
 local ARMOR_LABEL_KEY = { Cloak = "LF_CLOAK", Ring = "LF_RING", Neck = "LF_NECK", Trinket = "LF_TRINKET" }
 local function JewelryType(item)
     local slot = type(item) == "table" and item[3]
     if type(slot) ~= "string" then return nil end
     local first = slot:match("^%s*([^,]+)")
     if not first then return nil end
-    return JEWELRY_SLOT[(first:gsub("%s+$", ""))]
+    first = first:gsub("%s+$", "")
+    if first == "Relic" then
+        local kind = slot:match(",%s*(.-)%s*$")
+        return kind and RELIC_KIND[kind] or nil
+    end
+    return JEWELRY_SLOT[first]
 end
 local function AnyJewelryTicked(t)
     for _, key in ipairs(JEWELRY_TYPES) do if t[key] then return true end end
@@ -276,6 +289,12 @@ local ARMOR = {
     Mail = { WARRIOR = 1, PALADIN = 1, HUNTER = 40, SHAMAN = 40 },
     Plate = { WARRIOR = 40, PALADIN = 40 },
     Shield = { WARRIOR = 1, PALADIN = 1, SHAMAN = 1 },
+
+
+
+    Idol = { DRUID = 1 },
+    Libram = { PALADIN = 1 },
+    Totem = { SHAMAN = 1 },
 }
 local ONE_HAND = {
 
@@ -1034,9 +1053,54 @@ function FDJ.UpdateLootFilterNote(frame)
 end
 
 
+
+
+
+
+
+local RAID_SKULL = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\RaidSkullIcon:16:16:0:0|t "
+do
+    local strings = {
+        enUS = { LF_RAID_ONLY = "Show only raid items", LF_RAID_ITEMS = "Show raid items too" },
+        deDE = { LF_RAID_ONLY = "Nur Schlachtzugsgegenstände zeigen", LF_RAID_ITEMS = "Auch Schlachtzugsgegenstände zeigen" },
+        frFR = { LF_RAID_ONLY = "Afficher uniquement les objets de raid", LF_RAID_ITEMS = "Afficher aussi les objets de raid" },
+        esES = { LF_RAID_ONLY = "Mostrar solo objetos de banda", LF_RAID_ITEMS = "Mostrar también objetos de banda" },
+        itIT = { LF_RAID_ONLY = "Mostra solo gli oggetti delle incursioni", LF_RAID_ITEMS = "Mostra anche gli oggetti delle incursioni" },
+        ptBR = { LF_RAID_ONLY = "Mostrar apenas itens de raide", LF_RAID_ITEMS = "Mostrar também itens de raide" },
+        ruRU = { LF_RAID_ONLY = "Показывать только рейдовые предметы", LF_RAID_ITEMS = "Показывать и рейдовые предметы" },
+        koKR = { LF_RAID_ONLY = "공격대 아이템만 표시", LF_RAID_ITEMS = "공격대 아이템도 표시" },
+        zhCN = { LF_RAID_ONLY = "只显示团队副本物品", LF_RAID_ITEMS = "同时显示团队副本物品" },
+        zhTW = { LF_RAID_ONLY = "只顯示團隊副本物品", LF_RAID_ITEMS = "同時顯示團隊副本物品" },
+    }
+    strings.esMX = strings.esES
+    for locale, entries in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(entries) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+end
+local function FilterPages()
+    local db = Settings()
+    local raids = {}
+    for _, raid in ipairs(FDJ.RAIDS or {}) do
+        if type(raid) == "table" and raid.page and FDJ.DB and FDJ.DB[raid.page] then raids[#raids + 1] = raid.page end
+    end
+    if db.enabled and db.raidOnly then return raids end
+    if not (db.enabled and db.raidItems) then return FDJ.ORDER or {} end
+    local out = {}
+    for _, name in ipairs(FDJ.ORDER or {}) do out[#out + 1] = name end
+    for _, name in ipairs(raids) do out[#out + 1] = name end
+    return out
+end
+FDJ.LootFilterPages = FilterPages
+
+
 local function IsActive()
     local db = Settings()
-    return db.enabled and (db.recipes or db.classOnly or db.minLevel ~= nil or db.maxLevel ~= nil or AnyArmorTicked(db) or AnyWeaponTicked(db) or AnyResistTicked(db) or AnyStatWanted(db))
+    return db.enabled and (db.recipes or db.classOnly or db.raidOnly or db.minLevel ~= nil or db.maxLevel ~= nil or AnyArmorTicked(db) or AnyWeaponTicked(db) or AnyResistTicked(db) or AnyStatWanted(db))
 end
 
 local function UpdateButton(frame)
@@ -1112,6 +1176,8 @@ local function RefreshWindow(frame)
     if win.questRewards then
         win.questRewards.fdjLabel:SetText("|TInterface\\GossipFrame\\AvailableQuestIcon:16:16:0:0|t " .. L("LF_QUEST_REWARDS"))
     end
+    if win.raidOnly then win.raidOnly.fdjLabel:SetText(RAID_SKULL .. L("LF_RAID_ONLY")) end
+    if win.raidItems then win.raidItems.fdjLabel:SetText(RAID_SKULL .. L("LF_RAID_ITEMS")) end
     win.minLabel:SetText(L("LF_LEVEL_RANGE"))
     local on = Settings().enabled and true or false
     win.toggle:SetText(on and L("LF_DISABLE") or L("LF_ENABLE"))
@@ -1231,8 +1297,12 @@ local function CreateWindow(frame)
     win.classOnly:SetPoint("TOPLEFT", 14, -44)
     win.checks[#win.checks + 1] = win.classOnly
 
+    win.raidOnly = MakeCheck(win, frame, function() return Settings().raidOnly end, function(v) Settings().raidOnly = v or nil end)
+    win.raidOnly:SetPoint("TOPLEFT", win.classOnly, "BOTTOMLEFT", 0, -4)
+    win.checks[#win.checks + 1] = win.raidOnly
+
     win.statsHeader = win:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
-    win.statsHeader:SetPoint("TOPLEFT", win.classOnly, "BOTTOMLEFT", 2, -14)
+    win.statsHeader:SetPoint("TOPLEFT", win.raidOnly, "BOTTOMLEFT", 2, -14)
     win.statsHeader:SetTextColor(1.00, 0.82, 0.27)
 
     win.statsHint = win:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
@@ -1611,6 +1681,10 @@ local function CreateWindow(frame)
     win.questRewards:SetPoint("TOPLEFT", win.matchAll, "BOTTOMLEFT", 0, -4)
     win.checks[#win.checks + 1] = win.questRewards
 
+    win.raidItems = MakeCheck(win, frame, function() return Settings().raidItems end, function(v) Settings().raidItems = v or nil end)
+    win.raidItems:SetPoint("TOPLEFT", win.questRewards, "BOTTOMLEFT", 0, -4)
+    win.checks[#win.checks + 1] = win.raidItems
+
 
 
     if RESIST_FILTER then
@@ -1697,7 +1771,7 @@ local function CreateWindow(frame)
 
 
     win:SetScript("OnShow", function(self)
-        local last = self.questRewards or self.matchAll
+        local last = self.raidItems or self.questRewards or self.matchAll
         local top, bottom = self:GetTop(), last and last:GetBottom()
         if top and bottom then self:SetHeight(math.floor(top - bottom + 0.5) + 70) end
     end)
@@ -1737,6 +1811,7 @@ local function CreateWindow(frame)
     win.clear:SetScript("OnClick", function()
         local s = Settings()
         s.classOnly = false
+        s.raidOnly = nil
         s.stats = {}
         s.minLevel = nil
         s.maxLevel = nil
@@ -1970,7 +2045,7 @@ end
 local function CollectResults()
     local list, itemCount = {}, 0
     FDJ.lootFilterStrict = true
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    for _, dungeonName in ipairs(FilterPages()) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         if FDJ.IsDungeonLocked and FDJ.IsDungeonLocked(dungeonName) then dungeon = nil end
         local dungeonAdded = false
@@ -2277,7 +2352,7 @@ local function BuildPage()
     local db = Settings()
     local recipesOnly = db.enabled and db.recipes and not db.classOnly and not db.minLevel and not db.maxLevel and not AnyArmorTicked(db) and not AnyWeaponTicked(db) and not AnyResistTicked(db) and not AnyStatWanted(db)
     FDJ.lootFilterStrict = true
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    for _, dungeonName in ipairs(FilterPages()) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         if FDJ.IsDungeonLocked and FDJ.IsDungeonLocked(dungeonName) then dungeon = nil end
         for _, boss in ipairs((dungeon and dungeon.bosses) or {}) do
@@ -2393,7 +2468,7 @@ local function WarmTooltips(onDone, progress)
     local hidden, dimmed = FDJ.lootFilterHidden, FDJ.lootFilterDimmed
     local filterOn = Settings().enabled
     FDJ.lootFilterSkipStats = true
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+    for _, dungeonName in ipairs(FilterPages()) do
         local dungeon = FDJ.DB and FDJ.DB[dungeonName]
         if FDJ.IsDungeonLocked and FDJ.IsDungeonLocked(dungeonName) then dungeon = nil end
         for _, boss in ipairs((dungeon and dungeon.bosses) or {}) do

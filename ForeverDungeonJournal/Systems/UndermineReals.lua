@@ -1357,6 +1357,8 @@ do
 
 
         ["Stratholme: Undead"] = { "Black Guard Swordsmith" },
+
+        ["Stratholme: Living"] = { "Crimson Hammersmith" },
         ["Sunken Temple"] = { "Gasher", "Hukku", "Loro", "Mijan", "Zolo", "Zul'Lor" },
         ["Blackrock Depths"] = { "High Interrogator Gerstahn", "Lord Roccor", "Houndmaster Grebmar",
             "Gorosh the Dervish", "Grizzle", "Eviscerator", "Ok'thor the Breaker", "Anub'shiah", "Hedrum the Creeper",
@@ -1382,6 +1384,8 @@ do
         ["Blackrock Depths"] = { ["Emperor Dagran Thaurissan"] = 2 },
 
         ["Stratholme: Undead"] = { ["Baron Rivendare"] = 2 },
+
+        ["Upper Blackrock Spire"] = { ["General Drakkisath"] = 3 },
     }
     local none = {}
     for dungeon, list in pairs(NONE) do
@@ -1537,7 +1541,6 @@ do
             fs = card:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
             local big = CountFont()
             if big then fs:SetFontObject(big) end
-            fs:SetPoint("BOTTOMRIGHT", card, "BOTTOMRIGHT", -14, 10)
             fs:SetJustifyH("RIGHT")
             fs:SetTextColor(1.00, 0.95, 0.82)
             fs:SetShadowColor(0, 0, 0, 1)
@@ -1554,9 +1557,71 @@ do
             FDJ.RealRoundCoin(card, coin)
             card.fdjRealsCoin = coin
         end
-        coin:ClearAllPoints()
-        coin:SetPoint("RIGHT", fs, "LEFT", -4, 0)
         coin:Show()
+        FDJ.PlaceRealCardMark(card)
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local listCol = { need = 0, text = 0, cards = setmetatable({}, { __mode = "k" }) }
+    local function ListAnchor(card)
+        local fs, coin = card.fdjReals, card.fdjRealsCoin
+        if not (fs and coin) then return end
+        fs:ClearAllPoints()
+        coin:ClearAllPoints()
+        coin:SetPoint("LEFT", card, "RIGHT", -(listCol.need + listCol.text + 4 + 16), 0)
+        fs:SetPoint("LEFT", coin, "RIGHT", 4, 0)
+        fs:SetJustifyH("LEFT")
+    end
+    function FDJ.PlaceRealCardMark(card)
+        local fs = card and card.fdjReals
+        if not fs then return end
+        if card.fdjView == "list" and card.counts then
+            listCol.cards[card] = true
+            local need = 12 + (card.counts:GetStringWidth() or 0) + 3 + 22 + 14
+            local text = fs:IsShown() and (fs:GetStringWidth() or 0) or 0
+            local grew = false
+            if need > listCol.need then listCol.need, grew = need, true end
+            if text > listCol.text then listCol.text, grew = text, true end
+            if grew then
+                for other in pairs(listCol.cards) do
+                    if other ~= card and other.fdjView == "list" then ListAnchor(other) end
+                end
+            end
+            ListAnchor(card)
+            return
+        end
+        fs:ClearAllPoints()
+        fs:SetJustifyH("RIGHT")
+        if card.fdjRealsCoin then
+            card.fdjRealsCoin:ClearAllPoints()
+            card.fdjRealsCoin:SetPoint("RIGHT", fs, "LEFT", -4, 0)
+        end
+        if card.fdjView == "small" then
+            fs:SetPoint("TOPRIGHT", card, "TOPRIGHT", -10, -8)
+            if fs:IsShown() and card.title and card.GetWidth then
+                local coin = card.fdjRealsCoin
+                local mark = (fs:GetStringWidth() or 30) + 4 + ((coin and coin:GetWidth()) or 16)
+                local width = card:GetWidth() or 177
+                card.title:SetWidth(math.max(60, width - 20 - mark - 6))
+            end
+        else
+            fs:SetPoint("BOTTOMRIGHT", card, "BOTTOMRIGHT", -14, 10)
+        end
     end
 
     function FDJ.ApplyBossRealMark(button, boss, dungeonName, compact)

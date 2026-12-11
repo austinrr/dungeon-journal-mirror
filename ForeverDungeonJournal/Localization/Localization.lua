@@ -900,6 +900,7 @@ end
 
 local REPUTATION_NAMES = {
     deDE = {
+        ["The Watchers"] = "Die Behüter",
         ["Alliance"] = "Allianz",
         ["Gadgetzan"] = "Gadgetzan",
         ["Kirin Tor"] = "Kirin Tor",
@@ -915,6 +916,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "Unterstadt",
     },
     frFR = {
+        ["The Watchers"] = "Les Guetteurs",
         ["Alliance"] = "Alliance",
         ["Gadgetzan"] = "Gadgetzan",
         ["Kirin Tor"] = "Kirin Tor",
@@ -930,6 +932,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "Fossoyeuse",
     },
     esES = {
+        ["The Watchers"] = "Los Observadores",
         ["Alliance"] = "Alianza",
         ["Gadgetzan"] = "Gadgetzan",
         ["Kirin Tor"] = "Kirin Tor",
@@ -945,6 +948,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "Entrañas",
     },
     itIT = {
+        ["The Watchers"] = "The Watchers",
         ["Alliance"] = "Alleanza",
         ["Gadgetzan"] = "Gadgetzan",
         ["Kirin Tor"] = "Kirin Tor",
@@ -960,6 +964,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "Sepulcra",
     },
     ptBR = {
+        ["The Watchers"] = "Os Observadores",
         ["Alliance"] = "Aliança",
         ["Gadgetzan"] = "Geringontzan",
         ["Kirin Tor"] = "Kirin Tor",
@@ -975,6 +980,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "Cidade Baixa",
     },
     ruRU = {
+        ["The Watchers"] = "Дозорные",
         ["Alliance"] = "Альянс",
         ["Gadgetzan"] = "Прибамбасск",
         ["Kirin Tor"] = "Kirin Tor",
@@ -990,6 +996,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "Подгород",
     },
     koKR = {
+        ["The Watchers"] = "감시자",
         ["Alliance"] = "얼라이언스",
         ["Gadgetzan"] = "가젯잔",
         ["Kirin Tor"] = "Kirin Tor",
@@ -1005,6 +1012,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "언더시티",
     },
     zhCN = {
+        ["The Watchers"] = "守望者",
         ["Alliance"] = "联盟",
         ["Gadgetzan"] = "加基森",
         ["Kirin Tor"] = "Kirin Tor",
@@ -1020,6 +1028,7 @@ local REPUTATION_NAMES = {
         ["Undercity"] = "幽暗城",
     },
     zhTW = {
+        ["The Watchers"] = "看守者",
         ["Alliance"] = "聯盟",
         ["Gadgetzan"] = "加基森",
         ["Kirin Tor"] = "Kirin Tor",

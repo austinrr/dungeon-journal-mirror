@@ -520,6 +520,15 @@ end
 
 
 
+local function ShowTop(f)
+    if f.favouritesButton then f.favouritesButton:Show() end
+    if f.lootFilterButton then f.lootFilterButton:Show() end
+    if f.runLogButton then f.runLogButton:SetShown(not (FDJ.IsRunLogButtonHidden and FDJ.IsRunLogButtonHidden())) end
+end
+
+
+
+
 
 
 local function HideList(f)
@@ -537,11 +546,6 @@ local function HideList(f)
     if FDJ.IsHomeEditMode and FDJ.IsHomeEditMode() and FDJ.SetHomeEditMode then pcall(FDJ.SetHomeEditMode, false, true) end
     ShowTop(f)
     if parts[4] then parts[4]:Show() end
-end
-local function ShowTop(f)
-    if f.favouritesButton then f.favouritesButton:Show() end
-    if f.lootFilterButton then f.lootFilterButton:Show() end
-    if f.runLogButton then f.runLogButton:SetShown(not (FDJ.IsRunLogButtonHidden and FDJ.IsRunLogButtonHidden())) end
 end
 
 
