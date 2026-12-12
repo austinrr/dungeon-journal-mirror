@@ -159,6 +159,7 @@ function FDJ.UpdateMapBossSizer(panel, holder, floorButtons)
     if FDJ.SmallMapShown and FDJ.SmallMapShown() then
         c:Hide()
         if panel.fdjQuestToggle then panel.fdjQuestToggle:Hide() end
+        if panel.fdjLiveToggle then panel.fdjLiveToggle:Hide() end
     end
 end
 
@@ -258,5 +259,133 @@ function FDJ.UpdateMapQuestToggle(panel, holder, sizer)
 
     LabelHint(q, q.label, "quests", function() q.check:Click() end)
     q:SetShown(not FDJ.IsMapButtonHidden("quests"))
+
+    if FDJ.UpdateMapLiveToggle then
+        local below = (q:IsShown() and q) or sizer
+        pcall(FDJ.UpdateMapLiveToggle, panel, holder, below)
+    end
+end
+
+
+
+
+
+
+
+
+
+
+local FPS_TIP = {
+    enUS = "Experiencing FPS drops? Try disabling the live position.",
+    deDE = "FPS-Einbrüche? Versuche, die Live-Position zu deaktivieren.",
+    frFR = "Des chutes de FPS ? Essayez de désactiver la position en direct.",
+    esES = "¿Caídas de FPS? Prueba a desactivar la posición en directo.",
+    itIT = "Cali di FPS? Prova a disattivare la posizione in tempo reale.",
+    ptBR = "Quedas de FPS? Tente desativar a posição ao vivo.",
+    ruRU = "Падает FPS? Попробуйте отключить позицию в реальном времени.",
+    koKR = "FPS가 떨어지나요? 실시간 위치를 꺼 보세요.",
+    zhCN = "帧数下降？试试禁用实时位置。",
+    zhTW = "幀數下降？試試停用即時位置。",
+}
+FPS_TIP.esMX = FPS_TIP.esES
+OPTION_OF.live = "OPT_HIDE_MAP_LIVE_BUTTON"
+DB_KEY.live = "mapHideLiveButton"
+
+local function LiveOff()
+    return FDJ.LivePositionOff ~= nil and FDJ.LivePositionOff() == true
+end
+local function SetLiveOff(on)
+    ForeverDungeonJournalDB = ForeverDungeonJournalDB or {}
+    ForeverDungeonJournalDB.livePositionOff = on and true or nil
+    if FDJ.DungeonPosLiveChanged then pcall(FDJ.DungeonPosLiveChanged) end
+    RedrawMap()
+end
+local function FpsTip(owner, withHide)
+    local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
+    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    GameTooltip:SetText(FPS_TIP[lang] or FPS_TIP.enUS, 1, 1, 1, 1, true)
+    if withHide then GameTooltip:AddLine(HIDE_TIP[lang] or HIDE_TIP.enUS, 0.7, 0.7, 0.7, true) end
+    GameTooltip:Show()
+end
+
+
+
+local function WidestLine(box, label, maxW)
+    local text = label:GetText() or ""
+    local probe = box.fdjProbe
+    if not probe then
+        probe = box:CreateFontString(nil, "OVERLAY")
+        box.fdjProbe = probe
+        probe:Hide()
+    end
+    probe:SetFontObject(label:GetFontObject())
+    local font, size, flags = label:GetFont()
+    if font then probe:SetFont(font, size, flags) end
+    local function width(s)
+        probe:SetText(s)
+        return probe:GetStringWidth() or 0
+    end
+    local widest, line = 0, nil
+    for word in text:gmatch("%S+") do
+        local try = line and (line .. " " .. word) or word
+        if line and width(try) > maxW then
+            widest = math.max(widest, width(line))
+            line = word
+        else
+            line = try
+        end
+    end
+    if line then widest = math.max(widest, width(line)) end
+    return math.ceil(widest)
+end
+
+function FDJ.UpdateMapLiveToggle(panel, holder, below)
+    local v = panel.fdjLiveToggle
+    if not v then
+        v = CreateFrame("Frame", nil, panel, "BackdropTemplate")
+        panel.fdjLiveToggle = v
+        v:SetBackdrop({
+            bgFile = "Interface\\Buttons\\WHITE8X8",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            edgeSize = 10,
+            insets = { left = 2, right = 2, top = 2, bottom = 2 },
+        })
+        v:SetBackdropColor(0, 0, 0, 0.75)
+        v:SetBackdropBorderColor(0.45, 0.38, 0.25, 1)
+        v.check = CreateFrame("CheckButton", nil, v, "UICheckButtonTemplate")
+        FDJ.OwnFonts(v.check)
+        v.check:SetSize(22, 22)
+        v.check:SetPoint("LEFT", 4, 0)
+        v.label = v:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
+        v.label:SetPoint("LEFT", v.check, "RIGHT", 0, 1)
+        v.label:SetJustifyH("LEFT")
+        if v.label.SetWordWrap then v.label:SetWordWrap(true) end
+        v.check:SetScript("OnClick", function(self) SetLiveOff(self:GetChecked() and true or false) end)
+        v.check:SetScript("OnEnter", function(self) FpsTip(self, false) end)
+        v.check:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    end
+    local name = Selected()
+    local has = name ~= nil and FDJ.DungeonPosHas ~= nil and FDJ.DungeonPosHas(name) == true
+    v.label:SetText(FDJ.L and FDJ.L("OPT_LIVE_POSITION_OFF") or "Disable Live Position")
+    v.check:SetChecked(LiveOff())
+
+
+
+
+    local maxW = math.max(120, (below and below.GetWidth and below:GetWidth()) or 120) - 4 - 22 - 6
+    local textW = math.min(maxW, WidestLine(v, v.label, maxW))
+    v.label:SetWidth(textW + 4)
+    v:SetWidth(4 + 22 + textW + 4 + 6)
+    v:SetHeight(math.max(28, math.ceil(v.label:GetStringHeight() or 12) + 14))
+    v:ClearAllPoints()
+    if below then
+        v:SetPoint("BOTTOMLEFT", below, "TOPLEFT", 0, 4)
+    else
+        v:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 8, 8)
+    end
+    v:SetFrameLevel(holder:GetFrameLevel() + 30)
+    LabelHint(v, v.label, "live", function() v.check:Click() end)
+    v.fdjHint:SetScript("OnEnter", function(self) FpsTip(self, true) end)
+    v:SetShown(has and not FDJ.IsMapButtonHidden("live"))
 end
 

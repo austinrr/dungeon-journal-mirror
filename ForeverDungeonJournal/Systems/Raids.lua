@@ -1219,7 +1219,7 @@ do
             {278513, "Belt of Fallen Kingdoms", "Waist, Plate", 4},
             {278203, "Moonwoven Leggings", "Legs, Cloth", 4},
 
-            {0, "Eskhandar's Left Claw", "Off Hand, Fist Weapon", 4},
+            {18202, "Eskhandar's Left Claw", "Off Hand, Fist Weapon", 4},
             {278210, "Moonwake Bands", "Wrist, Cloth", 4},
             {278212, "Mantle of the Greatstag", "Shoulder, Leather", 4},
             {278211, "Grovewalker Treads", "Feet, Leather", 4},
@@ -1256,9 +1256,14 @@ do
             {278317, "Shroud of Vitality", "Back", 4},
             {278312, "Frozen Shoulderpads", "Shoulder, Cloth", 4},
             {278480, "Foreststalker Treads", "Feet, Leather", 4},
-            {0, "Headdress of Enduring Faith", "Head, Cloth", 4},
-            {0, "Dreamsap Wristguards", "Wrist, Leather", 4},
-            {0, "Waistband of Ala'ro", "Waist, Mail", 4},
+            {278318, "Headdress of Enduring Faith", "Head, Cloth", 4},
+            {278542, "Dreamsap Wristguards", "Wrist, Leather", 4},
+            {278320, "Waistband of Ala'ro", "Waist, Mail", 4},
+
+            {278222, "Beastbreaker", "One-Hand, Mace", 4},
+            {278315, "Helm of the Unbreakable", "Head, Plate", 4},
+            {278322, "Bearclaw Bracers", "Wrist, Plate", 4},
+            {278501, "Blackthorne Boots", "Feet, Cloth", 4},
         },
         ["Council of Thorns"] = {
             {278269, "Basaltus' Seal", "Finger", 4},
@@ -1282,14 +1287,16 @@ do
             {278500, "Convergence Plate", "", 4},
 
 
-            {0, "Prism of Duality", "Trinket", 4},
-            {0, "Ring of Last Light", "Finger", 4},
-            {0, "Starshaper Vestments", "Chest, Leather", 4},
-            {0, "Moon Guard Warhelm", "Head, Mail", 4},
-            {0, "Starfall Leggings", "Legs, Mail", 4},
-            {0, "Phasewalkers", "Feet, Mail", 4},
-            {0, "Gauntlets of Lunar Resolve", "Hands, Plate", 4},
-            {0, "Shattering Star Girdle", "Waist, Plate", 4},
+            {278304, "Prism of Duality", "Trinket", 4},
+            {278311, "Ring of Last Light", "Finger", 4},
+            {278307, "Starshaper Vestments", "Chest, Leather", 4},
+            {278524, "Moon Guard Warhelm", "Head, Mail", 4},
+            {278309, "Starfall Leggings", "Legs, Mail", 4},
+            {278301, "Phasewalkers", "Feet, Mail", 4},
+            {278310, "Gauntlets of Lunar Resolve", "Hands, Plate", 4},
+            {278303, "Shattering Star Girdle", "Waist, Plate", 4},
+
+            {279487, "Shoulders of the First Priestess", "Shoulder, Cloth", 4},
         },
         ["Tracker Stillwind"] = {
             {279042, "Corrupted Boots of the Harbinger", "", 4},
@@ -1299,7 +1306,7 @@ do
             {16665, "Tome of Tranquilizing Shot", "Spell", 2},
             {279041, "Corrupted Boots of the Sentinel", "", 4},
             {278390, "Godhunter Grips", "Hands, Leather", 4},
-            {0, "Wildweave Pants", "Legs, Cloth", 4},
+            {278389, "Wildweave Pants", "Legs, Cloth", 4},
         },
         ["Nythus the Dreambound"] = {
             {278405, "Despair's End", "Held In Off-hand", 4},
@@ -1311,8 +1318,8 @@ do
 
             {278441, "Dreamless Sky Epaulets", "Shoulder, Cloth", 4},
 
-            {0, "Gloves of Bitter Service", "Hands, Leather", 4},
-            {0, "Drake Root Pauldrons", "Shoulder, Plate", 4},
+            {278464, "Gloves of Bitter Service", "Hands, Leather", 4},
+            {278394, "Drake Root Pauldrons", "Shoulder, Plate", 4},
         },
         ["The Wild King"] = {
             {278477, "Sorlandris, Branch of a Thousand Shapes", "Two-Hand, Staff", 4},
@@ -1321,6 +1328,12 @@ do
             {279024, "Corrupted Chestguard of the Warden", "", 4},
             {279025, "Corrupted Chestguard of the Sentinel", "", 4},
             {279026, "Corrupted Chestguard of the Harbinger", "", 4},
+
+            {278427, "Worldspine Maul", "Two-Hand, Mace", 4},
+            {278481, "Final Bloom Spaulders", "Shoulder, Mail", 4},
+            {279482, "Mantle of Malignant Ascension", "Shoulder, Leather", 4},
+            {280207, "Amalgamation Splitter", "One-Hand, Axe", 4},
+            {291869, "Wild God's Blessing", "Trinket", 4},
         },
 
         ["Chillhowl"] = {
@@ -1334,7 +1347,7 @@ do
             {278607, "Auroral Epaulets", "Shoulder, Leather", 4},
             {278615, "Crown of the Hollow Queen", "Head, Cloth", 4},
             {278555, "Deepscar Knucklebreaker", "One-Hand, Mace", 4},
-            {0, "Chillhowl's Dominion", "Hands, Plate", 4},
+            {279493, "Chillhowl's Dominion", "Hands, Plate", 4},
         },
         ["Khalith the Dreadspinner"] = {
             {277174, "Corrupted Dreadspinner Shard", "", 3},
@@ -1345,18 +1358,26 @@ do
             {278660, "Twin Fang Mantle", "Shoulder, Leather", 4},
             {278659, "Webwoven Sash", "Waist, Cloth", 4},
 
-            {0, "The Hanging Thread", "Trinket", 4},
-            {0, "Scarletfang Vest", "Chest, Leather", 4},
-            {0, "Gravesilk Mantle", "Shoulder, Mail", 4},
+            {278939, "The Hanging Thread", "Trinket", 4},
+            {278935, "Scarletfang Vest", "Chest, Leather", 4},
+            {278942, "Gravesilk Mantle", "Shoulder, Mail", 4},
+
+            {278936, "Mask of the Dreadmother", "Head, Leather", 4},
         },
         ["Well of Sorrow"] = {
             {277178, "Corrupted Sorrowful Shard", "", 3},
             {278932, "Undertow Legplates", "Legs, Plate", 4},
-            {278928, "Manaflow Bracers", "Wrist", 4},
+            {278928, "Manaflow Bracers", "Wrist, Cloth", 4},
             {278931, "Breastplate of the Drowned Moon", "Chest, Mail", 4},
 
-            {0, "Hexcalibur", "Two-Hand, Sword", 4},
-            {0, "Riptide Pendant", "Neck", 4},
+            {278661, "Hexcalibur", "Two-Hand, Sword", 4},
+            {278933, "Riptide Pendant", "Neck", 4},
+
+            {278927, "Purified Loop", "Finger", 4},
+            {278930, "Stillwater Striders", "Feet, Leather", 4},
+            {278929, "Moonmist Mask", "Head, Leather", 4},
+            {278667, "Sorrow's Reflection", "Ranged, Wand", 4},
+            {279495, "Leggings of Overwhelming Power", "Legs, Cloth", 4},
         },
         ["Elder Tangleclaw"] = {
             {277175, "Corrupted Tangleclaw Shard", "", 3},
@@ -1367,9 +1388,11 @@ do
             {278947, "Hands of the Ancestors", "Hands, Leather", 4},
             {278961, "Earthshaker Sabatons", "Feet, Plate", 4},
 
-            {0, "Greatbear Legguards", "Legs, Leather", 4},
-            {0, "Warbelt of the Wildlord", "Waist, Mail", 4},
-            {0, "Crown of the Blackmaw", "Head, Plate", 4},
+            {278958, "Greatbear Legguards", "Legs, Leather", 4},
+            {279497, "Warbelt of the Wildlord", "Waist, Mail", 4},
+            {278960, "Crown of the Blackmaw", "Head, Plate", 4},
+
+            {278959, "Skyhowl Spaulder", "Shoulder, Mail", 4},
         },
         ["Amethrax"] = {
             {277179, "Corrupted Amethrax Shard", "", 3},
@@ -1377,10 +1400,14 @@ do
             {278919, "Pulsewalker Boots", "Feet, Mail", 4},
             {278614, "Strataspike", "Two-Hand, Polearm", 4},
 
-            {0, "Crystalline Rampart", "Off Hand, Shield", 4},
-            {0, "Ring of Violet Diamonds", "Finger", 4},
-            {0, "Garb of Endless Gleam", "Chest, Cloth", 4},
-            {0, "Gemcutter's Grips", "Hands, Mail", 4},
+            {278658, "Crystalline Rampart", "Off Hand, Shield", 4},
+            {278921, "Ring of Violet Diamonds", "Finger", 4},
+            {278662, "Garb of Endless Gleam", "Chest, Cloth", 4},
+            {278918, "Gemcutter's Grips", "Hands, Mail", 4},
+
+            {278663, "Cabochon-Stitched Leggings", "Legs, Leather", 4},
+            {278914, "Crystalheart Skullcap", "Head, Mail", 4},
+            {279494, "Vambraces of Echoing Stone", "Wrist, Mail", 4},
         },
         ["Sylvestris Dusksong"] = {
             {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
@@ -1391,11 +1418,20 @@ do
             {228350, "Eskhandar's Right Claw", "Main Hand, Fist Weapon", 4},
             {278220, "Stormwraith's Talon", "One-Hand, Fist Weapon", 4},
             {278278, "Libram of the Wild Sky", "Relic, Libram", 4},
-            {0, "Shockseed Amulet", "Neck", 4},
+            {278546, "Shockseed Amulet", "Neck", 4},
             {278272, "Belt of Restorative Gales", "Waist, Cloth", 4},
             {278273, "Roostkeeper's Visage", "Head, Leather", 4},
             {278294, "Dusksong Dungarees", "Legs, Leather", 4},
             {278275, "Cuirass of the Broken Oath", "Chest, Mail", 4},
+
+            {278274, "Summitrider Footpads", "Feet, Leather", 4},
+            {278277, "Huntmaster's Gauntlets", "Hands, Plate", 4},
+            {278295, "Girdle of Soothing Winds", "Waist, Mail", 4},
+            {278296, "Aerieguard Breastplate", "Chest, Plate", 4},
+            {278297, "Thundercrest Pauldrons", "Shoulder, Plate", 4},
+            {278298, "Skywarden Pendant", "Neck", 4},
+            {278537, "Great-Horn Gauntlets", "Hands, Plate", 4},
+            {278547, "Nighthunt Signet", "Finger", 4},
         },
         ["Ancient of Decay"] = {
             {278216, "Bulwark of Lost Seasons", "Off Hand, Shield", 4},
@@ -1418,8 +1454,10 @@ do
             {278237, "Mask of Festering Madness", "Head, Leather", 4},
             {278250, "Sporebloom Bracers", "Wrist, Leather", 4},
             {278248, "Leggings of Forgotten Duty", "Legs, Leather", 4},
-            {0, "Grips of Fading Life", "Hands, Plate", 4},
+            {278239, "Grips of Fading Life", "Hands, Plate", 4},
             {272403, "Valiant's Waistguard", "Waist, Plate", 4},
+
+            {278497, "Cord of Ancient Burden", "Waist, Leather", 4},
         },
         ["Time-Lost Battalion"] = {
             {278259, "Phantom Commander Cloak", "Back", 4},
@@ -1434,9 +1472,14 @@ do
             {278269, "Basaltus' Seal", "Finger", 4},
             {278520, "Moonscribe Trousers", "Legs, Cloth", 4},
             {278257, "Spiritbound Wristguards", "Wrist, Mail", 4},
-            {0, "Belt of Endless Marches", "Waist, Mail", 4},
-            {0, "Starcaller Cord", "Waist, Mail", 4},
-            {0, "Pauldrons of Zin-Azshari", "Shoulder, Plate", 4},
+            {278256, "Belt of Endless Marches", "Waist, Mail", 4},
+            {279489, "Starcaller Cord", "Waist, Mail", 4},
+            {278526, "Pauldrons of Zin-Azshari", "Shoulder, Plate", 4},
+
+            {278255, "Echoesworn Brigandine", "Chest, Leather", 4},
+            {278258, "Greathelm of the Colossus", "Head, Plate", 4},
+            {278263, "Spritewing Mantle", "Shoulder, Cloth", 4},
+            {278268, "Girdle of Living Granite", "Waist, Plate", 4},
         },
         ["Kathris the Haunted"] = {
             {279030, "Corrupted Pauldrons of the Harbinger", "", 4},
@@ -1448,7 +1491,9 @@ do
             {278449, "Tunic of the Restless", "Chest, Leather", 4},
             {278450, "Phantomspeaker Mask", "Head, Mail", 4},
             {278445, "Vambraces of Bound Spirit", "Wrist, Plate", 4},
-            {0, "Whisperchain Amulet", "Neck", 4},
+            {278453, "Whisperchain Amulet", "Neck", 4},
+
+            {278505, "Shackles of Lost Sisters", "Wrist, Cloth", 4},
         },
         ["Gharalis the Abyssal"] = {
             {280206, "Abysswalker Greathammer", "Two-Hand, Mace", 4},
@@ -1466,9 +1511,13 @@ do
             {278428, "Cincture of Possession", "Waist, Cloth", 4},
             {278442, "Sunken Spaulders", "Shoulder, Leather", 4},
             {278439, "Monolith Sabatons", "Feet, Plate", 4},
-            {0, "Bands of the Abyss", "Wrist, Leather", 4},
-            {0, "Leggings of Borrowed Flesh", "Legs, Mail", 4},
-            {0, "Boots of Gentle Rain", "Feet, Mail", 4},
+            {278435, "Bands of the Abyss", "Wrist, Leather", 4},
+            {278436, "Leggings of Borrowed Flesh", "Legs, Mail", 4},
+            {279492, "Boots of Gentle Rain", "Feet, Mail", 4},
+
+            {278430, "Rothide Handguards", "Hands, Leather", 4},
+            {278433, "Loop of Lingering Echoes", "Finger", 4},
+            {278438, "Soulwake Gauntlets", "Hands, Mail", 4},
         },
 
 

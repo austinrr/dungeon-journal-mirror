@@ -1058,7 +1058,11 @@ if type(render) == "function" then
             if legs and not small then
                 local btn = Button(panel)
                 btn:ClearAllPoints()
-                local over = panel.fdjQuestToggle
+
+
+
+                local live = panel.fdjLiveToggle
+                local over = (live and live:IsShown() and live) or panel.fdjQuestToggle
                 if over and over:IsShown() then
                     btn:SetPoint("BOTTOMLEFT", over, "TOPLEFT", 0, 4 + Path.CONTROLS_ROOM)
                 else

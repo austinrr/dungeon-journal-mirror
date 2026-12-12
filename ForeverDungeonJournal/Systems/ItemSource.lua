@@ -62,7 +62,16 @@ local function BuildIndex()
         end
     end
 
-    for _, dungeonName in ipairs(FDJ.ORDER or {}) do
+
+
+
+
+    local pages = {}
+    for _, name in ipairs(FDJ.ORDER or {}) do pages[#pages + 1] = name end
+    for _, raid in ipairs(FDJ.RAIDS or {}) do
+        if type(raid) == "table" and raid.page and DB[raid.page] then pages[#pages + 1] = raid.page end
+    end
+    for _, dungeonName in ipairs(pages) do
         local dungeon = DB[dungeonName]
         if dungeon then
             for bossIndex, boss in ipairs(dungeon.bosses or {}) do

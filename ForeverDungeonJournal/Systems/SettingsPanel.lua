@@ -541,6 +541,12 @@ local OPTIONS = {
         get = function() return FDJ.IsMapButtonHidden and FDJ.IsMapButtonHidden("quests") or false end,
         set = function(on) if FDJ.SetMapButtonHidden then FDJ.SetMapButtonHidden("quests", on) end end,
     },
+    {
+        label = "OPT_HIDE_MAP_LIVE_BUTTON",
+        tip = "OPT_HIDE_MAP_LIVE_BUTTON_TIP",
+        get = function() return FDJ.IsMapButtonHidden and FDJ.IsMapButtonHidden("live") or false end,
+        set = function(on) if FDJ.SetMapButtonHidden then FDJ.SetMapButtonHidden("live", on) end end,
+    },
 
 
 
@@ -2476,6 +2482,31 @@ do
             OPT_HIDE_QUEST_DROPS = "隐藏任务物品掉落", OPT_HIDE_QUEST_DROPS_TIP = "首领掉落页面不列出首领掉落的任务物品。" },
         zhTW = { OPT_LOOT = "掉落",
             OPT_HIDE_QUEST_DROPS = "隱藏任務物品掉落", OPT_HIDE_QUEST_DROPS_TIP = "首領掉落頁面不列出首領掉落的任務物品。" },
+    }
+    strings.esMX = strings.esES
+    for locale, entries in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(entries) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+end
+
+
+do
+    local strings = {
+        enUS = { OPT_HIDE_MAP_LIVE_BUTTON = "Hide \"Disable Live Position\" button", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Hides the Disable Live Position box on the dungeon maps. The live position itself is not changed." },
+        deDE = { OPT_HIDE_MAP_LIVE_BUTTON = "Schaltfläche „Live-Position deaktivieren“ ausblenden", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Blendet das Feld „Live-Position deaktivieren“ auf den Dungeonkarten aus. Die Live-Position selbst bleibt unverändert." },
+        frFR = { OPT_HIDE_MAP_LIVE_BUTTON = "Masquer le bouton « Désactiver la position en direct »", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Masque le cadre « Désactiver la position en direct » sur les cartes de donjon. La position en direct elle-même ne change pas." },
+        esES = { OPT_HIDE_MAP_LIVE_BUTTON = "Ocultar el botón «Desactivar la posición en directo»", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Oculta el recuadro «Desactivar la posición en directo» de los mapas de mazmorra. La posición en directo no cambia." },
+        itIT = { OPT_HIDE_MAP_LIVE_BUTTON = "Nascondi il pulsante «Disattiva la posizione in tempo reale»", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Nasconde il riquadro «Disattiva la posizione in tempo reale» sulle mappe delle spedizioni. La posizione in tempo reale non cambia." },
+        ptBR = { OPT_HIDE_MAP_LIVE_BUTTON = "Ocultar o botão “Desativar a posição ao vivo”", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Oculta a caixa “Desativar a posição ao vivo” nos mapas de masmorra. A posição ao vivo em si não muda." },
+        ruRU = { OPT_HIDE_MAP_LIVE_BUTTON = "Скрыть кнопку «Отключить позицию в реальном времени»", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "Скрывает поле «Отключить позицию в реальном времени» на картах подземелий. Сама позиция в реальном времени не меняется." },
+        koKR = { OPT_HIDE_MAP_LIVE_BUTTON = "'실시간 위치 끄기' 버튼 숨기기", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "던전 지도의 '실시간 위치 끄기' 상자를 숨깁니다. 실시간 위치 설정은 바뀌지 않습니다." },
+        zhCN = { OPT_HIDE_MAP_LIVE_BUTTON = "隐藏“禁用实时位置”按钮", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "隐藏地下城地图上的“禁用实时位置”框。实时位置本身不会改变。" },
+        zhTW = { OPT_HIDE_MAP_LIVE_BUTTON = "隱藏「停用即時位置」按鈕", OPT_HIDE_MAP_LIVE_BUTTON_TIP = "隱藏地城地圖上的「停用即時位置」框。即時位置本身不會改變。" },
     }
     strings.esMX = strings.esES
     for locale, entries in pairs(strings) do

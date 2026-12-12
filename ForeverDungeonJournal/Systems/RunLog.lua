@@ -528,6 +528,7 @@ local journalTried = {}
 
 local inside, insideMap, insideDungeon = false, nil, nil
 local current
+local provenWing
 local unitEvidence = { guid = {}, name = {} }
 local recent = {}
 local session = {}
@@ -658,6 +659,9 @@ local function EnsureRun()
         seen = {}, killedG = {},
     }
     log.nextID = log.nextID + 1
+
+
+    if provenWing and provenWing == insideDungeon then run.wingConfirmed = true end
     if FDJ.RunLogIsCapped and FDJ.RunLogIsCapped() then run.capped = true end
     table.insert(log.runs, run)
     Trim(log)
@@ -1108,6 +1112,20 @@ local UPPER_SURE = { [10429] = true, [10430] = true, ["Warchief Rend Blackhand"]
 local sureRun, sureNo, sureAt
 
 
+
+
+
+
+
+
+
+function FDJ.RunLogProvenWing(map)
+    if not (inside and insideMap == map) then return nil end
+    local run = current
+    if run and not run.closed and run.wingConfirmed and run.dungeon then return run.dungeon end
+    if provenWing and provenWing == insideDungeon then return provenWing end
+    return nil
+end
 function FDJ.RunLogSpireSide()
     if not (inside and insideMap == 229) then return nil end
     return insideDungeon or (current and not current.closed and current.dungeon) or nil
@@ -1330,6 +1348,7 @@ local function ApplyWing(wing, confirmed)
         recent = {}
     end
     insideDungeon = wing
+    if confirmed and insideMap == 429 then provenWing = wing end
 
     if confirmed and FDJ.TrackerScarletWing then pcall(FDJ.TrackerScarletWing, wing) end
     if current then
@@ -2066,6 +2085,22 @@ function FDJ.RunLogEncounterStart(id)
     local e = id and FDJ.RUNLOG_ENCOUNTERS and FDJ.RUNLOG_ENCOUNTERS[id]
     if type(e) ~= "table" or not inside then return end
     local dungeon = (current and current.dungeon) or insideDungeon
+
+
+
+
+
+
+
+    if insideMap == 429 and dungeon ~= e[1] then
+        for _, wing in ipairs((FDJ.RunLogWingGroups and FDJ.RunLogWingGroups[429]) or {}) do
+            if wing == e[1] then
+                ApplyWing(wing, true)
+                Changed()
+                return
+            end
+        end
+    end
     if dungeon ~= e[1] then return end
     local boss = BossFor(dungeon, nil, e[2])
 
@@ -2901,6 +2936,7 @@ end
 local function Leave()
     local run = current
     inside, insideMap, insideDungeon = false, nil, nil
+    provenWing = nil
     unitEvidence = { guid = {}, name = {} }
     current = nil
     recent = {}
@@ -2916,7 +2952,7 @@ local function Leave()
 end
 
 local function Enter(map, dungeon)
-    if not inside or insideMap ~= map then unitEvidence = { guid = {}, name = {} } end
+    if not inside or insideMap ~= map then unitEvidence = { guid = {}, name = {} } provenWing = nil end
     inside, insideMap, insideDungeon = true, map, dungeon
     recent = {}
     local run = OpenRunOf(map)
@@ -2956,6 +2992,7 @@ local function Enter(map, dungeon)
         end
         current = run
         if not run.dungeon and dungeon then run.dungeon = dungeon end
+        if map == 429 and run.wingConfirmed and run.dungeon then provenWing = run.dungeon end
 
 
 
@@ -3075,6 +3112,7 @@ for _, e in ipairs({
     "PLAYER_TARGET_CHANGED", "UPDATE_MOUSEOVER_UNIT", "NAME_PLATE_UNIT_ADDED", "NAME_PLATE_UNIT_REMOVED",
     "ENCOUNTER_END", "BOSS_KILL", "PARTY_KILL", "UNIT_DIED", "GOSSIP_SHOW", "UNIT_TARGET",
     "ENCOUNTER_START",
+    "ZONE_CHANGED_INDOORS",
     "CHAT_MSG_COMBAT_XP_GAIN", "CHAT_MSG_COMBAT_HOSTILE_DEATH", "CHAT_MSG_LOOT",
     "CHAT_MSG_CURRENCY",
     "START_LOOT_ROLL", "CANCEL_LOOT_ROLL", "LOOT_OPENED", "LOOT_READY", "PLAYER_MONEY", "CHAT_MSG_SYSTEM",
@@ -3172,6 +3210,14 @@ events:SetScript("OnEvent", function(_, event, ...)
         if current then current.lastSeen = Now() end
     elseif event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" then
         RefreshDungeon()
+    elseif event == "ZONE_CHANGED_INDOORS" then
+
+
+
+
+
+
+        if inside and insideMap == 429 then RefreshDungeon() end
     elseif event == "PLAYER_XP_UPDATE" or event == "PLAYER_LEVEL_UP" then
         OnXPUpdate()
     elseif event == "QUEST_TURNED_IN" then

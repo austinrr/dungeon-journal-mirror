@@ -171,6 +171,18 @@ FDJ.DUNGEON_MAPS = {
 
 
 
+
+
+
+    ["Hyjal Summit"] = {
+        floors = {
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitMap",                    texBottom = 683 / 1024, label = "Hyjal Summit" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitUndergroveMap",          texBottom = 683 / 1024, label = "The Undergrove" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitEmeraldAntechamberMap",  texBottom = 683 / 1024, label = "Emerald Antechamber" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitDreamboundPinnacleMap",  texBottom = 683 / 1024, label = "Dreambound Pinnacle" },
+        },
+        bosses = {},
+    },
     ["Hall of Thanes"] = {
         floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HallOfThanesMap", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.51097, y = 0.94423, angle = 0 },
@@ -2940,6 +2952,13 @@ local function CurrentDungeon()
     if type(group) == "table" then
         local kept = FDJ.InstanceWing and FDJ.InstanceWing(id)
         if kept then return kept end
+
+
+
+        if id == 429 and FDJ.RunLogProvenWing then
+            local okW, wing = pcall(FDJ.RunLogProvenWing, 429)
+            if okW and wing and DB[wing] then return wing end
+        end
         if id == 229 and DB["Lower Blackrock Spire"] then return "Lower Blackrock Spire" end
     end
     return nil
@@ -7407,8 +7426,10 @@ FDJ.GreyRaidTabs = function()
 
 
     local raidQuests = raid and type(DB[selectedDungeon].quests) == "table" and #DB[selectedDungeon].quests > 0
+
+    local raidMap = raid and FDJ.DUNGEON_MAPS[selectedDungeon] ~= nil
     for _, tab in ipairs({ frame.mapTab, frame.questsTab }) do
-        if tab and raid and not (tab == frame.questsTab and raidQuests) then
+        if tab and raid and not (tab == frame.questsTab and raidQuests) and not (tab == frame.mapTab and raidMap) then
             tab:Disable()
             tab:SetAlpha(0.55)
             if tab.text then tab.text:SetTextColor(0.55, 0.55, 0.55) end
