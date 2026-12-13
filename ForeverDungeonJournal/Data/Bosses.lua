@@ -39,6 +39,8 @@ FDJ.BOSS_LEVELS = {
         ["Moontouched Wanderer"] = "55",
         ["Gortek the Apprentice"] = "55",
         ["Tunnelweb Matriarch"] = "55",
+        ["Sabella No-Eyes"] = "55",
+        ["Mopes"] = "55",
     },
     ["Alcaz Prison"] = {
         ["Overseer Wrex"] = "50",
@@ -743,6 +745,11 @@ FDJ.STATIC_DISPLAY_IDS = {
     [249787] = 136065,
     [250074] = 136167,
     [250078] = 137726,
+
+    [250082] = 136168,
+    [250083] = 136169,
+    [250084] = 136171,
+    [250085] = 136170,
     [10184] = 8570,
     [272679] = 147133,
     [259866] = 144287,

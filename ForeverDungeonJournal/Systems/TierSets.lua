@@ -170,6 +170,7 @@ local T1_TOKENS = {
     { 279040, 279041, 279042 },
 }
 local T1_GROUP = { HUNTER = 1, MAGE = 1, DRUID = 1, PALADIN = 2, ROGUE = 2, PRIEST = 2, WARRIOR = 3, SHAMAN = 3, WARLOCK = 3 }
+FDJ.TIER1_SETS, FDJ.TIER1_TOKENS, FDJ.TIER1_GROUP = SETS3, T1_TOKENS, T1_GROUP
 do
     local strings = {
         enUS = { TIER_1 = "Tier 1" }, deDE = { TIER_1 = "Tier 1" }, frFR = { TIER_1 = "Tier 1" }, esES = { TIER_1 = "Tier 1" },
@@ -476,6 +477,7 @@ local ICON_SIZE, GAP, ROW_GAP = 44, 8, 18
 
 
 local ICON_C, GAP_C, ROW_H_C, ROW_GAP_C, LABEL_W = 30, 10, 36, 4, 230
+local HEAD_C = 20
 local TIER_LABEL_W = 64
 
 local function Journal() return _G.ForeverDungeonJournalFrame end
@@ -804,11 +806,62 @@ QuestTitle = function(i)
     return QUEST05_EN[i]
 end
 
+
+
+
+local prefetched
+local function Prefetch()
+    if prefetched or not (C_Item and type(C_Item.RequestLoadItemDataByID) == "function") then return end
+    prefetched = {}
+    local function walk(t, depth)
+        if type(t) ~= "table" or depth > 4 then return end
+        for _, v in pairs(t) do
+            if type(v) == "number" and v > 1000 then
+                prefetched[v] = true
+            elseif type(v) == "table" then
+                walk(v, depth + 1)
+            end
+        end
+    end
+    walk(SETS, 1) walk(SETS2, 1) walk(SETS3, 1) walk(T1_TOKENS, 1)
+    local listen = CreateFrame("Frame")
+    listen:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+    listen:SetScript("OnEvent", function(_, _, itemID)
+        itemID = tonumber(itemID)
+        if not (itemID and prefetched[itemID] and type(ForeverDungeonJournalDB) == "table") then return end
+        local _, _, quality = ItemInfo(itemID)
+        if type(quality) == "number" then
+            local known = ForeverDungeonJournalDB.tierQuality
+            if type(known) ~= "table" then known = {} ForeverDungeonJournalDB.tierQuality = known end
+            known[itemID] = quality
+        end
+    end)
+    for id in pairs(prefetched) do
+        local name = ItemInfo(id)
+        if not name then pcall(C_Item.RequestLoadItemDataByID, id) end
+    end
+end
+
 local function FillCell(cell, id, size, cellW, compact, sources, questIndex, own, blank)
     cell.itemID = id
     cell.sources = sources or {}
     cell.questIndex = questIndex
     local name, link, quality = ItemInfo(id)
+
+
+
+
+
+
+    if type(ForeverDungeonJournalDB) == "table" then
+        local known = ForeverDungeonJournalDB.tierQuality
+        if type(quality) == "number" then
+            if type(known) ~= "table" then known = {} ForeverDungeonJournalDB.tierQuality = known end
+            if known[id] ~= quality then known[id] = quality end
+        elseif type(known) == "table" and type(known[id]) == "number" then
+            quality = known[id]
+        end
+    end
     local first = cell.sources[1]
     if not name then
         name = first and first.item and first.item[2] or ""
@@ -1068,14 +1121,17 @@ local function FillRow(row, token, width, compact)
     row.t05:ClearAllPoints()
     if compact then
 
-        row.classIcon:SetSize(24, 24)
-        row.classIcon:SetPoint("LEFT", row, "LEFT", 2, 0)
-        row.label:SetPoint("BOTTOMLEFT", row.classIcon, "RIGHT", 6, 1)
+
+
+
+
+
+
+        row.classIcon:SetSize(18, 18)
+        row.classIcon:SetPoint("TOPLEFT", row, "TOPLEFT", 2, -1)
+        row.label:SetPoint("LEFT", row.classIcon, "RIGHT", 6, 0)
         row.label:SetText(ClassName(token))
-        row.sub:SetPoint("TOPLEFT", row.classIcon, "RIGHT", 6, -1)
-        row.sub:SetWidth(LABEL_W - 36)
-        row.sub:SetText(SetName(token))
-        row.sub:Show()
+        row.sub:Hide()
         row.line:Hide()
         row.t05:Hide()
         row.lab0:Hide()
@@ -1088,6 +1144,8 @@ local function FillRow(row, token, width, compact)
         row.label:SetText(ClassLabel(token))
         row.sub:Hide()
         row.line:Show()
+        if row.c0lab then row.c0lab:Hide() end
+        if row.c05lab then row.c05lab:Hide() end
 
         row.t05:SetText("")
         row.t05:Hide()
@@ -1097,10 +1155,26 @@ local function FillRow(row, token, width, compact)
         local step = math.max(20, math.min(ICON_C + 4 + GAP_C, math.floor((width - LABEL_W - 26) / 16)))
         local gap = math.max(3, math.floor(step * 0.2))
         local size = step - 4 - gap
-        local y = -math.floor((ROW_H_C - size - 4) / 2)
+        local y = -HEAD_C - math.floor((ROW_H_C - size - 4) / 2)
+
+
 
 
         local count = set2 and #set2 or 0
+        local function TierLabel(key, text, mid)
+            local lab = row[key]
+            if not lab then
+                lab = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
+                lab:SetJustifyH("LEFT")
+                lab:SetTextColor(1.00, 0.82, 0.27)
+                row[key] = lab
+            end
+            lab:SetText(text)
+            lab:ClearAllPoints()
+            lab:SetPoint("LEFT", row, "TOPLEFT", 34, mid)
+            lab:Show()
+        end
+        TierLabel("c0lab", L("TIER_0"), y - math.floor((size + 4) / 2))
         for i = 1, 8 do
             local cell = row.cells[i]
             cell:ClearAllPoints()
@@ -1116,14 +1190,11 @@ local function FillRow(row, token, width, compact)
 
 
 
-        if count > 1 then
-            row.classIcon:ClearAllPoints()
-            row.classIcon:SetPoint("LEFT", row, "TOPLEFT", 2, y - math.floor((size + 4) / 2))
-        end
         for v = 1, count do
             local cells, lab, arrow = Version(row, v)
-            local yv = count > 1 and (y - v * ROW_H_C) or y
-            local x0 = count > 1 and LABEL_W or (LABEL_W + 8 * step + 26)
+            local yv = y - v * ROW_H_C
+            local x0 = LABEL_W
+            if v == 1 then TierLabel("c05lab", L("TIER_05"), yv - math.floor((size + 4) / 2)) end
             for i = 1, 8 do
                 local cell2 = cells[i]
                 cell2:ClearAllPoints()
@@ -1149,12 +1220,13 @@ local function FillRow(row, token, width, compact)
         end
         HideVersions(row, count + 1)
         if count == 0 and row.specIcon then row.specIcon:Hide() end
+        if count == 0 and row.c05lab then row.c05lab:Hide() end
 
 
 
 
 
-        local lines = count > 1 and (count + 1) or 1
+        local lines = count + 1
         local set3 = SETS3[token]
         if set3 then
             if not row.t1lab then
@@ -1197,7 +1269,7 @@ local function FillRow(row, token, width, compact)
         else
             HideT1(row, 1)
         end
-        local height = ROW_H_C * lines
+        local height = HEAD_C + ROW_H_C * lines
         row:SetSize(width, height)
         return height
     end
@@ -1502,6 +1574,7 @@ local function Build(journal)
         if self:IsShown() then Refresh() end
     end)
     panel:SetScript("OnShow", function()
+        pcall(Prefetch)
         HideList(journal)
         if PaintTabs then PaintTabs() end
     end)

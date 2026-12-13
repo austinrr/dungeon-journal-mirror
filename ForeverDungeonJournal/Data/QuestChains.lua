@@ -8,6 +8,13 @@ FDJ.QUEST_PREREQ_CHAINS = {
 
 
 
+    [99602] = {
+        { id = 93314, name = "The Gods of the Summit" },
+        { id = 99600, name = "The Darkness Below" },
+    },
+
+
+
     [96393] = {
         { id = 96391, name = "Underground Map" },
     },
@@ -631,6 +638,19 @@ FDJ.QUEST_PREREQ_CHAINS = {
 }
 
 FDJ.QUEST_PREREQ_DETAILS = {
+
+
+
+
+
+
+    [93314] = { level = 60, requires = 60, startsInDungeon = true,
+        objective = "Explore the Verdant Labyrinth, the Undergrove and the Southern Peaks.",
+        pickup = "Jereman, after Bandalar" },
+    [99600] = { level = 60, requires = 60, startsInDungeon = true,
+        objective = "Explore the Rootspire.",
+        pickup = "Jereman, Hyjal Summit" },
+
 
 
     [93594] = {
@@ -2208,7 +2228,10 @@ FDJ.QUEST_PREREQ_DETAILS = {
     [2842] = { level = 35, requires = 20, objective = "Speak with Scooty in Booty Bay.", pickup = "Sovik, Valley of Honor, Orgrimmar", turnin = "Scooty, Booty Bay, Stranglethorn Vale", description = "Required before Gnomer-gooooone!", map = { mapID = 1454, x = 0.756, y = 0.252, label = "Sovik — Valley of Honor, Orgrimmar", detail = "Start Chief Engineer Scooty here" } },
 
 
-    [1100] = { level = 27, requires = 23, objective = "Read Henrig Lonebrow's Journal and take it to Falfindel Waywarder in Thalanaar.", pickup = "Henrig Lonebrow's Journal beside his corpse at the bottom of the Great Lift", turnin = "Falfindel Waywarder, Thalanaar, Feralas", description = "Required before The Crone of the Kraul.", map = { mapID = 1441, x = 0.307, y = 0.244, label = "Henrig Lonebrow — bottom of the Great Lift", detail = "Loot Lonebrow's Journal here",
+
+
+
+    [1100] = { level = 27, requires = 29, objective = "Read Henrig Lonebrow's Journal and take it to Falfindel Waywarder in Thalanaar.", pickup = "Henrig Lonebrow's Journal beside his corpse at the bottom of the Great Lift", turnin = "Falfindel Waywarder, Thalanaar, Feralas", description = "Required before The Crone of the Kraul.", map = { mapID = 1441, x = 0.307, y = 0.244, label = "Henrig Lonebrow — bottom of the Great Lift", detail = "Loot Lonebrow's Journal here",
 
 
 

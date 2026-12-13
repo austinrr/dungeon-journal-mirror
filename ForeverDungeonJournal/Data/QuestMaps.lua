@@ -311,6 +311,18 @@ FDJ.TURNIN_SPOTS = {
 
 
 FDJ.MAP_QUEST_PINS = {
+
+
+
+
+
+    ["City of Dalaran"] = {
+        { floor = 2, x = 0.361798, y = 0.286327, itemIcon = 275996, spots = {
+            { name = "Bookcase", quests = {
+                { id = 96987, name = "Opportunistic Education", dungeon = "City of Dalaran", acts = { "loot" }, item = 275996, itemName = "The Founding of Dalaran" },
+            } },
+        } },
+    },
     ["Blackfathom Deeps"] = {
         { floor = 1, x = 0.32966, y = 0.41208, spots = {
             { name = "Pitted Iron Chest", quests = {
@@ -324,7 +336,10 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 6561, name = "Blackfathom Villainy", dungeon = "Blackfathom Deeps", acts = { "start" } },
             } },
         } },
-        { floor = 2, x = 0.40632, y = 0.80445, spots = {
+
+
+
+        { floor = 2, x = 0.407419, y = 0.721991, spots = {
             { name = "Fathom Stone", quests = {
                 { id = 6921, name = "Amongst the Ruins", dungeon = "Blackfathom Deeps", acts = { "loot" }, item = 16762, itemName = "Fathom Core", textKey = "MAP_OBJ_BFD_FATHOM" },
             } },
@@ -337,6 +352,12 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 3981, name = "Commander Gor'shak", dungeon = "Blackrock Depths", main = 3982, acts = { "end" } },
                 { id = 4001, name = "What Is Going On?", dungeon = "Blackrock Depths", main = 4003, acts = { "start" } },
             } },
+        } },
+
+
+
+
+        { floor = 1, x = 0.521165, y = 0.817249, spots = {
             { name = "Kharan Mighthammer", quests = {
                 { id = 4341, name = "Kharan Mighthammer", dungeon = "Blackrock Depths", main = 4362, acts = { "end" } },
                 { id = 4342, name = "Kharan's Tale", dungeon = "Blackrock Depths", main = 4362, acts = { "start", "end" } },
@@ -452,7 +473,10 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 7499, name = "Codex of Defense", dungeon = "Dire Maul: North", acts = { "end" } },
             } },
         } },
-        { floor = 3, x = 0.57346, y = 0.27606, spots = {
+
+
+
+        { floor = 3, x = 0.581416, y = 0.265921, spots = {
             { name = "The Prince's Chest", quests = {
                 { id = 7703, name = "Unfinished Gordok Business", dungeon = "Dire Maul: West", acts = { "loot" }, item = 18336, itemName = "Gauntlet of Gordok Might" },
             } },
@@ -599,7 +623,9 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 1654, name = "The Test of Righteousness", dungeon = "Shadowfang Keep", main = 1806, acts = { "loot" }, item = 6895, itemName = "Jordan's Smithing Hammer" },
             } },
         } },
-        { floor = 1, x = 0.55837, y = 0.62228, spots = {
+
+
+        { floor = 1, x = 0.573036, y = 0.586447, spots = {
             { name = "Deathstalker Vincent", quests = {
                 { id = 1098, name = "Deathstalkers in Shadowfang", dungeon = "Shadowfang Keep", acts = { "end" } },
             } },
@@ -671,22 +697,26 @@ FDJ.MAP_QUEST_PINS = {
     ["Stratholme: Undead"] = {
         { floor = 1, x = 0.69589, y = 0.14642, spots = {
             { name = "Scourge Data", quests = {
-                { id = 5213, name = "The Active Agent", dungeon = "Stratholme: Undead", acts = { "loot" }, item = 13176, itemName = "Scourge Data" },
+                { id = 5213, name = "The Active Agent", dungeon = "Stratholme: Undead", acts = { "loot" }, item = 13176, itemName = "Scourge Data", textKey = "MAP_OBJ_CAN_SPAWN" },
             } },
         } },
-        { floor = 1, x = 0.41433, y = 0.25825, spots = {
+
+
+
+
+        { floor = 1, x = 0.390484, y = 0.202249, spots = {
             { name = "Menethil's Gift", quests = {
                 { id = 5463, name = "Menethil's Gift", dungeon = "Stratholme: Undead", acts = { "end" } },
             } },
         } },
         { floor = 1, x = 0.80363, y = 0.46326, spots = {
             { name = "Scourge Data", quests = {
-                { id = 5213, name = "The Active Agent", dungeon = "Stratholme: Undead", acts = { "loot" }, item = 13176, itemName = "Scourge Data" },
+                { id = 5213, name = "The Active Agent", dungeon = "Stratholme: Undead", acts = { "loot" }, item = 13176, itemName = "Scourge Data", textKey = "MAP_OBJ_CAN_SPAWN" },
             } },
         } },
         { floor = 1, x = 0.53051, y = 0.52022, spots = {
             { name = "Scourge Data", quests = {
-                { id = 5213, name = "The Active Agent", dungeon = "Stratholme: Undead", acts = { "loot" }, item = 13176, itemName = "Scourge Data" },
+                { id = 5213, name = "The Active Agent", dungeon = "Stratholme: Undead", acts = { "loot" }, item = 13176, itemName = "Scourge Data", textKey = "MAP_OBJ_CAN_SPAWN" },
             } },
         } },
         { floor = 1, x = 0.67874, y = 0.72993, spots = {
@@ -787,6 +817,85 @@ FDJ.MAP_QUEST_PINS = {
         } },
     },
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+do
+    local pins = FDJ.MAP_QUEST_PINS
+    local function Add(dungeon, pin)
+        pins[dungeon] = pins[dungeon] or {}
+        table.insert(pins[dungeon], pin)
+    end
+
+
+
+
+    Add("Scarlet Monastery: Library", { floor = 1, x = 0.838, y = 0.147, itemIcon = 7274, spots = {
+        { name = "Bookcase", quests = {
+            { id = 1951, name = "Rituals of Power", dungeon = "Scarlet Monastery: Library", acts = { "loot" }, item = 7274, itemName = "Rituals of Power" },
+        } },
+    } })
+
+
+
+
+
+
+
+
+    Add("Scarlet Monastery: Library", { floor = 1, x = 0.8085, y = 0.7865, itemIcon = 273169, spots = {
+        { name = "The Lost Magic of the Runemasters", quests = {
+            { id = 96800, name = "Past Due", dungeon = "Scarlet Monastery: Library", acts = { "loot" }, item = 273169, itemName = "The Lost Magic of the Runemasters" },
+        } },
+    } })
+    Add("Maraudon", { floor = 2, x = 0.506, y = 0.812, itemIcon = 258296, spots = {
+        { name = "Earth Song Splash", quests = {
+            { id = 93404, name = "Rot and Regret", dungeon = "Maraudon", acts = { "loot" }, item = 258296, itemName = "Vial of Earth Song Water" },
+        } },
+    } })
+    for _, t in ipairs({
+        { 270308, "The First Tablet of I'lalai", 0.635, 0.624 },
+        { 270309, "The Second Tablet of I'lalai", 0.503, 0.672 },
+        { 270310, "The Third Tablet of I'lalai", 0.559, 0.392 },
+        { 270311, "The Fourth Tablet of I'lalai", 0.177, 0.540 },
+    }) do
+        Add("The Drowned City", { floor = 1, x = t[3], y = t[4], itemIcon = t[1], spots = {
+            { name = t[2], quests = {
+                { id = 95775, main = 96078, name = "The Drowned City", dungeon = "The Drowned City", acts = { "loot" }, item = t[1], itemName = t[2] },
+                { id = 95787, main = 95799, name = "Take Two With Water", dungeon = "The Drowned City", acts = { "loot" }, item = t[1], itemName = t[2] },
+            } },
+        } })
+    end
+end
+
+
+
+
+
+
+
+
+do
+    local pins = FDJ.MAP_QUEST_PINS
+    pins["City of Dalaran"] = pins["City of Dalaran"] or {}
+    table.insert(pins["City of Dalaran"], { floor = 2, x = 0.521, y = 0.546, itemIcon = 251983, spots = {
+        { name = "Fel Infused Blossom", quests = {
+            { id = 92456, name = "A Green Sample", dungeon = "City of Dalaran", acts = { "loot" }, item = 251983, itemName = "Fel Infused Blossom", textKey = "MAP_OBJ_DAL_BLOSSOM" },
+        } },
+    } })
+end
 
 
 

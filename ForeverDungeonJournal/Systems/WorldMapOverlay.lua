@@ -665,6 +665,14 @@ local function MapDungeon()
     end
     local dungeonName = FDJ.CurrentDungeon and FDJ.CurrentDungeon()
 
+
+
+
+    if not dungeonName and FDJ.CurrentRaidPage then
+        local okR, page = pcall(FDJ.CurrentRaidPage)
+        if okR and page then dungeonName = page end
+    end
+
     do
         local view = FDJ.ScarletMapView and FDJ.ScarletMapView()
         if view and FDJ.DUNGEON_MAPS and FDJ.DUNGEON_MAPS[view] then dungeonName = view end

@@ -1035,6 +1035,10 @@ DB["Blackfathom Deeps"] = {
         objective = "Recover the Fathom Core from the Fathom Stone in Blackfathom Deeps.",
         rewardSummary = "45s  •  Darkspear Trolls +150  •  Earthen Ring +150",
         id = 6921,
+
+
+
+        requiredItem = {16762, "Fathom Core", 1, 1, "From the Fathom Stone underwater, below the walkway. Baron Aquanis spawns when you click it"},
         liveXPFallback = 6550,
         rewardItems = {
         },
@@ -1365,6 +1369,10 @@ DB["Shadowfang Keep"] = {
         objective = "Bring the Book of Ur from Shadowfang Keep to Keeper Bel'dugur.",
         rewardSummary = "Undercity +100",
         id = 1013,
+
+
+
+        requiredItem = {6283, "The Book of Ur", 1, 1, "On Level 3, in the round room to the left of Fenrus, against the wall"},
         rewards = "Choose: Grizzled Boots, Steel-clasped Bracers or Tattered Mittens\n9,135 XP • Undercity +100",
         liveXPFallback = 2100,
         rewardItems = {{6335, "Grizzled Boots", 3}, {4534, "Steel-clasped Bracers", 3}, {270030, "Tattered Mittens", 3}},
@@ -1555,6 +1563,17 @@ DB["Shadowfang Keep"] = {
             name = "Arugal's Voidwalker",
             npcID = 4627,
             aliases = {"Arugal's Voidwalker", "Arugal’s Voidwalker"},
+
+
+
+
+
+
+
+
+
+            optional = true,
+            runLogHidden = true,
             loot = {
                 {5943, "Rift Bracers", "Wrist, Mail", 3},
             },
@@ -2126,6 +2145,7 @@ FDJ.DB["City of Dalaran"] = {
     quests = {{
         id = 92456,
         name = "A Green Sample",
+        requiredItem = {251983, "Fel Infused Blossom", 1, 1, "Loot it after killing the Fel Ancient"},
         level = 33,
         requires = 24,
         faction = "Alliance",
@@ -2175,7 +2195,11 @@ FDJ.DB["City of Dalaran"] = {
         pickup = "Image of Archmage Modera, Lordamere Lake near Dalaran",
         objective = "Collect the Arcane Mote for the Image of Archmage Modera near the City of Dalaran.",
         turnin = "Image of Archmage Modera, Lordamere Lake near Dalaran",
-        requiredItem = {251961, "Arcane Mote", 1, 1},
+
+
+
+
+        requiredItem = {251961, "Arcane Mote", 1, 1, "Dropped by the Shade of the Archmage"},
         providedItem = {277507, "Dalaran Sewer Key", 2, "Provided when Heart of Disruption is accepted"},
         liveXPFallback = 9400,
         rewardSummary = "Kirin Tor +100",
@@ -2191,7 +2215,11 @@ FDJ.DB["City of Dalaran"] = {
         pickup = "Image of Archmage Modera, Lordamere Lake near Dalaran",
         objective = "Collect the Arcane Mote in the City of Dalaran for Magus Wordeen Voidglare in Tarren Mill.",
         turnin = "Magus Wordeen Voidglare, Tarren Mill, Hillsbrad Foothills",
-        requiredItem = {251961, "Arcane Mote", 1, 1},
+
+
+
+
+        requiredItem = {251961, "Arcane Mote", 1, 1, "Dropped by the Shade of the Archmage"},
         providedItem = {277507, "Dalaran Sewer Key", 2, "Provided when Heart of Disruption is accepted"},
         liveXPFallback = 9400,
         rewardSummary = "",
@@ -2209,6 +2237,14 @@ FDJ.DB["City of Dalaran"] = {
         pickup = "Rexxie Copperclutch, inside the dungeon, near the sewer entrance",
         objective = "Recover The Founding of Dalaran and deliver it to Rexxie Copperclutch.",
         turnin = "Rexxie Copperclutch, inside the dungeon, near the sewer entrance",
+
+
+
+
+
+
+
+        requiredItem = {275996, "The Founding of Dalaran", 1, 1, "On the big round bookcase in the library, in the north-west of the city"},
         liveXPFallback = 3950,
         rewardSummary = "",
         rewardChoice = true,
@@ -2480,6 +2516,10 @@ FDJ.DB["Gnomeregan"] = {
         objective = "Retrieve the Rig Blueprints and Thermaplugg's Safe Combination and bring them to Nogg in Orgrimmar.",
         rewardSummary = "",
         id = 2841,
+
+
+
+        requiredItem = {9153, "Rig Blueprints", 1, 1, "In Thermaplugg's Safe, on a pillar in Mekgineer Thermaplugg's room; open it with the combination he drops"},
         rewardChoice = true,
         rewardItems = {{9623, "Civinad Robes", 2}, {9624, "Triprunner Dungarees", 2}, {9625, "Dual Reinforced Leggings", 2}},
         name = "Rig Wars",
@@ -3344,6 +3384,10 @@ FDJ.DB["Scarlet Monastery: Library"] = {
         objective = "Retrieve Mythology of the Titans from the Monastery and bring it to Librarian Mae Paledust in Ironforge.",
         rewardSummary = "",
         id = 1050,
+
+
+
+        requiredItem = {5536, "Mythology of the Titans", 1, 1, "A green book standing on the floor of the library"},
         startMap = { mapID = 1455, x = 0.744, y = 0.128, label = "Librarian Mae Paledust — Hall of Explorers", targetName = "Librarian Mae Paledust" },
         name = "Mythology of the Titans",
         faction = "Alliance",
@@ -3357,6 +3401,12 @@ FDJ.DB["Scarlet Monastery: Library"] = {
         objective = "Retrieve The Lost Magic of the Runemasters from the Scarlet Monastery.",
         rewardSummary = "45s  •  Kirin Tor +100",
         id = 96800,
+
+
+
+
+
+        requiredItem = {273169, "The Lost Magic of the Runemasters", 1, 1, "On a table on the right side of Arcanist Doan's room"},
         name = "Past Due",
         faction = "Alliance",
         pickup = "Magus Olvek, Dalaran, Alterac Mountains",
@@ -3372,6 +3422,10 @@ FDJ.DB["Scarlet Monastery: Library"] = {
         objective = "Retrieve the Compendium of the Fallen from the Monastery and return to Sage Truthseeker in Thunder Bluff.",
         rewardSummary = "",
         id = 1049,
+
+
+
+        requiredItem = {5535, "Compendium of the Fallen", 1, 1, "On a bookshelf on the left wall, just before the last turn to Arcanist Doan"},
         startMap = { mapID = 1456, x = 0.346, y = 0.476, label = "Sage Truthseeker — Thunder Bluff", targetName = "Sage Truthseeker" },
         name = "Compendium of the Fallen",
         faction = "Horde",
@@ -5336,10 +5390,10 @@ FDJ.DB["The Drowned City"] = {
         liveXPFallback = 8450,
         rewardSummary = "",
         requiredItems = {
-            {270308, "The First Tablet of I'lalai", 1, "Down the stairs after the first boss, on the left"},
-            {270309, "The Second Tablet of I'lalai", 1, "Next to the boss Var'Taka"},
-            {270310, "The Third Tablet of I'lalai", 1, "In Captain Dreadrise's area"},
-            {270311, "The Fourth Tablet of I'lalai", 1, "Next to the last boss, Min'loth the Serpent"},
+            {270308, "The First Tablet of I'lalai", 1, "Down the stairs after the first boss, on the left", map = { dungeon = "The Drowned City", floor = 1, x = 0.635, y = 0.624, questID = 95775, label = "The First Tablet of I'lalai" }},
+            {270309, "The Second Tablet of I'lalai", 1, "Next to the boss Var'Taka", map = { dungeon = "The Drowned City", floor = 1, x = 0.503, y = 0.672, questID = 95775, label = "The Second Tablet of I'lalai" }},
+            {270310, "The Third Tablet of I'lalai", 1, "In Captain Dreadrise's area", map = { dungeon = "The Drowned City", floor = 1, x = 0.559, y = 0.392, questID = 95775, label = "The Third Tablet of I'lalai" }},
+            {270311, "The Fourth Tablet of I'lalai", 1, "Next to the last boss, Min'loth the Serpent", map = { dungeon = "The Drowned City", floor = 1, x = 0.177, y = 0.540, questID = 95775, label = "The Fourth Tablet of I'lalai" }},
         },
     }, {
 
@@ -9051,6 +9105,10 @@ FDJ.DB["Dire Maul: West"] = {
         objective = "Find the Gauntlet of Gordok Might and return it to Captain Kromcrush in Dire Maul. According to Kromcrush, the \"old timey story\" says that Tortheldrin - a \"creepy\" elf who called himself a prince - stole it from one of the Gordok kings.",
         rewardSummary = "",
         id = 7703,
+
+
+
+        requiredItem = {18336, "Gauntlet of Gordok Might", 1, 1, "In the Prince's Chest, near Prince Tortheldrin in Dire Maul West"},
         name = "Unfinished Gordok Business",
         faction = "Both",
         pickup = "Captain Kromcrush, Dire Maul",
@@ -9218,6 +9276,10 @@ FDJ.DB["Dire Maul: North"] = {
         objective = "Find the Gauntlet of Gordok Might and return it to Captain Kromcrush in Dire Maul. According to Kromcrush, the \"old timey story\" says that Tortheldrin - a \"creepy\" elf who called himself a prince - stole it from one of the Gordok kings.",
         rewardSummary = "",
         id = 7703,
+
+
+
+        requiredItem = {18336, "Gauntlet of Gordok Might", 1, 1, "In the Prince's Chest, near Prince Tortheldrin in Dire Maul West"},
         name = "Unfinished Gordok Business",
         faction = "Both",
         pickup = "Captain Kromcrush, Dire Maul",
@@ -9248,6 +9310,18 @@ FDJ.DB["Dire Maul: North"] = {
         objective = "Bring 4 Bolts of Runecloth, 8 Rugged Leather, 2 Rune Threads, and Ogre Tannin to Knot Thimblejack. He is currently chained inside the Gordok wing of Dire Maul.",
         rewardSummary = "",
         id = 5518,
+
+
+
+
+
+
+        requiredItems = {
+            {14048, "Bolt of Runecloth", 1, "Tailoring material: woven from Runecloth; trade or the auction house (4 needed)"},
+            {8170, "Rugged Leather", 1, "Leatherworking material: skinning, trade or the auction house (8 needed)"},
+            {14341, "Rune Thread", 1, "Sold by tailoring supply vendors (2 needed)"},
+            {18240, "Ogre Tannin", 1, "In a basket on the upper level, beyond Knot Thimblejack", map = { dungeon = "Dire Maul: North", floor = 1, x = 0.21711, y = 0.52664, questID = 5518, label = "Ogre Tannin Basket" }},
+        },
         name = "The Gordok Ogre Suit",
         faction = "Both",
         pickup = "Knot Thimblejack, Dire Maul",
@@ -9776,6 +9850,10 @@ FDJ.DB["Stratholme: Living"] = {
         objective = "Retrieve the Medallion of Faith from Malor the Zealous in the Scarlet Bastion and bring it back to Aurius.",
         rewardSummary = "",
         id = 5122,
+
+
+
+        requiredItem = {12845, "Medallion of Faith", 1, 1, "In Malor's Strongbox in the Scarlet Bastion"},
         name = "The Medallion of Faith",
         faction = "Both",
         pickup = "Aurius, Stratholme",
@@ -10435,6 +10513,7 @@ FDJ.DB["Stratholme: Undead"] = {
                 {16248, "Formula: Enchant Weapon - Unholy Weapon", "Recipe, Enchanting", 2, "Thuzadin Shadowcaster"},
                 {14495, "Pattern: Ghostweave Pants", "Recipe, Tailoring", 2, "Spectral Citizen"},
                 {15768, "Pattern: Wicked Leather Belt", "Recipe, Leatherworking", 2, "Ghoul Ravener"},
+                {254140, "Pattern: Bottomless Reagent Bag", "Recipe, Tailoring", 3, "Venom Belcher"},
 
 
                 {12830, "Plans: Corruption", "Recipe, Blacksmithing", 1, "Blacksmithing Plans"},
@@ -11990,6 +12069,7 @@ FDJ.DB["Lower Blackrock Spire"] = {
                 {22322, "The Jaw Breaker", "One-Hand, Mace", 3},
                 {22325, "Belt of the Trickster", "Waist, Leather", 3},
                 {22398, "Idol of Rejuvenation", "Relic, Idol", 3},
+                {249519, "Formula: Frozen Heart of the Mountain", "Recipe, Enchanting", 3},
             },
         },
         {

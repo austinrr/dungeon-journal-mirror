@@ -2503,7 +2503,14 @@ local function KillFromLoot(link)
     local boss = LootOwner(dungeon, id)
 
 
-    if not boss and insideMap == 229 then
+
+
+
+
+
+
+    local listedHere = dungeon and lootOwners[dungeon] and lootOwners[dungeon][id] ~= nil
+    if not boss and insideMap == 229 and not listedHere then
         for _, wing in ipairs(FDJ.RunLogWingGroups and FDJ.RunLogWingGroups[229] or {}) do
             if wing ~= dungeon and LootOwner(wing, id) then
                 SwitchSide(wing)
@@ -2922,12 +2929,41 @@ local function Ghost()
     return ok2 and Plain(dead) and true or false
 end
 
+
+
+
+
+
+
+
+
+local FINAL_OUT = 2 * 60
+local function FinalOut(run)
+    if not (run and run.outside) or run.outside.why == "released" then return false end
+    for _, k in ipairs(run.kills or {}) do
+        if k.f then return true end
+    end
+    return false
+end
+local function OutsideWindow(run)
+    if run.completed then return RESUME_DONE end
+    if FinalOut(run) then return FINAL_OUT end
+    return RESUME_OPEN
+end
+function FDJ.RunLogEndFinalOutside(run)
+    if run and not run.closed and run ~= current and FinalOut(run) then
+        CloseRun(run)
+        return true
+    end
+    return false
+end
+
 local function CloseStale()
     local now = Now()
     for _, run in ipairs(Store().runs) do
         if not run.closed and run ~= current then
             local since = run.outside and run.outside.t or run.lastSeen or run.created or 0
-            local window = run.completed and RESUME_DONE or RESUME_OPEN
+            local window = OutsideWindow(run)
             if now - since > window then CloseRun(run) end
         end
     end
@@ -2949,6 +2985,12 @@ local function Leave()
     table.insert(run.exits, exit)
     run.outside = exit
     Changed()
+
+    if FinalOut(run) and C_Timer and C_Timer.After then
+        C_Timer.After(FINAL_OUT + 1, function()
+            if not run.closed and run ~= current and run.outside == exit then CloseRun(run) end
+        end)
+    end
 end
 
 local function Enter(map, dungeon)
@@ -2965,7 +3007,7 @@ local function Enter(map, dungeon)
         end
         if run.dungeon and not run.completed then FixBossKills(run) end
         local since = run.outside and run.outside.t or run.lastSeen
-        local window = run.completed and RESUME_DONE or RESUME_OPEN
+        local window = OutsideWindow(run)
 
 
 

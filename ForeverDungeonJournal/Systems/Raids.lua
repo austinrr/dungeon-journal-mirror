@@ -157,28 +157,130 @@ local LEGENDARY_NAME = { [266153] = "Taldramir, the Whispering Wood" }
 
 
 local LEGENDARY_TEXT = { [266153] = "LEGEND_TALDRAMIR" }
+
+
+
+
+
+
+
+
+
+
+local LEGENDARY_STEPS = {
+    [266153] = {
+        { key = "LEGEND_TAL_S1", items = { { 266151, boss = { "Hyjal Summit", "Nythus the Dreambound" } } } },
+        { key = "LEGEND_TAL_S2" },
+        { key = "LEGEND_TAL_S3", items = { [2] = { 266217, map = { mapID = 2482, x = 0.744, y = 0.364, label = "Seed of the World Tree \226\128\148 Mount Hyjal" } } } },
+        { key = "LEGEND_TAL_S4" },
+        { key = "LEGEND_TAL_S5" },
+        { key = "LEGEND_TAL_S6" },
+        { key = "LEGEND_TAL_S7", items = { [3] = { 266436 } } },
+        { key = "LEGEND_TAL_S8" },
+    },
+}
 do
     local strings = {
         enUS = { LEGEND_BACK = "Back to Raids",
-            LEGEND_TALDRAMIR = "A legendary healing staff available to Priests, Shamans and Druids. The exact acquisition method has not yet been discovered, but datamined information suggests an extensive questline involving Hyjal Summit, the Cenarion Circle, Moonglade, puzzles in Un'Goro Crater, crafting professions and challenging solo encounters.\n\nThe questline may also require charging a branch of the World Tree during the Sylvestris Dusksong encounter in Hyjal Summit." },
+            LEGEND_TALDRAMIR = "A legendary healing staff available to Priests, Shamans and Druids.",
+            LEGEND_TAL_S1 = "Obtain {1} from Nythus the Dreambound in Hyjal Summit.",
+            LEGEND_TAL_S2 = "Equip the staff and accept {q}Saturated Power{/q} from Noruu near the Mount Hyjal inn.",
+            LEGEND_TAL_S3 = "Retrieve the {2} from beneath Nordrassil (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Travel to the Stormrage Barrow Dens in Moonglade and communicate with the sleeping druids.",
+            LEGEND_TAL_S5 = "Recover the stolen book and obtain Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Obtain six ritual vessels, crafted by players with 300 skill in Alchemy, Blacksmithing, Enchanting, Engineering, Leatherworking and Tailoring.",
+            LEGEND_TAL_S7 = "Collect 25 {3} from Hyjal Summit and return to Zavirax.",
+            LEGEND_TAL_S8 = "... TBD" },
         deDE = { LEGEND_BACK = "Zurück zu den Schlachtzügen",
-            LEGEND_TALDRAMIR = "Ein legendärer Heilerstab für Priester, Schamanen und Druiden. Wie man ihn genau erhält, ist noch nicht bekannt, doch Data-Mining-Funde deuten auf eine umfangreiche Questreihe hin, die den Hyjalgipfel, den Zirkel des Cenarius, die Mondlichtung, Rätsel im Krater von Un'Goro, Berufe und herausfordernde Solo-Kämpfe umfasst.\n\nDie Questreihe könnte außerdem verlangen, während des Kampfes gegen Sylvestris Dusksong im Hyjalgipfel einen Ast des Weltenbaums aufzuladen." },
+            LEGEND_TALDRAMIR = "Ein legendärer Heilerstab für Priester, Schamanen und Druiden.",
+            LEGEND_TAL_S1 = "Erbeutet {1} von Nythus dem Traumgebundenen im Hyjalgipfel.",
+            LEGEND_TAL_S2 = "Legt den Stab an und nehmt {q}Saturated Power{/q} von Noruu beim Gasthaus am Hyjal an.",
+            LEGEND_TAL_S3 = "Holt {2} unter Nordrassil hervor (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Reist zu den Stormrage Barrow Dens in der Mondlichtung und verständigt euch mit den schlafenden Druiden.",
+            LEGEND_TAL_S5 = "Holt das gestohlene Buch zurück und erhaltet Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Besorgt sechs Ritualgefäße, hergestellt von Spielern mit 300 Fertigkeit in Alchimie, Schmiedekunst, Verzauberkunst, Ingenieurskunst, Lederverarbeitung und Schneiderei.",
+            LEGEND_TAL_S7 = "Sammelt 25 {3} im Hyjalgipfel und kehrt zu Zavirax zurück.",
+            LEGEND_TAL_S8 = "... folgt" },
         frFR = { LEGEND_BACK = "Retour aux raids",
-            LEGEND_TALDRAMIR = "Un bâton de soins légendaire accessible aux prêtres, chamans et druides. La méthode exacte pour l'obtenir n'a pas encore été découverte, mais des informations extraites des fichiers du jeu suggèrent une longue suite de quêtes impliquant le Sommet d'Hyjal, le Cercle cénarien, Reflet-de-Lune, des énigmes dans le cratère d'Un'Goro, des métiers d'artisanat et des combats en solo difficiles.\n\nLa suite de quêtes pourrait aussi demander de charger une branche de l'Arbre-Monde pendant la rencontre contre Sylvestris Chandelaube au Sommet d'Hyjal." },
+            LEGEND_TALDRAMIR = "Un bâton de soins légendaire accessible aux prêtres, chamans et druides.",
+            LEGEND_TAL_S1 = "Obtenez {1} sur Nythus le Ligerêve au Sommet d'Hyjal.",
+            LEGEND_TAL_S2 = "Équipez le bâton et acceptez {q}Saturated Power{/q} auprès de Noruu, près de l'auberge du mont Hyjal.",
+            LEGEND_TAL_S3 = "Récupérez {2} sous Nordrassil (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Rendez-vous aux Stormrage Barrow Dens à Reflet-de-Lune et communiquez avec les druides endormis.",
+            LEGEND_TAL_S5 = "Retrouvez le livre volé et obtenez Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Obtenez six récipients rituels, fabriqués par des joueurs ayant 300 en Alchimie, Forge, Enchantement, Ingénierie, Travail du cuir et Couture.",
+            LEGEND_TAL_S7 = "Récupérez 25 {3} au Sommet d'Hyjal et retournez voir Zavirax.",
+            LEGEND_TAL_S8 = "... à venir" },
         esES = { LEGEND_BACK = "Volver a las bandas",
-            LEGEND_TALDRAMIR = "Un bastón de sanación legendario disponible para sacerdotes, chamanes y druidas. Aún no se ha descubierto cómo conseguirlo exactamente, pero la información extraída de los archivos del juego apunta a una extensa cadena de misiones relacionada con la Cima Hyjal, el Círculo Cenarion, el Claro de la Luna, acertijos en el Cráter de Un'Goro, profesiones de fabricación y desafiantes combates en solitario.\n\nLa cadena también podría requerir cargar una rama del Árbol del Mundo durante el encuentro con Sylvestris Cantocaso en la Cima Hyjal." },
+            LEGEND_TALDRAMIR = "Un bastón de sanación legendario disponible para sacerdotes, chamanes y druidas.",
+            LEGEND_TAL_S1 = "Consigue {1} de Nythus el Vinculasueño en la Cima Hyjal.",
+            LEGEND_TAL_S2 = "Equípate el bastón y acepta {q}Saturated Power{/q} de Noruu, cerca de la posada del Monte Hyjal.",
+            LEGEND_TAL_S3 = "Recupera {2} de debajo de Nordrassil (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Viaja a los Stormrage Barrow Dens en el Claro de la Luna y comunícate con los druidas dormidos.",
+            LEGEND_TAL_S5 = "Recupera el libro robado y obtén Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Consigue seis recipientes rituales, fabricados por jugadores con 300 de habilidad en Alquimia, Herrería, Encantamiento, Ingeniería, Peletería y Costura.",
+            LEGEND_TAL_S7 = "Reúne 25 {3} en la Cima Hyjal y vuelve con Zavirax.",
+            LEGEND_TAL_S8 = "... próximamente" },
         itIT = { LEGEND_BACK = "Torna alle incursioni",
-            LEGEND_TALDRAMIR = "Un bastone di cura leggendario disponibile per sacerdoti, sciamani e druidi. Il metodo esatto per ottenerlo non è ancora stato scoperto, ma le informazioni estratte dai file del gioco suggeriscono una lunga serie di missioni che coinvolge la Vetta di Hyjal, il Circolo Cenariano, Radaluna, enigmi nel Cratere di Un'Goro, professioni di creazione e impegnativi scontri in solitaria.\n\nLa serie di missioni potrebbe anche richiedere di caricare un ramo dell'Albero del Mondo durante lo scontro con Sylvestris Dusksong nella Vetta di Hyjal." },
+            LEGEND_TALDRAMIR = "Un bastone di cura leggendario disponibile per sacerdoti, sciamani e druidi.",
+            LEGEND_TAL_S1 = "Ottieni {1} da Nythus the Dreambound nella Vetta di Hyjal.",
+            LEGEND_TAL_S2 = "Equipaggia il bastone e accetta {q}Saturated Power{/q} da Noruu, vicino alla locanda di Monte Hyjal.",
+            LEGEND_TAL_S3 = "Recupera {2} da sotto Nordrassil (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Raggiungi gli Stormrage Barrow Dens a Radaluna e comunica con i druidi dormienti.",
+            LEGEND_TAL_S5 = "Recupera il libro rubato e ottieni Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Ottieni sei recipienti rituali, creati da giocatori con 300 di abilità in Alchimia, Forgiatura, Incantamento, Ingegneria, Conciatura e Sartoria.",
+            LEGEND_TAL_S7 = "Raccogli 25 {3} nella Vetta di Hyjal e torna da Zavirax.",
+            LEGEND_TAL_S8 = "... in arrivo" },
         ptBR = { LEGEND_BACK = "Voltar às raides",
-            LEGEND_TALDRAMIR = "Um cajado de cura lendário disponível para sacerdotes, xamãs e druidas. O método exato para obtê-lo ainda não foi descoberto, mas informações extraídas dos arquivos do jogo indicam uma extensa sequência de missões envolvendo o Pico Hyjal, o Círculo Cenariano, a Clareira da Lua, enigmas na Cratera Un'Goro, profissões de criação e desafiadores combates solo.\n\nA sequência também pode exigir carregar um galho da Árvore do Mundo durante o encontro com Sylvestris Melipoente no Pico Hyjal." },
+            LEGEND_TALDRAMIR = "Um cajado de cura lendário disponível para sacerdotes, xamãs e druidas.",
+            LEGEND_TAL_S1 = "Obtenha {1} de Nythus, o Atado aos Sonhos, no Pico Hyjal.",
+            LEGEND_TAL_S2 = "Equipe o cajado e aceite {q}Saturated Power{/q} de Noruu, perto da estalagem do Monte Hyjal.",
+            LEGEND_TAL_S3 = "Recupere {2} debaixo de Nordrassil (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Viaje até as Stormrage Barrow Dens na Clareira da Lua e comunique-se com os druidas adormecidos.",
+            LEGEND_TAL_S5 = "Recupere o livro roubado e obtenha Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Obtenha seis recipientes ritualísticos, criados por jogadores com 300 de perícia em Alquimia, Ferraria, Encantamento, Engenharia, Couraria e Alfaiataria.",
+            LEGEND_TAL_S7 = "Colete 25 {3} no Pico Hyjal e volte até Zavirax.",
+            LEGEND_TAL_S8 = "... em breve" },
         ruRU = { LEGEND_BACK = "Назад к рейдам",
-            LEGEND_TALDRAMIR = "Легендарный посох исцеления для жрецов, шаманов и друидов. Точный способ получения пока не найден, но данные из файлов игры указывают на длинную цепочку заданий, связанную с горой Хиджал, Кругом Кенария, Лунной поляной, загадками в кратере Ун'Горо, ремеслами и сложными одиночными испытаниями.\n\nЦепочка также может потребовать зарядить ветвь Мирового Древа во время боя с Сильвестрой Сумрачной Песней на горе Хиджал." },
+            LEGEND_TALDRAMIR = "Легендарный посох исцеления для жрецов, шаманов и друидов.",
+            LEGEND_TAL_S1 = "Получите {1} с Нифия Грани Сна на горе Хиджал.",
+            LEGEND_TAL_S2 = "Наденьте посох и возьмите задание {q}Saturated Power{/q} у Noruu возле таверны на горе Хиджал.",
+            LEGEND_TAL_S3 = "Достаньте {2} из-под Нордрассила (74.4, 36.4).",
+            LEGEND_TAL_S4 = "Отправьтесь в Stormrage Barrow Dens на Лунной поляне и поговорите со спящими друидами.",
+            LEGEND_TAL_S5 = "Верните украденную книгу и получите Elaren's Ritual Notes.",
+            LEGEND_TAL_S6 = "Добудьте шесть ритуальных сосудов, созданных игроками с навыком 300 в профессиях Алхимия, Кузнечное дело, Наложение чар, Инженерное дело, Кожевничество и Портняжное дело.",
+            LEGEND_TAL_S7 = "Соберите 25 {3} на горе Хиджал и вернитесь к Zavirax.",
+            LEGEND_TAL_S8 = "... позже" },
         koKR = { LEGEND_BACK = "공격대로 돌아가기",
-            LEGEND_TALDRAMIR = "사제, 주술사, 드루이드가 사용할 수 있는 전설 치유 지팡이입니다. 정확한 획득 방법은 아직 밝혀지지 않았지만, 데이터마이닝 정보에 따르면 하이잘 정상, 세나리온 의회, 달의 숲, 운고로 분화구의 퍼즐, 제작 전문 기술, 어려운 단독 전투가 포함된 긴 퀘스트 라인이 있을 것으로 보입니다.\n\n하이잘 정상의 실베스트리스 더스크송 전투 중에 세계수의 가지를 충전해야 할 수도 있습니다." },
+            LEGEND_TALDRAMIR = "사제, 주술사, 드루이드가 사용할 수 있는 전설 치유 지팡이입니다.",
+            LEGEND_TAL_S1 = "{1} 획득: 하이잘 정상의 꿈결속자 니투스에게서 얻습니다.",
+            LEGEND_TAL_S2 = "지팡이를 착용하고 하이잘 산 여관 근처의 Noruu에게서 {q}Saturated Power{/q} 퀘스트를 받습니다.",
+            LEGEND_TAL_S3 = "{2} 회수: 놀드랏실 아래에서 찾습니다 (74.4, 36.4).",
+            LEGEND_TAL_S4 = "달의 숲의 Stormrage Barrow Dens로 가서 잠든 드루이드들과 교감합니다.",
+            LEGEND_TAL_S5 = "도난당한 책을 되찾고 Elaren's Ritual Notes를 얻습니다.",
+            LEGEND_TAL_S6 = "연금술, 대장기술, 마법부여, 기계공학, 가죽세공, 재봉술 숙련도 300의 플레이어가 제작한 의식 용기 6개를 구합니다.",
+            LEGEND_TAL_S7 = "{3} 25개 수집: 하이잘 정상에서 모아 Zavirax에게 돌아갑니다.",
+            LEGEND_TAL_S8 = "... 추후 공개" },
         zhCN = { LEGEND_BACK = "返回团队副本",
-            LEGEND_TALDRAMIR = "一把传说治疗法杖，牧师、萨满祭司和德鲁伊均可使用。确切的获取方式尚未被发现，但数据挖掘信息显示，这是一条漫长的任务线，涉及海加尔峰、塞纳里奥议会、月光林地、安戈洛环形山的谜题、制造专业以及颇具挑战的单人战斗。\n\n该任务线还可能要求在海加尔峰的希尔维斯翠丝·暮歌首领战中为世界之树的树枝充能。" },
+            LEGEND_TALDRAMIR = "一把传说治疗法杖，牧师、萨满祭司和德鲁伊均可使用。",
+            LEGEND_TAL_S1 = "获得{1}：来自海加尔峰的缚梦者尼苏斯。",
+            LEGEND_TAL_S2 = "装备法杖，并在海加尔山旅店附近的Noruu处接受{q}Saturated Power{/q}。",
+            LEGEND_TAL_S3 = "取回{2}：位于诺达希尔之下（74.4, 36.4）。",
+            LEGEND_TAL_S4 = "前往月光林地的Stormrage Barrow Dens，与沉睡的德鲁伊交流。",
+            LEGEND_TAL_S5 = "夺回被盗的书，并获得Elaren's Ritual Notes。",
+            LEGEND_TAL_S6 = "获得六个仪式器皿，由炼金术、锻造、附魔、工程学、制皮和裁缝技能达到300的玩家制作。",
+            LEGEND_TAL_S7 = "收集25个{3}：在海加尔峰收集后返回Zavirax处。",
+            LEGEND_TAL_S8 = "... 待定" },
         zhTW = { LEGEND_BACK = "返回團隊副本",
-            LEGEND_TALDRAMIR = "一把傳說治療法杖，牧師、薩滿和德魯伊皆可使用。確切的取得方式尚未被發現，但資料挖掘資訊顯示，這是一條漫長的任務線，涉及海加爾峰、塞納里奧議會、月光林地、安戈洛環形山的謎題、製造專業以及頗具挑戰的單人戰鬥。\n\n該任務線還可能要求在海加爾峰的希爾維斯翠絲·暮歌首領戰中為世界之樹的樹枝充能。" },
+            LEGEND_TALDRAMIR = "一把傳說治療法杖，牧師、薩滿和德魯伊皆可使用。",
+            LEGEND_TAL_S1 = "獲得{1}：來自海加爾峰的縛夢者尼蘇斯。",
+            LEGEND_TAL_S2 = "裝備法杖，並在海加爾山旅店附近的Noruu處接受{q}Saturated Power{/q}。",
+            LEGEND_TAL_S3 = "取回{2}：位於諾達希爾之下（74.4, 36.4）。",
+            LEGEND_TAL_S4 = "前往月光林地的Stormrage Barrow Dens，與沉睡的德魯伊交流。",
+            LEGEND_TAL_S5 = "奪回被盜的書，並獲得Elaren's Ritual Notes。",
+            LEGEND_TAL_S6 = "獲得六個儀式器皿，由鍊金術、鍛造、附魔、工程學、製皮和裁縫技能達到300的玩家製作。",
+            LEGEND_TAL_S7 = "收集25個{3}：在海加爾峰收集後返回Zavirax處。",
+            LEGEND_TAL_S8 = "... 待定" },
     }
     strings.esMX = strings.esES
     for locale, entries in pairs(strings) do
@@ -829,7 +931,35 @@ end
 
 
 
-local LEG_ICON, LEG_LEFT, LEG_GAP = 104, 70, 46
+
+
+
+
+
+
+
+
+
+
+
+
+local LEG_ICON, LEG_LEFT, LEG_GAP = 104, 48, 30
+local LEG_FONT_UP = 3
+local function LegendUp()
+    local dev = FDJ.DevLegendSize and FDJ.DevLegendSize()
+    return math.max(0, math.min(8, math.floor(tonumber(dev) or LEG_FONT_UP)))
+end
+local function LegendFont(fs)
+    if not fs then return end
+    local obj = _G["ForeverDJ_GameFontHighlight"]
+    local file, size, flags
+    if obj and obj.GetFont then file, size, flags = obj:GetFont() end
+    if file and tonumber(size) then
+        fs:SetFont(file, size + LegendUp(), flags or "")
+    else
+        fs:SetFontObject("ForeverDJ_GameFontHighlight")
+    end
+end
 local function LegendLink(id)
     local getInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
     local ok, name, link = false, nil, nil
@@ -892,6 +1022,134 @@ local function LegendRow(parent)
     end)
     return row
 end
+
+
+
+local function StepIconSize() return 18 + 2 * LegendUp() end
+local function StepIcon(id)
+    local icon = C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(id)
+    return icon or "Interface\\Icons\\INV_Misc_QuestionMark"
+end
+local function StepText(text, items)
+    text = tostring(text or "")
+    text = text:gsub("{q}", "|TInterface\\GossipFrame\\AvailableQuestIcon:" .. (16 + LegendUp()) .. ":" .. (16 + LegendUp()) .. "|t|cffffd100"):gsub("{/q}", "|r")
+    text = text:gsub("{(%d)}", function(n)
+        local it = items and items[tonumber(n)]
+        if not it then return "" end
+        return "|T" .. tostring(StepIcon(it[1])) .. ":" .. StepIconSize() .. ":" .. StepIconSize() .. "|t"
+    end)
+    return text
+end
+
+local function BossIndex(page, name)
+    local d = FDJ.DB and FDJ.DB[page]
+    for i, b in ipairs((d and d.bosses) or {}) do
+        if b.name == name then return i end
+    end
+end
+local function StepButton(row)
+    local b = CreateFrame("Button", nil, row)
+    b:SetSize(StepIconSize() + 4, StepIconSize() + 4)
+    b:SetFrameLevel((row:GetFrameLevel() or 1) + 5)
+    local glow = b:CreateTexture(nil, "HIGHLIGHT")
+    b.glow = glow
+    glow:SetPoint("CENTER")
+    glow:SetSize(StepIconSize() + 2, StepIconSize() + 2)
+    glow:SetTexture("Interface\\Buttons\\ButtonHilight-Square")
+    glow:SetBlendMode("ADD")
+    b:SetScript("OnEnter", function(self)
+        local it = self.item
+        if not it then return end
+        local _, link = LegendLink(it[1])
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetHyperlink(link or ("item:" .. it[1]))
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    b:SetScript("OnClick", function(self)
+        local it = self.item
+        if not it then return end
+        local _, link = LegendLink(it[1])
+        if IsModifiedClick and IsModifiedClick() then
+            if link and HandleModifiedItemClick then HandleModifiedItemClick(link) end
+            return
+        end
+        if GameTooltip then GameTooltip:Hide() end
+        if it.boss and FDJ.OpenBossPage then
+            local index = BossIndex(it.boss[1], it.boss[2])
+            if index then FDJ.OpenBossPage(it.boss[1], index) end
+        elseif it.map and FDJ.MapMarkers and FDJ.MapMarkers.ShowRecordedLocationOnMap then
+            FDJ.MapMarkers.ShowRecordedLocationOnMap(it.map, it.map.label)
+        end
+    end)
+    return b
+end
+
+
+local function FillSteps(row, steps, x, y, w)
+    row.steps = row.steps or {}
+    row.stepButtons = row.stepButtons or {}
+    for _, b in ipairs(row.stepButtons) do b:Hide() b.item = nil end
+    if not row.measure then
+        row.measure = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+        row.measure:SetAlpha(0)
+        row.measure:SetPoint("TOPLEFT", row, "TOPLEFT", 0, 0)
+    end
+    LegendFont(row.measure)
+    local NUM = 22 + 2 * LegendUp()
+    local h, used = 0, 0
+    for i, step in ipairs(steps or {}) do
+        local e = row.steps[i]
+        if not e then
+            e = {}
+            e.num = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+            e.num:SetJustifyH("LEFT")
+            e.text = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+            e.text:SetJustifyH("LEFT")
+            e.text:SetJustifyV("TOP")
+            if e.text.SetWordWrap then e.text:SetWordWrap(true) end
+            if e.text.SetSpacing then e.text:SetSpacing(4) end
+            row.steps[i] = e
+        end
+        LegendFont(e.num)
+        LegendFont(e.text)
+        e.num:SetTextColor(1.00, 0.82, 0.00)
+        e.text:SetTextColor(0.95, 0.90, 0.78)
+        e.num:SetText(i .. ".")
+        local words = L(step.key)
+        e.text:SetWidth(math.max(120, w - NUM))
+        e.text:SetText(StepText(words, step.items))
+        e.num:ClearAllPoints()
+        e.num:SetPoint("TOPLEFT", row, "TOPLEFT", x, -(y + h))
+        e.text:ClearAllPoints()
+        e.text:SetPoint("TOPLEFT", row, "TOPLEFT", x + NUM, -(y + h))
+        e.num:Show()
+        e.text:Show()
+
+
+        for n, it in pairs(step.items or {}) do
+            local at = tostring(words):find("{" .. n .. "}", 1, true)
+            if at then
+                used = used + 1
+                local b = row.stepButtons[used] or StepButton(row)
+                row.stepButtons[used] = b
+                local before = StepText(tostring(words):sub(1, at - 1), step.items)
+                row.measure:SetText(before .. "|T" .. tostring(StepIcon(it[1])) .. ":" .. StepIconSize() .. ":" .. StepIconSize() .. "|t")
+                local right = Num(row.measure:GetStringWidth(), StepIconSize())
+                local lineH = math.max(StepIconSize(), Num(row.measure:GetStringHeight(), StepIconSize()))
+                b.item = it
+                b:SetSize(StepIconSize() + 4, StepIconSize() + 4)
+                b.glow:SetSize(StepIconSize() + 2, StepIconSize() + 2)
+                b:ClearAllPoints()
+                b:SetPoint("CENTER", row, "TOPLEFT", x + NUM + right - StepIconSize() / 2, -(y + h + lineH / 2))
+                b:Show()
+            end
+        end
+        h = h + Num(e.text:GetStringHeight(), 14) + 7
+    end
+    for i = #(steps or {}) + 1, #row.steps do row.steps[i].num:Hide() row.steps[i].text:Hide() end
+    return h
+end
 local function FillLegend()
     local box = panel and panel.legend
     if not box then return end
@@ -902,7 +1160,7 @@ local function FillLegend()
     local width = math.max(400, math.floor(Num(box.scroll:GetWidth(), 760) - 4))
     box.content:SetWidth(width)
     local textLeft = LEG_LEFT + LEG_ICON + 6 + LEG_GAP
-    local textW = math.max(200, width - textLeft - 50)
+    local textW = math.max(200, width - textLeft - 16)
     local y, heights = 0, {}
     for i, id in ipairs(LEGENDARY) do
         local row = box.rows[i] or LegendRow(box.content)
@@ -912,10 +1170,34 @@ local function FillLegend()
         row.icon:SetTexture((C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(id)) or LEGENDARY_ICON)
         row.name:SetText(TwoLines(name or LEGENDARY_NAME[id] or ""))
         row.name:SetTextColor(ORANGE[1], ORANGE[2], ORANGE[3])
+
+
+        if not row.nameMeasure then
+            row.nameMeasure = row:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalLarge")
+            row.nameMeasure:SetAlpha(0)
+            row.nameMeasure:SetPoint("TOPLEFT", row, "TOPLEFT", 0, 0)
+        end
+        local nameW = 0
+        for line in tostring(row.name:GetText() or ""):gmatch("[^\n]+") do
+            row.nameMeasure:SetText(line)
+            nameW = math.max(nameW, Num(row.nameMeasure:GetStringWidth(), 200))
+        end
+        local nameRight = LEG_LEFT + (LEG_ICON + 6) / 2 + math.min(240, nameW) / 2
+        textLeft = math.max(LEG_LEFT + LEG_ICON + 6 + LEG_GAP, math.floor(nameRight + 20))
+        textW = math.max(200, width - textLeft - 16)
+        row.fdjTextLeft = textLeft
+        LegendFont(row.text)
         row.text:SetWidth(textW)
         row.text:SetText(LEGENDARY_TEXT[id] and L(LEGENDARY_TEXT[id]) or "")
         local iconBlock = LEG_ICON + 6 + 8 + (row.name:GetStringHeight() or 30)
         local textH = row.text:GetStringHeight() or 60
+
+
+        row.fdjSteps = LEGENDARY_STEPS[id]
+        if row.fdjSteps then
+            row.fdjWordsH = textH
+            textH = textH + 12 + FillSteps(row, row.fdjSteps, textLeft, textH + 12, textW)
+        end
         local h = math.max(iconBlock, textH) + 10
         row:SetSize(width, h)
         heights[i] = { row = row, h = h, iconBlock = iconBlock, textH = textH }
@@ -934,7 +1216,11 @@ local function FillLegend()
         row.frame:ClearAllPoints()
         row.frame:SetPoint("TOPLEFT", row, "TOPLEFT", LEG_LEFT, -math.max(0, math.floor((e.textH - e.iconBlock) / 2)))
         row.text:ClearAllPoints()
-        row.text:SetPoint("TOPLEFT", row, "TOPLEFT", textLeft, -math.max(0, math.floor((e.iconBlock - e.textH) / 2)))
+        local textTop = math.max(0, math.floor((e.iconBlock - e.textH) / 2))
+        local rowLeft = row.fdjTextLeft or textLeft
+        local rowW = math.max(200, width - rowLeft - 16)
+        row.text:SetPoint("TOPLEFT", row, "TOPLEFT", rowLeft, -textTop)
+        if row.fdjSteps then FillSteps(row, row.fdjSteps, rowLeft, textTop + row.fdjWordsH + 12, rowW) end
         row:Show()
         at = at + e.h + 28
     end
@@ -1102,7 +1388,12 @@ function FDJ.OpenLegendaries()
     panel.cards:Hide()
     if panel.funny then panel.funny:Hide() end
     box:Show()
+    if FDJ.DevLegendControls then pcall(FDJ.DevLegendControls, box) end
     FillLegend()
+end
+
+function FDJ.RefillLegendaries()
+    if panel and panel.legend and panel.legend:IsShown() then FillLegend() end
 end
 function FDJ.IsLegendariesShown()
     return panel ~= nil and panel.legend ~= nil and panel.legend:IsShown() and panel:IsShown()
@@ -1170,6 +1461,15 @@ do
     local ENTRANCES = {
         HYJAL = { mapID = 2482, x = 0.850, y = 0.330, label = "Hyjal Summit Entrance", markerType = "dungeon", raid = true },
         BARROW = { mapID = 2482, x = 0.700, y = 0.620, label = "Barrow Deeps Entrance", markerType = "dungeon", raid = true },
+    }
+
+
+
+
+
+
+    ENTRANCES.BARROW.next = {
+        mapID = 1452, x = 0.4979, y = 0.4716, label = "Barrow Deeps Entrance", markerType = "dungeon", raid = true,
         ONYXIA = { mapID = 1445, x = 0.526, y = 0.768, label = "Onyxia's Lair Entrance", markerType = "dungeon", raid = true },
     }
 
@@ -1179,6 +1479,7 @@ do
         local e = ENTRANCES[raid.key]
         if e and raid.size then
             e.detail = string.format("%d players", raid.size)
+            if e.next then e.next.detail = e.detail end
             local list = {}
             for i, lang in ipairs(LANGS) do
                 local t = FDJ.Locales and FDJ.Locales[lang]
@@ -1264,6 +1565,11 @@ do
             {278315, "Helm of the Unbreakable", "Head, Plate", 4},
             {278322, "Bearclaw Bracers", "Wrist, Plate", 4},
             {278501, "Blackthorne Boots", "Feet, Cloth", 4},
+            {278323, "Great Bear's Mark", "Neck", 4},
+
+            {278314, "Chain of the Dark Elder", "Chest, Mail", 4},
+            {278321, "Snowdrift Bindings", "Wrist, Mail", 4},
+            {278544, "Wildfang Chainmail", "Chest, Mail", 4},
         },
         ["Council of Thorns"] = {
             {278269, "Basaltus' Seal", "Finger", 4},
@@ -1273,6 +1579,13 @@ do
 
 
             {278407, "Gloves of Flourishing Grace", "Hands, Cloth", 4},
+            {278408, "Chaps of Faded Reverie", "Legs, Leather", 4},
+
+            {278457, "Starsong Circlet", "Head, Leather", 4},
+            {279488, "Nightsaber Leggings", "Legs, Leather", 4},
+            {278454, "Astralthorn Dagger", "Main Hand, Dagger", 4},
+            {278409, "Ashleaf Treads", "Feet, Leather", 4},
+            {278447, "Sacred Glade Talwar", "One-Hand, Sword", 4},
         },
         ["Anara Chillwind"] = {
             {278302, "Crown of the Crescent Hunt", "Head, Mail", 4},
@@ -1320,6 +1633,7 @@ do
 
             {278464, "Gloves of Bitter Service", "Hands, Leather", 4},
             {278394, "Drake Root Pauldrons", "Shoulder, Plate", 4},
+            {266151, "Twisted Bough of the World Tree", "Two-Hand, Staff", 4},
         },
         ["The Wild King"] = {
             {278477, "Sorlandris, Branch of a Thousand Shapes", "Two-Hand, Staff", 4},
@@ -1333,6 +1647,7 @@ do
             {278481, "Final Bloom Spaulders", "Shoulder, Mail", 4},
             {279482, "Mantle of Malignant Ascension", "Shoulder, Leather", 4},
             {280207, "Amalgamation Splitter", "One-Hand, Axe", 4},
+            {278487, "Wild God's Favor", "Trinket", 4},
             {291869, "Wild God's Blessing", "Trinket", 4},
         },
 
@@ -1415,7 +1730,12 @@ do
 
 
 
-            {228350, "Eskhandar's Right Claw", "Main Hand, Fist Weapon", 4},
+
+
+
+
+
+            {18203, "Eskhandar's Right Claw", "Main Hand, Fist Weapon", 4},
             {278220, "Stormwraith's Talon", "One-Hand, Fist Weapon", 4},
             {278278, "Libram of the Wild Sky", "Relic, Libram", 4},
             {278546, "Shockseed Amulet", "Neck", 4},
@@ -1618,19 +1938,47 @@ do
 
 
 
+    local RAID_GROUPS = {
+        ["Council of Thorns"] = {
+
+
+
+            ids = { 250082, 250084, 250083, 250085 },
+            names = { "Elder Sendariel", "Baelin Ashleaf", "Lady Starsong", "Mave Whisperwind" },
+        },
+    }
+
+
+
+
+
+
     local QUESTS = {
+
+
+
+
+
+
+
+
+
+
         ["Hyjal Summit"] = {
             {
-                id = -97401,
-                learnTitle = "The Gods of the Summit",
-                name = "The Gods of the Summit",
+                id = 99602,
+                name = "The Wild King Must Die",
                 level = 60,
                 requires = 60,
                 faction = "Both",
                 startsInDungeon = true,
-                pickup = "Jereman, inside Hyjal Summit",
-                objective = "Fully explore the Verdant Labyrinth, the Undergrove, and the Southern Peaks areas of Hyjal Summit.",
-                rewardSummary = "",
+                pickup = "Jereman, beside Nythus the Dreambound",
+                objective = "Kill the Wild King.",
+                rewards = "Guardians of Hyjal +200",
+                rewardSummary = "Guardians of Hyjal +200",
+
+
+                rewardsTBD = true,
             },
         },
 
@@ -1653,6 +2001,33 @@ do
                 rewards = "The Watchers +1500",
                 rewardSummary = "The Watchers +1500",
             },
+
+
+
+
+
+
+
+
+            {
+                id = 97235,
+                name = "A Ring of Gems",
+                level = 60,
+                requires = 60,
+                faction = "Both",
+                pickup = "Nelanna Keeneye, Winterspring",
+                startMap = { mapID = 1452, x = 0.528, y = 0.404, label = "Nelanna Keeneye — Winterspring", targetName = "Nelanna Keeneye" },
+                objective = "Acquire 8 Enchanted Thorium Bars for Nelanna Keeneye in Winterspring.",
+                turnin = "Nelanna Keeneye, Winterspring",
+                turninMap = { mapID = 1452, x = 0.528, y = 0.404, label = "Nelanna Keeneye — Winterspring", targetName = "Nelanna Keeneye" },
+                warning = "Requires The Watchers - Friendly",
+                rewards = "Choose: Initiate's Signet of Ferocity, Initiate's Signet of Brilliance, Initiate's Signet of Resolve or Initiate's Signet of Vigilance",
+                rewardItems = {{275968, "Initiate's Signet of Ferocity", 3}, {275969, "Initiate's Signet of Brilliance", 3}, {275970, "Initiate's Signet of Resolve", 3}, {275971, "Initiate's Signet of Vigilance", 3}},
+                rewardChoice = true,
+
+
+                rewardSummary = "",
+            },
         },
     }
 
@@ -1668,11 +2043,47 @@ do
             {279304, "Pattern: Eternity Pauldrons", "Recipe, Leatherworking", 4},
             {279321, "Schematic: SAF-T Ultra Precision Scope", "Recipe, Engineering", 4},
             {279314, "Plans: Azerothium Legplates", "Recipe, Blacksmithing", 4},
+
+            {279295, "Formula: Torch of Light", "Recipe, Enchanting", 4},
+            {279298, "Formula: Totem of Urgency", "Recipe, Enchanting", 4},
+            {279301, "Pattern: Elderwild Waistcord", "Recipe, Leatherworking", 4},
+            {279307, "Pattern: Wild Leather Armor Kit", "Recipe, Leatherworking", 4},
+            {279308, "Plans: Ironwood Blade", "Recipe, Blacksmithing", 4},
+            {279309, "Plans: Forest Defender's Axe", "Recipe, Blacksmithing", 4},
+            {279310, "Plans: Greenhammer", "Recipe, Blacksmithing", 4},
+            {279311, "Plans: Evergreen Shield", "Recipe, Blacksmithing", 4},
+            {279319, "Pattern: Cloak of Earth and Sky", "Recipe, Tailoring", 4},
+            {279322, "Schematic: Hyper Deluxe Sniper Rifle Mk XVII", "Recipe, Engineering", 4},
+
+            {279300, "Formula: Idol of the Ursine Twins", "Recipe, Enchanting", 4},
+            {279297, "Formula: Libram of Infusion", "Recipe, Enchanting", 4},
+            {279317, "Pattern: Rime-encrusted Boots", "Recipe, Tailoring", 4},
+            {279305, "Pattern: Tranquil Wristguards", "Recipe, Leatherworking", 4},
+            {279303, "Pattern: Elderwild Pants", "Recipe, Leatherworking", 4},
+            {279316, "Pattern: Mana-infused Cord", "Recipe, Tailoring", 4},
+            {279318, "Pattern: Fel Cape", "Recipe, Tailoring", 4},
             {278992, "Barrow Bastion", "Off Hand, Shield", 4},
             {279512, "Ring of Feral Hunger", "Finger", 4},
+            {278991, "Ancient Verdict", "Two-Hand, Mace", 4, "Enslaved Felhunter"},
         },
         ["Hyjal Summit"] = {
             {279516, "Overgrowth Leggings", "Legs", 4},
+            {279515, "Howling Peak Helm", "Head, Mail", 4},
+
+            {279513, "Dream's Divide", "Main Hand, Dagger", 4},
+            {279514, "Springtide Sash", "Waist, Leather", 4},
+            {279517, "Frost Giant Belt", "Waist, Plate", 4},
+            {279518, "Nordrassil's Ward", "Finger", 4},
+
+            {279315, "Pattern: Robes of Fiery Devastation", "Recipe, Tailoring", 4},
+            {279300, "Formula: Idol of the Ursine Twins", "Recipe, Enchanting", 4},
+            {279297, "Formula: Libram of Infusion", "Recipe, Enchanting", 4},
+            {279317, "Pattern: Rime-encrusted Boots", "Recipe, Tailoring", 4},
+            {279305, "Pattern: Tranquil Wristguards", "Recipe, Leatherworking", 4},
+            {279306, "Pattern: Mourning Handguards", "Recipe, Leatherworking", 4},
+            {279316, "Pattern: Mana-infused Cord", "Recipe, Tailoring", 4},
+            {279318, "Pattern: Fel Cape", "Recipe, Tailoring", 4},
+            {279302, "Pattern: Outlaw's Collar", "Recipe, Leatherworking", 4},
         },
     }
 
@@ -1783,6 +2194,10 @@ do
 
 
                 bosses[i] = { name = name, npcID = RAID_NPCS[name], customIcon = (not RAID_NPCS[name]) and SKULL or nil, loot = SortRaidLoot(TokensTogether(LOOT[name]) or {}) }
+                if RAID_GROUPS[name] then
+                    bosses[i].groupNpcIDs, bosses[i].groupNames = RAID_GROUPS[name].ids, RAID_GROUPS[name].names
+                    bosses[i].customIcon = nil
+                end
                 if raid.key == "BARROW" and REP_LOCKED[name] then
                     bosses[i].lootNote, bosses[i].lootSteps = "RAID_REP_LOCK", "RAID_REP_STEPS"
                 end
@@ -1849,22 +2264,80 @@ do
                 "物品觸發：無瑕貓頭鷹雕像，深穴小怪掉落",
             },
         },
-        [-97401] = {
+
+
+
+
+        [97235] = {
             objective = {
-                "Erkundet die Gebiete Verdant Labyrinth, Undergrove und Southern Peaks des Hyjalgipfels vollständig.",
-                "Explorez entièrement les zones Verdant Labyrinth, Undergrove et Southern Peaks du Sommet d'Hyjal.",
-                "Explora por completo las zonas Verdant Labyrinth, Undergrove y Southern Peaks de la Cima Hyjal.",
-                "Esplora completamente le zone Verdant Labyrinth, Undergrove e Southern Peaks della Vetta di Hyjal.",
-                "Explore completamente as áreas Verdant Labyrinth, Undergrove e Southern Peaks do Pico Hyjal.",
-                "Полностью исследуйте области Verdant Labyrinth, Undergrove и Southern Peaks на горе Хиджал.",
-                "하이잘 정상의 Verdant Labyrinth, Undergrove, Southern Peaks 지역을 모두 탐험하십시오.",
-                "完整探索海加尔峰的Verdant Labyrinth、Undergrove和Southern Peaks区域。",
-                "完整探索海加爾峰的Verdant Labyrinth、Undergrove和Southern Peaks區域。",
+                "Beschafft 8 Verzauberte Thoriumbarren für Nelanna Keeneye in Winterquell.",
+                "Procurez-vous 8 Barres de thorium enchanté pour Nelanna Keeneye au Berceau-de-l'Hiver.",
+                "Consigue 8 Lingotes de torio encantado para Nelanna Keeneye en Cuna del Invierno.",
+                "Procura 8 Enchanted Thorium Bar per Nelanna Keeneye a Winterspring.",
+                "Obtenha 8 Barras de Tório Encantado para Nelanna Keeneye em Hibérnia.",
+                "Добудьте 8 зачарованных ториевых слитков для Nelanna Keeneye в Зимних Ключах.",
+                "여명의 설원에 있는 Nelanna Keeneye에게 마력 깃든 토륨 주괴 8개를 구해다 주십시오.",
+                "为冬泉谷的Nelanna Keeneye取得8块魔化瑟银锭。",
+                "為冬泉谷的Nelanna Keeneye取得8塊附魔瑟銀錠。",
             },
             pickup = {
-                "Jereman, im Hyjalgipfel", "Jereman, dans le Sommet d'Hyjal", "Jereman, dentro de la Cima Hyjal",
-                "Jereman, dentro la Vetta di Hyjal", "Jereman, dentro do Pico Hyjal", "Jereman, на горе Хиджал",
-                "Jereman, 하이잘 정상 안", "Jereman，海加尔峰内", "Jereman，海加爾峰內",
+                "Nelanna Keeneye, Winterquell", "Nelanna Keeneye, Berceau-de-l'Hiver", "Nelanna Keeneye, Cuna del Invierno",
+                "Nelanna Keeneye, Winterspring", "Nelanna Keeneye, Hibérnia", "Nelanna Keeneye, Зимние Ключи",
+                "Nelanna Keeneye, 여명의 설원", "Nelanna Keeneye，冬泉谷", "Nelanna Keeneye，冬泉谷",
+            },
+            turnin = {
+                "Nelanna Keeneye, Winterquell", "Nelanna Keeneye, Berceau-de-l'Hiver", "Nelanna Keeneye, Cuna del Invierno",
+                "Nelanna Keeneye, Winterspring", "Nelanna Keeneye, Hibérnia", "Nelanna Keeneye, Зимние Ключи",
+                "Nelanna Keeneye, 여명의 설원", "Nelanna Keeneye，冬泉谷", "Nelanna Keeneye，冬泉谷",
+            },
+            warning = {
+                "Benötigt Die Behüter - Freundlich", "Nécessite Les Guetteurs - Amical", "Requiere Los Observadores - Amistoso",
+                "Richiede The Watchers - Amichevole", "Requer Os Observadores - Amigável", "Требуется: Дозорные - дружелюбие",
+                "요구 평판: 감시자 - 약간 우호적", "需要 守望者 - 友善", "需要 看守者 - 友好",
+            },
+        },
+
+
+
+
+        [93314] = {
+            objective = {
+                "Erkundet Verdant Labyrinth, Undergrove und Southern Peaks.", "Explorez Verdant Labyrinth, Undergrove et Southern Peaks.", "Explora Verdant Labyrinth, Undergrove y Southern Peaks.",
+                "Esplora Verdant Labyrinth, Undergrove e Southern Peaks.", "Explore Verdant Labyrinth, Undergrove e Southern Peaks.", "Исследуйте Verdant Labyrinth, Undergrove и Southern Peaks.",
+                "Verdant Labyrinth, Undergrove, Southern Peaks를 탐험하십시오.", "探索Verdant Labyrinth、Undergrove和Southern Peaks。", "探索Verdant Labyrinth、Undergrove和Southern Peaks。",
+            },
+            pickup = {
+                "Jereman, nach Bandalar", "Jereman, après Bandalar", "Jereman, tras Bandalar",
+                "Jereman, dopo Bandalar", "Jereman, depois de Bandalar", "Jereman, после Бандалара",
+                "Jereman, 반달라 처치 후", "Jereman，击败班达拉尔之后", "Jereman，擊敗班達拉爾之後",
+            },
+        },
+        [99600] = {
+            objective = {
+                "Erkundet Rootspire.", "Explorez Rootspire.", "Explora Rootspire.",
+                "Esplora Rootspire.", "Explore Rootspire.", "Исследуйте Rootspire.",
+                "Rootspire를 탐험하십시오.", "探索Rootspire。", "探索Rootspire。",
+            },
+            pickup = {
+                "Jereman, Hyjalgipfel", "Jereman, Sommet d'Hyjal", "Jereman, Cima Hyjal",
+                "Jereman, Vetta di Hyjal", "Jereman, Pico Hyjal", "Jereman, Гора Хиджал",
+                "Jereman, 하이잘 정상", "Jereman，海加尔峰", "Jereman，海加爾峰",
+            },
+        },
+
+
+
+
+        [99602] = {
+            objective = {
+                "Tötet den Wildniskönig.", "Tuez le roi sauvage.", "Mata al Rey Salvaje.",
+                "Uccidi il Wild King.", "Mate o Rei Selvagem.", "Убейте Дикого Короля.",
+                "야생왕을 처치하십시오.", "杀死荒野之王。", "殺死荒野之王。",
+            },
+            pickup = {
+                "Jereman, neben Nythus dem Traumgebundenen", "Jereman, à côté de Nythus le Ligerêve", "Jereman, junto a Nythus el Vinculasueño",
+                "Jereman, accanto a Nythus the Dreambound", "Jereman, ao lado de Nythus, o Atado aos Sonhos", "Jereman, рядом с Нифием Гранью Сна",
+                "Jereman, 꿈결속자 니투스 옆", "Jereman，缚梦者尼苏斯旁", "Jereman，縛夢者尼蘇斯旁",
             },
         },
     }
@@ -2042,6 +2515,18 @@ local LOOT_TBD = {
     zhTW = "完整掉落：待定",
 }
 
+
+
+local REWARD_TBD = {
+    enUS = "TBD", deDE = "folgt", frFR = "à venir", esES = "próximamente", itIT = "in arrivo",
+    ptBR = "em breve", ruRU = "позже", koKR = "추후 공개", zhCN = "待定", zhTW = "待定",
+}
+REWARD_TBD.esMX = REWARD_TBD.esES
+for locale, text in pairs(REWARD_TBD) do
+    local t = FDJ.Locales and FDJ.Locales[locale]
+    if t and t.REWARD_TBD == nil then t.REWARD_TBD = text end
+end
+
 local OWL_REP = {
     enUS = "Gives 1,500 rep. One time.",
     deDE = "Gibt 1.500 Ruf. Nur einmal.",
@@ -2148,13 +2633,27 @@ end
 
 
 
+
+
+
+
+
+
+local function OnlyBosses(page)
+    local d = FDJ.DB and FDJ.DB[page]
+    if not d then return true end
+    local quests = type(d.quests) == "table" and #d.quests > 0
+    local map = FDJ.DUNGEON_MAPS ~= nil and FDJ.DUNGEON_MAPS[page] ~= nil
+    return not quests and not map
+end
+FDJ.RaidOnlyBosses = OnlyBosses
 local greyBefore = FDJ.GreyRaidTabs
 FDJ.GreyRaidTabs = function(...)
     local r = greyBefore and greyBefore(...)
     local f = Journal()
     local tab = f and f.bossesTab
     local page = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
-    if tab and page and FDJ.DB and FDJ.DB[page] and FDJ.DB[page].raidPage then
+    if tab and page and FDJ.DB and FDJ.DB[page] and FDJ.DB[page].raidPage and OnlyBosses(page) then
         if tab.Enable then tab:Enable() end
         tab:SetAlpha(1)
         if tab.text then tab.text:SetTextColor(1.00, 0.82, 0.27) end
@@ -2180,6 +2679,20 @@ do
     for locale, text in pairs(strings) do
         local t = FDJ.Locales and FDJ.Locales[locale]
         if t and t.REP_TAB == nil then t.REP_TAB = text end
+    end
+
+
+    do
+        local words = {
+            enUS = "Complete %s", deDE = "%s abschließen", frFR = "Terminer %s", esES = "Completar %s",
+            itIT = "Completa %s", ptBR = "Concluir %s", ruRU = "Выполнить: %s", koKR = "%s 완료하기",
+            zhCN = "完成 %s", zhTW = "完成 %s",
+        }
+        words.esMX = words.esES
+        for locale, text in pairs(words) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t and t.FACTION_QUEST_DO == nil then t.FACTION_QUEST_DO = text end
+        end
     end
     local REP_PAGES = { ["Barrow Deeps"] = true }
 
@@ -2229,7 +2742,12 @@ do
 
 
 
-        FDJ.FACTION_PAGES.WATCHERS = { Alliance = watchers, Horde = watchers, source = "Barrow Deeps" }
+
+
+
+
+        FDJ.FACTION_PAGES.WATCHERS = { Alliance = watchers, Horde = watchers, source = "Barrow Deeps",
+            questLink = { page = "Barrow Deeps", id = 97235 } }
     end
 
 
@@ -2320,6 +2838,7 @@ do
             repPage = Page()
             repPanel:Show()
             if FDJ.OpenFactionRewards then FDJ.OpenFactionRewards("WATCHERS", repPanel.host) end
+            if FDJ.GreyRaidTabs then pcall(FDJ.GreyRaidTabs) end
         end)
 
 
@@ -2327,7 +2846,15 @@ do
             if tab.HookScript then tab:HookScript("PreClick", CloseRep) end
         end
         repButton = b
+        FDJ.RepTabButton = b
         return b
+    end
+
+
+    FDJ.OpenFactionQuest = function(pageName, questID)
+        CloseRep()
+        if FDJ.OpenQuestPage then FDJ.OpenQuestPage(pageName, questID) end
+        if FDJ.GreyRaidTabs then pcall(FDJ.GreyRaidTabs) end
     end
     local greyRep = FDJ.GreyRaidTabs
     FDJ.GreyRaidTabs = function(...)
@@ -2342,9 +2869,30 @@ do
                 local w, h = f.mapTab:GetWidth(), f.mapTab:GetHeight()
                 if (tonumber(w) or 0) > 0 and (tonumber(h) or 0) > 0 then repButton:SetSize(w, h) end
                 repButton:SetText(L("REP_TAB"))
-                repButton:Enable()
-                repButton:SetAlpha(1)
-                if repButton.text then repButton.text:SetTextColor(1.00, 0.82, 0.27) end
+
+
+
+                local open = repPage == page and repPanel ~= nil and repPanel:IsShown()
+                local theme = FDJ.THEMES and (FDJ.THEMES[page] or FDJ.THEMES["Hall of Thanes"])
+                if open then
+                    repButton:Disable()
+                    repButton:SetAlpha(1)
+                    if repButton.text and theme and theme.title then repButton.text:SetTextColor(unpack(theme.title)) end
+                    local d = FDJ.DB and FDJ.DB[page]
+                    local hasQuests = d and type(d.quests) == "table" and #d.quests > 0
+                    local hasMap = FDJ.DUNGEON_MAPS and FDJ.DUNGEON_MAPS[page] ~= nil
+                    for _, t in ipairs({ f.bossesTab, hasQuests and f.questsTab or false, hasMap and f.mapTab or false }) do
+                        if t then
+                            t:Enable()
+                            t:SetAlpha(0.95)
+                            if t.text then t.text:SetTextColor(1.00, 0.82, 0.27) end
+                        end
+                    end
+                else
+                    repButton:Enable()
+                    repButton:SetAlpha(0.95)
+                    if repButton.text then repButton.text:SetTextColor(1.00, 0.82, 0.27) end
+                end
             end
         end
         if repPage and repPage ~= page then CloseRep() end

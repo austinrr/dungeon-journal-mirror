@@ -920,10 +920,10 @@ do
 
 
 
-            {270308, "The First Tablet of I'lalai", 1, TABLET_FIRST},
-            {270309, "The Second Tablet of I'lalai", 1, TABLET_VARTAKA},
-            {270310, "The Third Tablet of I'lalai", 1, TABLET_DREADRISE},
-            {270311, "The Fourth Tablet of I'lalai", 1, TABLET_MINLOTH},
+            {270308, "The First Tablet of I'lalai", 1, TABLET_FIRST, map = { dungeon = "The Drowned City", floor = 1, x = 0.635, y = 0.624, questID = 95775, label = "The First Tablet of I'lalai" }},
+            {270309, "The Second Tablet of I'lalai", 1, TABLET_VARTAKA, map = { dungeon = "The Drowned City", floor = 1, x = 0.503, y = 0.672, questID = 95775, label = "The Second Tablet of I'lalai" }},
+            {270310, "The Third Tablet of I'lalai", 1, TABLET_DREADRISE, map = { dungeon = "The Drowned City", floor = 1, x = 0.559, y = 0.392, questID = 95775, label = "The Third Tablet of I'lalai" }},
+            {270311, "The Fourth Tablet of I'lalai", 1, TABLET_MINLOTH, map = { dungeon = "The Drowned City", floor = 1, x = 0.177, y = 0.540, questID = 95775, label = "The Fourth Tablet of I'lalai" }},
         },
     }
     for _, quest in ipairs((FDJ.DB["The Drowned City"] and FDJ.DB["The Drowned City"].quests) or {}) do
@@ -1162,10 +1162,10 @@ do
 
 
 
-            {270308, "The First Tablet of I'lalai", 1, TABLET_FIRST},
-            {270309, "The Second Tablet of I'lalai", 1, TABLET_VARTAKA},
-            {270310, "The Third Tablet of I'lalai", 1, TABLET_DREADRISE},
-            {270311, "The Fourth Tablet of I'lalai", 1, TABLET_MINLOTH},
+            {270308, "The First Tablet of I'lalai", 1, TABLET_FIRST, map = { dungeon = "The Drowned City", floor = 1, x = 0.635, y = 0.624, questID = 95787, label = "The First Tablet of I'lalai" }},
+            {270309, "The Second Tablet of I'lalai", 1, TABLET_VARTAKA, map = { dungeon = "The Drowned City", floor = 1, x = 0.503, y = 0.672, questID = 95787, label = "The Second Tablet of I'lalai" }},
+            {270310, "The Third Tablet of I'lalai", 1, TABLET_DREADRISE, map = { dungeon = "The Drowned City", floor = 1, x = 0.559, y = 0.392, questID = 95787, label = "The Third Tablet of I'lalai" }},
+            {270311, "The Fourth Tablet of I'lalai", 1, TABLET_MINLOTH, map = { dungeon = "The Drowned City", floor = 1, x = 0.177, y = 0.540, questID = 95787, label = "The Fourth Tablet of I'lalai" }},
         },
     }
     FDJ.QUEST_PREREQ_DETAILS[95788] = {
@@ -3775,7 +3775,7 @@ do
                 name = "Fragment of the Firelands",
                 faction = "Horde",
                 level = 55,
-                requires = 49,
+                requires = 46,
                 pickup = "Alaana Stormwalker, Skywatcher Plateau, Mulgore (33.4, 22.5)",
                 startMap = { mapID = 1412, x = 0.334, y = 0.225, label = "Alaana Stormwalker — Skywatcher Plateau", targetName = "Alaana Stormwalker", detail = "Where the skycutter lands, northwest of Thunder Bluff" },
                 objective = "Recover a Fragment of the Firelands from Magmus in Blackrock Depths for Alaana Stormwalker in Mulgore.",
@@ -3791,7 +3791,7 @@ do
                 requiredItems = {
                     {277129, "Fragment of the Firelands", 1, "Drops from Magmus in Blackrock Depths"},
                 },
-                note = "The Fragment of the Firelands drops from Magmus, the guardian at the door to the Imperial Seat in Blackrock Depths. Seen picked up at level 49.",
+                note = "The Fragment of the Firelands drops from Magmus, the guardian at the door to the Imperial Seat in Blackrock Depths.",
             })
         end
 
@@ -3859,6 +3859,13 @@ do
             id = 92066, name = "The Twin Bears", faction = "Both", level = 55, requires = 47,
             pickup = "Lorekeeper Nok, Ursolan, Azshara (41.4, 20.0)",
             objective = "Find the Totem of Ursoc and the Totem of Ursol inside Blackmaw Hold. Then, return them to Lorekeeper Nok at Ursolan.",
+
+
+
+            requiredItems = {
+                {249693, "Totem of Ursol", 1, "In the Depths of the Elders, near Elder Shaman Bloodmane", map = { dungeon = "Blackmaw Hold", floor = 5, x = 0.43146, y = 0.44573, questID = 92066, label = "Totem of Ursol" }},
+                {249694, "Totem of Ursoc", 1, "In the Depths of the Burrow", map = { dungeon = "Blackmaw Hold", floor = 6, x = 0.47454, y = 0.51375, questID = 92066, label = "Totem of Ursoc" }},
+            },
             turnin = "Lorekeeper Nok, Ursolan, Azshara (41.4, 20.0)",
             startMap = { mapID = 1447, x = 0.414, y = 0.200, label = "Lorekeeper Nok — Ursolan, Azshara", targetName = "Lorekeeper Nok" },
             turninMap = { mapID = 1447, x = 0.414, y = 0.200, label = "Lorekeeper Nok — Ursolan, Azshara", targetName = "Lorekeeper Nok" },

@@ -359,7 +359,45 @@ local function ItemRequiredLevel(item)
     return nil
 end
 
+
+
+
+
+
+
+
+local EN_CLASS = { WARRIOR = "Warrior", PALADIN = "Paladin", HUNTER = "Hunter", ROGUE = "Rogue", PRIEST = "Priest",
+    SHAMAN = "Shaman", MAGE = "Mage", WARLOCK = "Warlock", DRUID = "Druid" }
+local function ClassLocked(item, class)
+    local id = item and item[1]
+    if type(id) == "number" and type(FDJ.TIER1_TOKENS) == "table" and type(FDJ.TIER1_GROUP) == "table" then
+        for _, slotTokens in ipairs(FDJ.TIER1_TOKENS) do
+            for group, tokenID in ipairs(slotTokens) do
+                if tokenID == id then return true, FDJ.TIER1_GROUP[class] == group end
+            end
+        end
+    end
+    for _, line in ipairs(type(item) == "table" and type(item.tip) == "table" and item.tip or {}) do
+        local list = type(line) == "string" and line:match("^Classes:%s*(.+)$")
+        if list and EN_CLASS[class] then
+            for name in list:gmatch("[^,]+") do
+                if name:match("^%s*(.-)%s*$") == EN_CLASS[class] then return true, true end
+            end
+            return true, false
+        end
+    end
+    return false
+end
+FDJ.LootFilterClassLocked = ClassLocked
+
 local function ClassCanUse(item)
+    do
+        local _, cls = UnitClass("player")
+        if cls then
+            local locked, ok = ClassLocked(item, cls)
+            if locked then return ok end
+        end
+    end
     local slotText = item and item[3]
     if type(slotText) ~= "string" or slotText == "" then return true end
     if IsRecipe(item) then return true end

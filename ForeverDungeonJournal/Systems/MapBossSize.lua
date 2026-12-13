@@ -294,6 +294,28 @@ DB_KEY.live = "mapHideLiveButton"
 local function LiveOff()
     return FDJ.LivePositionOff ~= nil and FDJ.LivePositionOff() == true
 end
+
+
+
+
+
+
+local liveArgs
+local function InsideMap(name)
+    if not name or type(IsInInstance) ~= "function" or not IsInInstance() then return false end
+    local here = FDJ.CurrentDungeon and FDJ.CurrentDungeon() or nil
+    if not here and FDJ.CurrentRaidPage then
+        local okR, page = pcall(FDJ.CurrentRaidPage)
+        if okR and page then here = page end
+    end
+    if here == name then return true end
+    local id = type(GetInstanceInfo) == "function" and select(8, GetInstanceInfo()) or nil
+    local wings = FDJ.RunLogWingGroups and FDJ.RunLogWingGroups[tonumber(id) or -1]
+    for _, wing in ipairs(type(wings) == "table" and wings or {}) do
+        if wing == name then return true end
+    end
+    return false
+end
 local function SetLiveOff(on)
     ForeverDungeonJournalDB = ForeverDungeonJournalDB or {}
     ForeverDungeonJournalDB.livePositionOff = on and true or nil
@@ -361,11 +383,14 @@ function FDJ.UpdateMapLiveToggle(panel, holder, below)
         v.label:SetJustifyH("LEFT")
         if v.label.SetWordWrap then v.label:SetWordWrap(true) end
         v.check:SetScript("OnClick", function(self) SetLiveOff(self:GetChecked() and true or false) end)
-        v.check:SetScript("OnEnter", function(self) FpsTip(self, false) end)
-        v.check:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+
+
+
     end
     local name = Selected()
     local has = name ~= nil and FDJ.DungeonPosHas ~= nil and FDJ.DungeonPosHas(name) == true
+    liveArgs = { panel, holder, below }
     v.label:SetText(FDJ.L and FDJ.L("OPT_LIVE_POSITION_OFF") or "Disable Live Position")
     v.check:SetChecked(LiveOff())
 
@@ -386,6 +411,24 @@ function FDJ.UpdateMapLiveToggle(panel, holder, below)
     v:SetFrameLevel(holder:GetFrameLevel() + 30)
     LabelHint(v, v.label, "live", function() v.check:Click() end)
     v.fdjHint:SetScript("OnEnter", function(self) FpsTip(self, true) end)
-    v:SetShown(has and not FDJ.IsMapButtonHidden("live"))
+    v:SetShown(has and InsideMap(name) and not FDJ.IsMapButtonHidden("live"))
+end
+
+
+do
+    local watch = CreateFrame("Frame")
+    for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" }) do
+        pcall(watch.RegisterEvent, watch, event)
+    end
+    watch:SetScript("OnEvent", function()
+        local a = liveArgs
+        local panel = a and a[1]
+        local v = panel and panel.fdjLiveToggle
+        if not (v and panel.IsVisible and panel:IsVisible()) then return end
+        local name = Selected()
+        local has = name ~= nil and FDJ.DungeonPosHas ~= nil and FDJ.DungeonPosHas(name) == true
+        local want = has and InsideMap(name) and not FDJ.IsMapButtonHidden("live")
+        if want ~= v:IsShown() then RedrawMap() end
+    end)
 end
 

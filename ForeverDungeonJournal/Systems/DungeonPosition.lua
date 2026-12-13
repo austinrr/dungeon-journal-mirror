@@ -1218,6 +1218,35 @@ local MEASURED = {
 
 
 
+
+    ["Hyjal Summit|1"] = { 2.838086, -0.000502072, -3.294092, -0.000752741 },
+
+
+
+
+
+
+
+    ["Hyjal Summit|2"] = { 2.802073, -0.000541269, -3.779399, -0.000849107 },
+
+
+
+
+
+
+
+    ["Onyxia's Lair|1"] = { 0.205209, -0.002182995, 0.304586, -0.002834715 },
+
+
+
+
+
+
+
+
+
+
+
     ["City of Dalaran|1"] = { 1.284702, -0.000801526, -0.149176, -0.001203416, -0.002121127, 0.003184757 },
 
 
@@ -2169,6 +2198,13 @@ local LEVEL_BY_PLACE = {
 
 
     ["Blackmaw Hold"] = { list = { { floor = 7, zMin = -1000, zMax = 40 }, { zMin = -1000, zMax = 1000 } } },
+
+
+
+
+
+
+    ["Hyjal Summit"] = { list = { { floor = 2, zMin = -1000, zMax = 750 }, { floor = 1, zMin = 900, zMax = 1500 }, { zMin = -1000, zMax = 5000 } } },
 }
 local levelNow = {}
 
@@ -2187,6 +2223,22 @@ local NEAR = {
 
     ["Hall of Thanes|1"] = {
         { x = -12.3, y = 43.0, du = -0.000537244, dv = -0.012500, full = 0, r = 60 },
+    },
+
+
+    ["Hyjal Summit|1"] = {
+        { x = -5051.7, y = 4855.3, du = 0.010927, dv = -0.004930, full = 0, r = 271 },
+        { x = -5049.7, y = 4584.7, du = -0.035534, dv = -0.005925, full = 0, r = 86 },
+        { x = -5061.8, y = 4499.1, du = 0.025989, dv = -0.013733, full = 0, r = 86 },
+        { x = -4997.0, y = 4354.3, du = -0.009812, dv = 0.031345, full = 0, r = 136 },
+        { x = -5052.4, y = 4229.7, du = 0.008430, dv = -0.006757, full = 0, r = 136 },
+    },
+
+
+    ["Onyxia's Lair|1"] = {
+        { x = 39.9, y = -60.7, du = 0.001369, dv = 0.011682, full = 0, r = 52 },
+        { x = -6.5, y = -83.6, du = -0.001607, dv = -0.016412, full = 0, r = 52 },
+        { x = -121.1, y = -215.6, du = 0.000237, dv = 0.004730, full = 0, r = 175 },
     },
 
 
@@ -2958,6 +3010,7 @@ end
 local driver = CreateFrame("Frame")
 driver:Hide()
 local running = false
+local share = { wantedUntil = 0 }
 
 
 local detailsHooked = false
@@ -2994,6 +3047,12 @@ local function Floor()
     if not view or not view.holder or not view.holder.IsVisible or not view.holder:IsVisible() then return nil end
     if type(IsInInstance) ~= "function" or not IsInInstance() then return nil end
     local here = FDJ.CurrentDungeon and FDJ.CurrentDungeon() or nil
+
+
+    if not here and FDJ.CurrentRaidPage then
+        local okR, page = pcall(FDJ.CurrentRaidPage)
+        if okR and page then here = page end
+    end
     if not here or here ~= view.name then
 
 
@@ -3028,7 +3087,8 @@ local MIN_SHOWN = 6
 local shownFor
 driver:SetScript("OnUpdate", function(_, elapsed)
     local uiMapID = Floor()
-    if not uiMapID and not state.probe then Stop() return end
+
+    if not uiMapID and not state.probe and not (share.Wanted and share.Wanted()) then Stop() return end
     if not state.probe and FDJ.LivePositionOff and FDJ.LivePositionOff() then Stop() return end
     local now = (GetTime and GetTime()) or 0
 
@@ -3044,7 +3104,13 @@ driver:SetScript("OnUpdate", function(_, elapsed)
 
     local placed = not state.probe and dot ~= nil and view ~= nil and dot:IsShown() and (dot:GetAlpha() or 0) >= 1
         and dot:GetParent() == view.holder and shownFor == uiMapID and last.x ~= nil and last.uiMapID == uiMapID
-    if MarkIdle(now, placed) then return end
+
+
+    if not uiMapID and not state.probe and last.x ~= nil then placed = true end
+    if MarkIdle(now, placed) then
+        if share.Still then share.Still(now) end
+        return
+    end
 
 
     local points = {}
@@ -3064,6 +3130,7 @@ driver:SetScript("OnUpdate", function(_, elapsed)
         if done then pcall(done, result) end
         if not uiMapID then return end
     end
+    if x and share.Send then share.Send(x, y, z, now) end
     if not uiMapID or not view then return end
 
 
@@ -3212,6 +3279,7 @@ do
     if type(draw) == "function" then
         FDJ.RenderMapQuestPins = function(name, floor, holder, baseW, baseH, ...)
             view = { holder = holder, name = name, floor = floor, w = baseW, h = baseH }
+            if share.OnView then pcall(share.OnView) end
             if not running then
                 Start()
 
@@ -3246,9 +3314,11 @@ end
 
 function FDJ.DungeonPosLiveChanged()
     if FDJ.LivePositionOff() then
+        if share.Clear then share.Clear() end
         if running and not state.probe then Stop() end
     elseif not running then
         Start()
     end
 end
+
 

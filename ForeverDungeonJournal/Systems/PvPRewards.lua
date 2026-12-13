@@ -1786,6 +1786,72 @@ local function Refresh()
     page.scroll:ClearAllPoints()
     page.scroll:SetPoint("TOPLEFT", 4, fp and -64 or -90)
     page.scroll:SetPoint("BOTTOMRIGHT", -22, 2)
+
+
+    do
+        local fpData = fp and FDJ.FACTION_PAGES and FDJ.FACTION_PAGES[page.key]
+        local q = fpData and fpData.questLink
+        local qName
+        if q then
+            local d = FDJ.DB and FDJ.DB[q.page]
+            for _, quest in ipairs((d and d.quests) or {}) do
+                if quest.id == q.id then qName = quest.name break end
+            end
+        end
+        if qName then
+            page.questLink.link = q
+            page.questLink.text:SetText(L("FACTION_QUEST_DO", qName))
+
+
+
+
+
+
+            do
+                local box = page.questLink
+                local done = FDJ.QuestTurnedIn and FDJ.QuestTurnedIn(q.id) or false
+                box.icon:SetTexture(done and "Interface\\RaidFrame\\ReadyCheck-Ready" or "Interface\\GossipFrame\\AvailableQuestIcon")
+                if done then
+                    box.text:SetTextColor(0.25, 1.00, 0.30)
+                    box:SetBackdropColor(0.05, 0.22, 0.07, 0.95)
+                    box:SetBackdropBorderColor(0.12, 1.00, 0.25, 0.90)
+                else
+                    local c = box.fdjTextColor
+                    if c then box.text:SetTextColor(c[1], c[2], c[3]) end
+                    box:SetBackdropColor(0.12, 0.10, 0.08, 0.95)
+                    box:SetBackdropBorderColor(0.52, 0.33, 0.11, 1)
+                end
+            end
+            page.questLink:SetWidth(math.max(120, math.ceil((page.questLink.text:GetStringWidth() or 150) + 24 + 21)))
+            page.questLink:SetFrameLevel((page:GetFrameLevel() or 1) + 20)
+            page.questLink:ClearAllPoints()
+
+
+
+            local function Place()
+                local rep = FDJ.RepTabButton
+                local journal = _G.ForeverDungeonJournalFrame
+                local map = journal and journal.mapTab
+                local rr, ml = rep and rep.GetRight and rep:GetRight(), map and map.GetLeft and map:GetLeft()
+                local ry = rep and rep.GetCenter and select(2, rep:GetCenter())
+                local pt = page.GetTop and page:GetTop()
+                page.questLink:ClearAllPoints()
+                if rep and rep:IsShown() and rr and ml and ry and pt and ml > rr then
+                    page.questLink:SetPoint("CENTER", rep, "RIGHT", (ml - rr) / 2, (pt - 30) - ry)
+                    return true
+                end
+                page.questLink:SetPoint("CENTER", page, "TOP", 0, -30)
+                return false
+            end
+            if not Place() and C_Timer and C_Timer.After then
+                C_Timer.After(0, function() if page.questLink:IsShown() then Place() end end)
+            end
+            page.questLink:Show()
+        else
+            page.questLink.link = nil
+            page.questLink:Hide()
+        end
+    end
     if fp then
         for _, b in ipairs(page.jumps or {}) do b:Hide() end
     else
@@ -1950,6 +2016,34 @@ local function Build(panel)
         if PlaySound then pcall(PlaySound, (SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON) or 856) end
         Refresh()
     end)
+
+
+
+    page.questLink = CreateFrame("Button", nil, page, "BackdropTemplate")
+    page.questLink:SetSize(180, 24)
+    page.questLink:SetBackdrop({ bgFile = WHITE, edgeFile = EDGE, tile = true, tileSize = 16, edgeSize = 9,
+        insets = { left = 2, right = 2, top = 2, bottom = 2 } })
+    page.questLink:SetBackdropColor(0.12, 0.10, 0.08, 0.95)
+    page.questLink:SetBackdropBorderColor(0.52, 0.33, 0.11, 1)
+    page.questLink.text = page.questLink:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+    page.questLink.text:SetPoint("CENTER", 9, 0)
+    page.questLink.fdjTextColor = { page.questLink.text:GetTextColor() }
+
+
+
+
+
+    page.questLink.icon = page.questLink:CreateTexture(nil, "OVERLAY")
+    page.questLink.icon:SetSize(18, 18)
+    page.questLink.icon:SetPoint("RIGHT", page.questLink.text, "LEFT", -3, 0)
+    page.questLink.icon:SetTexture("Interface\\GossipFrame\\AvailableQuestIcon")
+    page.questLink:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    page.questLink:SetScript("OnClick", function(self)
+        local q = self.link
+        if FDJ.CloseSetStrip then FDJ.CloseSetStrip(nil, true) end
+        if q and FDJ.OpenFactionQuest then FDJ.OpenFactionQuest(q.page, q.id) end
+    end)
+    page.questLink:Hide()
 
 
 

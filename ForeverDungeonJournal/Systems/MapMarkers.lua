@@ -1642,6 +1642,18 @@ local function ShowRecordedLocationOnMap(loc, fallbackText)
     mapTargets[key] = target
     target.fdjFlash = true
 
+
+
+
+    if type(loc.next) == "table" then
+        local nextLoc = loc.next
+        target.fdjAfterFlash = function()
+            if not (WorldMapFrame and WorldMapFrame.IsVisible and WorldMapFrame:IsVisible()) then return end
+            if GetCurrentMapID() ~= target.mapID then return end
+            ShowRecordedLocationOnMap(nextLoc, fallbackText)
+        end
+    end
+
     if FDJ.SetWaypointArrow then FDJ.SetWaypointArrow(target) end
 
 
@@ -1831,7 +1843,14 @@ do
             f.ring:Hide()
             f:SetScript("OnUpdate", function(self, elapsed)
                 self.t = (self.t or 0) + elapsed
-                if self.t >= TIME then Stop(self) return end
+                if self.t >= TIME then
+
+                    local after = self.target and self.target.fdjAfterFlash
+                    if self.target then self.target.fdjAfterFlash = nil end
+                    Stop(self)
+                    if after then after() end
+                    return
+                end
                 local m = self:GetParent()
                 local c = self.t % (GROW + REST)
                 if c >= GROW then self.ring:SetAlpha(0) return end
@@ -1864,8 +1883,11 @@ function FDJ.MapMarkers.EntrancePlaces()
     local list, keys = {}, {}
     for _, d in pairs(FDJ.DB or {}) do
         local e = type(d) == "table" and d.entrance or nil
-        local key = type(e) == "table" and e.mapID and TargetKey(e) or nil
-        if key and not keys[key] then keys[key] = true list[#list + 1] = { key = key, place = e } end
+
+        for _, one in ipairs({ e, type(e) == "table" and e.next or nil }) do
+            local key = type(one) == "table" and one.mapID and TargetKey(one) or nil
+            if key and not keys[key] then keys[key] = true list[#list + 1] = { key = key, place = one } end
+        end
     end
     FDJ.MapMarkers.allPlaceKeys = keys
     return list
@@ -2313,6 +2335,9 @@ do
     end
 
 
+
+
+
     local function Lines(q)
         if q.textKey then return { L(q.textKey) } end
         local out = {}
@@ -2322,7 +2347,7 @@ do
             elseif act == "end" then
                 out[#out + 1] = L("TURN_IN_HERE")
             elseif act == "loot" then
-                out[#out + 1] = L("MAP_OBJ_LOOT", ItemName(q.item, q.itemName))
+                out[#out + 1] = L("MAP_OBJ_LOOT_HERE")
             elseif act == "use" then
                 out[#out + 1] = L("MAP_OBJ_USE")
             elseif act == "explore" then
@@ -2357,7 +2382,13 @@ do
         for i, spot in ipairs(spots) do
             if i > 1 then GameTooltip:AddLine(" ") end
             if spot.name and spot.name ~= "" then
-                Add(FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(spot.name) or spot.name, 1, 1, 1)
+                local shown = FDJ.LocalizeFreeText and FDJ.LocalizeFreeText(spot.name) or spot.name
+
+
+                for _, q in ipairs(spot.shown) do
+                    if q.item and q.itemName == spot.name then shown = ItemName(q.item, shown) break end
+                end
+                Add(shown, 1, 1, 1)
             end
             for _, q in ipairs(spot.shown) do
                 Add(Title(q), 1, 0.82, 0)
@@ -2408,6 +2439,13 @@ do
         if focus and ((GetTime and GetTime()) or 0) > (focus.untilT or 0) then focus = nil end
         local function Wanted(pin)
             if not hideAll then return true end
+
+
+
+
+
+            local own = pin.fdjOrig or pin
+            if FDJ.MapPathWantsPin and FDJ.MapPathWantsPin(own.floor or 1, own.x, own.y) then return true end
             if not focus then return false end
             pin = pin.fdjOrig or pin
             if focus.x and focus.y and (focus.floor or 1) == (pin.floor or 1)
@@ -2472,13 +2510,33 @@ do
                     local own = pin.fdjOrig or pin
                     b.fdjFloor, b.fdjX, b.fdjY = own.floor or 1, own.x, own.y
 
-                    if pin.itemIcon or npcPin then
+
+
+
+
+
+                    local itemIcon = pin.itemIcon
+                    if not itemIcon and not npcPin then
+                        for _, sp in ipairs(spots) do
+                            for _, q in ipairs(sp.shown) do
+                                if q.item then
+                                    for _, act in ipairs(q.acts or {}) do
+                                        if act == "loot" then itemIcon = q.item break end
+                                    end
+                                end
+                                if itemIcon then break end
+                            end
+                            if itemIcon then break end
+                        end
+                    end
+
+                    if itemIcon or npcPin then
 
 
 
                         local file
-                        if pin.itemIcon and C_Item and type(C_Item.GetItemIconByID) == "function" then
-                            local okI, got = pcall(C_Item.GetItemIconByID, pin.itemIcon)
+                        if itemIcon and C_Item and type(C_Item.GetItemIconByID) == "function" then
+                            local okI, got = pcall(C_Item.GetItemIconByID, itemIcon)
                             if okI and got then file = got end
                         end
                         b.icon:SetTexture(file or pin.iconFile or "Interface\\Icons\\INV_Misc_QuestionMark")
@@ -2491,7 +2549,7 @@ do
                     if b.icon.SetDesaturated then b.icon:SetDesaturated(idle) end
                     b.icon:SetAlpha(idle and 0.75 or 1)
                     local size = math.max(22, math.floor((baseH or 0) * 0.07))
-                    if pin.itemIcon or npcPin then size = math.max(16, math.floor(size * 0.72)) end
+                    if itemIcon or npcPin then size = math.max(16, math.floor(size * 0.72)) end
                     b:SetSize(size, size)
                     FDJ.StrokeIcon(b, b.icon, size)
                     b:SetFrameLevel(holder:GetFrameLevel() + 15)
@@ -2520,12 +2578,54 @@ do
                     end
                     b:SetPoint("CENTER", holder, "TOPLEFT", qx, -qy)
                     b:Show()
+                    if FDJ.MapPathMarkItem then pcall(FDJ.MapPathMarkItem, b) end
                 end
             end
         end
         for i = n + 1, #pool do pool[i]:Hide() end
         return n
     end
+
+
+
+
+
+
+
+
+
+
+    function FDJ.MapQuestItemSpots(dungeonName)
+        local out = {}
+        local list = dungeonName and FDJ.MAP_QUEST_PINS and FDJ.MAP_QUEST_PINS[dungeonName]
+        if type(list) ~= "table" then return out end
+        local faction = (last and last[1] == dungeonName) and last[7] or nil
+        if not faction and UnitFactionGroup then
+            local ok, f = pcall(UnitFactionGroup, "player")
+            if ok then faction = Plain(f) end
+        end
+        for _, pin in ipairs(list) do
+            if type(pin.npc) ~= "table" and type(pin.x) == "number" and type(pin.y) == "number" then
+                local shown, loot = false, false
+                for _, spot in ipairs(pin.spots or {}) do
+                    for _, q in ipairs(spot.quests or {}) do
+                        if Shown(q, faction) then
+                            shown = true
+                            for _, act in ipairs(q.acts or {}) do
+                                if act == "loot" then loot = true end
+                            end
+                        end
+                    end
+                end
+                if shown and (loot or pin.itemIcon) then
+                    out[#out + 1] = { floor = pin.floor or 1, x = pin.x, y = pin.y }
+                end
+            end
+        end
+        return out
+    end
+
+    function FDJ.MapQuestPinButtons() return pool end
 
 
 

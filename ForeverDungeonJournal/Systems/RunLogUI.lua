@@ -3333,6 +3333,10 @@ local function BuildTracker()
     close:SetSize(22, 22)
     close:SetPoint("TOPRIGHT", -2, -2)
     close:SetScript("OnClick", function()
+
+
+        local run = TrackedRun()
+        if run and FDJ.RunLogEndFinalOutside then pcall(FDJ.RunLogEndFinalOutside, run) end
         FDJ.ToggleRunTracker(false)
         if FDJ.trackerHint then FDJ.trackerHint:Hide() end
 
