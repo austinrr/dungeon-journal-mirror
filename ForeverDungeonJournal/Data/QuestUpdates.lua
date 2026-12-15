@@ -9898,3 +9898,311 @@ do
     end
 end
 
+
+
+
+
+
+
+
+
+
+
+
+do
+    FDJ.ARROW_VIAS = FDJ.ARROW_VIAS or {}
+    local IF = 1455
+    local DOOR, DOWN = "The door to Old Ironforge", "Turn left and go down"
+    local function P(x, y, label) return { mapID = IF, x = x, y = y, label = label, keep = true } end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    local STAIRS = "Climb the stairs on the left"
+
+
+
+
+
+
+    local below = { mapID = IF, x0 = 0.30, y0 = 0.42, x1 = 0.445, y1 = 0.54 }
+
+
+
+
+
+
+
+    local STAIRS_UP = {
+        { mapID = IF, x = 0.333, y = 0.481, yards = 25 },
+        { mapID = IF, x = 0.403, y = 0.483, yards = 9, below = true },
+        { mapID = IF, x = 0.396, y = 0.501, yards = 12, below = true },
+        { mapID = IF, x = 0.377, y = 0.512, yards = 12, below = true },
+        { mapID = IF, x = 0.358, y = 0.522, yards = 12, below = true },
+        { mapID = IF, x = 0.346, y = 0.502, yards = 12, below = true },
+    }
+    local function Down()
+        local door, turn = P(0.448, 0.491, DOOR), P(0.442, 0.519, DOWN)
+        door.upper, turn.upper = true, true
+        turn.reach, turn.stand = 5, true
+        return door, turn
+    end
+    do
+        local key = string.format("%s|%.4f|%.4f", tostring(IF), 0.333, 0.481)
+        if FDJ.ARROW_VIAS[key] == nil then
+            local door, turn = Down()
+            local foot = P(0.409, 0.465, DOWN)
+
+
+            foot.passAt = STAIRS_UP
+            FDJ.ARROW_VIAS[key] = { reach = 10, leg = 4, below = below, door, turn, foot }
+        end
+    end
+    do
+
+
+
+
+
+        local key = string.format("%s|%.4f|%.4f", tostring(IF), 0.322, 0.445)
+        if FDJ.ARROW_VIAS[key] == nil then
+            local door, turn = Down()
+            local foot = P(0.409, 0.465, DOWN)
+            foot.passAt = { { mapID = IF, x = 0.322, y = 0.445, yards = 30 } }
+            for _, pa in ipairs(STAIRS_UP) do table.insert(foot.passAt, pa) end
+            FDJ.ARROW_VIAS[key] = { reach = 10, leg = 4, below = below, finalLine = "ARROW_JUMP_DOWN", finalSkip = 12, door, turn, foot }
+        end
+    end
+    local LINES = {
+        deDE = { "Die Tür nach Old Ironforge", "Links abbiegen und nach unten gehen", "Steig die Treppe links hinauf" },
+        frFR = { "La porte vers Old Ironforge", "Tournez à gauche et descendez", "Montez l'escalier à gauche" },
+        esES = { "La puerta a Old Ironforge", "Gira a la izquierda y baja", "Sube las escaleras de la izquierda" },
+        esMX = { "La puerta a Old Ironforge", "Gira a la izquierda y baja", "Sube las escaleras de la izquierda" },
+        itIT = { "La porta per Old Ironforge", "Gira a sinistra e scendi", "Sali le scale a sinistra" },
+        ptBR = { "A porta para Old Ironforge", "Vire à esquerda e desça", "Suba a escada à esquerda" },
+        ruRU = { "Дверь в Old Ironforge", "Поверните налево и спуститесь вниз", "Поднимитесь по лестнице слева" },
+        koKR = { "Old Ironforge로 가는 문", "왼쪽으로 돌아 아래로 내려가세요", "왼쪽 계단을 올라가세요" },
+        zhCN = { "通往Old Ironforge的门", "向左转，然后往下走", "走左边的楼梯上去" },
+        zhTW = { "通往Old Ironforge的門", "向左轉，然後往下走", "走左邊的樓梯上去" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, lines in pairs(LINES) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for i, english in ipairs({ DOOR, DOWN, STAIRS }) do
+            if content.places[english] == nil then content.places[english] = lines[i] end
+        end
+    end
+end
+do
+    local jump = {
+        enUS = "Jump down", deDE = "Spring runter", frFR = "Sautez en bas", esES = "Salta abajo",
+        itIT = "Salta giù", ptBR = "Pule para baixo", ruRU = "Спрыгните вниз", koKR = "아래로 뛰어내리세요",
+        zhCN = "跳下去", zhTW = "跳下去",
+    }
+    jump.esMX = jump.esES
+    for locale, text in pairs(jump) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.ARROW_JUMP_DOWN == nil then t.ARROW_JUMP_DOWN = text end
+    end
+end
+
+
+
+
+
+
+
+
+do
+    local spot = FDJ.QUEST_START_MAPS and FDJ.QUEST_START_MAPS[96394]
+    if type(spot) == "table" and spot.hintKey == nil and spot.hint == nil then
+        spot.hintKey, spot.hintNear = "ARROW_AFADRA_STAIRS", 80
+    end
+    local lines = {
+        enUS = "Climb the stairs on the left",
+        deDE = "Steig die Treppe links hinauf",
+        frFR = "Montez l'escalier à gauche",
+        esES = "Sube las escaleras de la izquierda",
+        itIT = "Sali le scale a sinistra",
+        ptBR = "Suba a escada à esquerda",
+        ruRU = "Поднимитесь по лестнице слева",
+        koKR = "왼쪽 계단을 올라가세요",
+        zhCN = "走左边的楼梯上去",
+        zhTW = "走左邊的樓梯上去",
+    }
+    lines.esMX = lines.esES
+    for locale, text in pairs(lines) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.ARROW_AFADRA_STAIRS == nil then t.ARROW_AFADRA_STAIRS = text end
+    end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+do
+    FDJ.ARROW_WALLED = FDJ.ARROW_WALLED or {}
+    local W = 1436
+    local WAY = "Entrance to Gold Coast Quarry's tunnels"
+    local known = false
+    for _, place in ipairs(FDJ.ARROW_WALLED) do if place.name == "Gold Coast Quarry" then known = true end end
+    if not known then
+        FDJ.ARROW_WALLED[#FDJ.ARROW_WALLED + 1] = { name = "Gold Coast Quarry", mapID = W, cave = true,
+            boxes = { { 0.270, 0.440, 0.318, 0.520 } },
+            way = { mapID = W, x = 0.315, y = 0.445, label = WAY, keep = true, inside = true, mouth = 40 } }
+    end
+    local LINES = {
+        deDE = "Eingang zu den Stollen des Goldküstensteinbruchs",
+        frFR = "Entrée des tunnels de la carrière de la côte de l'Or",
+        esES = "Entrada a los túneles de la Mina de la Costa del Oro",
+        itIT = "Ingresso dei tunnel della Cava della Costa d'Oro",
+        ptBR = "Entrada dos túneis da Pedreira Costa Dourada",
+        ruRU = "Вход в тоннели Прииска на Золотом Берегу",
+        koKR = "황금해안 채석장 갱도 입구",
+        zhCN = "金海岸矿洞入口",
+        zhTW = "金海岸礦洞入口",
+    }
+    LINES.esMX = LINES.esES
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, line in pairs(LINES) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        if content.places[WAY] == nil then content.places[WAY] = line end
+    end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+do
+    local ALBA_SPOT = { mapID = 1436, x = 0.524, y = 0.530, label = "Alba Fairmoon — Sentinel Hill inn", targetName = "Alba Fairmoon" }
+    local ALBA_AT = FDJ.Constants and FDJ.Constants.ALBA_FAIRMOON_LOCATION or "Alba Fairmoon, Sentinel Hill inn, Westfall"
+
+
+    local EXIT = "in the hills behind Moonbrook (at the Deadmines exit)"
+    local ALBA_EXIT_SPOT = { mapID = 1436, x = 0.387, y = 0.837, label = "Alba Fairmoon \226\128\148 " .. EXIT, targetName = "Alba Fairmoon" }
+    local function Fix(q)
+        if type(q) ~= "table" then return end
+        if type(q.startItem) == "table" then
+            q.providedItem = q.providedItem or { q.startItem[1], q.startItem[2], q.startItem[3] or 1, "Given when you accept the quest" }
+            q.startItem = nil
+        end
+        q.pickup = ALBA_AT
+        q.turninMap = ALBA_EXIT_SPOT
+    end
+    local d = FDJ.DB and FDJ.DB["The Deadmines"]
+    for _, q in ipairs((d and d.quests) or {}) do
+        if q.id == 92753 then Fix(q) end
+    end
+    local details = FDJ.QUEST_PREREQ_DETAILS
+    if details and details[92753] then
+        Fix(details[92753])
+        details[92753].map = details[92753].map or ALBA_SPOT
+        details[92753].turninMap = ALBA_EXIT_SPOT
+    end
+    FDJ.QUEST_START_MAPS = FDJ.QUEST_START_MAPS or {}
+    FDJ.QUEST_START_MAPS[92753] = ALBA_SPOT
+
+
+
+    local EXIT_TEXT = {
+        deDE = "in den Hügeln hinter Mondbruch (am Ausgang der Todesminen)",
+        frFR = "dans les collines derrière Ruisselune (à la sortie des Mortemines)",
+        esES = "en las colinas detrás de Arroyo de la Luna (a la salida de las Minas de la Muerte)",
+        esMX = "en las colinas detrás de Arroyo de la Luna (a la salida de las Minas de la Muerte)",
+        itIT = "sulle colline dietro Riva del Lago (all'uscita delle Miniere della Morte)",
+        ptBR = "nas colinas atrás de Arroio da Lua (na saída das Minas Mortas)",
+        ruRU = "на холмах за Луноречьем (у выхода из Мертвых копей)",
+        koKR = "달빛시내 마을 뒤편 언덕 (죽음의 폐광 출구)",
+        zhCN = "月溪镇后方的山丘上（死亡矿井出口处）",
+        zhTW = "月溪鎮後方的山丘上（死亡礦坑出口處）",
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, text in pairs(EXIT_TEXT) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        if content.places[EXIT] == nil then content.places[EXIT] = text end
+    end
+
+
+    for _, content in pairs(FDJ.ContentLocales or {}) do
+        local quests = content.quests or {}
+        if quests[92753] then quests[92753].pickup = nil end
+    end
+end
+
+
+
+
+
+
+
+
+
+
+
+do
+    FDJ.ARROW_WALLED = FDJ.ARROW_WALLED or {}
+    local D = 1411
+    local WAY = "Entrance to Skull Rock"
+    local known = false
+    for _, place in ipairs(FDJ.ARROW_WALLED) do if place.name == "Skull Rock" then known = true end end
+    if not known then
+        FDJ.ARROW_WALLED[#FDJ.ARROW_WALLED + 1] = { name = "Skull Rock", mapID = D, cave = true,
+            boxes = { { 0.510, 0.072, 0.553, 0.115 } },
+            way = { mapID = D, x = 0.551, y = 0.101, label = WAY, keep = true, inside = true, mouth = 40 } }
+    end
+    local LINES = {
+        deDE = "Eingang zum Totenkopffelsen",
+        frFR = "Entrée du Rocher du Crâne",
+        esES = "Entrada a la Roca del Cráneo",
+        itIT = "Ingresso della Roccia del Teschio",
+        ptBR = "Entrada da Rocha da Caveira",
+        ruRU = "Вход в Скалу Черепа",
+        koKR = "해골 바위 입구",
+        zhCN = "骷髅石入口",
+        zhTW = "骷髏石入口",
+    }
+    LINES.esMX = LINES.esES
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, line in pairs(LINES) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        if content.places[WAY] == nil then content.places[WAY] = line end
+    end
+end
+

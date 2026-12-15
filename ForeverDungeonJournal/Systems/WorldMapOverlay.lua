@@ -780,6 +780,25 @@ local function Tip(owner, text)
     GameTooltip:Show()
 end
 
+
+
+
+function FDJ.SetFrameLevelKeepingChildren(f, level)
+    if not f or not f.GetFrameLevel then return end
+    local base = f:GetFrameLevel()
+    local parts = {}
+    local function Collect(frame)
+        for _, child in ipairs({ frame:GetChildren() }) do
+            parts[#parts + 1] = { child, child:GetFrameLevel() - base }
+            Collect(child)
+        end
+    end
+    Collect(f)
+    level = math.max(0, math.min(level, 9000))
+    f:SetFrameLevel(level)
+    for _, p in ipairs(parts) do p[1]:SetFrameLevel(math.max(0, math.min(level + p[2], 9500))) end
+end
+
 local function MakeSmall()
     if small then return end
     small = CreateFrame("Frame", "ForeverDungeonJournalSmallMap", UIParent, "BackdropTemplate")
@@ -911,7 +930,7 @@ SmallRelease = function()
         panel:ClearAllPoints()
         for _, p in ipairs(smallSaved.points) do panel:SetPoint(p[1], p[2], p[3], p[4], p[5]) end
         if smallSaved.strata then panel:SetFrameStrata(smallSaved.strata) end
-        if smallSaved.level then panel:SetFrameLevel(smallSaved.level) end
+        if smallSaved.level then FDJ.SetFrameLevelKeepingChildren(panel, smallSaved.level) end
     end
     smallSaved = nil
     smallName = nil
@@ -935,11 +954,22 @@ local function SmallTake(dungeonName)
     end
     if FDJ.SetMapDungeon then FDJ.SetMapDungeon(dungeonName) end
     small:Show()
+
+
+
+
+
+
+    do
+        local tr = _G.ForeverDungeonJournalRunTracker
+        local target = ((tr and tr:GetFrameLevel()) or 1) + 100
+        if small:GetFrameLevel() < target then FDJ.SetFrameLevelKeepingChildren(small, target) end
+    end
     panel:SetParent(small.body)
     panel:ClearAllPoints()
     panel:SetAllPoints(small.body)
     panel:SetFrameStrata(small:GetFrameStrata())
-    panel:SetFrameLevel(small.body:GetFrameLevel() + 1)
+    FDJ.SetFrameLevelKeepingChildren(panel, small.body:GetFrameLevel() + 1)
     panel:Show()
     small.grip:SetFrameLevel(math.min(small:GetFrameLevel() + 400, 9000))
 

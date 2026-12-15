@@ -202,7 +202,206 @@ for name, floors in pairs({
             { to = 1, pts = { 0.665893, 0.560877, 0.651009, 0.518955, 0.562454, 0.464754, 0.529568, 0.454946, 0.509938, 0.457484, 0.485282, 0.482032, 0.480373, 0.494335, 0.475456, 0.573168, 0.457333, 0.634714, 0.432707, 0.681487, 0.375247, 0.728252, 0.339172, 0.775067, 0.327688, 0.779928, 0.253871, 0.777514 } },
         },
     },
+
+
+
+
+
+
+
+    ["Razorfen Kraul"] = {
+        [1] = {
+            { boss = "Death Speaker Jargba", pts = { 0.6962, 0.8272, 0.6708, 0.8231, 0.6325, 0.8026, 0.6243, 0.7789, 0.6222, 0.7184, 0.6585, 0.7091, 0.6770, 0.6937, 0.7181, 0.6917, 0.7502, 0.6804, 0.7899, 0.6332, 0.8313, 0.5647, 0.8492, 0.4953, 0.8484, 0.4799, 0.8398, 0.4607, 0.8176, 0.4440, 0.7911, 0.4029, 0.7594, 0.3823, 0.7218, 0.3323, 0.7304, 0.3220, 0.7552, 0.3271, 0.7834, 0.3567, 0.8347, 0.3849, 0.8792, 0.4221 } },
+            { boss = "Aggem Thorncurse", pts = { 0.8792, 0.4221, 0.8398, 0.4106, 0.8125, 0.3849, 0.7586, 0.3528, 0.7483, 0.3528, 0.7184, 0.3721, 0.7115, 0.3849, 0.7158, 0.4016, 0.7663, 0.4286, 0.7902, 0.4568, 0.8039, 0.4915, 0.8073, 0.5223 } },
+            { boss = "Overlord Ramtusk", pts = { 0.8073, 0.5223, 0.8022, 0.4979, 0.7534, 0.4183, 0.6953, 0.3644, 0.6397, 0.3413, 0.6303, 0.3220, 0.6269, 0.2950, 0.6183, 0.2860, 0.5910, 0.2873, 0.5773, 0.3143 } },
+            { boss = "Earthcaller Halmgar", pts = { 0.5773, 0.3143, 0.5694, 0.3575, 0.5764, 0.4179, 0.5567, 0.4442, 0.5037, 0.4554, 0.4975, 0.4613, 0.4975, 0.4712 } },
+            { boss = "Roogug", pts = { 0.4975, 0.4712, 0.4795, 0.4735, 0.4428, 0.5145, 0.4330, 0.5375, 0.4363, 0.5843 } },
+            { boss = "Agathelos the Raging", pts = { 0.4363, 0.5843, 0.3968, 0.5268, 0.3060, 0.4873, 0.2332, 0.4824, 0.2070, 0.5382, 0.1933, 0.5547, 0.1544, 0.5596, 0.1363, 0.5522, 0.1082, 0.5580, 0.0633, 0.5884, 0.0584, 0.6377, 0.0808, 0.6894 } },
+            { boss = "Charlga Razorflank", pts = { 0.0808, 0.6894, 0.0715, 0.6746, 0.0622, 0.6360, 0.0589, 0.5958, 0.0956, 0.5025, 0.0998, 0.4601, 0.1093, 0.4254, 0.1306, 0.3715, 0.1486, 0.3677, 0.1785, 0.3818, 0.2213, 0.3124 } },
+            { pts = { 0.2213, 0.3124, 0.2170, 0.3343, 0.2315, 0.3433, 0.2469, 0.3433, 0.2769, 0.3240, 0.3017, 0.3189, 0.3667, 0.3240, 0.3608, 0.3240, 0.3533, 0.3400, 0.3415, 0.3464, 0.3019, 0.3432, 0.2912, 0.3689, 0.2870, 0.4074, 0.3009, 0.4298, 0.3426, 0.4426, 0.3597, 0.4587, 0.3693, 0.5180, 0.4003, 0.6062, 0.4260, 0.6366, 0.4463, 0.6399, 0.4688, 0.6302, 0.4816, 0.6078, 0.4784, 0.5453, 0.4656, 0.5052, 0.4495, 0.4763, 0.4463, 0.4442, 0.4517, 0.4218, 0.4666, 0.3961, 0.4859, 0.3849, 0.5051, 0.3913, 0.5158, 0.4058, 0.5244, 0.4346, 0.5276, 0.5084, 0.5233, 0.5388, 0.5319, 0.5661, 0.5501, 0.5773, 0.6196, 0.5918, 0.6645, 0.5885, 0.6859, 0.5982, 0.6998, 0.6158, 0.7041, 0.6543, 0.7012, 0.6762, 0.6780, 0.7018, 0.6349, 0.7121, 0.6246, 0.7398, 0.6294, 0.7901, 0.6355, 0.8076, 0.6869, 0.8260 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+    ["Razorfen Downs"] = {
+        [1] = {
+            { boss = "Tuten'kash", pts = { 0.2472, 0.1906, 0.3200, 0.1807, 0.3392, 0.1947, 0.3595, 0.2267, 0.3819, 0.2316, 0.3972, 0.2251, 0.4241, 0.1889, 0.4410, 0.1856, 0.4553, 0.1996, 0.4586, 0.2234, 0.4301, 0.2809, 0.4295, 0.2915, 0.4372, 0.3088, 0.4783, 0.3268, 0.5034, 0.3285, 0.5467, 0.2874, 0.5801, 0.3170, 0.5927, 0.3433 } },
+            { spot = "belnistrasz", pts = { 0.5927, 0.3433, 0.6386, 0.4129, 0.6616, 0.4145, 0.6900, 0.4014, 0.6928, 0.3808, 0.6851, 0.3521, 0.6856, 0.3357, 0.7077, 0.3198, 0.7214, 0.2852, 0.7565, 0.2698, 0.7727, 0.2479, 0.7821, 0.2030, 0.7744, 0.1465 } },
+            { spot = "brazier", pts = { 0.7744, 0.1465, 0.7804, 0.2030, 0.7736, 0.2338, 0.7547, 0.2685, 0.7197, 0.2865, 0.6889, 0.3198, 0.6829, 0.3571, 0.6897, 0.3879, 0.6701, 0.4123, 0.6384, 0.4149, 0.6290, 0.4084, 0.5923, 0.3224, 0.5555, 0.2916, 0.5247, 0.2967, 0.5110, 0.3301, 0.5016, 0.3365, 0.4631, 0.3301, 0.4332, 0.3109, 0.4281, 0.2980, 0.4289, 0.2749, 0.4469, 0.2467, 0.4665, 0.2351, 0.4708, 0.2184 } },
+            { boss = "Mordresh Fire Eye", pts = { 0.4708, 0.2184, 0.4581, 0.2444, 0.4301, 0.2718, 0.4281, 0.3022, 0.4359, 0.3159, 0.4875, 0.3413, 0.5110, 0.3257, 0.5384, 0.2924, 0.5521, 0.2904, 0.5736, 0.3041, 0.6264, 0.3981, 0.6525, 0.4108, 0.6806, 0.4137, 0.6976, 0.3942, 0.6806, 0.3394, 0.6839, 0.3276, 0.7015, 0.3237, 0.7374, 0.2806, 0.7504, 0.2748, 0.7702, 0.2828, 0.7653, 0.3526, 0.7751, 0.3746, 0.8191, 0.4408, 0.8436, 0.4603, 0.8624, 0.4665 } },
+            { boss = "Glutton", pts = { 0.8624, 0.4665, 0.8591, 0.4114, 0.8436, 0.3795, 0.8110, 0.3538, 0.7832, 0.3416, 0.7465, 0.3661, 0.7465, 0.3808, 0.7555, 0.4065, 0.7547, 0.4359, 0.7343, 0.4457, 0.7106, 0.4922, 0.6919, 0.5044, 0.6307, 0.5044, 0.5923, 0.4873, 0.5589, 0.4616, 0.4821, 0.4421, 0.3923, 0.4665, 0.3632, 0.4884, 0.3367, 0.5307, 0.3376, 0.6116, 0.3444, 0.6617 } },
+            { boss = "Amnennar the Coldbringer", pts = { 0.3444, 0.6617, 0.3658, 0.7105, 0.3949, 0.7465, 0.4231, 0.7606, 0.4701, 0.7554, 0.4804, 0.7452, 0.5052, 0.6887, 0.5206, 0.6270, 0.5214, 0.5693, 0.5061, 0.5282, 0.4624, 0.4974, 0.3974, 0.4922, 0.3692, 0.5346, 0.3649, 0.5590, 0.3658, 0.6001, 0.3803, 0.6566, 0.3897, 0.6745, 0.4111, 0.6887, 0.4368, 0.6925, 0.4761, 0.6694, 0.4889, 0.6322, 0.4898, 0.5898, 0.4744, 0.5526, 0.4607, 0.5397, 0.4453, 0.5372, 0.4231, 0.5410, 0.4017, 0.5847, 0.4026, 0.6142, 0.4205, 0.6309, 0.4359, 0.6219, 0.4539, 0.5834 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+
+    ["Krol'dok Stronghold"] = {
+        [1] = {
+            { boss = "Slavecrusher Grox", pts = { 0.2089, 0.7957, 0.2063, 0.7527, 0.2129, 0.7301, 0.2605, 0.7683 } },
+            { boss = "Twilight Commander Zarmok", pts = { 0.2605, 0.7683, 0.2135, 0.7272, 0.2292, 0.7037, 0.2559, 0.6822, 0.2704, 0.6310, 0.2800, 0.6187, 0.3101, 0.6135, 0.3210, 0.6033, 0.3341, 0.6022, 0.3471, 0.6248, 0.3703, 0.6402, 0.3785, 0.6525, 0.3888, 0.6885, 0.4107, 0.7172, 0.4107, 0.7285 } },
+            { boss = "War Handler Ashka", pts = { 0.4107, 0.7285, 0.4269, 0.7318, 0.4339, 0.7476, 0.4589, 0.7575, 0.4957, 0.7614, 0.5097, 0.7529, 0.5650, 0.6345, 0.5719, 0.6027, 0.5842, 0.5986, 0.5938, 0.5791, 0.6602, 0.5504, 0.6615, 0.5380, 0.6574, 0.5339, 0.6239, 0.5288 } },
+            { boss = "Tunk", pts = { 0.6239, 0.5288, 0.6581, 0.5288, 0.6684, 0.5113, 0.6910, 0.4918 } },
+            { boss = "Zalfan Moonshadow", pts = { 0.6910, 0.4918, 0.6701, 0.4914, 0.6626, 0.4789, 0.6359, 0.4651, 0.6074, 0.4257, 0.5713, 0.4131, 0.5626, 0.4501, 0.5226, 0.4796, 0.5045, 0.5059, 0.4673, 0.5108, 0.4306, 0.4944 } },
+            { boss = "Nar'gurk", pts = { 0.4306, 0.4944, 0.4230, 0.4920, 0.4164, 0.4985, 0.3961, 0.5519, 0.3737, 0.5749 } },
+            { boss = "Bossman Toof", pts = { 0.3737, 0.5749, 0.4000, 0.5363, 0.4202, 0.5511, 0.4607, 0.5527, 0.4881, 0.5782, 0.5040, 0.5724, 0.5264, 0.5560, 0.5658, 0.5084, 0.6064, 0.4509, 0.6168, 0.4279 } },
+            { boss = "Overlord Mugg", pts = { 0.6168, 0.4279, 0.6564, 0.3664, 0.6668, 0.3382, 0.6710, 0.2881, 0.6851, 0.2387, 0.6840, 0.2027 } },
+        },
+    },
+
+
+
+
+
+
+
+
+    ["Zul'Farrak"] = {
+        [1] = {
+            { boss = "Sandarr Dunereaver", pts = { 0.5671, 0.9043, 0.5765, 0.7700, 0.5925, 0.6738, 0.5872, 0.5616, 0.5564, 0.5075, 0.5405, 0.4475, 0.5296, 0.4431, 0.5250, 0.4274 } },
+            { boss = "Zerillis", pts = { 0.5250, 0.4274, 0.5484, 0.4030 } },
+            { boss = "Theka the Martyr", pts = { 0.5484, 0.4030, 0.5872, 0.4036, 0.5923, 0.3993, 0.5930, 0.3854, 0.5868, 0.3772, 0.5766, 0.3341, 0.5533, 0.3002, 0.5328, 0.2848, 0.5286, 0.2735 } },
+            { boss = "Antu'sul", pts = { 0.5286, 0.2735, 0.5567, 0.2766, 0.5800, 0.2633, 0.5937, 0.2756, 0.6471, 0.2787 } },
+            { boss = "Witch Doctor Zum'rah", pts = { 0.6471, 0.2787, 0.6032, 0.2766, 0.5779, 0.2643, 0.5143, 0.2551, 0.4438, 0.1781 } },
+            { boss = "Shadowpriest Sezz'ziz", pts = { 0.4438, 0.1781, 0.4308, 0.1801, 0.4150, 0.2099, 0.4027, 0.2119, 0.3623, 0.1914, 0.3123, 0.2016, 0.2904, 0.1986, 0.2747, 0.1780, 0.2412, 0.1760, 0.2863, 0.1821, 0.2973, 0.1739 } },
+            { boss = "Sergeant Bly", pts = { 0.2973, 0.1739, 0.3123, 0.1626 } },
+            { boss = "Chief Ukorz Sandscalp", also = { "Ruuzlu" }, pts = { 0.3123, 0.1626, 0.3301, 0.1688, 0.3425, 0.2068, 0.4143, 0.3310, 0.4232, 0.3320 } },
+            { boss = "Hydromancer Velratha", pts = { 0.4232, 0.3320, 0.4349, 0.3279, 0.4095, 0.3166, 0.3965, 0.3012, 0.3753, 0.3084, 0.3555, 0.3012, 0.3486, 0.3156, 0.3507, 0.3484, 0.3384, 0.3721, 0.3185, 0.3803, 0.3007, 0.3680, 0.2884, 0.3680 } },
+            { boss = "Gahz'rilla", pts = { 0.2884, 0.3680, 0.3130, 0.4162 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ["Dire Maul: East"] = {
+        [1] = {
+            { spot = "pusillin", note = "dmePusillin", pts = { 0.0711, 0.3871, 0.0692, 0.3782, 0.0781, 0.3662, 0.1100, 0.3632, 0.1250, 0.3199 } },
+            { boss = "Pusillin", pts = { 0.1250, 0.3199, 0.1310, 0.4229, 0.1270, 0.4649, 0.1270, 0.6114, 0.1200, 0.6352, 0.1230, 0.6920, 0.1170, 0.7369, 0.1240, 0.7624, 0.1409, 0.7729, 0.1797, 0.7579, 0.2057, 0.7609, 0.2365, 0.7309, 0.2904, 0.7414, 0.3083, 0.7280, 0.3093, 0.2765, 0.3203, 0.2765, 0.3392, 0.2586, 0.5366, 0.2631, 0.5525, 0.2765, 0.5575, 0.3318, 0.5794, 0.3766, 0.6903, 0.3861, 0.7392, 0.4011, 0.7462, 0.4266, 0.7452, 0.4624, 0.7281, 0.4743, 0.7162, 0.4729, 0.7112, 0.4669, 0.7112, 0.4474, 0.7162, 0.4429, 0.7641, 0.4474 } },
+            { boss = "Lethtendris", pts = { 0.7641, 0.4474, 0.7521, 0.3817, 0.7083, 0.3667, 0.6394, 0.3653, 0.6086, 0.3772, 0.5777, 0.3727, 0.5647, 0.3563, 0.5557, 0.3308, 0.5557, 0.2785, 0.5478, 0.2651, 0.4496, 0.2615, 0.4405, 0.2719, 0.4286, 0.3736, 0.4047, 0.4125, 0.4008, 0.4349, 0.4008, 0.6054, 0.3989, 0.5987, 0.3968, 0.6092, 0.3968, 0.6271, 0.4088, 0.6705, 0.4287, 0.6810, 0.4367, 0.6690, 0.4367, 0.4837 } },
+            { to = 2, pts = { 0.4367, 0.4837, 0.4328, 0.5674, 0.4417, 0.6121, 0.4777, 0.6345, 0.5205, 0.6345 } },
+        },
+        [2] = {
+            { boss = "Hydrospawn", pts = { 0.6101, 0.8160, 0.6267, 0.8411, 0.6339, 0.8768, 0.6327, 0.8999, 0.6221, 0.9142, 0.6007, 0.9231, 0.5744, 0.9034, 0.5590, 0.8179, 0.5376, 0.7591, 0.5376, 0.7180 } },
+            { boss = "Zevrim Thornhoof", pts = { 0.5376, 0.7180, 0.5398, 0.6545, 0.5624, 0.6109, 0.5836, 0.5369, 0.5976, 0.5187, 0.6055, 0.5206, 0.6194, 0.5469, 0.6225, 0.6783, 0.6164, 0.6920, 0.5928, 0.7029, 0.5769, 0.7431 } },
+            { spot = "column", note = "dmeColumn", pts = { 0.5769, 0.7431, 0.5794, 0.7352, 0.5663, 0.7458, 0.5449, 0.7476, 0.5294, 0.7707, 0.5354, 0.8652, 0.5294, 0.8957, 0.5188, 0.9081, 0.5045, 0.9063, 0.4166, 0.8207, 0.4000, 0.7833, 0.3940, 0.7458, 0.4106, 0.6942, 0.4106, 0.6621, 0.4000, 0.6336, 0.3929, 0.5782, 0.4048, 0.4856, 0.4055, 0.3087, 0.4226, 0.2905, 0.5104, 0.2771, 0.5370, 0.2425 } },
+            { boss = "Alzzin the Wildshaper", pts = { 0.5370, 0.2425, 0.5510, 0.2553, 0.5516, 0.2726, 0.5638, 0.2889 } },
+        },
+
+        both = {
+            { spot = "pusillin", note = "dmePusillin", pts = { 0.0145, 0.3957, 0.0132, 0.3896, 0.0193, 0.3813, 0.0412, 0.3793, 0.0515, 0.3495 } },
+            { boss = "Pusillin", pts = { 0.0515, 0.3495, 0.0556, 0.4203, 0.0529, 0.4491, 0.0529, 0.5497, 0.0481, 0.5661, 0.0501, 0.6051, 0.0460, 0.6359, 0.0508, 0.6534, 0.0624, 0.6606, 0.0891, 0.6503, 0.1069, 0.6524, 0.1281, 0.6318, 0.1651, 0.6390, 0.1774, 0.6298, 0.1781, 0.3197, 0.1856, 0.3197, 0.1986, 0.3074, 0.3342, 0.3105, 0.3451, 0.3197, 0.3485, 0.3577, 0.3636, 0.3885, 0.4397, 0.3950, 0.4733, 0.4053, 0.4781, 0.4228, 0.4774, 0.4474, 0.4657, 0.4556, 0.4575, 0.4546, 0.4541, 0.4505, 0.4541, 0.4371, 0.4575, 0.4340, 0.4904, 0.4371 } },
+            { boss = "Lethtendris", pts = { 0.4904, 0.4371, 0.4822, 0.3920, 0.4521, 0.3817, 0.4048, 0.3807, 0.3836, 0.3889, 0.3624, 0.3858, 0.3535, 0.3745, 0.3473, 0.3570, 0.3473, 0.3211, 0.3419, 0.3119, 0.2744, 0.3094, 0.2682, 0.3166, 0.2600, 0.3864, 0.2436, 0.4131, 0.2409, 0.4285, 0.2409, 0.5456, 0.2396, 0.5410, 0.2382, 0.5482, 0.2382, 0.5605, 0.2464, 0.5903, 0.2601, 0.5975, 0.2656, 0.5893, 0.2656, 0.4620 } },
+            { teleport = true, pts = { 0.2656, 0.4620, 0.2629, 0.5195, 0.2690, 0.5502, 0.2937, 0.5656, 0.3231, 0.5656 } },
+            { boss = "Hydrospawn", pts = { 0.9187, 0.6930, 0.9301, 0.7102, 0.9350, 0.7347, 0.9342, 0.7506, 0.9269, 0.7604, 0.9122, 0.7665, 0.8942, 0.7530, 0.8836, 0.6943, 0.8689, 0.6539, 0.8689, 0.6257 } },
+            { boss = "Zevrim Thornhoof", pts = { 0.8689, 0.6257, 0.8704, 0.5821, 0.8859, 0.5521, 0.9005, 0.5013, 0.9101, 0.4888, 0.9155, 0.4901, 0.9251, 0.5082, 0.9272, 0.5984, 0.9230, 0.6078, 0.9068, 0.6153, 0.8959, 0.6429 } },
+            { spot = "column", note = "dmeColumn", pts = { 0.8959, 0.6429, 0.8976, 0.6375, 0.8886, 0.6448, 0.8739, 0.6460, 0.8633, 0.6619, 0.8674, 0.7268, 0.8633, 0.7477, 0.8560, 0.7562, 0.8462, 0.7550, 0.7858, 0.6962, 0.7744, 0.6705, 0.7703, 0.6448, 0.7817, 0.6093, 0.7817, 0.5873, 0.7744, 0.5677, 0.7695, 0.5297, 0.7777, 0.4661, 0.7782, 0.3446, 0.7899, 0.3321, 0.8502, 0.3229, 0.8685, 0.2991 } },
+            { boss = "Alzzin the Wildshaper", pts = { 0.8685, 0.2991, 0.8781, 0.3079, 0.8785, 0.3198, 0.8869, 0.3310 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ["Lower Blackrock Spire"] = {
+        [1] = {
+            { boss = "Burning Felguard", pts = { 0.4518, 0.4383, 0.4607, 0.4537, 0.4580, 0.4794, 0.4723, 0.4917, 0.4812, 0.4794, 0.4826, 0.4599, 0.4997, 0.4465, 0.5168, 0.4116, 0.5360, 0.3972 } },
+            { spot = "pike", note = "lbrsPike", pts = { 0.5360, 0.3972, 0.5579, 0.3859, 0.5750, 0.3901, 0.5914, 0.4280, 0.6544, 0.4311, 0.6653, 0.4640, 0.6612, 0.5328, 0.6715, 0.5913 } },
+            { boss = "Highlord Omokk", pts = { 0.6715, 0.5913, 0.6557, 0.5820, 0.6161, 0.5882, 0.5914, 0.5759, 0.4285, 0.5759, 0.4059, 0.5605, 0.3957, 0.5697, 0.3895, 0.5882 } },
+            { boss = "Spirestone Butcher", pts = { 0.3895, 0.5882, 0.3888, 0.5728, 0.4094, 0.5656, 0.4600, 0.5779, 0.4983, 0.5728 } },
+            { spot = "ledge", note = "lbrsLedge", pts = { 0.4983, 0.5728, 0.5052, 0.5677 } },
+            { to = 2, pts = { 0.5052, 0.5677, 0.5052, 0.5420, 0.5209, 0.5369, 0.5291, 0.5112, 0.5353, 0.5174, 0.5339, 0.5379 } },
+        },
+        [2] = {
+            { boss = "Shadow Hunter Vosh'gajin", pts = { 0.5331, 0.5224, 0.5353, 0.5634, 0.5517, 0.6094, 0.5535, 0.6937 } },
+            { spot = "bijou", doneFaction = { Alliance = { 5001 }, Horde = { 4982 } }, pts = { 0.5535, 0.6937, 0.5540, 0.6122, 0.5592, 0.5938, 0.5737, 0.5826, 0.6197, 0.5833, 0.6305, 0.5741, 0.6283, 0.5294 } },
+            { to = 3, pts = { 0.6283, 0.5294, 0.6301, 0.5728, 0.5990, 0.5826, 0.5937, 0.5991, 0.5977, 0.6280, 0.5928, 0.6392, 0.5670, 0.6418 } },
+            { boss = "Crystal Fang", pts = { 0.6469, 0.7041, 0.6636, 0.7117 } },
+            { boss = "Mother Smolderweb", pts = { 0.6636, 0.7117, 0.6570, 0.7307, 0.6220, 0.7314, 0.6193, 0.7380 } },
+            { boss = "Bannok Grimaxe", pts = { 0.6193, 0.7380, 0.6093, 0.7307, 0.5738, 0.7307, 0.5580, 0.7504, 0.5269, 0.7491 } },
+            { to = 4, pts = { 0.5269, 0.7491, 0.4958, 0.7294 } },
+        },
+        [3] = {
+            { boss = "Mor Grayhoof", pts = { 0.5681, 0.6397, 0.5547, 0.6366, 0.5485, 0.6191, 0.5322, 0.6134, 0.5268, 0.6015 } },
+            { boss = "War Master Voone", pts = { 0.5268, 0.6015, 0.5209, 0.5665, 0.5247, 0.5458 } },
+
+
+
+
+
+
+
+
+            { spot = "tazzalor", flow = true, pts = { 0.5247, 0.5458, 0.5209, 0.5665, 0.5280, 0.5884, 0.5280, 0.6122, 0.5443, 0.6172, 0.5635, 0.6397, 0.6619, 0.6424, 0.6652, 0.6311, 0.6619, 0.4921, 0.6176, 0.4658 } },
+            { spot = "bijousearch", search = "lbrsBijouSearch", note = "lbrsBijouSearch", pts = { 0.6176, 0.4658, 0.5842, 0.4833, 0.5278, 0.4858, 0.5195, 0.4934, 0.5166, 0.5090, 0.4932, 0.5215, 0.4865, 0.5785, 0.4911, 0.6474, 0.5194, 0.6523, 0.5281, 0.6876, 0.5741, 0.7090 } },
+            { spot = "pyromancer", note = "lbrsPyromancer", pts = { 0.5741, 0.7090, 0.5851, 0.7426, 0.5812, 0.7722 } },
+            { to = 2, pts = { 0.5812, 0.7722, 0.5840, 0.7098, 0.5878, 0.7016, 0.6349, 0.6967, 0.6469, 0.7041 } },
+        },
+        [4] = {
+            { boss = "Urok Doomhowl", pts = { 0.4958, 0.7294, 0.5068, 0.7402, 0.4862, 0.7274, 0.4726, 0.7030, 0.4520, 0.6298, 0.4529, 0.5605 } },
+            { to = 5, pts = { 0.4529, 0.5605, 0.4520, 0.5528, 0.4358, 0.5502, 0.4272, 0.5656, 0.4281, 0.7890 } },
+        },
+        [5] = {
+            { boss = "Quartermaster Zigris", pts = { 0.4281, 0.7890, 0.4295, 0.7664, 0.4304, 0.7907, 0.4364, 0.7946, 0.5202, 0.8010, 0.5270, 0.8113, 0.5330, 0.8421, 0.5390, 0.8421 } },
+            { boss = "Halycon", note = "lbrsWorgPup", pts = { 0.5390, 0.8421, 0.5270, 0.8293, 0.5245, 0.8062, 0.5193, 0.8023, 0.3953, 0.7907, 0.3859, 0.7946, 0.3799, 0.8062, 0.3782, 0.8383 } },
+            { boss = "Gizrul the Slavener", pts = { 0.3782, 0.8383, 0.3739, 0.8190, 0.3765, 0.8023, 0.3962, 0.7920 } },
+            { to = 6, pts = { 0.3962, 0.7920, 0.3970, 0.7355, 0.3876, 0.7240, 0.3662, 0.7163, 0.3611, 0.7022, 0.3714, 0.6855, 0.3739, 0.6059, 0.3782, 0.6007, 0.4082, 0.6020 } },
+        },
+        [6] = {
+            { boss = "Overlord Wyrmthalak", pts = { 0.4082, 0.6020, 0.5235, 0.6035, 0.5454, 0.6121, 0.5552, 0.6450, 0.5990, 0.6511, 0.6059, 0.6285, 0.6031, 0.5947, 0.5867, 0.5885, 0.5771, 0.5957 } },
+        },
+    },
 }) do FDJ.MAP_PATHS[name] = floors end
+
+
+
+
+
+
+
 
 
 
@@ -292,6 +491,104 @@ FDJ.MAP_PATHS_FACTION["City of Dalaran"] = {
 }
 
 
+do
+    local bfd = FDJ.MAP_PATHS_FACTION["Blackfathom Deeps"] or {}
+    FDJ.MAP_PATHS_FACTION["Blackfathom Deeps"] = bfd
+
+
+
+
+
+
+
+
+
+
+    bfd.Horde = {
+        [1] = {
+            { boss = "Ghamoo-ra", pts = { 0.4616, 0.1041, 0.4900, 0.1342, 0.5251, 0.2069, 0.5418, 0.3196, 0.5685, 0.3697, 0.5718, 0.3872, 0.5685, 0.4323, 0.5518, 0.4474, 0.5317, 0.4474, 0.5251, 0.4198, 0.5334, 0.3922, 0.5317, 0.3772, 0.5050, 0.3547, 0.4599, 0.3471, 0.4415, 0.3622, 0.4365, 0.3747, 0.4315, 0.4223, 0.4198, 0.4674, 0.3931, 0.5100, 0.3614, 0.5451, 0.3313, 0.6077 } },
+            { boss = "Lady Sarevess", pts = { 0.3313, 0.6077, 0.3145, 0.6026, 0.3038, 0.5898, 0.2632, 0.4791, 0.2044, 0.4246, 0.1434, 0.4310, 0.1134, 0.3909 } },
+            { boss = "Gelihast", pts = { 0.1134, 0.3909, 0.1423, 0.4278, 0.2108, 0.4342, 0.2407, 0.4647, 0.2535, 0.5240, 0.2514, 0.5946, 0.2332, 0.6459, 0.2022, 0.7036, 0.2001, 0.7340, 0.2076, 0.7517, 0.2204, 0.7533, 0.2439, 0.7308, 0.2739, 0.7260, 0.2910, 0.7084, 0.3113, 0.7116, 0.3166, 0.7196, 0.3283, 0.7775, 0.3216, 0.8537, 0.3123, 0.8878, 0.3323, 0.9078, 0.3644, 0.9038, 0.3844, 0.9238, 0.4512, 0.9339, 0.5100, 0.8978, 0.5421, 0.8477, 0.5648, 0.7996, 0.5768, 0.7375, 0.5780, 0.7061, 0.5749, 0.6831, 0.5569, 0.6378, 0.5421, 0.5766 } },
+            { to = 2, pts = { 0.5421, 0.5766, 0.5622, 0.6443, 0.5749, 0.7081, 0.6016, 0.7166, 0.6178, 0.7054 } },
+        },
+        [2] = {
+            { boss = "Lorgus Jett", pts = { 0.3347, 0.2820, 0.3564, 0.2920, 0.3881, 0.2945, 0.3965, 0.3246, 0.3981, 0.3998, 0.3914, 0.4449, 0.3647, 0.5275, 0.3514, 0.5476, 0.3246, 0.5701, 0.3113, 0.5902, 0.3013, 0.6202, 0.2996, 0.6503, 0.3280, 0.7004 } },
+            { boss = "Baron Aquanis", pts = { 0.3280, 0.7004, 0.3359, 0.6649, 0.3438, 0.6511, 0.4031, 0.6517, 0.4098, 0.6573, 0.4081, 0.6811, 0.4240, 0.6843, 0.4282, 0.6930, 0.4081, 0.7193, 0.4232, 0.7206 } },
+            { to = 3, pts = { 0.4232, 0.7206, 0.4368, 0.7317, 0.4468, 0.7617, 0.4672, 0.7755 } },
+            { boss = "Twilight Lord Kelris", pts = { 0.4672, 0.7755, 0.4545, 0.7634, 0.4353, 0.7075, 0.4178, 0.6918, 0.4099, 0.6924, 0.4068, 0.7555, 0.4121, 0.8120, 0.4624, 0.8081, 0.4659, 0.8416, 0.4764, 0.8429, 0.5224, 0.8094 } },
+            { boss = "Aku'mai", pts = { 0.5224, 0.8094, 0.5102, 0.7923, 0.5461, 0.7943, 0.5189, 0.8297, 0.5150, 0.8435, 0.5435, 0.8429, 0.5513, 0.8212, 0.5588, 0.8159, 0.5964, 0.8146, 0.6126, 0.8183, 0.6433, 0.8518, 0.6577, 0.8584, 0.7545, 0.8597, 0.8202, 0.8525, 0.8614, 0.8623 } },
+        },
+        [3] = {
+            { boss = "Old Serra'kis", pts = { 0.3764, 0.6052, 0.4198, 0.6177, 0.4516, 0.6177, 0.5501, 0.5626, 0.5668, 0.5150, 0.5701, 0.3697, 0.5852, 0.2870 } },
+            { to = 2, pts = { 0.5852, 0.2870, 0.5802, 0.3647, 0.5685, 0.4298, 0.5735, 0.5426, 0.5651, 0.5751, 0.5267, 0.6102, 0.4432, 0.6403, 0.4015, 0.6453, 0.3413, 0.6352 } },
+        },
+    }
+end
+
+
+
+
+
+
+
+
+
+
+
+
+do
+    local uld = FDJ.MAP_PATHS_FACTION["Uldaman"] or {}
+    FDJ.MAP_PATHS_FACTION["Uldaman"] = uld
+    uld.Alliance = {
+        [1] = {
+            { boss = "Revelosh", pts = { 0.6741, 0.7290, 0.6555, 0.7339, 0.6528, 0.8078, 0.6429, 0.8185, 0.6331, 0.8193, 0.6199, 0.8103, 0.6183, 0.7586, 0.6057, 0.7512, 0.5707, 0.7577, 0.5657, 0.8152, 0.5433, 0.8105, 0.5330, 0.7890, 0.5316, 0.7223 } },
+            { spot = "dwarves", pts = { 0.5316, 0.7223, 0.5337, 0.6381, 0.5303, 0.7992, 0.5638, 0.8239, 0.5706, 0.8537, 0.5836, 0.8608, 0.5919, 0.8742, 0.5898, 0.8999, 0.5672, 0.9286, 0.5706, 0.9163, 0.5919, 0.9091, 0.6014, 0.8978, 0.6151, 0.9009, 0.6288, 0.9194 } },
+            { boss = "Ironaya", pts = { 0.6288, 0.9194, 0.6021, 0.8937, 0.5857, 0.8639, 0.5706, 0.8526, 0.5542, 0.8136, 0.5316, 0.8044, 0.5309, 0.7274, 0.4755, 0.7233, 0.4474, 0.7315, 0.3694, 0.7366 } },
+            { boss = "Ancient Stone Keeper", pts = { 0.3694, 0.7366, 0.4260, 0.7272, 0.4328, 0.7190, 0.4356, 0.6995, 0.4253, 0.6728, 0.3931, 0.6461, 0.3911, 0.6348, 0.4191, 0.6040, 0.4232, 0.5670, 0.4301, 0.5516, 0.4746, 0.5465, 0.4951, 0.5270, 0.4965, 0.5147, 0.4800, 0.4870, 0.4753, 0.4367 } },
+            { boss = "Obsidian Sentinel", pts = { 0.4753, 0.4367, 0.4725, 0.4603, 0.4561, 0.4705, 0.4534, 0.4880, 0.3829, 0.4911, 0.3664, 0.4993, 0.3664, 0.5537, 0.3555, 0.5619, 0.3267, 0.5455, 0.3117, 0.5742, 0.2918, 0.5845, 0.2884, 0.6040 } },
+            { boss = "Galgann Firehammer", pts = { 0.2884, 0.6040, 0.2928, 0.5787, 0.3168, 0.5561, 0.3271, 0.5274, 0.3264, 0.4883, 0.3127, 0.4545, 0.3113, 0.4339, 0.3339, 0.3846, 0.3309, 0.3874, 0.3331, 0.3620, 0.3210, 0.3464, 0.2882, 0.3423, 0.2668, 0.3275 } },
+            { boss = "Grimlok", note = "uldGems", pts = { 0.2668, 0.3275, 0.2542, 0.3250, 0.2619, 0.3086, 0.2613, 0.2946, 0.2657, 0.3152, 0.2849, 0.3414, 0.3029, 0.3439, 0.3166, 0.3234, 0.3210, 0.2815, 0.2898, 0.2224, 0.2756, 0.2199, 0.2378, 0.2700, 0.2192, 0.2569 } },
+            { to = 2, pts = { 0.2192, 0.2569, 0.2280, 0.2667, 0.2418, 0.2679, 0.2698, 0.2259, 0.2798, 0.2203, 0.2940, 0.2291, 0.3161, 0.2729, 0.3558, 0.2848, 0.3679, 0.2980, 0.3913, 0.3011, 0.4084, 0.3293, 0.4243, 0.3330, 0.4376, 0.3243, 0.4493, 0.2992, 0.4452, 0.2510, 0.4314, 0.2159, 0.4344, 0.2131, 0.4120, 0.1377, 0.3949, 0.0976, 0.4034, 0.0720, 0.4376, 0.0575, 0.4547, 0.0656, 0.4943, 0.2002, 0.4847, 0.2163, 0.4729, 0.2211 } },
+        },
+        [2] = {
+            { boss = "Archaedas", pts = { 0.6429, 0.4154, 0.6857, 0.5501, 0.6900, 0.5677, 0.6857, 0.5837, 0.5916, 0.6350, 0.5777, 0.6222, 0.5531, 0.4988 } },
+            { pts = { 0.5531, 0.4988, 0.5231, 0.4170, 0.5028, 0.3320 } },
+        },
+    }
+end
+
+
+
+
+
+
+
+
+
+
+
+FDJ.MAP_PATH_VARIANTS = FDJ.MAP_PATH_VARIANTS or {}
+FDJ.MAP_PATH_VARIANTS["Blackrock Depths"] = {
+    {
+        key = "lava", label = "lava",
+        floors = {
+            [1] = {
+                { to = 2, pts = { 0.3366, 0.7848, 0.3597, 0.7655, 0.3631, 0.7398, 0.3580, 0.6962, 0.3674, 0.6641, 0.3777, 0.6602, 0.3973, 0.6679, 0.4136, 0.6538 } },
+            },
+            [2] = {
+
+
+
+                { spot = "window", note = "lavaWindow", pts = { 0.4197, 0.9436, 0.4214, 0.9029, 0.4331, 0.8972, 0.4419, 0.8709, 0.4586, 0.8672, 0.4690, 0.8409, 0.4732, 0.8077, 0.4602, 0.7845 } },
+                { boss = "Lord Incendius", note = "lavaJump", pts = { 0.4602, 0.7845, 0.4719, 0.7807, 0.4782, 0.7532, 0.4741, 0.7564, 0.4865, 0.7410, 0.5501, 0.6178, 0.5645, 0.6014 } },
+                { boss = "Magmus", pts = { 0.5645, 0.6014, 0.5501, 0.5922, 0.5537, 0.5890, 0.5503, 0.5685, 0.5742, 0.5210, 0.5785, 0.4670, 0.5417, 0.3862, 0.5366, 0.3630, 0.5383, 0.3476, 0.5614, 0.3168, 0.6238, 0.3142, 0.6324, 0.3065, 0.6367, 0.2847, 0.6332, 0.2706, 0.6127, 0.2693, 0.5999, 0.2565, 0.5828, 0.2205, 0.6354, 0.1500, 0.7011, 0.1434, 0.7033, 0.0917, 0.7098, 0.0794, 0.7263, 0.0835, 0.7389, 0.1073, 0.7963, 0.1139 } },
+                { boss = "Emperor Dagran Thaurissan", pts = { 0.7963, 0.1139, 0.8999, 0.1201 } },
+                { boss = "Princess Moira Bronzebeard", pts = { 0.8999, 0.1201, 0.9494, 0.1168 } },
+            },
+        },
+    },
+}
+
 local SPEED = 0.055
 local PAUSE = 0.9
 
@@ -317,6 +614,14 @@ local COLOR = { 1.00, 0.82, 0.10 }
 local PATH_UI = {
     show = { enUS = "Show path", deDE = "Pfad zeigen", frFR = "Afficher le chemin", esES = "Mostrar camino", itIT = "Mostra percorso",
         ptBR = "Mostrar caminho", ruRU = "Показать путь", koKR = "경로 보기", zhCN = "显示路线", zhTW = "顯示路線" },
+
+
+
+    showQuest = { enUS = "Show quest run path", deDE = "Questlauf-Pfad zeigen", frFR = "Afficher le parcours de quêtes", esES = "Mostrar ruta de misiones",
+        itIT = "Mostra percorso missioni", ptBR = "Mostrar rota de missões", ruRU = "Показать путь заданий", koKR = "퀘스트 경로 보기",
+        zhCN = "显示任务路线", zhTW = "顯示任務路線" },
+    lava = { enUS = "Lava Run Path", deDE = "Lava-Run-Pfad", frFR = "Parcours Lava Run", esES = "Ruta Lava Run", itIT = "Percorso Lava Run",
+        ptBR = "Rota Lava Run", ruRU = "Путь лава-рана", koKR = "용암 런 경로", zhCN = "岩浆速通路线", zhTW = "岩漿速通路線" },
     hide = { enUS = "Hide path", deDE = "Pfad ausblenden", frFR = "Masquer le chemin", esES = "Ocultar camino", itIT = "Nascondi percorso",
         ptBR = "Ocultar caminho", ruRU = "Скрыть путь", koKR = "경로 숨기기", zhCN = "隐藏路线", zhTW = "隱藏路線" },
     speed = { enUS = "Speed %.1fx", deDE = "Tempo %.1fx", frFR = "Vitesse %.1fx", esES = "Velocidad %.1fx", itIT = "Velocità %.1fx",
@@ -360,8 +665,22 @@ Path.CONTROLS_ROOM = 66
 
 
 
-local function PathsOf(dungeon)
+
+
+
+
+function Path.Variants(dungeon)
+    local list = dungeon and FDJ.MAP_PATH_VARIANTS and FDJ.MAP_PATH_VARIANTS[dungeon]
+    return (type(list) == "table" and #list > 0) and list or nil
+end
+local function PathsOfLevels(dungeon)
     if not dungeon then return nil end
+    local v = Path.variant
+    if type(v) == "table" and v.dungeon == dungeon then
+        for _, alt in ipairs(Path.Variants(dungeon) or {}) do
+            if type(alt) == "table" and alt.key == v.key then return alt.floors end
+        end
+    end
     local byFaction = FDJ.MAP_PATHS_FACTION and FDJ.MAP_PATHS_FACTION[dungeon]
     if type(byFaction) == "table" then
         local faction
@@ -372,6 +691,20 @@ local function PathsOf(dungeon)
         return faction and byFaction[faction] or nil
     end
     return FDJ.MAP_PATHS[dungeon]
+end
+
+
+
+
+
+
+local function PathsOf(dungeon)
+    local paths = PathsOfLevels(dungeon)
+    if type(paths) == "table" and type(paths.both) == "table" then
+        local both = FDJ.dungeonMapBoth
+        if type(both) == "table" and both.fdjName == dungeon then return { [1] = paths.both, fdjBoth = both } end
+    end
+    return paths
 end
 FDJ.MapPathsOf = PathsOf
 
@@ -392,7 +725,7 @@ local function Stretches(legs)
             local dx, dy = p[i + 2] - p[i], (p[i + 3] - p[i + 1]) * (668 / 1002)
             local len = math.sqrt(dx * dx + dy * dy)
             if len > 0 then
-                list[#list + 1] = { p[i], p[i + 1], p[i + 2], p[i + 3], len }
+                list[#list + 1] = { p[i], p[i + 1], p[i + 2], p[i + 3], len, leg = leg }
                 total = total + len
             end
         end
@@ -665,6 +998,150 @@ local PATH_NOTES = {
 
 
 
+
+    lavaWindow = {
+        enUS = "Jump through the window",
+        deDE = "Spring durch das Fenster",
+        frFR = "Sautez par la fenêtre",
+        esES = "Salta por la ventana",
+        itIT = "Salta dalla finestra",
+        ptBR = "Pule pela janela",
+        ruRU = "Прыгайте в окно",
+        koKR = "창문으로 뛰어내리세요",
+        zhCN = "从窗户跳出去",
+        zhTW = "從窗戶跳出去",
+    },
+    lavaJump = {
+        enUS = "Now jump in the lava",
+        deDE = "Spring jetzt in die Lava",
+        frFR = "Maintenant, sautez dans la lave",
+        esES = "Ahora salta a la lava",
+        itIT = "Ora salta nella lava",
+        ptBR = "Agora pule na lava",
+        ruRU = "Теперь прыгайте в лаву",
+        koKR = "이제 용암으로 뛰어드세요",
+        zhCN = "现在跳进岩浆",
+        zhTW = "現在跳進岩漿",
+    },
+
+
+
+    uldGems = {
+        enUS = "Now you have all the 3 gems, use Talvash's Phial of Scrying to turn in the quest.",
+        deDE = "Jetzt hast du alle 3 Edelsteine, benutze Talvash's Phial of Scrying, um die Quest abzugeben.",
+        frFR = "Vous avez maintenant les 3 gemmes, utilisez Talvash's Phial of Scrying pour rendre la quête.",
+        esES = "Ya tienes las 3 gemas, usa Talvash's Phial of Scrying para entregar la misión.",
+        itIT = "Ora hai tutte e 3 le gemme, usa Talvash's Phial of Scrying per consegnare la missione.",
+        ptBR = "Agora você tem as 3 gemas, use Talvash's Phial of Scrying para entregar a missão.",
+        ruRU = "Теперь у вас есть все 3 самоцвета, используйте Talvash's Phial of Scrying, чтобы сдать задание.",
+        koKR = "이제 보석 3개를 모두 모았습니다. Talvash's Phial of Scrying을 사용해 퀘스트를 완료하세요.",
+        zhCN = "现在你已集齐3颗宝石，使用Talvash's Phial of Scrying交付任务。",
+        zhTW = "現在你已集齊3顆寶石，使用Talvash's Phial of Scrying交付任務。",
+    },
+
+
+
+
+
+    lbrsPike = {
+        enUS = "Pick up the Pike from the wall",
+        deDE = "Nimm die Pike von der Wand",
+        frFR = "Prenez la pique sur le mur",
+        esES = "Coge la pica de la pared",
+        itIT = "Prendi la picca dal muro",
+        ptBR = "Pegue o pique da parede",
+        ruRU = "Возьмите пику со стены",
+        koKR = "벽에서 창을 집으세요",
+        zhCN = "从墙上拿起长矛",
+        zhTW = "從牆上拿起長矛",
+    },
+    lbrsLedge = {
+        enUS = "Jump on the ledge",
+        deDE = "Spring auf den Vorsprung",
+        frFR = "Sautez sur la corniche",
+        esES = "Salta a la cornisa",
+        itIT = "Salta sulla sporgenza",
+        ptBR = "Pule na saliência",
+        ruRU = "Запрыгните на уступ",
+        koKR = "턱 위로 뛰어오르세요",
+        zhCN = "跳上岩架",
+        zhTW = "跳上岩架",
+    },
+    lbrsPyromancer = {
+        enUS = "Kill Pyromancer for the Archmage Recipe",
+        deDE = "Töte den Pyromanten für das Erzmagier-Rezept",
+        frFR = "Tuez le pyromancien pour la recette de l'archimage",
+        esES = "Mata al piromántico para la receta del archimago",
+        itIT = "Uccidi il piromante per la ricetta dell'arcimago",
+        ptBR = "Mate o piromante para a receita do arquimago",
+        ruRU = "Убейте пироманта ради рецепта архимага",
+        koKR = "대마법사 도안을 위해 화염술사를 처치하세요",
+        zhCN = "击杀炎术师获取大法师配方",
+        zhTW = "擊殺炎術師獲取大法師配方",
+    },
+
+
+
+
+
+
+
+
+
+    lbrsBijouSearch = {
+        enUS = "Search this area for Bijou's Belongings",
+        deDE = "Durchsucht dieses Gebiet nach Bijous Habseligkeiten",
+        frFR = "Fouillez cette zone pour trouver les Affaires de Bijou",
+        esES = "Busca en esta zona las Pertenencias de Bijou",
+        itIT = "Cerca in quest'area gli Effetti di Bijou",
+        ptBR = "Procure os Pertences de Biju nesta área",
+        ruRU = "Обыщите эту область в поисках Вещей Блестяшки",
+        koKR = "이 지역에서 비쥬의 소지품을 찾으세요",
+        zhCN = "在这片区域搜寻比修的装置",
+        zhTW = "在這片區域搜尋比修的裝置",
+    },
+    lbrsWorgPup = {
+        enUS = "Use your Worg Pup Cage on one small dog",
+        deDE = "Benutze deinen Worg Pup Cage an einem kleinen Hund",
+        frFR = "Utilisez votre Worg Pup Cage sur un petit chien",
+        esES = "Usa tu Worg Pup Cage en un perro pequeño",
+        itIT = "Usa la tua Worg Pup Cage su un cagnolino",
+        ptBR = "Use sua Worg Pup Cage em um cachorrinho",
+        ruRU = "Используйте Worg Pup Cage на одном маленьком псе",
+        koKR = "작은 개 한 마리에게 Worg Pup Cage를 사용하세요",
+        zhCN = "对一只小狗使用Worg Pup Cage",
+        zhTW = "對一隻小狗使用Worg Pup Cage",
+    },
+
+
+
+    dmePusillin = {
+        enUS = "Talk to Pusillin",
+        deDE = "Sprich mit Pusillin",
+        frFR = "Parlez à Pusillin",
+        esES = "Habla con Pusillin",
+        itIT = "Parla con Pusillin",
+        ptBR = "Fale com Pusillin",
+        ruRU = "Поговорите с Пусиллином",
+        koKR = "푸실린과 대화하세요",
+        zhCN = "与普希林对话",
+        zhTW = "與普希林對話",
+    },
+    dmeColumn = {
+        enUS = "Jump on the Column then down to the Boss",
+        deDE = "Spring auf die Säule und dann hinunter zum Boss",
+        frFR = "Sautez sur la colonne, puis descendez jusqu'au boss",
+        esES = "Salta a la columna y luego baja hasta el jefe",
+        itIT = "Salta sulla colonna, poi scendi fino al boss",
+        ptBR = "Pule na coluna e depois desça até o chefe",
+        ruRU = "Запрыгните на колонну, а затем спуститесь к боссу",
+        koKR = "기둥 위로 뛰어오른 다음 우두머리에게 내려가세요",
+        zhCN = "跳上柱子，然后下去找首领",
+        zhTW = "跳上柱子，然後下去找首領",
+    },
+
+
+
     wcEscort = {
         enUS = "Talk to the NPC to start the escort.",
         deDE = "Sprich mit dem NPC, um die Eskorte zu starten.",
@@ -695,11 +1172,13 @@ local function NoteText(note)
 end
 local function HideNote()
     Path.noteHold = nil
+    Path.noteMoving = nil
     if Path.note then Path.note:Hide() end
 end
-local function ShowNote(key)
+local function ShowNote(key, moving)
     local note = PATH_NOTES[key]
     if not note then return end
+    Path.noteMoving = moving and key or nil
     local p = Path.note
     if not p then
         p = CreateFrame("Button", nil, UIParent, "BackdropTemplate")
@@ -744,7 +1223,8 @@ local function ShowNote(key)
     p.text:SetWidth(w + 2)
     local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
     p.ok:SetText(NOTE_OK[lang == "esMX" and "esES" or lang] or NOTE_OK.enUS)
-    p:SetSize(w + 30, 12 + h + 8 + 22 + 9)
+    p.ok:SetShown(not moving)
+    p:SetSize(w + 30, moving and (12 + h + 12) or (12 + h + 8 + 22 + 9))
     p:ClearAllPoints()
 
 
@@ -829,10 +1309,22 @@ local function BuildPlan(dungeon, floor)
             acc = acc + Length(legs, i, i)
             plan.ends[#plan.ends + 1] = g + acc
             if legs[i].boss or legs[i].group then
-                plan.stops[#plan.stops + 1] = { g = g + acc, boss = legs[i].boss, group = legs[i].group }
+                plan.stops[#plan.stops + 1] = { g = g + acc, boss = legs[i].boss, group = legs[i].group, also = legs[i].also }
             end
             for _, id in ipairs(type(legs[i].done) == "table" and legs[i].done or {}) do
                 plan.quests[#plan.quests + 1] = { id = id, g = g + acc }
+            end
+
+
+
+
+            if type(legs[i].doneFaction) == "table" and type(UnitFactionGroup) == "function" then
+                local okF, f = pcall(UnitFactionGroup, "player")
+                if okF and type(f) == "string" and not (type(issecretvalue) == "function" and issecretvalue(f)) then
+                    for _, id in ipairs(type(legs[i].doneFaction[f]) == "table" and legs[i].doneFaction[f] or {}) do
+                        plan.quests[#plan.quests + 1] = { id = id, g = g + acc }
+                    end
+                end
             end
         end
         seg.len = acc
@@ -843,8 +1335,14 @@ local function BuildPlan(dungeon, floor)
             local list = Stretches(sub)
             for _, spot in ipairs(spots) do
                 local key = ItemKey(spot.floor, spot.x, spot.y)
-                if spot.floor == floor and not taken[key] then
-                    local at = Along(list, spot.x, spot.y)
+
+                local sx, sy, sf = spot.x, spot.y, spot.floor
+                if byFloor.fdjBoth and FDJ.BothLevelsRemap then
+                    sx, sy = FDJ.BothLevelsRemap(byFloor.fdjBoth, spot.floor or 1, spot.x, spot.y)
+                    sf = sx and 1 or 0
+                end
+                if sf == floor and not taken[key] then
+                    local at = Along(list, sx, sy)
                     if at then
                         taken[key] = true
                         plan.items[#plan.items + 1] = { g = g + at, key = key }
@@ -884,7 +1382,8 @@ end
 
 
 
-local PATH_QUEST_NAMES = { [82062] = "Ever After", [4123] = "The Heart of the Mountain", [3802] = "Dark Iron Legacy", [4024] = "A Taste of Flame" }
+local PATH_QUEST_NAMES = { [82062] = "Ever After", [4123] = "The Heart of the Mountain", [3802] = "Dark Iron Legacy", [4024] = "A Taste of Flame",
+    [5001] = "Bijou's Belongings", [4982] = "Bijou's Belongings" }
 
 
 
@@ -983,6 +1482,7 @@ local function KillsUpTo(g)
         if stop.g <= g + 1e-6 then
             if stop.boss then Path.killed[stop.boss] = true end
             if stop.group then Path.killedGroups[stop.group] = true end
+            for _, name in ipairs(type(stop.also) == "table" and stop.also or {}) do Path.killed[name] = true end
         end
     end
     MarkKills()
@@ -1009,7 +1509,8 @@ local function Stop()
     MarkKills()
     if Path.frame then Path.frame:SetScript("OnUpdate", nil) end
     Clear()
-    if Path.button then Path.button:SetText(T("show")) end
+    Path.variant = nil
+    if Path.Labels then Path.Labels() elseif Path.button then Path.button:SetText(T("show")) end
     if Path.controls then Path.controls:Hide() end
     if Path.bar then Path.settingBar = true Path.bar:SetValue(0) Path.settingBar = nil end
 end
@@ -1122,7 +1623,7 @@ local function Tick(_, elapsed)
         local sum = 0
         for _, s in ipairs(item and {} or Path.list) do
             sum = sum + s[5]
-            if s.stop and before < sum and Path.at >= sum then
+            if s.stop and not (type(s.stop) == "table" and s.stop.flow) and before < sum and Path.at >= sum then
                 Path.at, Path.wait = sum, PAUSE
                 if type(s.stop) == "table" and s.stop.note then
                     Path.wait = 0
@@ -1144,6 +1645,25 @@ local function Tick(_, elapsed)
     elseif Path.plan and Path.plan[(Path.seg or 0) + 1] then
         Enter(Path.seg + 1, 0)
         return
+    end
+
+
+
+
+
+
+    if not Path.noteHold then
+        local sum, here = 0, nil
+        for _, s in ipairs(Path.list or {}) do
+            if Path.at < sum + s[5] then here = s break end
+            sum = sum + s[5]
+        end
+        local want = here and here.leg and here.leg.search or nil
+        if want and Path.noteMoving ~= want then
+            ShowNote(want, true)
+        elseif not want and Path.noteMoving then
+            HideNote()
+        end
     end
     Draw()
     UpdateBar()
@@ -1188,7 +1708,7 @@ Enter = function(i, offset)
     Path.seg, Path.legs = i, seg.legs
     Path.at = seg.before + math.max(0, math.min(seg.len, offset or 0))
     Path.wait, Path.on = 0, true
-    if Path.button then Path.button:SetText(T("hide")) end
+    if Path.Labels then Path.Labels() elseif Path.button then Path.button:SetText(T("hide")) end
     if Path.controls then Path.controls:Show() end
     KillsUpTo(GlobalAt())
     Path.frame:SetScript("OnUpdate", Tick)
@@ -1261,10 +1781,60 @@ local function Button(panel)
         b:SetSize(100, 22)
         Fit(b, 100, T("hide"), T("show"))
         b:SetScript("OnClick", function()
-            if Path.on then Stop() return end
+            if Path.on then
+                local other = Path.variant
+                Stop()
+                if not other then return end
+            end
             Begin()
         end)
         Path.button = b
+
+
+        local alt = CreateFrame("Button", nil, b, "UIPanelButtonTemplate")
+        if FDJ.OwnFonts then FDJ.OwnFonts(alt) end
+        alt:SetSize(100, 22)
+        alt:SetPoint("TOPLEFT", b, "BOTTOMLEFT", 0, -4)
+        alt:Hide()
+        alt:SetScript("OnClick", function()
+            local dungeon = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
+            if Path.on then
+                local mine = Path.variant
+                Stop()
+                if mine then return end
+            end
+            local list = Path.Variants(dungeon)
+            if not list then return end
+            Path.variant = { dungeon = dungeon, key = list[1].key }
+            if not Begin() then
+                Path.variant = nil
+                if Path.Labels then Path.Labels() end
+            end
+        end)
+        Path.altButton = alt
+
+
+        function Path.Labels()
+            local dungeon = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
+            local list = Path.Variants(dungeon)
+            local show = T(list and "showQuest" or "show")
+            local other = list and T(list[1].label or "lava") or nil
+            Fit(b, 100, T("hide"), show)
+            local wide = b:GetWidth() or 100
+            if other then
+                Fit(alt, 100, T("hide"), other)
+                wide = math.max(wide, alt:GetWidth() or 100)
+                alt:SetWidth(wide)
+                b:SetWidth(wide)
+            end
+            b:SetText((Path.on and not Path.variant) and T("hide") or show)
+            alt:SetText((Path.on and Path.variant) and T("hide") or (other or ""))
+            alt:SetShown(other ~= nil)
+            if Path.controls then
+                Path.controls:ClearAllPoints()
+                Path.controls:SetPoint("TOPLEFT", other and alt or b, "BOTTOMLEFT", 0, -6)
+            end
+        end
 
 
 
@@ -1394,8 +1964,7 @@ local function Button(panel)
         Path.tracker = t
     end
 
-    Fit(b, 100, T("hide"), T("show"))
-    b:SetText(Path.on and T("hide") or T("show"))
+    Path.Labels()
     if Path.ShowPlayState then Path.ShowPlayState() end
     if Path.controls then Path.controls:SetShown(Path.on and true or false) end
     if Path.speedText then Path.speedText:SetText(string.format(T("speed"), Path.speed or 1)) end
@@ -1430,10 +1999,12 @@ if type(render) == "function" then
 
                 local live = panel.fdjLiveToggle
                 local over = (live and live:IsShown() and live) or panel.fdjQuestToggle
+
+                local room = Path.CONTROLS_ROOM + (Path.Variants(FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()) and 26 or 0)
                 if over and over:IsShown() then
-                    btn:SetPoint("BOTTOMLEFT", over, "TOPLEFT", 0, 4 + Path.CONTROLS_ROOM)
+                    btn:SetPoint("BOTTOMLEFT", over, "TOPLEFT", 0, 4 + room)
                 else
-                    btn:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 10, 110 + Path.CONTROLS_ROOM)
+                    btn:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 10, 110 + room)
                 end
                 btn:SetFrameLevel(top)
 

@@ -803,7 +803,10 @@ local function RefreshWindow(win)
         row:SetWidth(width)
         row.fdjItemID = fav.id
         row.fdjStoredName = fav.name
-        row.fdjStoredSlot = fav.slot
+
+
+        local favSlot = (not fav.questID and FDJ.GameItemSlot and FDJ.GameItemSlot(fav.id)) or fav.slot
+        row.fdjStoredSlot = favSlot
         row.fdjStoredQuality = fav.quality
         row.fdjDungeon = fav.dungeon
         row.fdjBoss = fav.boss
@@ -825,7 +828,7 @@ local function RefreshWindow(win)
 
             row.slot:SetText((FDJ.QuestIconMarkup and FDJ.QuestIconMarkup(fav.questID, 14) or "|TInterface\\GossipFrame\\AvailableQuestIcon:14:14:0:0|t ") .. questName)
         else
-            row.slot:SetText(FDJ.LocalizeItemSlot and FDJ.LocalizeItemSlot(fav.slot) or (fav.slot or ""))
+            row.slot:SetText(FDJ.LocalizeItemSlot and FDJ.LocalizeItemSlot(favSlot) or (favSlot or ""))
         end
 
         local owned = false

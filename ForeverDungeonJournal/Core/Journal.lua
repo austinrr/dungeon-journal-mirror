@@ -763,7 +763,9 @@ FDJ.DUNGEON_MAPS = {
     ["Zul'Farrak"] = {
 
         floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ZulFarrakMap", texBottom = 683 / 1024 } },
-        entrance = { floor = 1, x = 0.55257, y = 0.88001, angle = 0 },
+
+
+        entrance = { floor = 1, x = 0.5650, y = 0.9015, angle = 0 },
 
 
 
@@ -1281,27 +1283,49 @@ FDJ.DUNGEON_MAPS = {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire1", texRight = 1002 / 1024, texBottom = 668 / 1024 },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire2", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpireEntrance", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire3", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire4", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpireUrok", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire5", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire6", texRight = 1002 / 1024, texBottom = 668 / 1024 },
         },
         bosses = {
-            { name = "Spirestone Butcher",       floor = 2, x = 0.499317, y = 0.582381 },
-            { name = "Spirestone Battle Lord",   floor = 2, x = 0.356029, y = 0.576434 },
-            { name = "Spirestone Lord Magus",    floor = 2, x = 0.378363, y = 0.632344 },
-            { name = "Highlord Omokk",           floor = 2, x = 0.386629, y = 0.590617 },
-            { name = "Shadow Hunter Vosh'gajin", floor = 3, x = 0.553575, y = 0.692944 },
-            { name = "War Master Voone",         floor = 4, x = 0.524849, y = 0.545465 },
-            { name = "Mor Grayhoof",             floor = 4, x = 0.525029, y = 0.600488 },
-            { name = "Mother Smolderweb",        floor = 3, x = 0.621093, y = 0.741758 },
-            { name = "Crystal Fang",             floor = 3, x = 0.665202, y = 0.712429 },
-            { name = "Urok Doomhowl",            floor = 1, x = 0.454946, y = 0.557899 },
-            { name = "Bannok Grimaxe",           floor = 3, x = 0.525357, y = 0.752035 },
-            { name = "Burning Felguard",         floor = 1, x = 0.520053, y = 0.345374 },
+
+
+
+            { name = "Spirestone Butcher",       floor = 1, x = 0.499317, y = 0.582381 },
+            { name = "Spirestone Battle Lord",   floor = 1, x = 0.356029, y = 0.576434 },
+            { name = "Spirestone Lord Magus",    floor = 1, x = 0.378363, y = 0.632344 },
+            { name = "Highlord Omokk",           floor = 1, x = 0.386629, y = 0.590617 },
+            { name = "Shadow Hunter Vosh'gajin", floor = 2, x = 0.553575, y = 0.692944 },
+            { name = "War Master Voone",         floor = 3, x = 0.524849, y = 0.545465 },
+            { name = "Mor Grayhoof",             floor = 3, x = 0.525029, y = 0.600488 },
+            { name = "Mother Smolderweb",        floor = 2, x = 0.621093, y = 0.741758 },
+            { name = "Crystal Fang",             floor = 2, x = 0.665202, y = 0.712429 },
+            { name = "Urok Doomhowl",            floor = 4, x = 0.454946, y = 0.557899 },
+            { name = "Bannok Grimaxe",           floor = 2, x = 0.525357, y = 0.752035 },
+            { name = "Burning Felguard",         floor = 1, x = 0.538922, y = 0.407186 },
             { name = "Quartermaster Zigris",     floor = 5, x = 0.539988, y = 0.844724 },
             { name = "Halycon",                  floor = 5, x = 0.379805, y = 0.840669 },
             { name = "Gizrul the Slavener",      floor = 5, x = 0.395112, y = 0.793057 },
@@ -1333,7 +1357,10 @@ FDJ.DUNGEON_MAPS = {
 
         links = {
             { x = 0.10496, y = 0.60575, to = 2, angle = 90 },
-            { x = 0.12589, y = 0.16042, to = 1, angle = 0 },
+
+
+
+            { x = 0.13574, y = 0.21669, to = 1, angle = 270 },
             { x = 0.12802, y = 0.50657, to = 4, angle = 270, color = { 0.30, 0.60, 1.00 } },
             { x = 0.34531, y = 0.58506, to = 3, angle = 45, color = { 0.30, 0.60, 1.00 } },
         },

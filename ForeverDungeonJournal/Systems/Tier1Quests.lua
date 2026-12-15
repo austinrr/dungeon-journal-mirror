@@ -278,6 +278,11 @@ function FDJ.ItemQuestHint(itemID)
     return nil
 end
 function FDJ.ItemQuestJump(itemID)
+
+    if FDJ.RaidItemQuest and FDJ.OpenQuestPage then
+        local page, quest = FDJ.RaidItemQuest(itemID)
+        if page and quest then FDJ.OpenQuestPage(page, quest) return true end
+    end
     local id = TokenQuest(itemID)
     if not (id and FDJ.OpenQuestPage) then return false end
 

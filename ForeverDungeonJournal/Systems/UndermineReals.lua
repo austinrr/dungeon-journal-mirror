@@ -1399,6 +1399,8 @@ do
     function FDJ.SetRealTrack(on)
         ForeverDungeonJournalDB = type(ForeverDungeonJournalDB) == "table" and ForeverDungeonJournalDB or {}
         ForeverDungeonJournalDB.trackReals = on and true or nil
+
+        if FDJ.UpdateRunTracker then pcall(FDJ.UpdateRunTracker) end
     end
     local function Now() return (GetServerTime and GetServerTime()) or time() end
 

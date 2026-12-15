@@ -1570,10 +1570,13 @@ do
             {278314, "Chain of the Dark Elder", "Chest, Mail", 4},
             {278321, "Snowdrift Bindings", "Wrist, Mail", 4},
             {278544, "Wildfang Chainmail", "Chest, Mail", 4},
+
+            {278316, "Froststride Sabatons", "Feet, Plate", 4},
         },
         ["Council of Thorns"] = {
-            {278269, "Basaltus' Seal", "Finger", 4},
-            {278259, "Phantom Commander Cloak", "Back", 4},
+
+
+
             {278456, "Rootbinder's Boots", "Feet, Leather", 4},
             {278443, "Leggings of Ancient Council", "Legs, Mail", 4},
 
@@ -1586,6 +1589,11 @@ do
             {278454, "Astralthorn Dagger", "Main Hand, Dagger", 4},
             {278409, "Ashleaf Treads", "Feet, Leather", 4},
             {278447, "Sacred Glade Talwar", "One-Hand, Sword", 4},
+
+            {278506, "Ring of Root and Star", "Finger", 4},
+
+            {278455, "Footwraps of Serenity", "Feet, Cloth", 4},
+            {279490, "Vanguard Greathelm", "Head, Plate", 4},
         },
         ["Anara Chillwind"] = {
             {278302, "Crown of the Crescent Hunt", "Head, Mail", 4},
@@ -1597,7 +1605,7 @@ do
             {278299, "Robe of Veiled Stars", "Chest, Cloth", 4},
             {278306, "Moonstep Slippers", "Feet, Cloth", 4},
             {278221, "Eventide Blade", "Main Hand, Sword", 4},
-            {278500, "Convergence Plate", "", 4},
+            {278500, "Convergence Plate", "Chest, Plate", 4},
 
 
             {278304, "Prism of Duality", "Trinket", 4},
@@ -1610,6 +1618,8 @@ do
             {278303, "Shattering Star Girdle", "Waist, Plate", 4},
 
             {279487, "Shoulders of the First Priestess", "Shoulder, Cloth", 4},
+
+            {278308, "Moonsplitter Cord", "Waist, Leather", 4},
         },
         ["Tracker Stillwind"] = {
             {279042, "Corrupted Boots of the Harbinger", "", 4},
@@ -1620,6 +1630,12 @@ do
             {279041, "Corrupted Boots of the Sentinel", "", 4},
             {278390, "Godhunter Grips", "Hands, Leather", 4},
             {278389, "Wildweave Pants", "Legs, Cloth", 4},
+
+            {278502, "Stillwind's Bindings", "Wrist, Leather", 4},
+
+            {278224, "Yjn'raathma, Sword of the Still Wind", "One-Hand, Sword", 4},
+            {278451, "Crown of Vigilance", "Head, Plate", 4},
+            {278411, "Legplates of Predatory Instinct", "Legs, Plate", 4},
         },
         ["Nythus the Dreambound"] = {
             {278405, "Despair's End", "Held In Off-hand", 4},
@@ -1629,11 +1645,15 @@ do
 
 
 
-            {278441, "Dreamless Sky Epaulets", "Shoulder, Cloth", 4},
 
             {278464, "Gloves of Bitter Service", "Hands, Leather", 4},
             {278394, "Drake Root Pauldrons", "Shoulder, Plate", 4},
             {266151, "Twisted Bough of the World Tree", "Two-Hand, Staff", 4},
+
+            {278507, "Dream Prison Shackles", "Wrist, Plate", 4},
+
+            {278461, "Secare'alas, Edge of Shattering Skies", "One-Hand, Dagger", 4},
+            {278395, "Band of the Bound Wyrm", "Finger", 4},
         },
         ["The Wild King"] = {
             {278477, "Sorlandris, Branch of a Thousand Shapes", "Two-Hand, Staff", 4},
@@ -1649,6 +1669,8 @@ do
             {280207, "Amalgamation Splitter", "One-Hand, Axe", 4},
             {278487, "Wild God's Favor", "Trinket", 4},
             {291869, "Wild God's Blessing", "Trinket", 4},
+
+            {278488, "Thaloruun, Crown of the Wild King", "Head, Leather", 4},
         },
 
         ["Chillhowl"] = {
@@ -1752,6 +1774,8 @@ do
             {278298, "Skywarden Pendant", "Neck", 4},
             {278537, "Great-Horn Gauntlets", "Hands, Plate", 4},
             {278547, "Nighthunt Signet", "Finger", 4},
+
+            {278499, "Kindred Bands", "Wrist, Mail", 4},
         },
         ["Ancient of Decay"] = {
             {278216, "Bulwark of Lost Seasons", "Off Hand, Shield", 4},
@@ -1800,6 +1824,8 @@ do
             {278258, "Greathelm of the Colossus", "Head, Plate", 4},
             {278263, "Spritewing Mantle", "Shoulder, Cloth", 4},
             {278268, "Girdle of Living Granite", "Waist, Plate", 4},
+
+            {278498, "Astraea's Promise", "Finger", 4},
         },
         ["Kathris the Haunted"] = {
             {279030, "Corrupted Pauldrons of the Harbinger", "", 4},
@@ -1838,6 +1864,9 @@ do
             {278430, "Rothide Handguards", "Hands, Leather", 4},
             {278433, "Loop of Lingering Echoes", "Finger", 4},
             {278438, "Soulwake Gauntlets", "Hands, Mail", 4},
+
+
+            {278441, "Dreamless Sky Epaulets", "Shoulder, Cloth", 4},
         },
 
 
@@ -1858,7 +1887,7 @@ do
             {279031, "Corrupted Helm of the Warden", "", 4},
             {18423, "Head of Onyxia", "Quest Item", 4, byFaction = { Alliance = 18423, Horde = 18422 }},
             {17966, "Onyxia Hide Backpack", "Bag", 2},
-            {17064, "Shard of the Scale", "Finger", 4},
+            {17064, "Shard of the Scale", "Trinket", 4},
             {17075, "Vis'kag the Bloodletter", "One-Hand, Sword", 4},
             {17068, "Deathbringer", "One-Hand, Axe", 4},
             {17078, "Sapphiron Drape", "Back", 4},
@@ -1964,6 +1993,52 @@ do
 
 
 
+        ["Onyxia's Lair"] = {
+            {
+                id = 7495,
+                name = "Victory for the Alliance",
+                level = 60,
+                requires = 60,
+                faction = "Alliance",
+                startsInDungeon = true,
+                pickup = "Item start: Head of Onyxia, from Onyxia",
+                startItem = {18423, "Head of Onyxia", 1},
+                objective = "Take the Head of Onyxia to Highlord Bolvar Fordragon in Stormwind.",
+                turnin = "Highlord Bolvar Fordragon, Stormwind Keep, Stormwind",
+                turninMap = { mapID = 1453, x = 0.802, y = 0.384, label = "Highlord Bolvar Fordragon \226\128\148 Stormwind Keep, Stormwind", targetName = "Highlord Bolvar Fordragon" },
+                rewardItems = {{18406, "Onyxia Blood Talisman", 4}, {18403, "Dragonslayer's Signet", 4}, {18404, "Onyxia Tooth Pendant", 4}},
+                rewardChoice = true,
+                rewards = "Stormwind +200",
+                rewardSummary = "Stormwind +200",
+            },
+            {
+                id = 7490,
+                name = "Victory for the Horde",
+                level = 60,
+                requires = 60,
+                faction = "Horde",
+                startsInDungeon = true,
+                pickup = "Item start: Head of Onyxia, from Onyxia",
+                startItem = {18422, "Head of Onyxia", 1},
+                objective = "Take the Head of Onyxia to Thrall in Orgrimmar.",
+                turnin = "Thrall, Grommash Hold, Orgrimmar",
+                turninMap = { mapID = 1454, x = 0.317, y = 0.378, label = "Thrall \226\128\148 Orgrimmar", targetName = "Thrall" },
+                rewardItems = {{18406, "Onyxia Blood Talisman", 4}, {18403, "Dragonslayer's Signet", 4}, {18404, "Onyxia Tooth Pendant", 4}},
+                rewardChoice = true,
+                rewards = "Orgrimmar +200",
+                rewardSummary = "Orgrimmar +200",
+            },
+        },
+
+
+
+
+
+
+
+
+
+
         ["Hyjal Summit"] = {
             {
                 id = 99602,
@@ -2035,6 +2110,14 @@ do
 
 
 
+
+
+    local HEAD_QUESTS = { [18423] = 7495, [18422] = 7490 }
+    function FDJ.RaidItemQuest(itemID)
+        local q = HEAD_QUESTS[tonumber(itemID) or 0]
+        if q and FDJ.DB and FDJ.DB["Onyxia's Lair"] then return "Onyxia's Lair", q end
+        return nil
+    end
     local RAID_TRASH = {
         ["Barrow Deeps"] = {
             {275985, "Unsullied Owl Statuette", "Quest Item", 3, nil, "OWL_REP_ONCE"},
@@ -2062,6 +2145,7 @@ do
             {279303, "Pattern: Elderwild Pants", "Recipe, Leatherworking", 4},
             {279316, "Pattern: Mana-infused Cord", "Recipe, Tailoring", 4},
             {279318, "Pattern: Fel Cape", "Recipe, Tailoring", 4},
+            {18291, "Schematic: Force Reactive Disk", "Recipe, Engineering", 3},
             {278992, "Barrow Bastion", "Off Hand, Shield", 4},
             {279512, "Ring of Feral Hunger", "Finger", 4},
             {278991, "Ancient Verdict", "Two-Hand, Mace", 4, "Enslaved Felhunter"},
@@ -2232,6 +2316,64 @@ do
 
 
     local QUEST_TEXT = {
+
+
+        [7495] = {
+            name = {
+                "Sieg für die Allianz", "Victoire pour l'Alliance !", "Victoria para la Alianza",
+                "Vittoria per l'Alleanza", "Vitória pela Aliança", "Славная победа Альянса",
+                "얼라이언스의 승리", "联盟的胜利", "聯盟的勝利",
+            },
+            objective = {
+                "Bringt Onyxias Kopf zu Hochlord Bolvar Fordragon in Stormwind.",
+                "Apportez la Tête d’Onyxia au généralissime Bolvar Fordragon à Stormwind.",
+                "Lleva la cabeza de Onyxia al Alto Señor Bolvar Fordragon, en Ventormenta.",
+                "Porta la Testa di Onyxia all'Alto Signore Bolvar Fordragon a Roccavento.",
+                "Leve a Cabeça da Onyxia ao Grão-lorde Bolvar Fordragon em Ventobravo.",
+                "Отнесите голову Ониксии Верховному лорду Болвару Фордрагону в Штормград.",
+                "오닉시아의 머리를 스톰윈드로 갖고 가서 대영주 볼바르 폴드라곤에게 보여주어야 합니다.",
+                "将奥妮克希亚的头颅交给暴风城的伯瓦尔·弗塔根公爵。",
+                "將奧妮克希亞的頭顱交給暴風城的伯瓦爾·弗塔根公爵。",
+            },
+            pickup = {
+                "Startet durch Gegenstand: Onyxias Kopf, von Onyxia", "Démarre par un objet : Tête d'Onyxia, sur Onyxia", "Empieza con un objeto: Cabeza de Onyxia, de Onyxia",
+                "Inizia da un oggetto: Testa di Onyxia, da Onyxia", "Começa com um item: Cabeça da Onyxia, de Onyxia", "Начинается с предмета: Голова Ониксии, с Ониксии",
+                "아이템으로 시작: 오닉시아의 머리, 오닉시아에게서 획득", "物品触发：奥妮克希亚的头颅，奥妮克希亚掉落", "物品觸發：奧妮克希亞的頭顱，奧妮克希亞掉落",
+            },
+            turnin = {
+                "Hochlord Bolvar Fordragon, Burg Sturmwind, Sturmwind", "Généralissime Bolvar Fordragon, Donjon de Hurlevent, Hurlevent", "Alto Señor Bolvar Fordragon, Castillo de Ventormenta, Ventormenta",
+                "Alto Signore Bolvar Fordragon, Fortezza di Roccavento, Roccavento", "Grão-lorde Bolvar Fordragon, Castelo de Ventobravo, Ventobravo", "Верховный лорд Болвар Фордрагон, Крепость Штормграда, Штормград",
+                "대영주 볼바르 폴드라곤, 스톰윈드 왕궁, 스톰윈드", "伯瓦尔·弗塔根公爵，暴风城要塞，暴风城", "伯瓦爾·弗塔根公爵，暴風城要塞，暴風城",
+            },
+        },
+        [7490] = {
+            name = {
+                "Sieg für die Horde", "Victoire pour la Horde !", "Victoria para la Horda",
+                "Vittoria per l'Orda", "Vitória da Horda", "Победа Орды",
+                "호드의 승리", "部落的胜利", "部落的勝利",
+            },
+            objective = {
+                "Bringt Onyxias Kopf zu Thrall in Orgrimmar.",
+                "Apportez la Tête d’Onyxia à Thrall à Orgrimmar.",
+                "Llévale la cabeza de Onyxia a Thrall en Orgrimmar.",
+                "Porta la Testa di Onyxia a Thrall a Orgrimmar.",
+                "Leve a Cabeça da Onyxia para Thrall em Orgrimmar.",
+                "Отнесите голову Ониксии Траллу в Оргриммар.",
+                "오그리마에 있는 대족장 스랄에게 오닉시아의 머리를 보여줘야 합니다.",
+                "将奥妮克希亚的头颅交给奥格瑞玛的萨尔。",
+                "將奧妮克希亞的頭顱交給奧格瑞瑪的薩爾。",
+            },
+            pickup = {
+                "Startet durch Gegenstand: Onyxias Kopf, von Onyxia", "Démarre par un objet : Tête d'Onyxia, sur Onyxia", "Empieza con un objeto: Cabeza de Onyxia, de Onyxia",
+                "Inizia da un oggetto: Testa di Onyxia, da Onyxia", "Começa com um item: Cabeça da Onyxia, de Onyxia", "Начинается с предмета: Голова Ониксии, с Ониксии",
+                "아이템으로 시작: 오닉시아의 머리, 오닉시아에게서 획득", "物品触发：奥妮克希亚的头颅，奥妮克希亚掉落", "物品觸發：奧妮克希亞的頭顱，奧妮克希亞掉落",
+            },
+            turnin = {
+                "Thrall, Feste Grommash, Orgrimmar", "Thrall, fort Grommash, Orgrimmar", "Thrall, Bastión Grommash, Orgrimmar",
+                "Thrall, Fortezza di Grommash, Orgrimmar", "Thrall, Fortaleza Grommash, Orgrimmar", "Тралл, Крепость Громмаш, Оргриммар",
+                "스랄, 그롬마쉬 요새, 오그리마", "萨尔，格罗姆高要塞，奥格瑞玛", "索爾，格羅姆高要塞，奧格瑪",
+            },
+        },
 
 
 

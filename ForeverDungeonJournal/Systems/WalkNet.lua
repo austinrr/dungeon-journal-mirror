@@ -1101,12 +1101,26 @@ do
 
 
 
-        local hold = false
+        local hold, inside = false, false
         if not FDJ.WalkNetSolid(c, px, py) then
             local held = memo.coarse
-            if not (held and held.on and held.path and held.tx == tx and held.ty == ty and held.c == c
-                and held.x and Yards(px, py, held.x, held.y) < 60) then return false end
-            hold = true
+            if held and held.on and held.path and held.tx == tx and held.ty == ty and held.c == c
+                and held.x and Yards(px, py, held.x, held.y) < 60 then
+                hold = true
+            else
+
+
+
+
+
+
+
+
+
+                local okIn, indoors = pcall(IsIndoors)
+                if not (okIn and indoors == true) then return false end
+                inside = true
+            end
         end
 
 
@@ -1138,7 +1152,8 @@ do
                 if corners then
                     local way = FDJ.WalkNetYards(px, py, tx, ty, c)
 
-                    if not way or yards <= way * (st.on and 1.15 or 1) then st.path = corners end
+
+                    if not way or yards <= way * (inside and 0.8 or (st.on and 1.15 or 1)) then st.path = corners end
                 end
             end
             st.on = st.path ~= nil

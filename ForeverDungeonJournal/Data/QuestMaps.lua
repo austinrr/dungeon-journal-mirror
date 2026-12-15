@@ -8,7 +8,7 @@ FDJ.QUEST_START_MAPS = {
 
     [96394] = { mapID = 1455, x = 0.333, y = 0.481, label = "Afadra Dunwall — top of Old Ironforge", targetName = "Afadra Dunwall", detail = "Top of Old Ironforge, outside the dungeon" },
     [96393] = { mapID = 1426, x = 0.647, y = 0.584, label = "Earthseer Farsen — Gol'Bolar Quarry, Dun Morogh", targetName = "Earthseer Farsen" },
-    [96403] = { mapID = 1455, x = 0.435, y = 0.520, label = "Thom Filch — Hall of Thanes portal, Ironforge", targetName = "Thom Filch" },
+    [96403] = { mapID = 1455, x = 0.322, y = 0.445, label = "Thom Filch — Hall of Thanes portal, Ironforge", targetName = "Thom Filch" },
 
 
     [92401] = { mapID = 1421, x = 0.4450, y = 0.4300, label = "Tabitha Heartweaver — The Sepulcher" },
@@ -944,6 +944,36 @@ do
                 } },
             } },
         }
+    end
+end
+
+
+
+
+
+
+
+
+
+do
+    local pins = FDJ.MAP_QUEST_PINS
+    if pins then
+        pins["Lower Blackrock Spire"] = pins["Lower Blackrock Spire"] or {}
+        local list, have = pins["Lower Blackrock Spire"], false
+        for _, pin in ipairs(list) do
+            for _, spot in ipairs(pin.spots or {}) do
+                if spot.name == "Bijou" then have = true end
+            end
+        end
+        if not have then
+            list[#list + 1] = { floor = 2, x = 0.6306, y = 0.5309, spots = {
+                { name = "Bijou", quests = {
+                    { id = 4981, name = "Operative Bijou", dungeon = "Lower Blackrock Spire", main = 4982, acts = { "end" } },
+                    { id = 5001, name = "Bijou's Belongings", dungeon = "Lower Blackrock Spire", acts = { "start", "end" } },
+                    { id = 4982, name = "Bijou's Belongings", dungeon = "Lower Blackrock Spire", acts = { "start", "end" } },
+                } },
+            } }
+        end
     end
 end
 

@@ -2755,7 +2755,9 @@ FDJ.DB["Gnomeregan"] = {
             description = "Rare spawn among the Dark Iron agents.",
             rare = true,
             loot = {
-                {9455, "Emissary Cuffs", "Wrist, Mail", 3},
+
+
+                {9455, "Emissary Cuffs", "Wrist, Leather", 3, "", "RANDOM_ENCHANT"},
                 {9456, "Glass Shooter", "Ranged, Gun", 3},
                 {9457, "Royal Diplomatic Scepter", "Main Hand, Mace", 3},
 

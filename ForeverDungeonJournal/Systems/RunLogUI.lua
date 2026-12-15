@@ -4042,9 +4042,34 @@ FDJ.TRACKER_REAL = { x = -1, y = 35, size = 14 }
 function FDJ.TrackerRealLooted(kill)
     return type(kill) == "table" and kill.real == true
 end
-function FDJ.TrackerRealMark(f, kill)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+function FDJ.TrackerRealWaiting(dungeon, boss)
+    if not (FDJ.RealTrackOn and FDJ.RealTrackOn()) then return false end
+    local name = type(boss) == "table" and rawget(boss, "name")
+    if type(dungeon) ~= "string" or type(name) ~= "string" then return false end
+    if not (FDJ.RealDungeon and FDJ.RealBossEntry and FDJ.RealLooted) then return false end
+    if not FDJ.RealDungeon(dungeon) or FDJ.RealBossEntry(dungeon, name) == nil then return false end
+    return not FDJ.RealLooted(dungeon, name)
+end
+function FDJ.TrackerRealMark(f, kill, dungeon, boss)
     local c = f.fdjReal
-    if not FDJ.TrackerRealLooted(kill) then
+    local looted = FDJ.TrackerRealLooted(kill)
+    local waiting = not looted and FDJ.TrackerRealWaiting(dungeon, boss)
+    if not (looted or waiting) then
         if c then c:Hide() end
         return
     end
@@ -4078,6 +4103,9 @@ function FDJ.TrackerRealMark(f, kill)
         c:ClearAllPoints()
         c:SetPoint("CENTER", f, "BOTTOM", p.x, p.y)
     end
+
+    c.icon:SetDesaturated(waiting and true or false)
+    c:SetAlpha(waiting and 0.75 or 1)
     c:Show()
 end
 
@@ -4419,7 +4447,7 @@ function FDJ.UpdateRunTracker()
                 f.glowAnim:Stop()
             end
             f:Show()
-            if FDJ.TrackerRealMark then FDJ.TrackerRealMark(f, e.kill) end
+            if FDJ.TrackerRealMark then FDJ.TrackerRealMark(f, e.kill, run.dungeon, e.boss) end
             frames[#frames + 1] = f
         end
         if #list > 0 then y = y + math.ceil(#list / PER_ROW) * (SIZE + GAP) end

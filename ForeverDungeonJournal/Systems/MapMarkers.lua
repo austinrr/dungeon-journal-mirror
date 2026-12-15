@@ -3863,7 +3863,8 @@ do
             if type(place) == "table" and place.mapID == m and type(place.boxes) == "table" and type(place.way) == "table" then
                 for _, b in ipairs(place.boxes) do
                     if x >= b[1] and x <= b[3] and y >= b[2] and y <= b[4] then
-                        if not place.vias then place.vias = { mapID = m, boxes = place.boxes, place.way } end
+
+                        if not place.vias then place.vias = { mapID = m, boxes = place.boxes, cave = place.cave, place.way } end
                         return place.vias
                     end
                 end
@@ -5092,13 +5093,19 @@ do
     Way.ROADS = {
         [1454] = {
             near = 220,
-            gates = { "G2", "P6" },
+
+
+
+
+
+            gates = { "G3", "P6" },
+            exitDir = true,
             nodes = {
                 S1 = { 0.4945, 0.6012 }, S2 = { 0.5041, 0.6263 }, S3 = { 0.5089, 0.6371 }, S4 = { 0.5041, 0.6515 }, S5 = { 0.4873, 0.6587 },
                 S6 = { 0.4729, 0.6479 }, S7 = { 0.4681, 0.6407 }, R1 = { 0.4825, 0.5814 }, R2 = { 0.4681, 0.5796 }, R3 = { 0.4441, 0.5904 },
                 R4 = { 0.4297, 0.6120 }, R5 = { 0.4201, 0.6479 }, R6 = { 0.4225, 0.6731 }, R7 = { 0.4393, 0.7091 }, R8 = { 0.4537, 0.7523 },
                 R9 = { 0.4729, 0.7847 }, R10 = { 0.5041, 0.7955 }, R11 = { 0.5209, 0.7883 }, R12 = { 0.5281, 0.7667 }, R13 = { 0.5209, 0.7379 },
-                R14 = { 0.5089, 0.7055 }, V1 = { 0.5173, 0.6767 }, G1 = { 0.5185, 0.8171 }, G2 = { 0.5233, 0.8459 }, D1 = { 0.5137, 0.5796 },
+                R14 = { 0.5089, 0.7055 }, V1 = { 0.5173, 0.6767 }, G1 = { 0.5185, 0.8171 }, G2 = { 0.5233, 0.8459 }, G3 = { 0.4890, 0.9070 }, D1 = { 0.5137, 0.5796 },
                 D2 = { 0.5329, 0.5670 }, D3 = { 0.5568, 0.5760 }, D4 = { 0.5784, 0.5742 }, D5 = { 0.5976, 0.5580 }, D6 = { 0.6084, 0.5364 },
                 D7 = { 0.6096, 0.4932 }, D8 = { 0.6108, 0.4500 }, D9 = { 0.6144, 0.4032 }, H1 = { 0.6240, 0.4014 }, H2 = { 0.6750, 0.3450 },
                 H3 = { 0.7230, 0.3000 }, H4 = { 0.7780, 0.2250 }, N1 = { 0.5928, 0.3924 }, N2 = { 0.5760, 0.3780 }, N3 = { 0.5544, 0.3600 },
@@ -5128,7 +5135,7 @@ do
             edges = {
                 { "S1", "S2" }, { "S2", "S3" }, { "S3", "S4" }, { "S4", "S5" }, { "S5", "S6" }, { "S6", "S7" }, { "S1", "R1" }, { "R1", "R2" },
                 { "R2", "R3" }, { "R3", "R4" }, { "R4", "R5" }, { "R5", "R6" }, { "R6", "R7" }, { "R7", "R8" }, { "R8", "R9" }, { "R9", "R10" },
-                { "R10", "R11" }, { "R11", "R12" }, { "R12", "R13" }, { "R13", "R14" }, { "R14", "V1" }, { "V1", "S3" }, { "R10", "G1" }, { "G1", "G2" },
+                { "R10", "R11" }, { "R11", "R12" }, { "R12", "R13" }, { "R13", "R14" }, { "R14", "V1" }, { "V1", "S3" }, { "R10", "G1" }, { "G1", "G2" }, { "G2", "G3" },
                 { "R11", "G1" }, { "S1", "D1" }, { "D1", "D2" }, { "D2", "D3" }, { "D3", "D4" }, { "D4", "D5" }, { "D5", "D6" }, { "D6", "D7" },
                 { "D7", "D8" }, { "D8", "D9" }, { "D9", "H1" }, { "H1", "H2" }, { "H2", "H3" }, { "H3", "H4" }, { "D9", "N1" }, { "N1", "N2" },
                 { "N2", "N3" }, { "N3", "N4" }, { "N4", "N5" }, { "N5", "N6" }, { "N6", "N7" }, { "N7", "N8" }, { "N8", "N9" }, { "N7", "T1" },
@@ -5648,6 +5655,7 @@ do
         },
     }
     function Way.RoadAim(entry, plan, px, py, here)
+        entry.roadDirect = nil
         local map = PlayerMap()
         local net = map and Way.ROADS[map]
         if not net or not plan.x or not plan.y then
@@ -5659,6 +5667,7 @@ do
         local memo = entry.road
         if memo and memo.map == map and memo.tx == tx and memo.ty == ty and memo.ride == (plan.ride and true or false)
             and Yards(px, py, memo.px, memo.py) < 3 then
+            entry.roadDirect = memo.direct
             return memo.aim, memo.rest
         end
         local function Build(net, map)
@@ -5718,7 +5727,7 @@ do
             return best
         end
         local function Keep(aim, rest)
-            entry.road = { map = map, tx = tx, ty = ty, px = px, py = py, ride = plan.ride and true or false, aim = aim, rest = rest }
+            entry.road = { map = map, tx = tx, ty = ty, px = px, py = py, ride = plan.ride and true or false, aim = aim, rest = rest, direct = entry.roadDirect }
             return aim, rest
         end
 
@@ -5781,7 +5790,7 @@ do
         if not P or P.d > net.near then return Keep(nil) end
         if net.ucDown and Way.UCUp and Way.UCUp(entry, px, py) then return Keep(nil) end
         if Yards(px, py, tx, ty) < (net.close or 40)
-            and not (skipTrade and skipNet == "royal") then return Keep(nil) end
+            and not (skipTrade and skipNet == "royal") then entry.roadDirect = true return Keep(nil) end
         local T = Nearest(tx, ty, net, w, skipT, nil, skipNet, skipNet == "royal" and "trade" or nil)
         if net.onlyNear and (T.d > (net.targetNear or net.near)
             or (net.targetNodes and not (net.targetNodes[T.a] or net.targetNodes[T.b]
@@ -5834,7 +5843,15 @@ do
                 if not C or C.d > city.near then return Keep(nil) end
             end
         end
-        if not outside and ((P.a == T.a and P.b == T.b) or (P.a == T.b and P.b == T.a)) then return Keep(nil) end
+        if not outside and ((P.a == T.a and P.b == T.b) or (P.a == T.b and P.b == T.a)) then
+
+
+
+
+
+            entry.roadDirect = true
+            return Keep(nil)
+        end
 
         local dist, prev, done = {}, {}, {}
         dist[P.a] = P.d + Yards(P.qx, P.qy, w[P.a][1], w[P.a][2])
@@ -5881,7 +5898,28 @@ do
         if not goal then return Keep(nil) end
 
 
-        if outside and Yards(px, py, tx, ty) <= Yards(w[goal][1], w[goal][2], tx, ty) + 15 then return Keep(nil) end
+        if outside then
+            local past
+            if net.exitDir then
+
+
+
+
+
+                local g = w[goal]
+                local before = prev[goal]
+                if not before then for other in pairs(net.adj[goal] or {}) do before = other break end end
+                local b0 = before and w[before]
+                if Yards(px, py, g[1], g[2]) <= 15 then
+                    past = true
+                elseif b0 then
+                    past = ((px - g[1]) * (g[1] - b0[1]) + (py - g[2]) * (g[2] - b0[2])) > 0
+                end
+            else
+                past = Yards(px, py, tx, ty) <= Yards(w[goal][1], w[goal][2], tx, ty) + 15
+            end
+            if past then return Keep(nil) end
+        end
         local way = {}
         local at = goal
         while at do
@@ -6016,6 +6054,10 @@ do
         end
         for i, via in ipairs(route) do
             if worlds[i] and via.climb and (jumped or ClimbCell(via.climb, px, py, here) == ".") then done[i] = nil end
+
+
+            if done[i] and worlds[i] and tonumber(via.mouth) and not Indoors() and worlds[i][3] == here
+                and Yards(px, py, worlds[i][1], worlds[i][2]) > tonumber(via.mouth) then done[i] = nil end
         end
         local reached
         for i = #route, 1, -1 do
@@ -6028,7 +6070,23 @@ do
                         break
                     end
                 else
-                    if Yards(px, py, w[1], w[2]) <= (route.reach or VIA_REACHED) then reached = i break end
+
+
+
+
+
+                    if Yards(px, py, w[1], w[2]) <= (tonumber(via.reach) or route.reach or VIA_REACHED) then reached = i break end
+
+
+                    if type(via.passAt) == "table" then
+                        local at = false
+                        for _, pa in ipairs(via.passAt) do
+                            local pw = type(pa) == "table" and SpotWorld(pa)
+                            if pw and pw[3] == here and Yards(px, py, pw[1], pw[2]) <= (tonumber(pa.yards) or 25)
+                                and not (pa.below and not (route.below and Way.IsBelow(route.below, px, py, here))) then at = true break end
+                        end
+                        if at then reached = i break end
+                    end
 
 
 
@@ -6043,8 +6101,8 @@ do
                     for j = i + 1, #route do if worlds[j] then n = worlds[j] break end end
 
                     local level = not map or not via.maps or via.maps[map]
-                    if level and n and n[3] == here and LegYards(px, py, w[1], w[2], n[1], n[2]) <= (route.leg or VIA_LEG) then reached = i break end
-                    if route.forward and level then
+                    if not via.stand and level and n and n[3] == here and LegYards(px, py, w[1], w[2], n[1], n[2]) <= (route.leg or VIA_LEG) then reached = i break end
+                    if (route.forward or via.forward) and not via.stand and level then
                         local ahead = n or spotWorld
                         if ahead and ahead[3] == here and Yards(px, py, ahead[1], ahead[2]) < Yards(w[1], w[2], ahead[1], ahead[2]) then
                             reached = i
@@ -6159,6 +6217,7 @@ do
             end
         end
         local routes = ViaRoutes(entry)
+        entry.viaFinalLine, entry.viaFinalAt = nil, nil
         if not routes then return nil end
 
         local vias = entry.spot and Way.ViasFor(entry.spot)
@@ -6196,6 +6255,7 @@ do
                 and not (route.indoors and not Indoors())
                 and not (route.outdoors and Indoors()) then
                 if type(entry.viaDone[r]) ~= "table" then entry.viaDone[r] = {} end
+                if (route.below or route.finalLine) and Way.BelowMark then Way.BelowMark(route, entry.viaDone[r], px, py, here) end
                 local w, via = RouteNext(route, entry.viaDone[r], px, py, here, faction, jumped, target)
 
 
@@ -6207,7 +6267,10 @@ do
                     and Yards(px, py, w[1], w[2]) > ((r == entry.viaRoute) and 250 or 150) then
                     w, via = nil, nil
                 end
-                if not w and r == entry.viaRoute then return nil end
+                if not w and r == entry.viaRoute then
+                    if route.finalLine then entry.viaFinalLine, entry.viaFinalAt = route.finalLine, route end
+                    return nil
+                end
                 if w then
 
 
@@ -6232,6 +6295,17 @@ do
             end
         end
         entry.viaRoute = best
+
+
+        if not best then
+            for r2, route2 in ipairs(routes) do
+                local d2 = entry.viaDone[r2]
+                if type(route2) == "table" and route2.finalLine and type(d2) == "table" and #route2 > 0 and d2[#route2] then
+                    entry.viaFinalLine, entry.viaFinalAt = route2.finalLine, route2
+                    break
+                end
+            end
+        end
 
 
 
@@ -6277,6 +6351,24 @@ do
         local box = type(vias) == "table" and vias.direct
 
         if type(vias) == "table" and type(vias.boxes) == "table" then
+
+
+
+
+
+
+
+
+
+
+
+
+            if vias.cave and not Indoors() then
+                local way, done = vias[1], type(entry.viaDone) == "table" and entry.viaDone[1]
+                local w = type(way) == "table" and SpotWorld(way)
+                return (type(done) == "table" and done[1] and w and w[3] == here
+                    and Yards(px, py, w[1], w[2]) <= (tonumber(way.mouth) or 40)) and true or false
+            end
             for _, one in ipairs(vias.boxes) do
                 local a = SpotWorld({ mapID = vias.mapID, x = one[1], y = one[2] })
                 local b = SpotWorld({ mapID = vias.mapID, x = one[3], y = one[4] })
@@ -6511,6 +6603,7 @@ do
         end
         if not lift and not road and FDJ.WalkNetAim and plan.x and plan.y
             and not (Way.ROADS[PlayerMap() or 0] or {}).noNet
+            and not entry.roadDirect
             and not Way.SwimStraight(entry, plan, px, py)
             and not Way.InDirectBox(entry, px, py, here) then
             entry.netTrust = (type(plan.via) == "table" and plan.via.netWay) and true or nil
@@ -6764,7 +6857,11 @@ do
                 local px, py, here = PlayerWorld()
                 if not (w and px and w[3] == here and Yards(px, py, w[1], w[2]) <= tonumber(via.labelNear)) then return "" end
             end
-            return via and FreeText(via.label) or ""
+
+
+
+            local line = via and FreeText(via.label) or ""
+            return line ~= "" and ("|cff8fd0ff" .. line .. "|r") or ""
         end
 
         if not ride.toName or ride.toName == "" then ride.toName = Way.PlaceAt(ride.to[1], ride.to[2], ride.to[3]) end
@@ -6858,9 +6955,14 @@ do
         if f.taxiBar and f.taxiBar:IsShown() then f.taxiBar:Hide() end
         if f.taxiIcon and not keepIcon and f.taxiIcon:IsShown() then f.taxiIcon:Hide() end
         if f.fdjRouteOnBar then
-            f.route:ClearAllPoints()
-            f.route:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
             f.fdjRouteOnBar = nil
+            f.fdjTextOrder = nil
+            if Way.TextOrder then
+                Way.TextOrder(f, true)
+            else
+                f.route:ClearAllPoints()
+                f.route:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
+            end
         end
     end
     local function Redraw(f)
@@ -6997,6 +7099,12 @@ do
 
 
         local useLater = entry.spot.useAtGoal and type(entry.spot.goalLines) ~= "table"
+
+
+
+
+
+        if entry.spot.clickNear and not (final and distance and distance <= (tonumber(entry.spot.clickNear) or 60)) then useLater = true end
         if FDJ.ArrowItemButton then FDJ.ArrowItemButton(f, ((not hide) and not useLater) and entry.spot or nil) end
 
         if f.npc then
@@ -7177,6 +7285,7 @@ do
                 end
             end
         end
+        if Way.KillPortrait then pcall(Way.KillPortrait, f, entry, hide) end
         if hide then FDJ.arrowFly = nil return end
         local doing = Doing(plan)
 
@@ -7199,7 +7308,8 @@ do
 
 
 
-            f.distance:SetText(FDJ.L("ARROW_DISTANCE", math.floor(distance + ((plan and plan.rest) or 0) + 0.5)))
+            f.fdjYardsText = FDJ.L("ARROW_DISTANCE", math.floor(distance + ((plan and plan.rest) or 0) + 0.5))
+            f.distance:SetText(f.fdjYardsText)
 
 
             local step = (below and FDJ.L("ARROW_BELOW")) or (above and FDJ.L("ARROW_ABOVE"))
@@ -7248,10 +7358,12 @@ do
 
 
 
-            if FDJ.arrowTrackerDocked and #entry.spot.goalLines > 0 then
-                local here = (entry.spot.goalLines.detail and FreeText(entry.spot.detail)) or ""
-                f.distance:SetText(here ~= "" and ("|cff59ff59" .. Way.TwoLines(here):gsub("\n", "|r\n|cff59ff59") .. "|r") or "")
-            end
+
+
+
+
+
+
             f.route:SetText("")
             f.hearth:SetText("")
             FDJ.arrowFly = nil
@@ -7378,6 +7490,7 @@ do
                 f.route:SetText("|cff8fd0ff" .. FDJ.WrapHint(entry.spot.hintKey and FDJ.L(entry.spot.hintKey) or entry.spot.hint) .. "|r")
             end
         end
+        if Way.PlaceLines and not inside then Way.PlaceLines(f, entry) end
 
 
 
@@ -7499,6 +7612,8 @@ do
             f.hearth:SetText("")
         end
         if FDJ.ArrowBuyLines then FDJ.ArrowBuyLines(f, entry.spot, inside) end
+        if Way.CenterName then Way.CenterName(f) end
+        if Way.TextOrder then Way.TextOrder(f) end
         if f.fdjNpcOn or (f.fdjItem and f.fdjItem:IsShown()) then FDJ.ArrowPlacePicture(f, f.fdjNpcOn and true or false) end
         if f.fdjGoalBig then FDJ.ArrowGoalBox(f, true) end
         FDJ.ArrowOnWay(f, (not inside) and entry.spot.onWayLines or nil)
@@ -7679,6 +7794,7 @@ do
         f.title:SetPoint("TOP", f.arrow, "BOTTOM", 0, -1)
         f.distance = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
         f.distance:SetPoint("TOP", f.title, "BOTTOM", 0, -2)
+        if FDJ.ArrowGoalFont then pcall(FDJ.ArrowGoalFont, f) end
 
 
 
@@ -7739,6 +7855,7 @@ do
         f.hearth = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
         f.hearth:SetPoint("TOP", f.route, "BOTTOM", 0, -2)
         f.hearth:SetTextColor(0.56, 0.82, 1.00)
+        if Way.Bold then Way.Bold(f.route, 1.3) Way.Bold(f.hearth, 1.3) end
 
         do
             local okB, b = pcall(CreateFrame, "Button", nil, f, "UIPanelButtonTemplate")
@@ -7836,7 +7953,7 @@ do
                     GameTooltip:Hide()
                     Dismiss(shown)
                 end
-            elseif button == "LeftButton" and not self.fdjTargets and not self.fdjDragging
+            elseif button == "LeftButton" and not self.fdjTargets and not self.fdjKillMacro and not self.fdjDragging
                 and ((GetTime and GetTime()) or 0) - (self.fdjDragEnd or -10) > 0.3 then
                 GameTooltip:Hide()
                 ShowOnMap(shown)
@@ -7853,7 +7970,7 @@ do
             if quest then GameTooltip:AddLine(quest, 1, 1, 1) end
             local detail = FreeText(entry.spot.detail)
             if detail and detail ~= "" then GameTooltip:AddLine(detail, 0.85, 0.85, 0.85, true) end
-            if self.fdjTargets then
+            if self.fdjTargets or self.fdjKillMacro then
                 GameTooltip:AddLine(FDJ.L("MAP_LEFT_TARGET"), 0.35, 1.00, 0.35)
             else
                 GameTooltip:AddLine(FDJ.L("ARROW_TIP_MAP"), 0.55, 0.55, 0.55)
@@ -8099,13 +8216,13 @@ do
 
 
         if repeatOnly and (pick.spot.turnIn or quest) then
-            mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowRepeatable:0|t "
+            mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowRepeatable:24|t "
         elseif pick.spot.goTo then
             mark = ""
         elseif pick.spot.turnIn then
-            mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowTurnIn:0|t "
+            mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowTurnIn:24|t "
         elseif quest then
-            mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowPickUp:0|t "
+            mark = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\ArrowPickUp:24|t "
         end
         f.fdjMark, f.fdjName = mark, (quest or SpotName(pick.spot))
         f.fdjNpcOn, f.fdjNpcUnit, f.fdjNpcAt = nil, nil, nil
@@ -8273,15 +8390,17 @@ do
                 f.fdjMeasure = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
                 f.fdjMeasure:Hide()
             end
-            local first = (f.distance:GetText() or ""):match("^([^\n]*)") or ""
-            local font = f.distance:GetFontObject()
+
+
+            local under = (f.fdjTextOrder == "top" or f.fdjTextOrder == "toph") and f.route or f.distance
+            local first = (under:GetText() or ""):match("^([^\n]*)") or ""
+            local font = under:GetFontObject()
+            local fontPath, fontSize, fontFlags = under:GetFont()
+            first = first .. "\001" .. tostring(fontSize)
             if first ~= f.fdjMeasureText or font ~= f.fdjMeasureFont then
                 if font then f.fdjMeasure:SetFontObject(font) end
-                if f.fdjGoalBig and FDJ.ArrowGoalScale and FDJ.ArrowGoalScale() ~= 1 then
-                    local path, size, flags = f.distance:GetFont()
-                    if path and tonumber(size) then f.fdjMeasure:SetFont(path, size, flags) end
-                end
-                f.fdjMeasure:SetText(first)
+                if fontPath and tonumber(fontSize) then f.fdjMeasure:SetFont(fontPath, fontSize, fontFlags or "") end
+                f.fdjMeasure:SetText((first:gsub("\001.*$", "")))
                 f.fdjMeasureText, f.fdjMeasureFont, f.fdjMeasureWide = first, font, tonumber(f.fdjMeasure:GetStringWidth()) or 0
             end
             wide = f.fdjMeasureWide or 0
@@ -8307,7 +8426,7 @@ do
             if InCombatLockdown and InCombatLockdown() then return end
             if on then
                 local tall = tonumber(f.title:GetStringHeight()) or 14
-                f:SetHitRectInsets(75 - (half + out + extra + 39), 75 - (half + 2), 0,
+                f:SetHitRectInsets(75 - (half + (f.fdjTitleDX or 0) + out + extra + 39), 75 - (half - (f.fdjTitleDX or 0) + 2), 0,
                     math.max(0, math.floor(84 - (53 + tall / 2 + 18))))
             else
                 f:SetHitRectInsets(49, 49, 0, 32)
@@ -8376,6 +8495,18 @@ do
             local _, lineSize = f.distance:GetFont()
             local path, _, flags = f.title:GetFont()
             if path and tonumber(lineSize) then f.title:SetFont(path, lineSize, flags or "") end
+            Way.Bold(f.title, 1) Way.Bold(f.distance, 1)
+        else
+
+
+
+
+
+
+            local path, size = f.title:GetFont()
+            if path and tonumber(size) then f.title:SetFont(path, math.floor(size * 1.25 + 0.5), "OUTLINE") end
+            path, size = f.distance:GetFont()
+            if path and tonumber(size) then f.distance:SetFont(path, math.floor(size * 1.3 + 0.5), "OUTLINE") end
         end
         f.fdjMeasureText = nil
         f.fdjBoxText = nil
@@ -8468,7 +8599,8 @@ do
                 f.title:SetWidth(0)
                 f.title:SetJustifyH("CENTER")
                 f.distance:ClearAllPoints()
-                f.distance:SetPoint("TOP", f.title, "BOTTOM", 0, -2)
+                f.distance:SetPoint("TOP", f.title, "BOTTOM", f.fdjTitleDX or 0, -2)
+                f.fdjTextOrder = nil
                 f.distance:SetWidth(0)
                 f.distance:SetJustifyH("CENTER")
             end
@@ -8535,8 +8667,9 @@ do
             f.onWayBox:SetPoint("BOTTOM", f.onWay, "BOTTOM", 0, -6)
             f.onWayMeasure = f:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
             f.onWayMeasure:Hide()
+            Way.Bold(f.onWay, 1) Way.Bold(f.onWayMeasure, 1)
         end
-        local anchor = f.hearth
+        local anchor = f.fdjTextBottom or f.hearth
         if f.skipNow and f.skipNow:IsShown() then
             anchor = f.skipNow
         elseif f.nextSpawn and f.nextSpawn:IsShown() then
@@ -8712,6 +8845,280 @@ do
         if manual then out[#out + 1] = "manual: " .. tostring(manual.spot.label) end
         out[#out + 1] = "last error: " .. tostring(FDJ.arrowError or "none")
         return out
+    end
+
+
+
+
+
+
+
+
+
+
+
+    function Way.KillUnitFor(names)
+        local want = {}
+        for _, n in ipairs(names) do if type(n) == "string" then want[n] = true end end
+        local function Match(token)
+            if type(token) ~= "string" or type(UnitExists) ~= "function" then return nil end
+            local okE, exists = pcall(UnitExists, token)
+            if not okE or exists ~= true then return nil end
+            if type(UnitIsDead) == "function" then
+                local okD, dead = pcall(UnitIsDead, token)
+                if okD and not (type(issecretvalue) == "function" and issecretvalue(dead)) and dead == true then return nil end
+            end
+            local okN, unitName = pcall(UnitName, token)
+            if not okN or type(unitName) ~= "string" then return nil end
+            if type(issecretvalue) == "function" and issecretvalue(unitName) then return nil end
+            if want[unitName] then return unitName end
+            return nil
+        end
+        for _, token in ipairs({ "target", "mouseover" }) do
+            local okM, n = pcall(Match, token)
+            if okM and n then return token, n end
+        end
+        if C_NamePlate and type(C_NamePlate.GetNamePlates) == "function" then
+            local okP, plates = pcall(C_NamePlate.GetNamePlates)
+            for _, plate in ipairs(okP and type(plates) == "table" and plates or {}) do
+                local token = plate and (plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit))
+                local okM, n = pcall(Match, token)
+                if okM and n then return token, n end
+            end
+        end
+        return nil, nil
+    end
+    function Way.KillPortrait(f, entry, hide)
+        if not (f and f.npc and f.title) then return end
+        local spot = entry and entry.spot
+        local goal = spot and type(spot.goalLines) == "table" and spot.goalLines or nil
+        local names = (not hide and goal and not goal.pickUpOnly and not goal.talkOnly and not NPC(spot)
+            and type(goal.killNames) == "table" and #goal.killNames > 0) and goal.killNames or nil
+        local combat = InCombatLockdown and InCombatLockdown()
+        if f.fdjKillEntry ~= entry then
+
+            f.fdjKillEntry, f.fdjKillOn, f.fdjKillSeen, f.fdjKillUnit, f.fdjKillAt, f.fdjKillPicAt = entry, nil, nil, nil, nil, nil
+        end
+        local now = (GetTime and GetTime()) or 0
+        if names and (not f.fdjKillAt or now - f.fdjKillAt >= 0.3) then
+            f.fdjKillAt = now
+            local unit, name = Way.KillUnitFor(names)
+            f.fdjKillUnit = unit
+            if name then f.fdjKillSeen = name end
+        end
+        if names and f.fdjKillSeen then
+            if f.fdjKillUnit and (f.fdjKillPicUnit ~= f.fdjKillUnit or now - (f.fdjKillPicAt or 0) >= 1) and type(SetPortraitTexture) == "function" then
+                f.fdjKillPicUnit, f.fdjKillPicAt = f.fdjKillUnit, now
+                f.npc:SetTexCoord(0, 1, 0, 1)
+                pcall(SetPortraitTexture, f.npc, f.fdjKillUnit)
+            end
+            if not f.fdjKillOn then
+                f.fdjKillOn = true
+                f.npc:Show()
+                f.title:SetText(f.fdjName or "")
+                FDJ.ArrowPlacePicture(f, true)
+            end
+            if f.fdjKillMacro ~= f.fdjKillSeen and f._fdjCanTarget and not combat then
+                f:SetAttribute("type1", "macro")
+                f:SetAttribute("macrotext1", "/targetexact " .. f.fdjKillSeen)
+                f:SetAttribute("useOnKeyDown", false)
+                f.fdjKillMacro = f.fdjKillSeen
+            end
+        else
+            if f.fdjKillOn then
+                f.fdjKillOn, f.fdjKillPicUnit = nil, nil
+                if not f.fdjNpcOn then
+                    f.npc:Hide()
+                    f.title:SetText((f.fdjMark or "") .. (f.fdjName or ""))
+                    FDJ.ArrowPlacePicture(f, false)
+                end
+            end
+
+            if f.fdjKillMacro and not combat then
+                if not f.fdjTargets then
+                    f:SetAttribute("type1", nil)
+                    f:SetAttribute("macrotext1", nil)
+                    f:SetAttribute("macrotext", nil)
+                end
+                f.fdjKillMacro = nil
+            end
+        end
+    end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Way.YARDS_GAP = 5
+    function Way.TextOrder(f, reset)
+        if not (f and f.title and f.distance and f.route and f.hearth) then return end
+        if not reset and not f.fdjTrackerLook then
+            local yards, text = f.fdjYardsText, f.distance:GetText() or ""
+            if type(yards) == "string" and yards ~= "" and text ~= yards then
+                local lines, found = {}, false
+                for line in (text .. "\n"):gmatch("(.-)\n") do
+                    if line == yards and not found then found = true else lines[#lines + 1] = line end
+                end
+                if found then
+                    lines[#lines + 1] = yards
+                    local again = table.concat(lines, "\n")
+                    if again ~= text then f.distance:SetText(again) end
+                end
+            end
+        end
+        f.fdjYardsText = nil
+        local top = not reset and not f.fdjRouteOnBar and not f.fdjTrackerLook and (f.route:GetText() or "") ~= ""
+        local hearthOn = (f.hearth:GetText() or "") ~= ""
+        local want = top and (hearthOn and "toph" or "top") or "under"
+        if f.fdjTextOrder == want then return end
+        f.fdjTextOrder = want
+        f.route:ClearAllPoints()
+        f.hearth:ClearAllPoints()
+        if not f.fdjTrackerLook then f.distance:ClearAllPoints() end
+        local bottom
+        if top then
+            f.route:SetPoint("TOP", f.title, "BOTTOM", f.fdjTitleDX or 0, -2)
+            f.hearth:SetPoint("TOP", f.route, "BOTTOM", 0, -2)
+            f.distance:SetPoint("TOP", hearthOn and f.hearth or f.route, "BOTTOM", 0, -Way.YARDS_GAP)
+            bottom = f.distance
+        else
+            if not f.fdjTrackerLook then f.distance:SetPoint("TOP", f.title, "BOTTOM", f.fdjTitleDX or 0, -Way.YARDS_GAP) end
+            if f.fdjRouteOnBar and f.taxiBar then
+                f.route:SetPoint("TOP", f.taxiBar, "BOTTOM", 0, -3)
+            else
+                f.route:SetPoint("TOP", f.distance, "BOTTOM", 0, -2)
+            end
+            f.hearth:SetPoint("TOP", f.route, "BOTTOM", 0, -2)
+            bottom = f.hearth
+        end
+        f.fdjTextBottom = bottom
+        for _, b in ipairs({ f.nextSpawn or false, f.skipNow or false }) do
+            if b then
+                b:ClearAllPoints()
+                b:SetPoint("TOP", bottom, "BOTTOM", 0, -4)
+            end
+        end
+        f.fdjPicKey = nil
+    end
+
+
+
+
+
+
+
+
+    function Way.CenterName(f)
+        if not (f and f.title and f.arrow) then return end
+        local text = f.title:GetText() or ""
+        local dx = 0
+        local name = (not f.fdjTrackerLook) and text:match("^|T.-|t%s*(.*)$") or nil
+        if name then
+            if text ~= f.fdjTitleDXText then
+                if not f.fdjTitleMeasure then
+                    f.fdjTitleMeasure = f:CreateFontString(nil, "OVERLAY")
+                    f.fdjTitleMeasure:Hide()
+                end
+                local path, size, flags = f.title:GetFont()
+                if path and tonumber(size) then f.fdjTitleMeasure:SetFont(path, size, flags or "") end
+                f.fdjTitleMeasure:SetText(name)
+                local all, only = tonumber(f.title:GetStringWidth()) or 0, tonumber(f.fdjTitleMeasure:GetStringWidth()) or 0
+                f.fdjTitleDXText, f.fdjTitleDXWant = text, math.max(0, math.floor((all - only) / 2 + 0.5))
+            end
+            dx = f.fdjTitleDXWant or 0
+        end
+        if dx == (f.fdjTitleDX or 0) and f.fdjTitleDXSet then return end
+        f.fdjTitleDX, f.fdjTitleDXSet = dx, true
+        f.title:ClearAllPoints()
+        f.title:SetPoint("TOP", f.arrow, "BOTTOM", -dx, -1)
+        if f.taxiBar then
+            f.taxiBar:ClearAllPoints()
+            f.taxiBar:SetPoint("TOP", f.title, "BOTTOM", dx, -4)
+        end
+        if not f.fdjTrackerLook then
+            f.fdjTextOrder = nil
+            Way.TextOrder(f, f.fdjRouteOnBar and true or nil)
+        end
+    end
+
+
+
+
+    function Way.Bold(fs, mult)
+        if not (fs and fs.GetFont and fs.SetFont) then return end
+        local path, size = fs:GetFont()
+        if path and tonumber(size) then fs:SetFont(path, math.floor(size * (mult or 1) + 0.5), "OUTLINE") end
+    end
+
+
+
+
+
+
+
+
+
+
+
+    function Way.IsBelow(box, px, py, here)
+        if type(box) ~= "table" or not (px and py) then return false end
+        local a = SpotWorld({ mapID = box.mapID, x = box.x0, y = box.y0 })
+        local b = SpotWorld({ mapID = box.mapID, x = box.x1, y = box.y1 })
+        if a and b and a[3] == here and b[3] == here
+            and px >= math.min(a[1], b[1]) and px <= math.max(a[1], b[1])
+            and py >= math.min(a[2], b[2]) and py <= math.max(a[2], b[2]) then
+            local sub = type(GetSubZoneText) == "function" and GetSubZoneText() or nil
+            local zone = type(GetZoneText) == "function" and GetZoneText() or nil
+            return type(sub) == "string" and (sub == "" or sub == zone)
+        end
+        return false
+    end
+
+
+
+
+
+
+
+
+
+    function Way.PlaceLines(f, entry)
+        local route = entry and entry.viaFinalAt
+        if not (f and f.route and type(route) == "table" and entry.viaFinalLine) then return end
+        local px, py, here = PlayerWorld()
+        if not (px and py) then return end
+        if route.below and not Way.IsBelow(route.below, px, py, here) then return end
+        local w = SpotWorld(entry.spot)
+        if w and w[3] == here and Yards(px, py, w[1], w[2]) <= (tonumber(route.finalSkip) or 12) then return end
+        local text = "|cff8fd0ff" .. FDJ.L(entry.viaFinalLine) .. "|r"
+        local now = f.route:GetText() or ""
+        if not now:find(text, 1, true) then f.route:SetText(now ~= "" and (text .. "\n" .. now) or text) end
+    end
+    function Way.BelowMark(route, done, px, py, here)
+        if type(route) ~= "table" or type(done) ~= "table" then return end
+        local box = route.below
+        if type(box) ~= "table" then return end
+        local below = Way.IsBelow(box, px, py, here)
+        for i, via in ipairs(route) do
+            if type(via) == "table" and via.upper then
+                if below then
+                    if not done[i] then done[i] = "below" end
+                elseif done[i] == "below" then
+                    done[i] = nil
+                end
+            end
+        end
     end
 end
 

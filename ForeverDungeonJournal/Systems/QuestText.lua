@@ -1062,14 +1062,16 @@ do
 
                 local own = FDJ.LocalizeObjectives and FDJ.LocalizeObjectives(id, list, goal)
                 if own then
-                    for _, line in ipairs(own) do lines[#lines + 1] = { CountFirst(line[1]), line[2] } end
+
+                    local kinds = #own == #list
+                    for i, line in ipairs(own) do lines[#lines + 1] = { CountFirst(line[1]), line[2], kinds and type(list[i]) == "table" and list[i].type or nil } end
                     return lines
                 end
                 for i, objective in ipairs(list) do
                     local text = type(objective) == "table" and Plain(objective.text) or nil
                     if type(text) == "string" and text ~= "" then
                         local named, done = FDJ.ObjectiveLineOverride(id, text, FDJ.ObjectiveDone(id, i, objective))
-                        lines[#lines + 1] = { FDJ.ObjectiveDoneText(named ~= text and named or CountFirst(text), done), done }
+                        lines[#lines + 1] = { FDJ.ObjectiveDoneText(named ~= text and named or CountFirst(text), done), done, objective.type }
                     end
                 end
                 if #lines == 0 and #list == 0 and LogIndex(id) then
@@ -1097,7 +1099,16 @@ do
 
 
 
-    local function ObjectiveText(id, indent, goal)
+
+
+
+
+
+
+
+
+    FDJ.LOOT_LINE_ICON = "|TInterface\\AddOns\\ForeverDungeonJournal\\Media\\TrashDropsIcon:14|t "
+    local function ObjectiveText(id, indent, goal, lootIcon)
         local parts = {}
         local twin = FDJ.QUEST_TWINS and FDJ.QUEST_TWINS[id]
         if twin and FDJ.IsQuestInLog and FDJ.IsQuestInLog(twin) then id = twin end
@@ -1107,7 +1118,7 @@ do
             if finished then
                 color = text:find("%d+%s*/%s*%d+") and Hex(GREY) or "|cffffffff"
             end
-            parts[#parts + 1] = (indent or "") .. color .. text .. "|r"
+            parts[#parts + 1] = (indent or "") .. color .. ((lootIcon and line[3] == "item") and FDJ.LOOT_LINE_ICON or "") .. text .. "|r"
         end
         return parts
     end
