@@ -11014,6 +11014,21 @@ end
 
 
 do
+    local SLOT = { deDE = "Spielzeug", frFR = "Jouet", esES = "Juguete", itIT = "Giocattolo", ptBR = "Brinquedo",
+        ruRU = "Игрушка", koKR = "장난감", zhCN = "玩具", zhTW = "玩具" }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, text in pairs(SLOT) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.slotParts = content.slotParts or {}
+        if content.slotParts["Toy"] == nil then content.slotParts["Toy"] = text end
+    end
+end
+
+
+
+
+do
     local SLOT = { deDE = "Handwerksreagenz", frFR = "Composant d'artisanat", esES = "Componente de fabricación",
         esMX = "Componente de fabricación", itIT = "Reagente da creazione", ptBR = "Reagente de criação",
         ruRU = "Реагент для ремесла", koKR = "제작 재료", zhCN = "制造材料", zhTW = "製造材料" }

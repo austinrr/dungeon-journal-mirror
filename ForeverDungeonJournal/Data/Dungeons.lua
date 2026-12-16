@@ -7474,11 +7474,14 @@ FDJ.DB["Sunken Temple"] = {
         {
             name = "Altar Bosses",
             children = { 5713, 5715, 5714, 5717, 5712, 5716 },
-            deadWith = "Atal'alarion",
 
 
 
-            deadWithAlso = { "Jammal'an the Prophet" },
+
+
+
+
+            deadWithAlso = { "Morphaz & Hazzas", "Jammal'an the Prophet", "Ogom the Wretched", "Dreamscythe & Weaver", "Shade of Eranikus", "Avatar of Hakkar" },
             portraitNpcID = 5713,
             description = "The six Atal'ai troll guardians on the balconies round the ring: Gasher, Hukku, Loro, Mijan, Zolo and Zul'Lor. All six must die before Jammal'an the Prophet comes down. They share one loot table.",
             loot = {

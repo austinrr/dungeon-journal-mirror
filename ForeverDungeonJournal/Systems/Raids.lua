@@ -425,11 +425,49 @@ do
             "解鎖最後三個首領。",
         },
     }
+
+
+
+    local requires = {
+        enUS = "Requires", deDE = "Benötigt", frFR = "Nécessite", esES = "Requiere", itIT = "Richiede",
+        ptBR = "Requer", ruRU = "Требуется:", koKR = "필요:", zhCN = "需要", zhTW = "需要",
+    }
+    local locktip = {
+        enUS = "Requires Honored reputation with The Watchers.",
+        deDE = "Erfordert den Ruf Wohlwollend bei den Behütern.",
+        frFR = "Nécessite la réputation Honoré auprès des Guetteurs.",
+        esES = "Requiere reputación Honorable con Los Observadores.",
+        itIT = "Richiede reputazione Onorato con The Watchers.",
+        ptBR = "Requer reputação Honrado com Os Observadores.",
+        ruRU = "Нужна репутация «Уважение» у Дозорных.",
+        koKR = "감시자 평판 우호적이 필요합니다.",
+        zhCN = "需要守望者声望达到尊敬。",
+        zhTW = "需要看守者聲望達到尊敬。",
+    }
+
+
+
+    local onetip = {
+        enUS = "Only one person needs it.",
+        deDE = "Nur eine Person braucht sie.",
+        frFR = "Une seule personne en a besoin.",
+        esES = "Solo una persona lo necesita.",
+        itIT = "Serve solo a una persona.",
+        ptBR = "Apenas uma pessoa precisa dele.",
+        ruRU = "Нужна только одному человеку.",
+        koKR = "한 명만 있으면 됩니다.",
+        zhCN = "只需一人拥有即可。",
+        zhTW = "只需一人擁有即可。",
+    }
+    requires.esMX, locktip.esMX, onetip.esMX = requires.esES, locktip.esES, onetip.esES
     lock.esMX, steps.esMX = lock.esES, steps.esES
     for locale, text in pairs(lock) do
         local t = FDJ.Locales and FDJ.Locales[locale]
         if t then
             if t.RAID_REP_LOCK == nil then t.RAID_REP_LOCK = text end
+            if t.RAID_REP_REQUIRES == nil then t.RAID_REP_REQUIRES = requires[locale] end
+            if t.RAID_REP_LOCK_TIP == nil then t.RAID_REP_LOCK_TIP = locktip[locale] end
+            if t.RAID_REP_ONE_TIP == nil then t.RAID_REP_ONE_TIP = onetip[locale] end
             if t.RAID_REP_STEPS == nil then
                 local out = {}
                 for i, line in ipairs(steps[locale] or steps.enUS) do out[i] = i .. ". " .. line end
@@ -438,19 +476,27 @@ do
         end
     end
 end
-local REP_LOCKED = { ["Del'lynar Songwood"] = true, ["Ravus and Darlissa"] = true, ["Sonya Darkhallow"] = true }
+local REP_LOCKED = { ["Del'lynar Songwood"] = true, ["Ravus and Darlissa"] = true, ["Sonya Darkhallow"] = true, ["Umbrinoth"] = true }
+
+
+local OPTIONAL_BOSS = { ["Umbrinoth"] = true }
 
 
 
 local RAIDS = {
 
 
-    { key = "BARROW", page = "Barrow Deeps", size = 10, art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsHome", bosses = { "Chillhowl", "Khalith the Dreadspinner", "Amethrax", "Ravus and Darlissa", "Elder Tangleclaw",
-        "Well of Sorrow", "Del'lynar Songwood", "Sonya Darkhallow" } },
-    { key = "HYJAL", page = "Hyjal Summit", size = 20, art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitHome", bosses = { "Bandalar", "Time-Lost Battalion", "Old Gloomlurker", "Kathris the Haunted", "Elder Minderel",
+    { key = "BARROW", page = "Barrow Deeps", size = 10, art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsHome.blp", bosses = { "Chillhowl", "Khalith the Dreadspinner", "Amethrax", "Ravus and Darlissa", "Elder Tangleclaw",
+        "Well of Sorrow", "Del'lynar Songwood", "Sonya Darkhallow",
+
+
+
+
+        "Umbrinoth" } },
+    { key = "HYJAL", page = "Hyjal Summit", size = 20, art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitHome.blp", bosses = { "Bandalar", "Time-Lost Battalion", "Old Gloomlurker", "Kathris the Haunted", "Elder Minderel",
         "Council of Thorns", "The Wild King", "Ancient of Decay", "Sylvestris Dusksong", "Gharalis the Abyssal", "Anara Chillwind",
         "Tracker Stillwind", "Nythus the Dreambound" } },
-    { key = "ONYXIA", page = "Onyxia's Lair", size = 40, art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\OnyxiasLairHome", bosses = { "Onyxia" } },
+    { key = "ONYXIA", page = "Onyxia's Lair", size = 40, art = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\OnyxiasLairHome.blp", bosses = { "Onyxia" } },
 }
 FDJ.RAIDS = RAIDS
 
@@ -472,7 +518,7 @@ local BOSSES = {
             "Rat der Dornen", "Der Wildniskönig", "Urtum des Verfalls", "Sylvestris Dusksong", "Gharalis der Abgründige", "Anara Chillwind",
             "Fährtenleser Stillwind", "Nythus der Traumgebundene" },
         BARROW = { "Frostheuler", "Khalith die Schreckensspinnerin", "Amethrax", "Ravus und Darlissa", "Ältester Tangleclaw",
-            "Brunnen des Kummers", "Del'lynar Sangholz", "Sonya Darkhallow" },
+            "Brunnen des Kummers", "Del'lynar Sangholz", "Sonya Darkhallow", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     frFR = {
@@ -480,7 +526,7 @@ local BOSSES = {
             "Conseil des Épines", "Le roi sauvage", "Ancien de la putréfaction", "Sylvestris Chandelaube", "Gharalis l’Abyssal", "Anara Noroît",
             "Pisteur Mortebrise", "Nythus le Ligerêve" },
         BARROW = { "Froidhurle", "Khalith la Tisseffroi", "Améthrax", "Ravus et Darlissa", "Ancien Griffe-nouée",
-            "Puits du chagrin", "Del’lynar Chantebois", "Sonya Sanctombre" },
+            "Puits du chagrin", "Del’lynar Chantebois", "Sonya Sanctombre", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     esES = {
@@ -488,7 +534,7 @@ local BOSSES = {
             "Consejo de las Espinas", "El Rey Salvaje", "Anciano de la Descomposición", "Sylvestris Cantocaso", "Gharalis el Abisal", "Anara Viento Gélido",
             "Rastreador Ventoleve", "Nythus el Vinculasueño" },
         BARROW = { "Aullido Gélido", "Khalith la Tejepavor", "Amethrax", "Ravus y Darlissa", "Anciano Garranudo",
-            "Pozo de las Penas", "Del'lynar Melomadera", "Sonya Sombrasanto" },
+            "Pozo de las Penas", "Del'lynar Melomadera", "Sonya Sombrasanto", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     ptBR = {
@@ -496,7 +542,7 @@ local BOSSES = {
             "Concílio dos Espinhos", "O Rei Selvagem", "Anciente da Decomposição", "Sylvestris Melipoente", "Gharalis, o Abissal", "Anara Ventogelante",
             "Rastreador Brisacalma", "Nythus, o Atado aos Sonhos" },
         BARROW = { "Bradofrio", "Khalitha, a Girateia", "Amethrax", "Ravus e Darlissa", "Ancião Garrosca",
-            "Poço dos Lamentos", "Del'lynar Cantadeira", "Sonya Santumbra" },
+            "Poço dos Lamentos", "Del'lynar Cantadeira", "Sonya Santumbra", "Umbrinoth" },
         ONYXIA = { "Onyxia" },
     },
     ruRU = {
@@ -504,7 +550,7 @@ local BOSSES = {
             "Совет Шипов", "Дикий Король", "Древо Гниения", "Сильвестра Сумрачная Песня", "Гаралис Пучинный", "Анара Холодный Ветер",
             "Следопыт Штиль", "Нифий Грань Сна" },
         BARROW = { "Хладовой", "Кхалит Ткачиха Ужаса", "Аметракс", "Равий и Дарлисса", "Старейшина Чащекоготь",
-            "Купель скорби", "Дел'линар Лесная Песнь", "Соня Священная Тьма" },
+            "Купель скорби", "Дел'линар Лесная Песнь", "Соня Священная Тьма", "Umbrinoth" },
         ONYXIA = { "Ониксия" },
     },
     koKR = {
@@ -512,7 +558,7 @@ local BOSSES = {
             "가시 의회", "야생왕", "부패의 고대정령", "실베스트리스 더스크송", "심연의 가랄리스", "아나라 칠윈드",
             "추적자 스틸윈드", "꿈결속자 니투스" },
         BARROW = { "한기포효", "공포직공 칼리스", "아메스랙스", "라부스와 달리사", "장로 얽힌발톱",
-            "슬픔의 샘", "델리나르 송우드", "소냐 다크할로우" },
+            "슬픔의 샘", "델리나르 송우드", "소냐 다크할로우", "Umbrinoth" },
         ONYXIA = { "오닉시아" },
     },
     zhCN = {
@@ -520,7 +566,7 @@ local BOSSES = {
             "荆棘议会", "荒野之王", "腐朽古树", "希尔维斯翠丝·暮歌", "深渊者加拉里斯", "阿娜拉·寒风",
             "追踪者静风", "缚梦者尼苏斯" },
         BARROW = { "寒嚎", "恐网者卡利斯", "阿梅斯拉克斯", "拉弗斯与达莉莎", "长者纠爪",
-            "悲伤之井", "德利纳尔·歌木", "索尼娅·暗影之谷" },
+            "悲伤之井", "德利纳尔·歌木", "索尼娅·暗影之谷", "Umbrinoth" },
         ONYXIA = { "奥妮克希亚" },
     },
     zhTW = {
@@ -528,7 +574,7 @@ local BOSSES = {
             "荊棘議會", "荒野之王", "腐朽古樹", "希爾維斯翠絲·暮歌", "深淵者加拉里斯", "阿娜拉·寒風",
             "追蹤者靜風", "縛夢者尼蘇斯" },
         BARROW = { "寒嚎", "恐網者卡利斯", "阿梅斯拉克斯", "拉弗斯與達莉莎", "長者糾爪",
-            "悲傷之井", "德利納爾·歌木", "索尼婭·暗影之谷" },
+            "悲傷之井", "德利納爾·歌木", "索尼婭·暗影之谷", "Umbrinoth" },
         ONYXIA = { "奧妮克希亞" },
     },
 }
@@ -540,7 +586,7 @@ local BOSSES = {
 
 
 do
-    local ACROSS = { HYJAL = { 1, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 13, 7 }, BARROW = { 1, 5, 2, 6, 3, 7, 4, 8 } }
+    local ACROSS = { HYJAL = { 1, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 13, 7 }, BARROW = { 1, 5, 2, 6, 3, 7, 4, 8, 9 } }
     local function Reorder(list, order)
         if type(list) ~= "table" or #list ~= #order then return list end
         local out = {}
@@ -1746,6 +1792,52 @@ do
             {278914, "Crystalheart Skullcap", "Head, Mail", 4},
             {279494, "Vambraces of Echoing Stone", "Wrist, Mail", 4},
         },
+
+
+
+
+        ["Del'lynar Songwood"] = {
+            {278943, "Bracers of Elsewhere", "Wrist, Mail", 4},
+            {278937, "Flickerstep Treads", "Feet, Mail", 4},
+            {278975, "Inverted Stopwatch", "Trinket", 4},
+            {278941, "Songwood Grasps", "Hands, Leather", 4},
+            {278671, "Parallax", "Two-Hand, Staff", 4},
+            {278940, "Circlet of Preserved Moments", "Head, Cloth", 4},
+            {278945, "The Uncertain Circle", "Finger", 4},
+        },
+
+
+
+
+
+        ["Ravus and Darlissa"] = {
+            {278969, "Idol of Primal Attraction", "Relic, Idol", 4},
+            {278670, "Edge of Obsession", "One-Hand, Dagger", 4},
+            {278964, "Darlissa's Embrace", "Chest, Cloth", 4},
+            {278916, "Waistguard of Hidden Splendor", "Waist, Plate", 4},
+            {278967, "Kilt of Eternal Devotion", "Legs, Mail", 4},
+            {279034, "Corrupted Gloves of the Warden", "", 4},
+            {279035, "Corrupted Gloves of the Sentinel", "", 4},
+            {279036, "Corrupted Gloves of the Harbinger", "", 4},
+        },
+
+
+
+
+        ["Sonya Darkhallow"] = {
+            {278977, "Nightwarden Bindings", "Wrist, Leather", 4},
+            {279037, "Corrupted Leggings of the Warden", "", 4},
+            {279038, "Corrupted Leggings of the Sentinel", "", 4},
+            {279039, "Corrupted Leggings of the Harbinger", "", 4},
+            {278957, "Buriza-Do Kyanon", "Ranged, Crossbow", 4},
+        },
+
+
+        ["Umbrinoth"] = {
+            {278946, "Deepburn Mantle", "Shoulder, Cloth", 4},
+            {278988, "Legionmaster's Handgrips", "Hands, Mail", 4},
+            {278913, "Umbrinoth's Heart", "Neck", 4},
+        },
         ["Sylvestris Dusksong"] = {
             {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
             {278280, "Tempestwing Circlet", "Head, Cloth", 4},
@@ -1938,6 +2030,7 @@ do
 
         ["Well of Sorrow"] = 259866,
         ["Sonya Darkhallow"] = 278397,
+        ["Umbrinoth"] = 259913,
         ["Anara Chillwind"] = 249787,
         ["Nythus the Dreambound"] = 250078,
         ["Ancient of Decay"] = 250076,
@@ -1965,8 +2058,72 @@ do
 
 
 
+    local RAID_PAIRS = { ["Ravus and Darlissa"] = 259906 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+    local BOSS_TYPES = {
+
+        ["Chillhowl"] = "Beast", ["Elder Tangleclaw"] = "Humanoid", ["Khalith the Dreadspinner"] = "Beast",
+        ["Well of Sorrow"] = "Elemental", ["Amethrax"] = "Giant", ["Del'lynar Songwood"] = "Humanoid",
+        ["Ravus and Darlissa"] = "Demon", ["Sonya Darkhallow"] = "Humanoid",
+        ["Umbrinoth"] = "Demon",
+
+        ["Bandalar"] = "Humanoid", ["Ancient of Decay"] = "Elemental",
+        ["Sylvestris Dusksong"] = { "Humanoid", { "Stormwraith", "Beast" } },
+        ["Old Gloomlurker"] = "Elemental", ["Gharalis the Abyssal"] = "Undead", ["Kathris the Haunted"] = "Undead",
+        ["Anara Chillwind"] = "Humanoid", ["Elder Minderel"] = "Humanoid", ["Tracker Stillwind"] = "Humanoid",
+        ["Council of Thorns"] = "Humanoid", ["Nythus the Dreambound"] = "Dragonkin",
+
+        ["Onyxia"] = "Dragonkin",
+    }
+
+
+
+    local CREATURE_TYPE_NAMES = {
+        deDE = { Beast = "Wildtier", Dragonkin = "Drachkin", Demon = "Dämon", Elemental = "Elementar", Giant = "Riese", Undead = "Untoter", Humanoid = "Humanoid" },
+        frFR = { Beast = "Bête", Dragonkin = "Draconien", Demon = "Démon", Elemental = "Elémentaire", Giant = "Géant", Undead = "Mort-vivant", Humanoid = "Humanoïde" },
+        esES = { Beast = "Bestia", Dragonkin = "Dragonante", Demon = "Demonio", Elemental = "Elemental", Giant = "Gigante", Undead = "No-muerto", Humanoid = "Humanoide" },
+        itIT = { Beast = "Bestia", Dragonkin = "Dragoide", Demon = "Demone", Elemental = "Elementale", Giant = "Gigante", Undead = "Non Morto", Humanoid = "Umanoide" },
+        ptBR = { Beast = "Fera", Dragonkin = "Draconiano", Demon = "Demônio", Elemental = "Elemental", Giant = "Gigante", Undead = "Morto-vivo", Humanoid = "Humanoide" },
+        ruRU = { Beast = "Животное", Dragonkin = "Дракон", Demon = "Демон", Elemental = "Элементаль", Giant = "Великан", Undead = "Нежить", Humanoid = "Гуманоид" },
+        koKR = { Beast = "야수", Dragonkin = "용족", Demon = "악마", Elemental = "정령", Giant = "거인", Undead = "언데드", Humanoid = "인간형" },
+        zhCN = { Beast = "野兽", Dragonkin = "龙类", Demon = "恶魔", Elemental = "元素生物", Giant = "巨人", Undead = "亡灵", Humanoid = "人型生物" },
+        zhTW = { Beast = "野獸", Dragonkin = "龍類", Demon = "惡魔", Elemental = "元素生物", Giant = "巨人", Undead = "不死族", Humanoid = "人型生物" },
+    }
+
+
+    function FDJ.BossCreatureType(boss)
+        local kind = type(boss) == "table" and boss.creatureType
+        if not kind then return nil end
+        local names = CREATURE_TYPE_NAMES[FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"] or {}
+        local function Name(t) return names[t] or t end
+        if type(kind) == "string" then return Name(kind) end
+
+
+
+        local parts, seen = {}, {}
+        local function Add(t)
+            local n = Name(t)
+            if n and not seen[n] then seen[n] = true parts[#parts + 1] = n end
+        end
+        Add(kind[1])
+        for i = 2, #kind do
+            local other = kind[i]
+            Add(type(other) == "table" and other[2] or other)
+        end
+        return table.concat(parts, "/")
+    end
     local RAID_GROUPS = {
         ["Council of Thorns"] = {
 
@@ -2158,6 +2315,7 @@ do
             {279514, "Springtide Sash", "Waist, Leather", 4},
             {279517, "Frost Giant Belt", "Waist, Plate", 4},
             {279518, "Nordrassil's Ward", "Finger", 4},
+            {279519, "Gift of Cenarius", "Toy", 4},
 
             {279315, "Pattern: Robes of Fiery Devastation", "Recipe, Tailoring", 4},
             {279300, "Formula: Idol of the Ursine Twins", "Recipe, Enchanting", 4},
@@ -2278,13 +2436,18 @@ do
 
 
                 bosses[i] = { name = name, npcID = RAID_NPCS[name], customIcon = (not RAID_NPCS[name]) and SKULL or nil, loot = SortRaidLoot(TokensTogether(LOOT[name]) or {}) }
+                bosses[i].creatureType = BOSS_TYPES[name]
+                bosses[i].pairNpcID = RAID_PAIRS[name]
                 if RAID_GROUPS[name] then
                     bosses[i].groupNpcIDs, bosses[i].groupNames = RAID_GROUPS[name].ids, RAID_GROUPS[name].names
                     bosses[i].customIcon = nil
                 end
                 if raid.key == "BARROW" and REP_LOCKED[name] then
-                    bosses[i].lootNote, bosses[i].lootSteps = "RAID_REP_LOCK", "RAID_REP_STEPS"
+                    bosses[i].lootNote, bosses[i].lootSteps = "RAID_REP_REQUIRES", "RAID_REP_STEPS"
+                    bosses[i].lootNoteItem, bosses[i].lootNoteAbove = 277136, "RAID_LOOT_TBD"
+                    bosses[i].lootNoteItemTip = { "RAID_REP_LOCK_TIP", "RAID_REP_ONE_TIP" }
                 end
+                if OPTIONAL_BOSS[name] then bosses[i].optional = true end
             end
             if RAID_TRASH[raid.page] then
                 bosses[#bosses + 1] = { name = "Trash Drops", trash = true, loot = SortRaidLoot(RAID_TRASH[raid.page]) }

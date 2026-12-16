@@ -1353,7 +1353,9 @@ do
         ["Lower Blackrock Spire"] = { "Quartermaster Zigris" },
         ["Upper Blackrock Spire"] = { "Solakar Flamewreath", "Goraluk Anvilcrack", "Gyth" },
         ["Dire Maul: North"] = { "Guard Mol'dar", "Stomper Kreeg", "Guard Fengus", "Guard Slip'kik", "Captain Kromcrush", "Cho'Rush the Observer" },
-        ["Shaper's Terrace"] = { "Cinder", "Bolt", "Snowtalon", "Vitrix" },
+
+
+
 
 
 
@@ -1361,9 +1363,12 @@ do
 
         ["Stratholme: Living"] = { "Crimson Hammersmith" },
         ["Sunken Temple"] = { "Gasher", "Hukku", "Loro", "Mijan", "Zolo", "Zul'Lor" },
+
+
         ["Blackrock Depths"] = { "High Interrogator Gerstahn", "Lord Roccor", "Houndmaster Grebmar",
             "Gorosh the Dervish", "Grizzle", "Eviscerator", "Ok'thor the Breaker", "Anub'shiah", "Hedrum the Creeper",
-            "Pyromancer Loregrain", "Warder Stilgiss", "Ribbly Screwspigot", "Plugger Spazzring", "Princess Moira Bronzebeard" },
+            "Pyromancer Loregrain", "Warder Stilgiss", "Ribbly Screwspigot", "Plugger Spazzring", "Princess Moira Bronzebeard",
+            "The Seven" },
     }
 
 

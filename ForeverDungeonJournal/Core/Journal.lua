@@ -176,10 +176,10 @@ FDJ.DUNGEON_MAPS = {
 
     ["Hyjal Summit"] = {
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitMap",                    texBottom = 683 / 1024, label = "Hyjal Summit" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitUndergroveMap",          texBottom = 683 / 1024, label = "The Undergrove" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitEmeraldAntechamberMap",  texBottom = 683 / 1024, label = "Emerald Antechamber" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitDreamboundPinnacleMap",  texBottom = 683 / 1024, label = "Dreambound Pinnacle" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitMap.blp",                    texBottom = 683 / 1024, label = "Hyjal Summit" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitUndergroveMap.blp",          texBottom = 683 / 1024, label = "The Undergrove" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitEmeraldAntechamberMap.blp",  texBottom = 683 / 1024, label = "Emerald Antechamber" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HyjalSummitDreamboundPinnacleMap.blp",  texBottom = 683 / 1024, label = "Dreambound Pinnacle" },
         },
 
 
@@ -242,9 +242,9 @@ FDJ.DUNGEON_MAPS = {
 
     ["Barrow Deeps"] = {
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsMap",                 texBottom = 683 / 1024, label = "Barrow Deeps" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsVordanaarPrisonMap",  texBottom = 683 / 1024, label = "Vor'danaar Prison" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsShadowExpanseMap",    texBottom = 683 / 1024, label = "The Shadow Expanse" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsMap.blp",                 texBottom = 683 / 1024, label = "Barrow Deeps" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsVordanaarPrisonMap.blp",  texBottom = 683 / 1024, label = "Vor'danaar Prison" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsShadowExpanseMap.blp",    texBottom = 683 / 1024, label = "The Shadow Expanse" },
         },
 
 
@@ -255,6 +255,18 @@ FDJ.DUNGEON_MAPS = {
             { name = "Amethrax", floor = 1, x = 0.751549, y = 0.477765 },
             { name = "Elder Tangleclaw", floor = 1, x = 0.762666, y = 0.786811 },
             { name = "Well of Sorrow", floor = 1, x = 0.428604, y = 0.293597 },
+
+
+
+
+            { name = "Del'lynar Songwood", floor = 2, x = 0.379777, y = 0.270076 },
+            { name = "Ravus and Darlissa", floor = 2, x = 0.370141, y = 0.841967 },
+
+
+
+
+            { name = "Sonya Darkhallow", floor = 3, x = 0.490859, y = 0.591183 },
+            { name = "Umbrinoth", floor = 3, x = 0.490929, y = 0.179628 },
         },
     },
 
@@ -264,7 +276,7 @@ FDJ.DUNGEON_MAPS = {
 
     ["Onyxia's Lair"] = {
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\OnyxiasLairMap", texBottom = 683 / 1024, label = "Onyxia's Lair" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\OnyxiasLairMap.blp", texBottom = 683 / 1024, label = "Onyxia's Lair" },
         },
         entrance = { floor = 1, x = 0.339086, y = 0.203163, angle = 270, labelPos = "bottom" },
         bosses = {
@@ -272,7 +284,7 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Hall of Thanes"] = {
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HallOfThanesMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HallOfThanesMap.blp", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.51097, y = 0.94423, angle = 0 },
         bosses = {
             { name = "Faldrim Anvilmar",   x = 0.509938, y = 0.668222 },
@@ -282,7 +294,7 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Ruins of Lordaeron"] = {
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\RuinsOfLordaeronMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\RuinsOfLordaeronMap.blp", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.61236, y = 0.21436, angle = 180 },
 
 
@@ -308,8 +320,8 @@ FDJ.DUNGEON_MAPS = {
     ["City of Dalaran"] = {
 
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DalaranUnderbellyMap", texBottom = 1365 / 2048 },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DalaranCityMap", texBottom = 1365 / 2048 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DalaranUnderbellyMap.blp", texBottom = 1365 / 2048 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DalaranCityMap.blp", texBottom = 1365 / 2048 },
         },
 
         entrance = { floor = 1, x = 0.19041, y = 0.83865, angle = 0 },
@@ -335,8 +347,8 @@ FDJ.DUNGEON_MAPS = {
     ["The Drowned City"] = {
 
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DrownedCityMap", texBottom = 683 / 1024, label = "The Drowned City" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DrownedCityAtalByzalMap", texBottom = 683 / 1024, label = "Atal'Byzal" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DrownedCityMap.blp", texBottom = 683 / 1024, label = "The Drowned City" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\DrownedCityAtalByzalMap.blp", texBottom = 683 / 1024, label = "Atal'Byzal" },
         },
         entrance = { floor = 1, x = 0.84654, y = 0.52138, angle = 0 },
 
@@ -380,13 +392,13 @@ FDJ.DUNGEON_MAPS = {
 
 
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap",          texBottom = 683 / 1024, label = "Blackmaw Grove" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldFesteringGrottoMap", texBottom = 683 / 1024, label = "Festering Grotto" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap",          texBottom = 683 / 1024, label = "Blackmaw Grove" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldFallenGroveMap",    texBottom = 683 / 1024, label = "Depths of the Fallen Grove" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldEldersMap",         texBottom = 683 / 1024, label = "Depths of the Elders" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldBurrowMap",         texBottom = 683 / 1024, label = "Depths of the Burrow" },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldForbiddenMagicMap", texBottom = 683 / 1024, label = "Depths of Forbidden Magic" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap.blp",          texBottom = 683 / 1024, label = "Blackmaw Grove" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldFesteringGrottoMap.blp", texBottom = 683 / 1024, label = "Festering Grotto" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldGroveMap.blp",          texBottom = 683 / 1024, label = "Blackmaw Grove" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldFallenGroveMap.blp",    texBottom = 683 / 1024, label = "Depths of the Fallen Grove" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldEldersMap.blp",         texBottom = 683 / 1024, label = "Depths of the Elders" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldBurrowMap.blp",         texBottom = 683 / 1024, label = "Depths of the Burrow" },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BlackmawHoldForbiddenMagicMap.blp", texBottom = 683 / 1024, label = "Depths of Forbidden Magic" },
         },
 
         entrance = { floor = 1, x = 0.18393, y = 0.74077, angle = 90 },
@@ -445,7 +457,7 @@ FDJ.DUNGEON_MAPS = {
 
 
     ["Krol'dok Stronghold"] = {
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\KroldokMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\KroldokMap.blp", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.20523, y = 0.80755, angle = 180 },
 
 
@@ -489,8 +501,8 @@ FDJ.DUNGEON_MAPS = {
     ["Alcaz Prison"] = {
 
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\AlcazPrisonMap", texBottom = 683 / 1024 },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\AlcazPrisonMap2", texBottom = 683 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\AlcazPrisonMap.blp", texBottom = 683 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\AlcazPrisonMap2.blp", texBottom = 683 / 1024 },
         },
 
 
@@ -512,7 +524,7 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Shaper's Terrace"] = {
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ShapersTerraceMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ShapersTerraceMap.blp", texBottom = 683 / 1024 } },
 
 
 
@@ -762,10 +774,10 @@ FDJ.DUNGEON_MAPS = {
     },
     ["Zul'Farrak"] = {
 
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ZulFarrakMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ZulFarrakMap.blp", texBottom = 683 / 1024 } },
 
 
-        entrance = { floor = 1, x = 0.5650, y = 0.9015, angle = 0 },
+        entrance = { floor = 1, x = 0.565036, y = 0.901549, angle = 0 },
 
 
 
@@ -795,7 +807,7 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Excavation Site: Wetlands"] = {
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ExcavationSiteMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\ExcavationSiteMap.blp", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.88881, y = 0.25825, angle = 180, labelPos = "top" },
 
 
@@ -819,7 +831,7 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Ragefire Chasm"] = {
-        floors = { { uiMapID = 213, tiles = "Interface\\WorldMap\\Ragefire\\Ragefire1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s1", x0 = 0.5259, y0 = 0.2725, x1 = 0.5599, y1 = 0.3234 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s2", x0 = 0.3752, y0 = 0.5584, x1 = 0.4092, y1 = 0.6093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s3", x0 = 0.6806, y0 = 0.6213, x1 = 0.7146, y1 = 0.6722 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s4", x0 = 0.3253, y0 = 0.7904, x1 = 0.3593, y1 = 0.8413 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_1", x0 = 0.0150, y0 = 0.0120, x1 = 0.5948, y1 = 0.1497 } } } },
+        floors = { { uiMapID = 213, tiles = "Interface\\WorldMap\\Ragefire\\Ragefire1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s1", x0 = 0.5259, y0 = 0.2725, x1 = 0.5599, y1 = 0.3234 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s2", x0 = 0.3752, y0 = 0.5584, x1 = 0.4092, y1 = 0.6093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s3", x0 = 0.6806, y0 = 0.6213, x1 = 0.7146, y1 = 0.6722 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s4", x0 = 0.3253, y0 = 0.7904, x1 = 0.3593, y1 = 0.8413 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_1.blp", x0 = 0.0150, y0 = 0.0120, x1 = 0.5948, y1 = 0.1497 } } } },
         entrance = { floor = 1, x = 0.61051, y = 0.07557, angle = 200 },
         bosses = {
             { name = "Oggleflint",             x = 0.561173, y = 0.378132 },
@@ -848,7 +860,7 @@ FDJ.DUNGEON_MAPS = {
             { floor = 1, to = 2, x = 0.651423, y = 0.686215 },
         },
         floors = {
-            { uiMapID = 291, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s1", x0 = 0.3313, y0 = 0.5898, x1 = 0.3653, y1 = 0.6407 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s2", x0 = 0.4671, y0 = 0.8323, x1 = 0.5230, y1 = 0.8982 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_1", x0 = 0.3194, y0 = 0.0150, x1 = 0.6996, y1 = 0.1347 } } },
+            { uiMapID = 291, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s1", x0 = 0.3313, y0 = 0.5898, x1 = 0.3653, y1 = 0.6407 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s2", x0 = 0.4671, y0 = 0.8323, x1 = 0.5230, y1 = 0.8982 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_1.blp", x0 = 0.3194, y0 = 0.0150, x1 = 0.6996, y1 = 0.1347 } } },
             { uiMapID = 292, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s1", x0 = 0.1088, y0 = 0.7365, x1 = 0.1427, y1 = 0.7874 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s2", x0 = 0.5908, y0 = 0.3428, x1 = 0.6248, y1 = 0.3937 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s3", x0 = 0.5650, y0 = 0.4160, x1 = 0.6168, y1 = 0.4840, alpha = 1.0 } } },
         },
         entrance = { floor = 1, x = 0.29555, y = 0.13524, angle = -15 },
@@ -874,7 +886,7 @@ FDJ.DUNGEON_MAPS = {
 
 
         floors = { { uiMapID = 279, tiles = "Interface\\WorldMap\\WailingCaverns\\WailingCaverns1_",
-            texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\WailingCavernsFull", texRight = 1002 / 1024, texBottom = 668 / 1024 } },
+            texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\WailingCavernsFull.blp", texRight = 1002 / 1024, texBottom = 668 / 1024 } },
         entrance = { floor = 1, x = 0.46592, y = 0.59015, angle = 200 },
 
 
@@ -998,7 +1010,7 @@ FDJ.DUNGEON_MAPS = {
             { floor = 2, to = 3, x = 0.466703, y = 0.774496, labelKey = "MAP_SWIM_LEVEL" },
         },
         floors = {
-            { uiMapID = 221, tiles = "Interface\\WorldMap\\BlackFathomDeeps\\BlackFathomDeeps1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s1", x0 = 0.0818, y0 = 0.3728, x1 = 0.1158, y1 = 0.4237 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s2", x0 = 0.3114, y0 = 0.5793, x1 = 0.3453, y1 = 0.6302 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s3", x0 = 0.5289, y0 = 0.5479, x1 = 0.5629, y1 = 0.5988 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_1", x0 = 0.2146, y0 = 0.0075, x1 = 0.4391, y1 = 0.1093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_2", x0 = 0.4691, y0 = 0.0075, x1 = 0.8044, y1 = 0.1093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_3", x0 = 0.4242, y0 = 0.0075, x1 = 0.4890, y1 = 0.0719 } } },
+            { uiMapID = 221, tiles = "Interface\\WorldMap\\BlackFathomDeeps\\BlackFathomDeeps1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s1", x0 = 0.0818, y0 = 0.3728, x1 = 0.1158, y1 = 0.4237 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s2", x0 = 0.3114, y0 = 0.5793, x1 = 0.3453, y1 = 0.6302 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_s3", x0 = 0.5289, y0 = 0.5479, x1 = 0.5629, y1 = 0.5988 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_1.blp", x0 = 0.2146, y0 = 0.0075, x1 = 0.4391, y1 = 0.1093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_2.blp", x0 = 0.4691, y0 = 0.0075, x1 = 0.8044, y1 = 0.1093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps1_3.blp", x0 = 0.4242, y0 = 0.0075, x1 = 0.4890, y1 = 0.0719 } } },
             { uiMapID = 222, tiles = "Interface\\WorldMap\\BlackFathomDeeps\\BlackFathomDeeps2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps2_s1", x0 = 0.5090, y0 = 0.7934, x1 = 0.5429, y1 = 0.8443 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps2_s2", x0 = 0.8263, y0 = 0.8398, x1 = 0.8603, y1 = 0.8907 } } },
             { uiMapID = 223, tiles = "Interface\\WorldMap\\BlackFathomDeeps\\BlackFathomDeeps3_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\BlackFathomDeeps3_s1", x0 = 0.5569, y0 = 0.2799, x1 = 0.5908, y1 = 0.3308 } } },
         },
@@ -1303,10 +1315,10 @@ FDJ.DUNGEON_MAPS = {
 
 
         floors = {
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpireEntrance", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpireEntrance.blp", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire3", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire4", texRight = 1002 / 1024, texBottom = 668 / 1024 },
-            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpireUrok", texRight = 1002 / 1024, texBottom = 668 / 1024 },
+            { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpireUrok.blp", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire5", texRight = 1002 / 1024, texBottom = 668 / 1024 },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\Maps\\LowerBlackrockSpire6", texRight = 1002 / 1024, texBottom = 668 / 1024 },
         },
@@ -1346,7 +1358,7 @@ FDJ.DUNGEON_MAPS = {
 
 
 
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\UpperBlackrockSpireMap", texBottom = 683 / 1024,
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\UpperBlackrockSpireMap.blp", texBottom = 683 / 1024,
             watermark = { x = 0.532076, y = 0.273166, size = 0.027, alpha = 0.14 } } },
         entrance = { floor = 1, x = 0.18657, y = 0.85541, angle = 0 },
 
@@ -1387,7 +1399,7 @@ FDJ.DUNGEON_MAPS = {
 
 
 
-        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\SunkenTempleMap", texBottom = 683 / 1024 } },
+        floors = { { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\SunkenTempleMap.blp", texBottom = 683 / 1024 } },
         entrance = { floor = 1, x = 0.49957, y = 0.13034, angle = 0 },
         bosses = {
             { name = "Atal'alarion",           x = 0.499465, y = 0.455483 },
@@ -1796,6 +1808,11 @@ end
 local function ItemIcon(id)
     if C_Item and C_Item.GetItemInfoInstant then
         local _, _, _, _, icon = C_Item.GetItemInfoInstant(id)
+        if icon then return icon end
+    end
+
+    if FDJ.ItemPreviewIcon then
+        local icon = FDJ.ItemPreviewIcon(id)
         if icon then return icon end
     end
 
@@ -5265,7 +5282,15 @@ FDJ.SetPairPortrait = function(holder, main, boss, normal, paired)
     t:Show()
     if FDJ.ReleasePortrait then pcall(FDJ.ReleasePortrait, t) end
     t:SetTexture(nil)
-    TrySetDisplayPortrait(t, STATIC_DISPLAY_IDS[pair])
+    if STATIC_DISPLAY_IDS[pair] then
+        TrySetDisplayPortrait(t, STATIC_DISPLAY_IDS[pair])
+    elseif FDJ.SetBossPortrait then
+
+
+
+
+        pcall(FDJ.SetBossPortrait, t, nil, { name = boss.name, npcID = pair, fdjDungeon = boss.fdjDungeon })
+    end
     return t
 end
 
@@ -6194,10 +6219,40 @@ local function ShowItemTooltip(row)
         PositionPrimaryItemTooltip(row)
         return
     end
-    local _, liveLink = ItemInfo(row.item[1])
-    itemTooltip:SetHyperlink(liveLink or ("item:" .. row.item[1]))
-    if row.item.noLore and FDJ.HideItemLore then pcall(FDJ.HideItemLore, itemTooltip) end
-    FDJ.AddUnseenItemHint(itemTooltip)
+
+
+
+
+
+    local itemKnown = true
+    if C_Item and C_Item.GetItemInfoInstant then
+        local okI, idI = pcall(C_Item.GetItemInfoInstant, row.item[1])
+        itemKnown = okI and idI ~= nil
+    end
+    if itemKnown then
+        local _, liveLink = ItemInfo(row.item[1])
+        itemTooltip:SetHyperlink(liveLink or ("item:" .. row.item[1]))
+        if row.item.noLore and FDJ.HideItemLore then pcall(FDJ.HideItemLore, itemTooltip) end
+    end
+
+
+
+
+
+
+
+    local tipLines = itemKnown and itemTooltip.NumLines and itemTooltip:NumLines() or 0
+    if tipLines == 0 then
+        if not (FDJ.ShowItemPreview and FDJ.ShowItemPreview(itemTooltip, row.item[1], row.item[2])) then
+            local r, g, b = QualityColor(tonumber(row.item[4]) or 1)
+            itemTooltip:AddLine(row.item[2] or L("ITEM"), r, g, b)
+            itemTooltip:AddLine(" ")
+            itemTooltip:AddLine(L("ITEM_UNSEEN_TITLE"), 1.00, 0.82, 0.10)
+            itemTooltip:AddLine(L("ITEM_UNSEEN_TIP"), 0.85, 0.85, 0.85, true)
+        end
+    else
+        FDJ.AddUnseenItemHint(itemTooltip)
+    end
 
 
 
@@ -15133,6 +15188,14 @@ RefreshLoot = function()
         elseif boss.trash then
             frame.selectedBossType:SetText(L("UNIQUE_TRASH"))
             frame.selectedBossType:Show()
+        elseif boss.creatureType and FDJ.BossCreatureType then
+
+
+
+
+
+            frame.selectedBossType:SetText(FDJ.BossCreatureType(boss) or "")
+            frame.selectedBossType:Show()
         else
             frame.selectedBossType:SetText("")
             frame.selectedBossType:Hide()
@@ -15189,7 +15252,7 @@ RefreshLoot = function()
             frame.bossLootNoteText:SetJustifyV("TOP")
             frame.bossLootNoteText:SetWordWrap(true)
         end
-        frame.bossLootNoteText:SetText(L(boss.lootNote))
+        frame.bossLootNoteText:SetText(L(boss.lootNote) .. (boss.lootNoteItemLabel and ("\n" .. L(boss.lootNoteItemLabel)) or ""))
         FDJ.WarningFont(frame.bossLootNoteText, true)
 
 
@@ -15200,6 +15263,79 @@ RefreshLoot = function()
         frame.bossLootNoteText:SetHeight(35)
         frame.bossLootNoteText:SetHeight(math.min(44, math.max(35, math.ceil((frame.bossLootNoteText:GetStringHeight() or 0) + 2))))
         frame.bossLootNoteText:Show()
+    end
+    if frame.bossLootNoteAbove then frame.bossLootNoteAbove:Hide() end
+    if boss.lootNoteAbove and not boss.fdjRPGHint then
+        if not frame.bossLootNoteAbove then
+            frame.bossLootNoteAbove = frame.selectedBossName:GetParent():CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
+            frame.bossLootNoteAbove:SetJustifyH("LEFT")
+        end
+        local t = frame.bossLootNoteAbove
+        t:ClearAllPoints()
+        t:SetPoint("BOTTOMLEFT", frame.selectedBossName, "TOPLEFT", 0, 3)
+        t:SetText(L(boss.lootNoteAbove))
+        FDJ.WarningFont(t, true)
+        t:SetTextColor(0.69, 0.063, 0.063)
+        t:Show()
+    end
+    if frame.bossLootNoteItem then frame.bossLootNoteItem:Hide() end
+    if boss.lootNoteItem and frame.bossLootNoteText and frame.bossLootNoteText:IsShown() then
+        if not frame.bossLootNoteItem then
+            local b = CreateFrame("Button", nil, frame.selectedBossDescription:GetParent())
+            b:SetSize(20, 20)
+            b:SetFrameLevel((b:GetParent():GetFrameLevel() or 1) + 5)
+            b.icon = b:CreateTexture(nil, "ARTWORK")
+            b.icon:SetAllPoints()
+            b:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+            b:SetScript("OnEnter", function(self)
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                pcall(GameTooltip.SetHyperlink, GameTooltip, "item:" .. self.itemID)
+                if (GameTooltip:NumLines() or 0) == 0 then
+                    local name = (C_Item and C_Item.GetItemInfo and C_Item.GetItemInfo(self.itemID)) or self.itemID
+                    GameTooltip:AddLine(tostring(name), 1, 1, 1)
+                end
+                for i, line in ipairs(self.tips or {}) do
+                    if i == 1 then GameTooltip:AddLine(line, 1.00, 0.13, 0.13, true) else GameTooltip:AddLine(line, 1.00, 0.82, 0.00, true) end
+                end
+                GameTooltip:Show()
+            end)
+            b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+            b:SetScript("OnClick", function(self)
+                if not (IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink) then return end
+                local id = self.itemID
+                local _, link = ItemInfo(id)
+                if link then ChatEdit_InsertLink(link) return end
+                if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
+                if C_Timer and C_Timer.After then
+                    C_Timer.After(0.3, function()
+                        local _, later = ItemInfo(id)
+                        if later then ChatEdit_InsertLink(later) end
+                    end)
+                end
+            end)
+            frame.bossLootNoteItem = b
+        end
+        local b = frame.bossLootNoteItem
+        b.itemID = boss.lootNoteItem
+        b.tips = {}
+        for _, key in ipairs(type(boss.lootNoteItemTip) == "table" and boss.lootNoteItemTip or { boss.lootNoteItemTip }) do
+            b.tips[#b.tips + 1] = L(key)
+        end
+        if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, boss.lootNoteItem) end
+        b.icon:SetTexture(ItemIcon(boss.lootNoteItem))
+        b:ClearAllPoints()
+        if not frame.bossLootNoteMeasure then
+            frame.bossLootNoteMeasure = frame.selectedBossDescription:GetParent():CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
+            frame.bossLootNoteMeasure:Hide()
+        end
+        local m = frame.bossLootNoteMeasure
+        local font, size, flags = frame.bossLootNoteText:GetFont()
+        if font then m:SetFont(font, size, flags) end
+        m:SetText(boss.lootNoteItemLabel and L(boss.lootNoteItemLabel) or L(boss.lootNote))
+        local lineH = math.max(10, m:GetStringHeight() or 12)
+        local lines = boss.lootNoteItemLabel and 2 or 1
+        b:SetPoint("LEFT", frame.bossLootNoteText, "TOPLEFT", math.ceil(m:GetStringWidth() or 0) + 5, -((lines - 0.5) * lineH))
+        b:Show()
     end
 
 
@@ -17693,7 +17829,7 @@ local function CreateMainFrame()
     frame.dungeonBackgroundArt = content:CreateTexture(nil, "BACKGROUND", nil, -4)
     frame.dungeonBackgroundArt:SetAllPoints(content)
     frame.dungeonBackgroundArt:SetTexture(
-        "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HallOfThanes.tga"
+        "Interface\\AddOns\\ForeverDungeonJournal\\Media\\HallOfThanes.blp"
     )
     frame.dungeonBackgroundArt:SetTexCoord(0, 1, 0, 1)
     frame.dungeonBackgroundArt:SetAlpha(0)
