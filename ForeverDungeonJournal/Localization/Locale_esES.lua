@@ -134,6 +134,7 @@ FDJ.Locales.esES = {
     ["REP_REQUIRES"] = "Requiere %s con %s",
     ["HOW_TO_SUMMON"] = "Cómo invocar a %s",
     ["MAP_WREX_KEYRING"] = "Abre con el llavero de Wrex para el nivel %d",
+    ["MAP_BARROW_BROOCH"] = "Requiere el Broche de las Celadoras",
     ["OPT_MY_LEVEL_RANGE"] = "Mostrar solo mi rango de niveles",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "Muestra solo las mazmorras cuyo rango de niveles incluye tu nivel (los rangos del panel Buscar grupo).",
     ["OPT_HIDE_OUTLEVELED"] = "Ocultar mazmorras superadas",

@@ -186,6 +186,7 @@ FDJ.QUEST_START_MAPS = {
     [5511] = { mapID = 1420, x = 0.832, y = 0.692, label = "Apothecary Dithers — Tirisfal Glades", targetName = "Apothecary Dithers" },
     [5515] = { mapID = 1422, x = 0.702, y = 0.738, label = "Eva Sarkhoff — Western Plaguelands", targetName = "Eva Sarkhoff" },
     [5529] = { mapID = 1423, x = 0.737, y = 0.505, label = "Betina Bigglezink — Eastern Plaguelands", targetName = "Betina Bigglezink" },
+    [5582] = { mapID = 1423, x = 0.737, y = 0.505, label = "Betina Bigglezink — Eastern Plaguelands", targetName = "Betina Bigglezink" },
     [5848] = { mapID = 1422, x = 0.656, y = 0.754, label = "Artist Renfray — Western Plaguelands", targetName = "Artist Renfray" },
     [6163] = { mapID = 1423, x = 0.222, y = 0.643, label = "Nathanos Blightcaller — Eastern Plaguelands", targetName = "Nathanos Blightcaller" },
     [6502] = { mapID = 1452, x = 0.544, y = 0.512, label = "Haleh — Winterspring", targetName = "Haleh" },

@@ -15,6 +15,32 @@ FDJ.QUEST_PREREQ_CHAINS = {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    [7509] = {
+        { id = 7507, name = "Nostro's Compendium" },
+        { id = 7508, name = "The Forging of Quel'Serrar" },
+    },
+    [97252] = {
+        { id = 97252001, name = "Corrupted Gemstone", itemStep = true },
+        { id = 96265, name = "Secret of the Barrow Deeps" },
+        { id = 96266, name = "Secret of the Barrow Deeps" },
+    },
+
+
+
     [96393] = {
         { id = 96391, name = "Underground Map" },
     },
@@ -650,6 +676,61 @@ FDJ.QUEST_PREREQ_DETAILS = {
     [99600] = { level = 60, requires = 60, startsInDungeon = true,
         objective = "Explore the Rootspire.",
         pickup = "Jereman, Hyjal Summit" },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    [7507] = { level = 60, requires = 60, startsInDungeon = true,
+        objective = "Return Nostro's Compendium of Dragon Slaying to the Athenaeum.",
+        pickup = "Nostro's Compendium of Dragon Slaying (rare Dire Maul drop)",
+        turnin = "Lorekeeper Lydros, Athenaeum, Dire Maul" },
+    [7508] = { level = 60, requires = 60, startsInDungeon = true,
+        objective = "Give the Dull and Flat Elven Blade to Lorekeeper Lydros.",
+        pickup = "Item start: A Dull and Flat Elven Blade",
+        startItem = {18513, "A Dull and Flat Elven Blade", 1, "Given by Lorekeeper Lydros when Nostro's Compendium is handed in"},
+        turnin = "Lorekeeper Lydros, Athenaeum, Dire Maul" },
+    [97252001] = { level = 60, requires = 60, startsInDungeon = true,
+        objective = "Kill the first five bosses, give their five Corrupted Shards to one player and combine them into the Corrupted Gemstone.",
+        pickup = "The first five bosses of Barrow Deeps",
+        turnin = "The Corrupted Gemstone starts Secret of the Barrow Deeps",
+        startItem = {277154, "Corrupted Gemstone", 1, "Made from the five Corrupted Shards"},
+        requiredItems = {
+            {277172, "Corrupted Chillhowl Shard", 1, "Dropped by Chillhowl, Barrow Deeps"},
+            {277175, "Corrupted Tangleclaw Shard", 1, "Dropped by Elder Tangleclaw, Barrow Deeps"},
+            {277174, "Corrupted Dreadspinner Shard", 1, "Dropped by Khalith the Dreadspinner, Barrow Deeps"},
+            {277178, "Corrupted Sorrowful Shard", 1, "Dropped by the Well of Sorrow, Barrow Deeps"},
+            {277179, "Corrupted Amethrax Shard", 1, "Dropped by Amethrax, Barrow Deeps"},
+        },
+        note = "Each boss drops one shard for the raid. Give all five to the same player: once combined, the gemstone can't be traded." },
+    [96265] = { level = 60, requires = 60,
+        objective = "Take the Corrupted Gemstone to Thera Duskwhisper in Winterspring.",
+        pickup = "Item start: Corrupted Gemstone",
+        startItem = {277154, "Corrupted Gemstone", 1, "Made from the five Corrupted Shards"},
+        turnin = "Thera Duskwhisper, Winterspring",
+        turninMap = { mapID = 1452, x = 0.529, y = 0.404, label = "Thera Duskwhisper — Winterspring", targetName = "Thera Duskwhisper" },
+        repNeeds = { { faction = 2819, name = "The Watchers", standing = 6 } } },
+    [96266] = { level = 60, requires = 60,
+        objective = "Bring 2 Arcanite Bars, a Greater Eternal Essence, and an Intricate Filigree for Thera Duskwhisper in Winterspring.",
+        pickup = "Thera Duskwhisper, Winterspring",
+        map = { mapID = 1452, x = 0.529, y = 0.404, label = "Thera Duskwhisper — Winterspring", targetName = "Thera Duskwhisper" },
+        turnin = "Thera Duskwhisper, Winterspring",
+        turninMap = { mapID = 1452, x = 0.529, y = 0.404, label = "Thera Duskwhisper — Winterspring", targetName = "Thera Duskwhisper" },
+        requiredItems = {
+            {12360, "Arcanite Bar", 2},
+            {16203, "Greater Eternal Essence", 1},
+            {277153, "Intricate Filigree", 1, "Sold by Nelanna Keeneye, Winterspring, at Honored with The Watchers (200g)"},
+        },
+        repNeeds = { { faction = 2819, name = "The Watchers", standing = 6 } } },
 
 
 

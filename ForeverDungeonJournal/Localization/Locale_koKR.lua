@@ -137,6 +137,7 @@ FDJ.Locales.koKR = {
     ["REP_REQUIRES"] = "평판 필요: %s (%s)",
     ["HOW_TO_SUMMON"] = "%s 소환 방법",
     ["MAP_WREX_KEYRING"] = "렉스의 열쇠고리로 열면 %d층으로 갑니다",
+    ["MAP_BARROW_BROOCH"] = "감시관의 브로치가 필요합니다",
     ["OPT_MY_LEVEL_RANGE"] = "내 레벨 범위만 보기",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "내 레벨이 레벨 범위에 들어가는 던전만 보여줍니다 (파티 찾기 창의 레벨 범위).",
     ["OPT_HIDE_OUTLEVELED"] = "레벨이 지난 던전 자동 숨기기",

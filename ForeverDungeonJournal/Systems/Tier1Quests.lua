@@ -18,6 +18,25 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 local FDJ = _G.ForeverDungeonJournal_NS
 if not (FDJ and FDJ.DB and FDJ.TIER1_SETS and FDJ.TIER1_TOKENS) then return end
 
@@ -66,7 +85,9 @@ local LOREN = { mapID = 2482, x = 0.686, y = 0.476, label = "Loren Ravenlock —
 
 local TOKEN_QUESTS = {
     {
-        slot = 1, name = "The Eyes of the Spire", ids = { 98970, 98974, 98969 },
+
+        slot = 1, name = "The Eyes of the Spire",
+        ids = { HUNTER = 98971, MAGE = 98972, DRUID = 98970, PALADIN = 98974, ROGUE = 98976, PRIEST = 98975, SHAMAN = 98969, WARLOCK = 98968 },
         token = "Corrupted Helm of the %s", tokenWhere = "Dropped by Onyxia, Onyxia's Lair",
         objective = "Travel to Blackrock Spire and collect the Eye of Blackhand and Eye of Drakkisath for Loren Ravenlock.",
         items = {
@@ -75,7 +96,8 @@ local TOKEN_QUESTS = {
         },
     },
     {
-        slot = 2, name = "The Weight of the World", ids = { 99004, 98979, 98981 },
+        slot = 2, name = "The Weight of the World",
+        ids = { HUNTER = 99005, MAGE = 99006, DRUID = 99004, PALADIN = 98979, ROGUE = 98978, PRIEST = 98980, WARRIOR = 98985, SHAMAN = 98981, WARLOCK = 98982 },
         token = "Corrupted Pauldrons of the %s", tokenWhere = "Dropped by Kathris the Haunted, Hyjal Summit",
         objective = "Travel to Stratholme and collect the Mantle of the Grand Crusader and the Shattered Pauldron of Rivendare for Loren Ravenlock.",
         items = {
@@ -84,8 +106,8 @@ local TOKEN_QUESTS = {
         },
     },
     {
-
-        slot = 3, name = "Heart of Flesh, Heart of Stone", ids = { 99020, 99025, nil },
+        slot = 3, name = "Heart of Flesh, Heart of Stone",
+        ids = { HUNTER = 99021, MAGE = 99022, DRUID = 99020, PALADIN = 99025, ROGUE = 99023, PRIEST = 99024, WARRIOR = 99016, SHAMAN = 99019, WARLOCK = 99018 },
         token = "Corrupted Chestguard of the %s", tokenWhere = "Dropped by The Wild King, Hyjal Summit",
         objective = "Travel to the Shaper's Terrace and collect the Direhorn Matriarch's Heart and the Stone Heart of the Watcher for Loren Ravenlock.",
         items = {
@@ -94,7 +116,27 @@ local TOKEN_QUESTS = {
         },
     },
     {
-        slot = 6, name = "The Path of Frost", ids = { 99042, 99039, 99036 },
+        slot = 4, name = "Blood Pact",
+        ids = { HUNTER = 99009, MAGE = 99007, DRUID = 99008, PALADIN = 99010, ROGUE = 99012, PRIEST = 99011, WARRIOR = 99013, SHAMAN = 99015, WARLOCK = 99014 },
+        token = "Corrupted Gloves of the %s", tokenWhere = "Dropped by Ravus and Darlissa, Barrow Deeps",
+        objective = "Travel to Dire Maul and retrieve the Blood of Immol'thar.",
+        items = {
+            { 285949, "Blood of Immol'thar", 1, "Dropped by Immol'thar, Dire Maul West" },
+        },
+    },
+    {
+
+        slot = 5, name = "A Kingly Tribute",
+        ids = { HUNTER = 99032, MAGE = 99031, DRUID = 99033, PALADIN = 99030, ROGUE = 99028, PRIEST = 99029, WARRIOR = 99017, SHAMAN = 99027, WARLOCK = 99026 },
+        token = "Corrupted Leggings of the %s", tokenWhere = "Dropped by Sonya Darkhallow, Barrow Deeps",
+        objective = "Recover the crown jewels of Eldre'Thalas through the Gordok tribute in Dire Maul.",
+        items = {
+            { 285953, "Crown Jewels of Eldre'Thalas", 1, "From the Gordok tribute, Dire Maul North" },
+        },
+    },
+    {
+        slot = 6, name = "The Path of Frost",
+        ids = { HUNTER = 99041, MAGE = 99040, DRUID = 99042, PALADIN = 99039, ROGUE = 99037, PRIEST = 99038, WARRIOR = 99034, SHAMAN = 99036, WARLOCK = 99035 },
         token = "Corrupted Boots of the %s", tokenWhere = "Dropped by Tracker Stillwind, Hyjal Summit",
         objective = "Travel to Scholomance and retrieve an Everfrost Sample and Gandling's Signet Ring.",
         items = {
@@ -117,25 +159,35 @@ end
 local quests = {}
 local TOKEN_QUEST = {}
 for _, q in ipairs(TOKEN_QUESTS) do
-    for g, group in ipairs(GROUPS) do if q.ids[g] then
+    for g, group in ipairs(GROUPS) do
         local tokenID = FDJ.TIER1_TOKENS[q.slot] and FDJ.TIER1_TOKENS[q.slot][g]
-        local required = { { tokenID, q.token:format(group.name), 4, q.tokenWhere } }
-        for _, item in ipairs(q.items) do required[#required + 1] = { item[1], item[2], item[3], item[4] } end
-        if tokenID then TOKEN_QUEST[tokenID] = q.ids[g] end
+        for k, class in ipairs(group.classes) do
 
 
-        quests[#quests + 1] = {
-            id = q.ids[g], name = q.name, faction = "Both", classOnly = group.classes, noClassTag = true,
-            ownClassOnly = true,
-            level = 60, requires = 60,
-            objective = q.objective,
-            pickup = AT, turnin = AT, startMap = LOREN, turninMap = LOREN,
-            objectiveInDungeon = false,
-            requiredItems = required,
-            rewardSummary = "",
-            fdjSlot = q.slot, fdjGroup = g,
-        }
-    end end
+            local qid = q.ids[class] or -(99000 + q.slot * 100 + (g - 1) * 3 + k)
+            local required = { { tokenID, q.token:format(group.name), 4, q.tokenWhere } }
+            for _, item in ipairs(q.items) do required[#required + 1] = { item[1], item[2], item[3], item[4] } end
+            if tokenID and not TOKEN_QUEST[tokenID] then TOKEN_QUEST[tokenID] = qid end
+
+
+            quests[#quests + 1] = {
+                id = qid, name = q.name, faction = "Both", classOnly = { class }, noClassTag = true,
+                ownClassOnly = true,
+                level = 60, requires = 60,
+                objective = q.objective,
+                pickup = AT, turnin = AT, startMap = LOREN, turninMap = LOREN,
+                objectiveInDungeon = false,
+                requiredItems = required,
+                rewardSummary = "",
+                fdjSlot = q.slot, fdjGroup = g,
+            }
+            if qid < 0 then
+                local quest = quests[#quests]
+                quest.learnTitle, quest.learnKey = q.name, q.name .. "|" .. class
+                if FDJ.QuestStandIn then FDJ.QuestStandIn(quest) end
+            end
+        end
+    end
 end
 
 local function Plain(v)

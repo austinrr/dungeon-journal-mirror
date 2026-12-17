@@ -288,6 +288,21 @@ local function Create(frame)
     return b
 end
 
+function FDJ.BossSpawnText(boss)
+    local spawn = type(boss) == "table" and type(boss.spawnQuest) == "table" and tonumber(boss.spawnQuest.quest) and boss.spawnQuest or nil
+    if not spawn then return nil end
+    local qid = tonumber(spawn.quest)
+    local qname
+    for _, q in ipairs((FDJ.DB and FDJ.DB[spawn.page] and FDJ.DB[spawn.page].quests) or {}) do
+        if q.id == qid then qname = q.name break end
+    end
+    if FDJ.LocalizeQuestField then
+        local ok, loc = pcall(FDJ.LocalizeQuestField, qid, "name", qname)
+        if ok and type(loc) == "string" and loc ~= "" then qname = loc end
+    end
+    return "|cffccb88f" .. (Pick(SPAWN_LABEL) or "") .. "|r |T" .. QUEST_ICON .. ":0|t |cffffd100" .. (qname or ("#" .. qid)) .. "|r"
+end
+
 function FDJ.UpdateBossSummon(frame, boss, theme)
     local id = boss and tonumber(boss.summonItem)
     local spawn = boss and type(boss.spawnQuest) == "table" and tonumber(boss.spawnQuest.quest) and boss.spawnQuest or nil

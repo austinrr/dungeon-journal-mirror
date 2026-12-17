@@ -86,6 +86,44 @@ do
 end
 
 
+
+
+
+do
+    local strings = {
+
+        enUS = "Week's Progress", deDE = "Wochenfortschritt", frFR = "Progrès de la semaine",
+        esES = "Progreso semanal", itIT = "Progressi settimanali", ptBR = "Progresso semanal",
+        ruRU = "Прогресс недели", koKR = "주간 진행도", zhCN = "本周进度", zhTW = "本週進度",
+    }
+    strings.esMX = strings.esES
+    for locale, text in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.RAID_WEEK_PROGRESS == nil then t.RAID_WEEK_PROGRESS = text end
+    end
+
+
+
+
+    local killed = {
+        enUS = "Killed this week", deDE = "Diese Woche getötet", frFR = "Tué cette semaine",
+        esES = "Derrotado esta semana", itIT = "Ucciso questa settimana", ptBR = "Derrotado esta semana",
+        ruRU = "Убит на этой неделе", koKR = "이번 주에 처치함", zhCN = "本周已击杀", zhTW = "本週已擊殺",
+    }
+    local hide = {
+        enUS = "Hide kill marks", deDE = "Kreuze ausblenden", frFR = "Masquer les croix",
+        esES = "Ocultar las cruces", itIT = "Nascondi le croci", ptBR = "Ocultar as cruzes",
+        ruRU = "Скрыть крестики", koKR = "처치 표시 숨기기", zhCN = "隐藏击杀标记", zhTW = "隱藏擊殺標記",
+    }
+    killed.esMX, hide.esMX = killed.esES, hide.esES
+    for locale, text in pairs(killed) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.RAID_KILLED_WEEK == nil then t.RAID_KILLED_WEEK = text end
+        if t and t.MAP_HIDE_KILL_MARKS == nil then t.MAP_HIDE_KILL_MARKS = hide[locale] end
+    end
+end
+
+
 do
     local strings = {
         enUS = "Boss", deDE = "Boss", frFR = "Boss", esES = "Jefe", itIT = "Boss",
@@ -273,13 +311,13 @@ do
             LEGEND_TAL_S8 = "... 待定" },
         zhTW = { LEGEND_BACK = "返回團隊副本",
             LEGEND_TALDRAMIR = "一把傳說治療法杖，牧師、薩滿和德魯伊皆可使用。",
-            LEGEND_TAL_S1 = "獲得{1}：來自海加爾峰的縛夢者尼蘇斯。",
+            LEGEND_TAL_S1 = "獲得{1}：來自海加爾山之巔的縛夢者尼蘇斯。",
             LEGEND_TAL_S2 = "裝備法杖，並在海加爾山旅店附近的Noruu處接受{q}Saturated Power{/q}。",
             LEGEND_TAL_S3 = "取回{2}：位於諾達希爾之下（74.4, 36.4）。",
             LEGEND_TAL_S4 = "前往月光林地的Stormrage Barrow Dens，與沉睡的德魯伊交流。",
             LEGEND_TAL_S5 = "奪回被盜的書，並獲得Elaren's Ritual Notes。",
             LEGEND_TAL_S6 = "獲得六個儀式器皿，由鍊金術、鍛造、附魔、工程學、製皮和裁縫技能達到300的玩家製作。",
-            LEGEND_TAL_S7 = "收集25個{3}：在海加爾峰收集後返回Zavirax處。",
+            LEGEND_TAL_S7 = "收集25個{3}：在海加爾山之巔收集後返回Zavirax處。",
             LEGEND_TAL_S8 = "... 待定" },
     }
     strings.esMX = strings.esES
@@ -510,7 +548,7 @@ local NAMES = {
     ruRU = { HYJAL = "Гора Хиджал", BARROW = "Обитель", ONYXIA = "Логово Ониксии" },
     koKR = { HYJAL = "하이잘 정상", BARROW = "지하굴", ONYXIA = "오닉시아의 둥지" },
     zhCN = { HYJAL = "海加尔峰", BARROW = "深穴", ONYXIA = "奥妮克希亚的巢穴" },
-    zhTW = { HYJAL = "海加爾峰", BARROW = "深穴", ONYXIA = "奧妮克希亞的巢穴" },
+    zhTW = { HYJAL = "海加爾山之巔", BARROW = "獸深地穴", ONYXIA = "奧妮克希亞巢穴" },
 }
 local BOSSES = {
     deDE = {
@@ -711,6 +749,100 @@ end
 
 local panel, cards = nil, {}
 
+
+
+
+
+
+local function SameName(text)
+    if type(text) ~= "string" then return nil end
+    if type(issecretvalue) == "function" and issecretvalue(text) then return nil end
+
+    return ((text:lower():gsub("\226\128\153", "'"):gsub("^the%s+", "")))
+end
+
+
+local function SavedOf(raid)
+    local out = {}
+    if type(GetNumSavedInstances) ~= "function" or type(GetSavedInstanceInfo) ~= "function" then return out end
+    local names = {}
+    for _, list in pairs(NAMES) do
+        local n = SameName(list[raid.key])
+        if n then names[n] = true end
+    end
+    local okN, count = pcall(GetNumSavedInstances)
+    count = okN and tonumber(count) or 0
+    for i = 1, count do
+        local info = { pcall(GetSavedInstanceInfo, i) }
+
+
+        local name, reset, locked = info[2], tonumber(info[4]), info[6]
+        if info[1] and locked == true and (not reset or reset > 0) and names[SameName(name) or ""] then
+            out[#out + 1] = { i, tonumber(info[12]) or 0, tonumber(info[13]) or 0 }
+        end
+    end
+    return out
+end
+local function WeekKills(raid)
+    local best = 0
+    for _, s in ipairs(SavedOf(raid)) do
+        if s[3] > best then best = s[3] end
+    end
+    return best
+end
+
+
+
+
+
+function FDJ.RaidWeekKilledBosses(page)
+    local raid
+    for _, r in ipairs(RAIDS) do if r.page == page then raid = r end end
+    if not raid or type(GetSavedInstanceEncounterInfo) ~= "function" then return nil end
+    local byName = {}
+    for n, english in ipairs(raid.bosses) do
+        local k = SameName(english)
+        if k then byName[k] = english end
+        for _, langs in pairs(BOSSES) do
+            local list = langs[raid.key]
+            k = list and SameName(list[n])
+            if k then byName[k] = english end
+        end
+    end
+    local killed = {}
+    for _, s in ipairs(SavedOf(raid)) do
+        for j = 1, s[2] do
+            local ok, bossName, _, isKilled = pcall(GetSavedInstanceEncounterInfo, s[1], j)
+            local key = ok and isKilled and SameName(bossName)
+            if key then
+                local english = byName[key]
+                if not english then
+                    for k, e in pairs(byName) do
+                        if #k >= 4 and (key:find(k, 1, true) or k:find(key, 1, true)) then english = e break end
+                    end
+                end
+                if english then killed[english] = true end
+            end
+        end
+    end
+    return killed
+end
+FDJ.RaidWeekKills = function(key)
+    for _, raid in ipairs(RAIDS) do
+        if raid.key == key then return WeekKills(raid), #raid.bosses end
+    end
+end
+
+
+local lastAsk = 0
+local function AskRaidInfo(force)
+    if type(RequestRaidInfo) ~= "function" then return end
+    local now = type(GetTime) == "function" and GetTime() or 0
+    if not force and now - lastAsk < 10 then return end
+    lastAsk = now
+    pcall(RequestRaidInfo)
+end
+
 local function MakeCard(parent)
     local c = CreateFrame("Button", nil, parent, "BackdropTemplate")
     c:SetSize(352, 126)
@@ -752,6 +884,13 @@ local function MakeCard(parent)
     c.meta:SetTextColor(1.00, 0.95, 0.82)
     c.meta:SetShadowColor(0, 0, 0, 1)
     c.meta:SetShadowOffset(1, -1)
+
+    c.week = c:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
+    c.week:SetPoint("BOTTOMRIGHT", -14, 10)
+    c.week:SetJustifyH("RIGHT")
+    c.week:SetTextColor(1.00, 0.95, 0.82)
+    c.week:SetShadowColor(0, 0, 0, 1)
+    c.week:SetShadowOffset(1, -1)
     c.counts = c:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
     c.counts:SetPoint("TOPRIGHT", -14, -11)
     c.counts:SetJustifyH("RIGHT")
@@ -832,6 +971,13 @@ local function Layout()
             c.meta:SetTextColor(1.00, 0.95, 0.82)
         end
         c.counts:SetText(#raid.bosses .. " " .. L(#raid.bosses == 1 and "RAID_BOSS_ONE" or "BOSSES"))
+
+        local total = #raid.bosses
+        local killed = math.min(WeekKills(raid), total)
+        if font then pcall(c.week.SetFontObject, c.week, font) end
+        c.week:SetTextColor(1.00, 0.82, 0.00)
+        c.week:SetText(L("RAID_WEEK_PROGRESS") .. ": " .. killed .. "/" .. total)
+        c.week:Show()
         c.fdjFunny, c.fdjLegend = nil, nil
         if c.legBook then c.legBook:Hide() end
         c.title:SetWidth(220)
@@ -855,6 +1001,7 @@ local function Layout()
         c.art:SetVertexColor(0.42, 0.36, 0.28, 1)
         c.title:SetText(L("FUNNY_ITEMS"))
         c.meta:SetText("")
+        if c.week then c.week:SetText("") end
         c.counts:SetText(L("FUNNY_COUNT", #FUNNY))
         c:Show()
     end
@@ -892,6 +1039,7 @@ local function Layout()
         c.title:SetText(L("LEGENDARIES"))
         c.title:SetTextColor(ORANGE[1], ORANGE[2], ORANGE[3])
         c.meta:SetText("")
+        if c.week then c.week:SetText("") end
         c.counts:SetText(L(#LEGENDARY == 1 and "LEGENDARY_ONE" or "LEGENDARY_MANY", #LEGENDARY))
         c:Show()
     end
@@ -1401,6 +1549,7 @@ function FDJ.OpenRaidsPage()
     panel:Show()
     ShowCards()
     HideList(f)
+    AskRaidInfo()
     Layout()
     if FDJ.PaintHomeTabs then pcall(FDJ.PaintHomeTabs) end
 end
@@ -1640,6 +1789,13 @@ do
 
             {278455, "Footwraps of Serenity", "Feet, Cloth", 4},
             {279490, "Vanguard Greathelm", "Head, Plate", 4},
+
+
+            {278459, "Direclaw Greaves", "Feet, Plate", 4},
+
+
+            {278458, "Bracers of Natural Order", "Wrist, Mail", 4},
+            {278460, "Idol of the Wild Court", "Relic, Idol", 4},
         },
         ["Anara Chillwind"] = {
             {278302, "Crown of the Crescent Hunt", "Head, Mail", 4},
@@ -1717,6 +1873,16 @@ do
             {291869, "Wild God's Blessing", "Trinket", 4},
 
             {278488, "Thaloruun, Crown of the Wild King", "Head, Leather", 4},
+            {280603, "Gray Druid Moose Mount", "Mount", 4},
+
+
+            {280205, "Cloak of Wild Majesty", "Back", 4},
+
+
+            {278478, "Temerabor, Greatsword of Reckoning", "Two-Hand, Sword", 4},
+            {278495, "King's Covenant", "Neck", 4},
+            {280208, "Bracers of the Unmade King", "Wrist, Cloth", 4},
+            {280210, "Ritualforged Breastplate", "Chest, Mail", 4},
         },
 
         ["Chillhowl"] = {
@@ -1804,6 +1970,7 @@ do
             {278671, "Parallax", "Two-Hand, Staff", 4},
             {278940, "Circlet of Preserved Moments", "Head, Cloth", 4},
             {278945, "The Uncertain Circle", "Finger", 4},
+            {278665, "Riftbite", "One-Hand, Axe", 4},
         },
 
 
@@ -1816,6 +1983,9 @@ do
             {278964, "Darlissa's Embrace", "Chest, Cloth", 4},
             {278916, "Waistguard of Hidden Splendor", "Waist, Plate", 4},
             {278967, "Kilt of Eternal Devotion", "Legs, Mail", 4},
+            {278965, "Lover's Guile", "Waist, Leather", 4},
+            {279498, "Locket of Forbidden Love", "Neck", 4},
+            {278556, "Sayaadstep Sandals", "Feet, Cloth", 4},
             {279034, "Corrupted Gloves of the Warden", "", 4},
             {279035, "Corrupted Gloves of the Sentinel", "", 4},
             {279036, "Corrupted Gloves of the Harbinger", "", 4},
@@ -1830,6 +2000,12 @@ do
             {279038, "Corrupted Leggings of the Sentinel", "", 4},
             {279039, "Corrupted Leggings of the Harbinger", "", 4},
             {278957, "Buriza-Do Kyanon", "Ranged, Crossbow", 4},
+            {278981, "Signet of Darkhallow", "Finger", 4},
+            {278976, "Footpads of Final Judgment", "Feet, Cloth", 4},
+            {278944, "Waistguard of the Inexorable", "Waist, Plate", 4},
+
+
+            {269027, "Sonya's Darkened Glaive", "One-Hand, Sword", 4},
         },
 
 
@@ -1837,6 +2013,17 @@ do
             {278946, "Deepburn Mantle", "Shoulder, Cloth", 4},
             {278988, "Legionmaster's Handgrips", "Hands, Mail", 4},
             {278913, "Umbrinoth's Heart", "Neck", 4},
+
+
+
+            {278985, "Felbrand", "Main Hand, Sword", 4},
+            {278951, "Darklash Girdle", "Waist, Mail", 4},
+            {278924, "Mooncrusher Handguards", "Hands, Leather", 4},
+
+
+
+            {278923, "Grips of Tortured Worlds", "Hands, Cloth", 4},
+            {278608, "Demonhide Harness", "Chest, Leather", 4},
         },
         ["Sylvestris Dusksong"] = {
             {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
@@ -2185,6 +2372,31 @@ do
                 rewards = "Orgrimmar +200",
                 rewardSummary = "Orgrimmar +200",
             },
+
+
+
+
+
+
+
+            {
+                id = 7509,
+                name = "The Forging of Quel'Serrar",
+                level = 60,
+                requires = 60,
+                faction = "Both",
+                classOnly = { "WARRIOR", "PALADIN" },
+                pickup = "Lorekeeper Lydros, Athenaeum, Dire Maul",
+                objective = "You must get Onyxia to breathe fire on the Unfired Ancient Blade. Once this is done, pick up the now Heated Ancient Blade. Be warned, a Heated Ancient Blade will not remain heated forever - time is of the essence. The last step before returning to me is to slay the beast and drive the Heated Ancient Blade into her corpse. Do this and Quel\'Serrar will be yours.",
+                providedItem = {18489, "Unfired Ancient Blade", 1, "Given by Lorekeeper Lydros when you accept the quest"},
+                requiredItems = { {18492, "Treated Ancient Blade", 1, "The Heated Ancient Blade, driven into Onyxia's corpse"} },
+                turnin = "Lorekeeper Lydros, Athenaeum, Dire Maul",
+                note = "Plant the blade near the main tank when Onyxia is at about 10-15% health (tell your raid first): from then you have 25 minutes to drive it into her corpse. After that, return to Lydros at your own pace.",
+                rewardItems = {{18348, "Quel'Serrar", 4}},
+                rewards = "Quel'Serrar\nShen'dralar +200",
+                rewardSummary = "Shen'dralar +200",
+                liveXPFallback = 9950,
+            },
         },
 
 
@@ -2206,11 +2418,13 @@ do
                 startsInDungeon = true,
                 pickup = "Jereman, beside Nythus the Dreambound",
                 objective = "Kill the Wild King.",
-                rewards = "Guardians of Hyjal +200",
+                rewards = "Big Bauble Bag\nGuardians of Hyjal +200",
+
+
+
+
+                rewardItems = {{294110, "Big Bauble Bag", 4}},
                 rewardSummary = "Guardians of Hyjal +200",
-
-
-                rewardsTBD = true,
             },
         },
 
@@ -2218,6 +2432,25 @@ do
 
 
         ["Barrow Deeps"] = {
+
+
+
+
+            {
+                id = 97252,
+                name = "Secret of the Barrow Deeps",
+                level = 60,
+                requires = 60,
+                faction = "Both",
+                pickup = "Thera Duskwhisper, Winterspring",
+                startMap = { mapID = 1452, x = 0.529, y = 0.404, label = "Thera Duskwhisper — Winterspring", targetName = "Thera Duskwhisper" },
+                objective = "Return to Thera Duskwhisper in Winterspring for the Brooch of the Wardens.",
+                turnin = "Thera Duskwhisper, Winterspring",
+                turninMap = { mapID = 1452, x = 0.529, y = 0.404, label = "Thera Duskwhisper — Winterspring", targetName = "Thera Duskwhisper" },
+                rewards = "Brooch of the Wardens",
+                rewardItems = {{277136, "Brooch of the Wardens", 2}},
+                rewardSummary = "90s",
+            },
             {
                 id = 97267,
                 name = "Unsullied Owl Statuette",
@@ -2270,6 +2503,15 @@ do
 
 
     local HEAD_QUESTS = { [18423] = 7495, [18422] = 7490 }
+
+
+
+    local NOTE_ITEM_QUESTS = { [277136] = { "Barrow Deeps", 97252 } }
+    function FDJ.BossNoteItemQuest(itemID)
+        local e = NOTE_ITEM_QUESTS[tonumber(itemID) or 0]
+        if e and FDJ.DB and FDJ.DB[e[1]] then return e[1], e[2] end
+        return nil
+    end
     function FDJ.RaidItemQuest(itemID)
         local q = HEAD_QUESTS[tonumber(itemID) or 0]
         if q and FDJ.DB and FDJ.DB["Onyxia's Lair"] then return "Onyxia's Lair", q end
@@ -2566,7 +2808,7 @@ do
                 "Начинается с предмета: Незапятнанная статуя совы, с обычных противников в Обители",
                 "아이템으로 시작: 흠없는 작은 올빼미 조각상, 지하굴 일반 몹에게서 획득",
                 "物品触发：无暇的猫头鹰雕像，深穴小怪掉落",
-                "物品觸發：無瑕貓頭鷹雕像，深穴小怪掉落",
+                "物品觸發：無瑕貓頭鷹雕像，獸深地穴小怪掉落",
             },
         },
 
@@ -2603,6 +2845,157 @@ do
         },
 
 
+        [7509] = {
+            name = {
+                "Das Schmieden von Quel'Serrar", "La forge de Quel'Serrar", "La forja de Quel'Serrar",
+                "La forgiatura di Quel'Serrar", "A Forja de Quel'Serrar", "Ковка Кель'Серрара",
+                "쿠엘세라 벼리기", "锻造奎尔塞拉", "鍛造奎爾塞拉",
+            },
+            objective = {
+                "Ihr müsst Onyxia dazu bringen, Feuer auf die Unfired Ancient Blade zu speien. Sobald das geschehen ist, hebt die nun Heated Ancient Blade auf. Seid gewarnt: Eine Heated Ancient Blade bleibt nicht ewig heiß – die Zeit drängt. Der letzte Schritt, bevor Ihr zu mir zurückkehrt, ist, die Bestie zu töten und die Heated Ancient Blade in ihren Leichnam zu stoßen. Tut dies, und Quel'Serrar wird Euch gehören.",
+                "Vous devez amener Onyxia à cracher son feu sur la Unfired Ancient Blade. Une fois que c'est fait, ramassez la Heated Ancient Blade ainsi obtenue. Attention, une Heated Ancient Blade ne reste pas chaude éternellement : le temps presse. La dernière étape avant de revenir me voir est de tuer la bête et d'enfoncer la Heated Ancient Blade dans son cadavre. Faites cela et Quel'Serrar sera à vous.",
+                "Debes conseguir que Onyxia escupa fuego sobre la Unfired Ancient Blade. Una vez hecho, recoge la Heated Ancient Blade. Ten cuidado: una Heated Ancient Blade no se mantiene caliente para siempre, el tiempo apremia. El último paso antes de volver conmigo es matar a la bestia y clavar la Heated Ancient Blade en su cadáver. Hazlo y Quel'Serrar será tuya.",
+                "Devi fare in modo che Onyxia sputi fuoco sulla Unfired Ancient Blade. Fatto ciò, raccogli la Heated Ancient Blade. Attento: una Heated Ancient Blade non resta calda per sempre, il tempo stringe. L'ultimo passo prima di tornare da me è uccidere la bestia e conficcare la Heated Ancient Blade nel suo cadavere. Fallo e Quel'Serrar sarà tua.",
+                "Você precisa fazer Onyxia soprar fogo na Unfired Ancient Blade. Feito isso, pegue a Heated Ancient Blade. Cuidado: uma Heated Ancient Blade não fica quente para sempre, o tempo é essencial. O último passo antes de voltar a mim é matar a fera e cravar a Heated Ancient Blade no cadáver dela. Faça isso e Quel'Serrar será sua.",
+                "Заставьте Ониксию дохнуть огнем на Unfired Ancient Blade. Когда это случится, поднимите Heated Ancient Blade. Будьте осторожны: Heated Ancient Blade не остается горячим вечно – время не ждет. Последний шаг перед возвращением ко мне – убить чудовище и вонзить Heated Ancient Blade в ее труп. Сделайте это, и Quel'Serrar станет вашим.",
+                "오닉시아가 Unfired Ancient Blade에 화염을 내뿜게 해야 합니다. 그 후 Heated Ancient Blade를 주우십시오. 명심하십시오. Heated Ancient Blade는 영원히 뜨겁지 않으니 서둘러야 합니다. 내게 돌아오기 전 마지막 단계는 그 짐승을 처치하고 시체에 Heated Ancient Blade를 꽂는 것입니다. 그렇게 하면 Quel'Serrar는 당신의 것이 될 것입니다.",
+                "你必须让奥妮克希亚向Unfired Ancient Blade喷吐火焰。完成后，捡起Heated Ancient Blade。注意，Heated Ancient Blade不会一直保持炽热——时间紧迫。回到我这里之前的最后一步，是杀死那头野兽，并将Heated Ancient Blade刺入她的尸体。做到这些，Quel'Serrar就是你的了。",
+                "你必須讓奧妮克希亞向Unfired Ancient Blade噴吐火焰。完成後，撿起Heated Ancient Blade。注意，Heated Ancient Blade不會一直保持熾熱——時間緊迫。回到我這裡之前的最後一步，是殺死那頭野獸，並將Heated Ancient Blade刺入她的屍體。做到這些，Quel'Serrar就是你的了。",
+            },
+            note = {
+                "Legt die Klinge beim Haupttank ab, wenn Onyxia bei etwa 10-15 % Gesundheit ist (sagt es vorher eurem Schlachtzug): Ab dann habt ihr 25 Minuten, um sie in ihren Leichnam zu stoßen. Danach könnt ihr in Ruhe zu Lydros zurückkehren.",
+                "Plantez la lame près du tank principal quand Onyxia est vers 10-15 % de vie (prévenez votre raid avant) : vous avez alors 25 minutes pour l'enfoncer dans son cadavre. Ensuite, retournez voir Lydros à votre rythme.",
+                "Clava la hoja junto al tanque principal cuando Onyxia esté sobre el 10-15 % de salud (avisa antes a tu banda): desde entonces tienes 25 minutos para clavarla en su cadáver. Después, vuelve con Lydros sin prisa.",
+                "Pianta la lama vicino al tank principale quando Onyxia è intorno al 10-15% di salute (avvisa prima l'incursione): da quel momento hai 25 minuti per conficcarla nel suo cadavere. Dopo, torna da Lydros con calma.",
+                "Finque a lâmina perto do tanque principal quando Onyxia estiver em cerca de 10-15% de vida (avise a raide antes): a partir daí você tem 25 minutos para cravá-la no cadáver dela. Depois, volte a Lydros sem pressa.",
+                "Воткните клинок рядом с главным танком, когда у Ониксии останется около 10-15% здоровья (заранее предупредите рейд): с этого момента у вас 25 минут, чтобы вонзить его в ее труп. После этого возвращайтесь к Lydros без спешки.",
+                "오닉시아의 생명력이 10~15% 정도일 때 메인 탱커 근처에 칼날을 꽂으십시오 (공격대에 미리 알리세요). 그때부터 시체에 꽂기까지 25분이 있습니다. 그 후에는 천천히 Lydros에게 돌아가면 됩니다.",
+                "在奥妮克希亚生命值约10-15%时把剑插在主坦克附近（先告诉团队）：从那时起你有25分钟把它刺入她的尸体。之后可以慢慢回到Lydros那里。",
+                "在奧妮克希亞生命值約10-15%時把劍插在主坦克附近（先告訴團隊）：從那時起你有25分鐘把它刺入她的屍體。之後可以慢慢回到Lydros那裡。",
+            },
+        },
+        [7508] = {
+            objective = {
+                "Gebt die Dull and Flat Elven Blade Lorekeeper Lydros.", "Donnez la Dull and Flat Elven Blade à Lorekeeper Lydros.", "Dale la Dull and Flat Elven Blade a Lorekeeper Lydros.",
+                "Consegna la Dull and Flat Elven Blade a Lorekeeper Lydros.", "Entregue a Dull and Flat Elven Blade a Lorekeeper Lydros.", "Отдайте Dull and Flat Elven Blade Lorekeeper Lydros.",
+                "Dull and Flat Elven Blade를 Lorekeeper Lydros에게 건네십시오.", "把Dull and Flat Elven Blade交给Lorekeeper Lydros。", "把Dull and Flat Elven Blade交給Lorekeeper Lydros。",
+            },
+            pickup = {
+                "Startet durch Gegenstand: A Dull and Flat Elven Blade", "Démarre par un objet : A Dull and Flat Elven Blade", "Empieza con un objeto: A Dull and Flat Elven Blade",
+                "Inizia da un oggetto: A Dull and Flat Elven Blade", "Começa com um item: A Dull and Flat Elven Blade", "Начинается с предмета: A Dull and Flat Elven Blade",
+                "아이템으로 시작: A Dull and Flat Elven Blade", "物品触发：A Dull and Flat Elven Blade", "物品觸發：A Dull and Flat Elven Blade",
+            },
+        },
+
+
+
+
+
+        [97252] = {
+            objective = {
+                "Kehrt zu Thera Duskwhisper in Winterquell zurück, um die Brosche der Wächterinnen zu erhalten.",
+                "Retournez voir Thera Duskwhisper au Berceau-de-l'Hiver pour recevoir la Broche des Gardiennes.",
+                "Vuelve con Thera Duskwhisper en Cuna del Invierno para recibir el Broche de las Celadoras.",
+                "Torna da Thera Duskwhisper a Winterspring per ricevere la Brooch of the Wardens.",
+                "Volte a Thera Duskwhisper em Hibérnia para receber o Broche dos Guardiões.",
+                "Вернитесь к Thera Duskwhisper в Зимние Ключи за «Брошью Стражей».",
+                "여명의 설원의 Thera Duskwhisper에게 돌아가 감시관의 브로치를 받으십시오.",
+                "回到冬泉谷的Thera Duskwhisper那里领取守望者胸针。",
+                "回到冬泉谷的Thera Duskwhisper那裡領取看守者胸針。",
+            },
+            pickup = {
+                "Thera Duskwhisper, Winterquell", "Thera Duskwhisper, Berceau-de-l'Hiver", "Thera Duskwhisper, Cuna del Invierno",
+                "Thera Duskwhisper, Winterspring", "Thera Duskwhisper, Hibérnia", "Thera Duskwhisper, Зимние Ключи",
+                "Thera Duskwhisper, 여명의 설원", "Thera Duskwhisper，冬泉谷", "Thera Duskwhisper，冬泉谷",
+            },
+            turnin = {
+                "Thera Duskwhisper, Winterquell", "Thera Duskwhisper, Berceau-de-l'Hiver", "Thera Duskwhisper, Cuna del Invierno",
+                "Thera Duskwhisper, Winterspring", "Thera Duskwhisper, Hibérnia", "Thera Duskwhisper, Зимние Ключи",
+                "Thera Duskwhisper, 여명의 설원", "Thera Duskwhisper，冬泉谷", "Thera Duskwhisper，冬泉谷",
+            },
+        },
+        [97252001] = {
+            objective = {
+                "Tötet die ersten fünf Bosse, gebt ihre fünf verderbten Splitter einem einzigen Spieler und fügt sie zum Corrupted Gemstone zusammen.",
+                "Tuez les cinq premiers boss, donnez leurs cinq éclats corrompus à un seul joueur et combinez-les en Corrupted Gemstone.",
+                "Mata a los cinco primeros jefes, da sus cinco fragmentos corruptos a un solo jugador y combínalos en la Corrupted Gemstone.",
+                "Uccidi i primi cinque boss, dai i loro cinque frammenti corrotti a un solo giocatore e combinali nella Corrupted Gemstone.",
+                "Mate os cinco primeiros chefes, dê os cinco fragmentos corrompidos deles a um só jogador e combine-os na Corrupted Gemstone.",
+                "Убейте первых пять боссов, отдайте их пять оскверненных осколков одному игроку и объедините их в Corrupted Gemstone.",
+                "처음 다섯 우두머리를 처치하고, 타락한 조각 다섯 개를 한 플레이어에게 모아 Corrupted Gemstone으로 합치십시오.",
+                "击败前五个首领，把它们的五块堕落碎片交给同一名玩家，并合成Corrupted Gemstone。",
+                "擊敗前五個首領，把它們的五塊墮落碎片交給同一名玩家，並合成Corrupted Gemstone。",
+            },
+            pickup = {
+                "Die ersten fünf Bosse im Tiefengrabhügel", "Les cinq premiers boss des Profondeurs des Saisons", "Los cinco primeros jefes de las Cavernas del Túmulo",
+                "I primi cinque boss di Barrow Deeps", "Os cinco primeiros chefes das Profundezas Tumulares", "Первые пять боссов Обители",
+                "지하굴의 처음 다섯 우두머리", "深穴的前五个首领", "獸深地穴的前五個首領",
+            },
+            turnin = {
+                "Der Corrupted Gemstone startet Secret of the Barrow Deeps", "La Corrupted Gemstone lance Secret of the Barrow Deeps", "La Corrupted Gemstone inicia Secret of the Barrow Deeps",
+                "La Corrupted Gemstone avvia Secret of the Barrow Deeps", "A Corrupted Gemstone inicia Secret of the Barrow Deeps", "Corrupted Gemstone начинает задание Secret of the Barrow Deeps",
+                "Corrupted Gemstone으로 Secret of the Barrow Deeps 퀘스트를 시작합니다", "Corrupted Gemstone开始任务Secret of the Barrow Deeps", "Corrupted Gemstone開始任務Secret of the Barrow Deeps",
+            },
+            note = {
+                "Jeder Boss lässt einen Splitter für den Schlachtzug fallen. Gebt alle fünf demselben Spieler: Einmal zusammengefügt, kann der Edelstein nicht mehr gehandelt werden.",
+                "Chaque boss laisse un éclat pour le raid. Donnez les cinq au même joueur : une fois combinée, la gemme ne peut plus être échangée.",
+                "Cada jefe suelta un fragmento para la banda. Da los cinco al mismo jugador: una vez combinada, la gema no se puede comerciar.",
+                "Ogni boss rilascia un frammento per l'incursione. Dai tutti e cinque allo stesso giocatore: una volta combinata, la gemma non si può più scambiare.",
+                "Cada chefe deixa cair um fragmento para a raide. Dê os cinco ao mesmo jogador: depois de combinada, a gema não pode ser negociada.",
+                "С каждого босса падает один осколок на рейд. Отдайте все пять одному игроку: после объединения самоцвет нельзя передать.",
+                "우두머리마다 공격대에 조각이 하나씩 떨어집니다. 다섯 개 모두 같은 플레이어에게 주십시오. 합친 후에는 보석을 거래할 수 없습니다.",
+                "每个首领为团队掉落一块碎片。把五块都交给同一名玩家：合成后宝石无法交易。",
+                "每個首領為團隊掉落一塊碎片。把五塊都交給同一名玩家：合成後寶石無法交易。",
+            },
+        },
+        [96265] = {
+            objective = {
+                "Bringt den Corrupted Gemstone zu Thera Duskwhisper in Winterquell.",
+                "Apportez la Corrupted Gemstone à Thera Duskwhisper au Berceau-de-l'Hiver.",
+                "Lleva la Corrupted Gemstone a Thera Duskwhisper en Cuna del Invierno.",
+                "Porta la Corrupted Gemstone a Thera Duskwhisper a Winterspring.",
+                "Leve a Corrupted Gemstone para Thera Duskwhisper em Hibérnia.",
+                "Отнесите Corrupted Gemstone Thera Duskwhisper в Зимние Ключи.",
+                "Corrupted Gemstone을 여명의 설원에 있는 Thera Duskwhisper에게 가져가십시오.",
+                "将Corrupted Gemstone交给冬泉谷的Thera Duskwhisper。",
+                "將Corrupted Gemstone交給冬泉谷的Thera Duskwhisper。",
+            },
+            pickup = {
+                "Startet durch Gegenstand: Corrupted Gemstone", "Démarre par un objet : Corrupted Gemstone", "Empieza con un objeto: Corrupted Gemstone",
+                "Inizia da un oggetto: Corrupted Gemstone", "Começa com um item: Corrupted Gemstone", "Начинается с предмета: Corrupted Gemstone",
+                "아이템으로 시작: Corrupted Gemstone", "物品触发：Corrupted Gemstone", "物品觸發：Corrupted Gemstone",
+            },
+            turnin = {
+                "Thera Duskwhisper, Winterquell", "Thera Duskwhisper, Berceau-de-l'Hiver", "Thera Duskwhisper, Cuna del Invierno",
+                "Thera Duskwhisper, Winterspring", "Thera Duskwhisper, Hibérnia", "Thera Duskwhisper, Зимние Ключи",
+                "Thera Duskwhisper, 여명의 설원", "Thera Duskwhisper，冬泉谷", "Thera Duskwhisper，冬泉谷",
+            },
+        },
+        [96266] = {
+            objective = {
+                "Bringt 2 Arkanitbarren, eine Große ewige Essenz und eine Aufwendige Filigranarbeit zu Thera Duskwhisper in Winterquell.",
+                "Apportez 2 barres d'arcanite, une essence éternelle supérieure et un Filigrane raffiné à Thera Duskwhisper au Berceau-de-l'Hiver.",
+                "Lleva 2 barras de arcanita, una esencia eterna superior y una Filigrana intrincada a Thera Duskwhisper en Cuna del Invierno.",
+                "Porta 2 Arcanite Bar, una Greater Eternal Essence e una Intricate Filigree a Thera Duskwhisper a Winterspring.",
+                "Leve 2 Barras de Arcanita, uma Essência Eterna Maior e uma Filigrana Trabalhada para Thera Duskwhisper em Hibérnia.",
+                "Принесите 2 арканитовых слитка, великую вечную сущность и «Изощренную филигрань» Thera Duskwhisper в Зимние Ключи.",
+                "아케이나이트 주괴 2개, 상급 영원의 정수 1개, 정교한 세공 장식 1개를 여명의 설원에 있는 Thera Duskwhisper에게 가져가십시오.",
+                "将2块奥金锭、1个强效不灭精华和1个精致的花丝饰物交给冬泉谷的Thera Duskwhisper。",
+                "將2塊奧金錠、1個強效不滅精華和1個繁複絲紋交給冬泉谷的Thera Duskwhisper。",
+            },
+            pickup = {
+                "Thera Duskwhisper, Winterquell", "Thera Duskwhisper, Berceau-de-l'Hiver", "Thera Duskwhisper, Cuna del Invierno",
+                "Thera Duskwhisper, Winterspring", "Thera Duskwhisper, Hibérnia", "Thera Duskwhisper, Зимние Ключи",
+                "Thera Duskwhisper, 여명의 설원", "Thera Duskwhisper，冬泉谷", "Thera Duskwhisper，冬泉谷",
+            },
+            turnin = {
+                "Thera Duskwhisper, Winterquell", "Thera Duskwhisper, Berceau-de-l'Hiver", "Thera Duskwhisper, Cuna del Invierno",
+                "Thera Duskwhisper, Winterspring", "Thera Duskwhisper, Hibérnia", "Thera Duskwhisper, Зимние Ключи",
+                "Thera Duskwhisper, 여명의 설원", "Thera Duskwhisper，冬泉谷", "Thera Duskwhisper，冬泉谷",
+            },
+        },
+
+
 
 
         [93314] = {
@@ -2626,7 +3019,7 @@ do
             pickup = {
                 "Jereman, Hyjalgipfel", "Jereman, Sommet d'Hyjal", "Jereman, Cima Hyjal",
                 "Jereman, Vetta di Hyjal", "Jereman, Pico Hyjal", "Jereman, Гора Хиджал",
-                "Jereman, 하이잘 정상", "Jereman，海加尔峰", "Jereman，海加爾峰",
+                "Jereman, 하이잘 정상", "Jereman，海加尔峰", "Jereman，海加爾山之巔",
             },
         },
 
@@ -3219,4 +3612,56 @@ if backBefore then
         if from and f and f.currentView == "home" and FDJ.OpenRaidsPage then FDJ.OpenRaidsPage() end
         return r
     end
+end
+
+
+
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["Dropped by Chillhowl, Barrow Deeps"] = { "Beute von Frostheuler, Tiefengrabhügel", "Butin de Froidhurle, Profondeurs des Saisons", "Botín de Aullido Gélido, Cavernas del Túmulo", "Bottino di Chillhowl, Barrow Deeps", "Saque de Bradofrio, Profundezas Tumulares", "Добыча с Хладового, Обитель", "지하굴의 한기포효에게서 얻습니다", "深穴：寒嚎掉落", "獸深地穴：寒嚎掉落" },
+        ["Dropped by Elder Tangleclaw, Barrow Deeps"] = { "Beute vom Ältesten Tangleclaw, Tiefengrabhügel", "Butin de l'Ancien Griffe-nouée, Profondeurs des Saisons", "Botín del Anciano Garranudo, Cavernas del Túmulo", "Bottino di Elder Tangleclaw, Barrow Deeps", "Saque do Ancião Garrosca, Profundezas Tumulares", "Добыча со Старейшины Чащекогтя, Обитель", "지하굴의 장로 얽힌발톱에게서 얻습니다", "深穴：长者纠爪掉落", "獸深地穴：長者糾爪掉落" },
+        ["Dropped by Khalith the Dreadspinner, Barrow Deeps"] = { "Beute von Khalith der Schreckensspinnerin, Tiefengrabhügel", "Butin de Khalith la Tisseffroi, Profondeurs des Saisons", "Botín de Khalith la Tejepavor, Cavernas del Túmulo", "Bottino di Khalith the Dreadspinner, Barrow Deeps", "Saque de Khalitha, a Girateia, Profundezas Tumulares", "Добыча с Кхалит Ткачихи Ужаса, Обитель", "지하굴의 공포직공 칼리스에게서 얻습니다", "深穴：恐网者卡利斯掉落", "獸深地穴：恐網者卡利斯掉落" },
+        ["Dropped by the Well of Sorrow, Barrow Deeps"] = { "Beute vom Brunnen des Kummers, Tiefengrabhügel", "Butin du Puits du chagrin, Profondeurs des Saisons", "Botín del Pozo de las Penas, Cavernas del Túmulo", "Bottino di Well of Sorrow, Barrow Deeps", "Saque do Poço dos Lamentos, Profundezas Tumulares", "Добыча с Купели скорби, Обитель", "지하굴의 슬픔의 샘에서 얻습니다", "深穴：悲伤之井掉落", "獸深地穴：悲傷之井掉落" },
+        ["Dropped by Amethrax, Barrow Deeps"] = { "Beute von Amethrax, Tiefengrabhügel", "Butin d'Améthrax, Profondeurs des Saisons", "Botín de Amethrax, Cavernas del Túmulo", "Bottino di Amethrax, Barrow Deeps", "Saque de Amethrax, Profundezas Tumulares", "Добыча с Аметракса, Обитель", "지하굴의 아메스랙스에게서 얻습니다", "深穴：阿梅斯拉克斯掉落", "獸深地穴：阿梅斯拉克斯掉落" },
+
+        ["Lorekeeper Lydros, Athenaeum, Dire Maul"] = { "Lorekeeper Lydros, Athenaeum, Düsterbruch", "Lorekeeper Lydros, Athenaeum, Hache-Tripes", "Lorekeeper Lydros, El Athenaeum, La Masacre", "Lorekeeper Lydros, Athenaeum, Dire Maul", "Lorekeeper Lydros, Athenaeum, Gládio Cruel", "Lorekeeper Lydros, Читальня, Забытый город", "Lorekeeper Lydros, 아테네움, 혈투의 전장", "Lorekeeper Lydros，图书馆，厄运之槌", "Lorekeeper Lydros，圖書館，厄運之槌" },
+        ["Nostro's Compendium of Dragon Slaying (rare Dire Maul drop)"] = { "Nostros Kompendium des Drachentötens (seltene Beute in Düsterbruch)", "Le guide de Nostro du tueur de dragons (butin rare de Hache-Tripes)", "Compendio de matar dragones de Nostro (botín raro de La Masacre)", "Nostro's Compendium of Dragon Slaying (bottino raro di Dire Maul)", "Compêndio de Matança de Dragões de Nostro (saque raro de Gládio Cruel)", "Сборник Ностро об убийстве драконов (редкая добыча в Забытом городе)", "노스트로의 용 사냥 개론 (혈투의 전장 희귀 획득물)", "诺斯托的屠龙手册（厄运之槌稀有掉落）", "諾斯托的屠龍手冊（厄運之槌稀有掉落）" },
+        ["Given by Lorekeeper Lydros when Nostro's Compendium is handed in"] = { "Von Lorekeeper Lydros, wenn Nostros Kompendium abgegeben ist", "Donnée par Lorekeeper Lydros quand Le guide de Dagharn est rendu", "Te la da Lorekeeper Lydros al entregar Compendio de Nostro", "Data da Lorekeeper Lydros quando consegni Nostro's Compendium", "Dada por Lorekeeper Lydros ao entregar o Compêndio de Nostro", "Выдает Lorekeeper Lydros после сдачи задания «Сборник Ностро»", "노스트로의 개론 퀘스트를 완료하면 Lorekeeper Lydros가 줍니다", "交付诺斯托的手册后由Lorekeeper Lydros给予", "交付諾斯托的手冊後由Lorekeeper Lydros給予" },
+        ["Given by Lorekeeper Lydros when you accept the quest"] = { "Von Lorekeeper Lydros, wenn ihr die Quest annehmt", "Donnée par Lorekeeper Lydros quand vous acceptez la quête", "Te la da Lorekeeper Lydros al aceptar la misión", "Data da Lorekeeper Lydros quando accetti la missione", "Dada por Lorekeeper Lydros ao aceitar a missão", "Выдает Lorekeeper Lydros, когда вы берете задание", "퀘스트를 수락하면 Lorekeeper Lydros가 줍니다", "接受任务时由Lorekeeper Lydros给予", "接受任務時由Lorekeeper Lydros給予" },
+        ["The Heated Ancient Blade, driven into Onyxia's corpse"] = { "Die Heated Ancient Blade, in Onyxias Leichnam gestoßen", "La Heated Ancient Blade, enfoncée dans le cadavre d'Onyxia", "La Heated Ancient Blade, clavada en el cadáver de Onyxia", "La Heated Ancient Blade, conficcata nel cadavere di Onyxia", "A Heated Ancient Blade, cravada no cadáver de Onyxia", "Heated Ancient Blade, вонзенный в труп Ониксии", "오닉시아의 시체에 꽂은 Heated Ancient Blade", "刺入奥妮克希亚尸体的Heated Ancient Blade", "刺入奧妮克希亞屍體的Heated Ancient Blade" },
+        ["Shen'dralar"] = { "Shen'dralar", "Shen'dralar", "Shen'dralar", "Shen'dralar", "Shen'dralar", "Шен'дралар", "센드랄라", "辛德拉", "辛德拉" },
+        ["Made from the five Corrupted Shards"] = { "Aus den fünf verderbten Splittern zusammengefügt", "Fabriquée à partir des cinq éclats corrompus", "Se crea con los cinco fragmentos corruptos", "Creata dai cinque frammenti corrotti", "Feita com os cinco fragmentos corrompidos", "Создается из пяти оскверненных осколков", "타락한 조각 다섯 개로 만듭니다", "由五块堕落碎片合成", "由五塊墮落碎片合成" },
+        ["Sold by Nelanna Keeneye, Winterspring, at Honored with The Watchers (200g)"] = { "Verkauft von Nelanna Keeneye, Winterquell, ab Wohlwollend bei den Behütern (200 Gold)", "Vendu par Nelanna Keeneye, Berceau-de-l'Hiver, à Honoré auprès des Guetteurs (200 po)", "Lo vende Nelanna Keeneye, Cuna del Invierno, con Honorable con Los Observadores (200 o)", "Venduto da Nelanna Keeneye, Winterspring, con Onorato presso The Watchers (200 oro)", "Vendido por Nelanna Keeneye, Hibérnia, com Honrado com Os Observadores (200 po)", "Продает Nelanna Keeneye, Зимние Ключи, при «Уважении» у Дозорных (200 з.)", "여명의 설원의 Nelanna Keeneye가 판매, 감시자 평판 우호적 필요 (200골드)", "冬泉谷的Nelanna Keeneye出售，需要守望者尊敬（200金币）", "冬泉谷的Nelanna Keeneye出售，需要看守者尊敬（200金幣）" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+do
+    local f = CreateFrame("Frame")
+    f:RegisterEvent("PLAYER_ENTERING_WORLD")
+    f:RegisterEvent("UPDATE_INSTANCE_INFO")
+    pcall(f.RegisterEvent, f, "BOSS_KILL")
+    f:SetScript("OnEvent", function(_, event)
+        if event == "UPDATE_INSTANCE_INFO" then
+            if panel and panel:IsShown() then pcall(Layout) end
+            if FDJ.RaidKillsChanged then pcall(FDJ.RaidKillsChanged) end
+        elseif event == "BOSS_KILL" then
+            if C_Timer and C_Timer.After then C_Timer.After(2, function() AskRaidInfo(true) end) else AskRaidInfo(true) end
+        else
+            AskRaidInfo(true)
+        end
+    end)
 end

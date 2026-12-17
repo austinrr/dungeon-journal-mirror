@@ -394,6 +394,129 @@ for name, floors in pairs({
             { boss = "Overlord Wyrmthalak", pts = { 0.4082, 0.6020, 0.5235, 0.6035, 0.5454, 0.6121, 0.5552, 0.6450, 0.5990, 0.6511, 0.6059, 0.6285, 0.6031, 0.5947, 0.5867, 0.5885, 0.5771, 0.5957 } },
         },
     },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ["Hall of Thanes"] = {
+        [1] = {
+            { boss = "Faldrim Anvilmar", pts = { 0.5083, 0.9314, 0.5101, 0.8739, 0.5075, 0.8662, 0.4871, 0.8521, 0.4913, 0.7831, 0.4547, 0.7818, 0.4334, 0.7754, 0.4249, 0.7562, 0.4232, 0.7332, 0.4266, 0.6450, 0.4368, 0.6246, 0.4581, 0.6246, 0.4785, 0.6373, 0.4956, 0.6604, 0.5118, 0.6655 } },
+            { boss = "Magmatus", pts = { 0.5118, 0.6655, 0.5288, 0.6591, 0.5364, 0.6399, 0.5543, 0.6233, 0.5654, 0.6207, 0.5807, 0.6271, 0.6037, 0.6706, 0.6659, 0.6693, 0.6752, 0.6629, 0.6863, 0.6463, 0.6940, 0.5670, 0.7025, 0.5351, 0.7280, 0.4865, 0.7459, 0.4788 } },
+            { boss = "Plunder", pts = { 0.7459, 0.4788, 0.6893, 0.4865, 0.6374, 0.5146, 0.6221, 0.5133, 0.6025, 0.4993, 0.5855, 0.4980, 0.5480, 0.5171, 0.5114, 0.5171 } },
+            { boss = "Durgen Dirgehammer", pts = { 0.5114, 0.5171, 0.5071, 0.5095, 0.5112, 0.4798, 0.5093, 0.1660 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+    ["Alcaz Prison"] = {
+        [1] = {
+            { boss = "Tidemistress Ca'zass", pts = { 0.3535, 0.2003, 0.3561, 0.7137 } },
+            { boss = "Overseer Wrex", pts = { 0.3561, 0.7137, 0.3612, 0.3426, 0.3758, 0.3336, 0.5879, 0.3336, 0.5879, 0.3426, 0.6330, 0.2742, 0.6501, 0.1908, 0.6490, 0.1668, 0.6469, 0.2261, 0.6404, 0.2566, 0.6693, 0.3127, 0.6875, 0.3319, 0.7666, 0.3431, 0.6854, 0.3383, 0.6522, 0.4201, 0.6479, 0.5131, 0.6490, 0.4233, 0.6383, 0.3399 } },
+            { to = 2, pts = { 0.6383, 0.3399, 0.6116, 0.3480, 0.2490, 0.3480, 0.2510, 0.3583, 0.2510, 0.5432, 0.2758, 0.5573, 0.3323, 0.5548 } },
+            { boss = "The Questioner", pts = { 0.3336, 0.5473, 0.2844, 0.5505, 0.2427, 0.5360, 0.2427, 0.1705, 0.2523, 0.1705 } },
+        },
+        [2] = {
+            { boss = "Katerina the Cleaner", pts = { 0.3334, 0.5533, 0.3773, 0.5549, 0.3901, 0.5645, 0.3890, 0.6543, 0.3944, 0.7136 } },
+            { boss = "Blazeroar", pts = { 0.3944, 0.7136, 0.3987, 0.7200, 0.6618, 0.7152 } },
+            { to = 1, pts = { 0.6618, 0.7152, 0.6620, 0.7054, 0.5418, 0.7154, 0.4048, 0.7104, 0.3931, 0.6853, 0.3864, 0.6378, 0.3898, 0.5776, 0.3664, 0.5476, 0.3180, 0.5501 } },
+        },
+    },
+
+
+
+
+
+
+
+
+    ["Ragefire Chasm"] = {
+        [1] = {
+            { boss = "Oggleflint", pts = { 0.6300, 0.0742, 0.6591, 0.0844, 0.6822, 0.1050, 0.6899, 0.1268, 0.6702, 0.1769, 0.6617, 0.2321, 0.6617, 0.3759, 0.6548, 0.4632, 0.6669, 0.5538, 0.6637, 0.6147, 0.6723, 0.6548, 0.6669, 0.6692, 0.6316, 0.6484, 0.6252, 0.6259, 0.6220, 0.5971, 0.6263, 0.5377, 0.6065, 0.4265, 0.6087, 0.3847, 0.5638, 0.3789, 0.5726, 0.3650 } },
+            { boss = "Taragaman the Hungerer", pts = { 0.5726, 0.3650, 0.5841, 0.3789, 0.6076, 0.3814, 0.6109, 0.3896, 0.6065, 0.4339, 0.6169, 0.5021, 0.6268, 0.5283, 0.6230, 0.5883, 0.6306, 0.6474, 0.6547, 0.6679, 0.6793, 0.6630, 0.6793, 0.6745, 0.6469, 0.6931, 0.6094, 0.6850, 0.5998, 0.5888, 0.6019, 0.4846, 0.5912, 0.4125, 0.6009, 0.3820, 0.6030, 0.3500, 0.5880, 0.3051, 0.5699, 0.2922, 0.5367, 0.2922, 0.5217, 0.4125, 0.5239, 0.4429, 0.4886, 0.5327, 0.4896, 0.5632, 0.4822, 0.6049, 0.4554, 0.6065, 0.4041, 0.5728 } },
+            { boss = "Jergosh the Invoker", pts = { 0.4041, 0.5728, 0.4141, 0.6409, 0.4101, 0.6630, 0.3874, 0.6790, 0.3473, 0.6790, 0.3192, 0.7031, 0.3179, 0.7632, 0.3406, 0.8133 } },
+            { boss = "Bazzalan", pts = { 0.3406, 0.8133, 0.3152, 0.8153, 0.3072, 0.8033, 0.3005, 0.7532, 0.2872, 0.7391, 0.2805, 0.7471, 0.2698, 0.7812, 0.2711, 0.8193, 0.2818, 0.8514, 0.3126, 0.8914, 0.3540, 0.9135, 0.3860, 0.9135, 0.4168, 0.8714, 0.4208, 0.8454 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ["The Deadmines"] = {
+        [1] = {
+            { boss = "Rhahk'Zor", pts = { 0.2811, 0.1323, 0.2589, 0.1310, 0.2462, 0.1592, 0.2530, 0.2103, 0.2470, 0.3484, 0.2921, 0.4609, 0.2862, 0.5184, 0.2913, 0.5529, 0.3015, 0.5708, 0.3722, 0.6156 } },
+            { boss = "Miner Johnson", pts = { 0.3722, 0.6156, 0.4547, 0.5961, 0.4760, 0.5744, 0.4845, 0.5245, 0.4990, 0.5105, 0.5211, 0.5066 } },
+            { boss = "Sneed's Shredder", pts = { 0.5211, 0.5066, 0.5058, 0.5066, 0.4811, 0.5424, 0.4717, 0.5987, 0.4785, 0.6345, 0.4768, 0.6600, 0.4402, 0.7406, 0.4429, 0.7763, 0.4353, 0.8134, 0.4395, 0.8543, 0.4753, 0.8696 } },
+            { boss = "Sneed", pts = { 0.4753, 0.8696, 0.4874, 0.8733 } },
+            { to = 2, pts = { 0.4874, 0.8733, 0.5511, 0.8709, 0.6069, 0.8901, 0.6280, 0.9085, 0.6567, 0.9095, 0.6594, 0.8870, 0.6499, 0.8635, 0.6096, 0.8124, 0.6069, 0.7286, 0.5722, 0.6744, 0.5715, 0.6223, 0.5803, 0.5926, 0.5960, 0.5824, 0.6430, 0.5916, 0.6580, 0.6366, 0.6580, 0.6570, 0.6464, 0.6887 } },
+        },
+        [2] = {
+            { boss = "Gilnid", pts = { 0.0709, 0.8246, 0.0730, 0.8022, 0.0879, 0.7703, 0.0986, 0.7591, 0.1242, 0.7559 } },
+            { spot = "gunpowder", note = "dmGunpowder", pts = { 0.1242, 0.7559, 0.1277, 0.6367, 0.1328, 0.6112, 0.1414, 0.5984, 0.1976, 0.5843, 0.2037, 0.5521 } },
+            { boss = "Mr. Smite", pts = { 0.2037, 0.5521, 0.2152, 0.5752, 0.2331, 0.5759, 0.2543, 0.5278, 0.2979, 0.4935, 0.3249, 0.4829, 0.4039, 0.4779, 0.4194, 0.4553, 0.4254, 0.4267, 0.4287, 0.3743, 0.4211, 0.3474, 0.4200, 0.3122, 0.4276, 0.2763, 0.4448, 0.2365, 0.4829, 0.1940, 0.5159, 0.1704 } },
+            { boss = "Captain Greenskin", pts = { 0.5159, 0.1704, 0.5636, 0.2717, 0.5325, 0.3469, 0.5332, 0.4399, 0.5700, 0.5462, 0.5653, 0.5616, 0.5530, 0.5636, 0.5373, 0.5391, 0.5182, 0.4542, 0.5298, 0.4542, 0.5448, 0.5094, 0.5605, 0.4992, 0.5659, 0.4829, 0.5482, 0.4256, 0.5482, 0.3520, 0.5591, 0.3244, 0.5748, 0.3326, 0.5766, 0.3511 } },
+            { boss = "Edwin VanCleef", pts = { 0.5766, 0.3511, 0.5782, 0.3612, 0.6034, 0.3847, 0.6043, 0.3900, 0.6043, 0.4558 } },
+            { boss = "Cookie", pts = { 0.6043, 0.4558, 0.6043, 0.4110, 0.6062, 0.4083, 0.6100, 0.4073, 0.6308, 0.4078, 0.6604, 0.4072, 0.6695, 0.4165, 0.6666, 0.4309 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+    ["Shaper's Terrace"] = {
+        [1] = {
+            { spot = "redcrystals", note = "stRedCrystals", pts = { 0.2413, 0.6873, 0.2603, 0.6700, 0.2622, 0.6543, 0.2278, 0.5759, 0.2136, 0.5574, 0.1886, 0.5524, 0.1726, 0.5429, 0.1371, 0.5429, 0.1031, 0.5815, 0.0923, 0.6078 } },
+            { boss = "Cinder", pts = { 0.0923, 0.6078, 0.0875, 0.6453, 0.0964, 0.6649, 0.1087, 0.6638, 0.1237, 0.6431, 0.1379, 0.6341 } },
+            { boss = "Titanosaur", pts = { 0.1379, 0.6341, 0.1099, 0.6599, 0.0904, 0.6565, 0.0863, 0.6442, 0.0863, 0.6257, 0.1043, 0.5653, 0.1046, 0.5283, 0.0886, 0.4521, 0.0845, 0.4029 } },
+            { spot = "bluecrystals", note = "stBlueCrystals", pts = { 0.0845, 0.4029, 0.0962, 0.3008, 0.0966, 0.2483, 0.1209, 0.2112 } },
+            { boss = "Snowtalon", pts = { 0.1209, 0.2112, 0.1237, 0.1761, 0.1078, 0.1341 } },
+            { boss = "Venomridge", pts = { 0.1078, 0.1341, 0.1328, 0.2019, 0.1590, 0.2500, 0.2217, 0.3352, 0.2363, 0.3691, 0.2537, 0.4872, 0.2829, 0.5659, 0.3055, 0.5932, 0.3652, 0.6217, 0.3711, 0.6293 } },
+            { spot = "yellowcrystals", note = "stYellowCrystals", pts = { 0.3711, 0.6293, 0.3842, 0.6610, 0.4024, 0.6796 } },
+            { boss = "Bolt", pts = { 0.4024, 0.6796, 0.4257, 0.7015 } },
+            { spot = "greencrystals", note = "stGreenCrystals", pts = { 0.4257, 0.7015, 0.4655, 0.7185, 0.4981, 0.7185, 0.5117, 0.7290, 0.5565, 0.7297, 0.5714, 0.7360, 0.5905, 0.7332 } },
+            { boss = "Thunderhoof", pts = { 0.5905, 0.7332, 0.6353, 0.7381 } },
+            { boss = "Direhorn Matriarch", pts = { 0.6353, 0.7381, 0.6548, 0.7891, 0.6726, 0.8150, 0.7183, 0.8444, 0.7649, 0.8430, 0.8256, 0.7807, 0.8424, 0.7289, 0.8396, 0.6792, 0.8507, 0.6007 } },
+            { boss = "Izha'Rel and Tor'Rel", pts = { 0.8507, 0.6007, 0.8345, 0.4892, 0.8119, 0.4422, 0.7405, 0.4291, 0.7179, 0.4203, 0.7041, 0.4017, 0.6720, 0.3853, 0.6480, 0.3842 } },
+            { boss = "Vitrix", pts = { 0.6480, 0.3842, 0.6246, 0.3810, 0.5991, 0.3558, 0.5416, 0.3536, 0.5153, 0.3296, 0.5088, 0.3044 } },
+            { boss = "Nanaya", pts = { 0.5088, 0.3044, 0.5182, 0.3329, 0.5306, 0.3460, 0.5802, 0.3493, 0.6290, 0.3908, 0.6691, 0.3919, 0.7267, 0.4258, 0.7369, 0.4444, 0.7391, 0.4684, 0.7340, 0.5865 } },
+        },
+    },
 }) do FDJ.MAP_PATHS[name] = floors end
 
 
@@ -779,7 +902,12 @@ end
 
 local KILLED_X = "Interface\\RaidFrame\\ReadyCheck-NotReady"
 local DIM_MASK = "Interface\\CHARACTERFRAME\\TempPortraitAlphaMask"
-local function MarkOne(m, dead)
+
+
+
+
+
+local function MarkOne(m, dead, light)
     if dead and not m.fdjPathX then
         m.fdjPathDim = m:CreateTexture(nil, "OVERLAY", nil, -1)
         m.fdjPathDim:SetAllPoints(m)
@@ -790,14 +918,26 @@ local function MarkOne(m, dead)
         m.fdjPathX:SetPoint("CENTER")
     end
     if not m.fdjPathX then return end
-    local size = math.floor((m:GetWidth() or 30) * 0.7)
-    m.fdjPathX:SetSize(size, size)
+    local w = m:GetWidth() or 30
+    m.fdjPathX:ClearAllPoints()
+    if light then
+        local size = math.max(10, math.floor(w * 0.42 + 0.5))
+        m.fdjPathX:SetSize(size, size)
+        m.fdjPathX:SetPoint("CENTER", m, "BOTTOMRIGHT", -size * 0.22, size * 0.22)
+        m.fdjPathDim:SetVertexColor(0, 0, 0, 0.22)
+    else
+        local size = math.floor(w * 0.7)
+        m.fdjPathX:SetSize(size, size)
+        m.fdjPathX:SetPoint("CENTER")
+        m.fdjPathDim:SetVertexColor(0, 0, 0, 0.55)
+    end
     m.fdjPathDim:SetShown(dead)
     m.fdjPathX:SetShown(dead)
+    local grey = dead and not light
     if m.portrait and m.portrait.SetDesaturated then
-        m.portrait:SetDesaturated(dead)
+        m.portrait:SetDesaturated(grey)
 
-        if m.portrait.fdjPooled then m.portrait.fdjPooled:SetDesaturated(dead) end
+        if m.portrait.fdjPooled then m.portrait.fdjPooled:SetDesaturated(grey) end
     end
 end
 
@@ -849,12 +989,26 @@ local function MarkKills()
     local frame = _G.ForeverDungeonJournalFrame
     if not frame then return end
     local names = {}
+
+
+
+
+
+    local weekNames = {}
+    local page = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
+    local week = page and not (FDJ.RaidKillMarksHidden and FDJ.RaidKillMarksHidden()) and FDJ.RaidWeekKilledBosses and FDJ.RaidWeekKilledBosses(page)
+    for name in pairs(type(week) == "table" and week or {}) do
+        weekNames[name] = true
+        if FDJ.LocalizeBossName then weekNames[FDJ.LocalizeBossName(name) or name] = true end
+    end
     for name in pairs(Path.on and Path.killed or {}) do
         names[name] = true
         if FDJ.LocalizeBossName then names[FDJ.LocalizeBossName(name) or name] = true end
     end
     for _, m in ipairs(type(frame.dungeonMapBossMarkers) == "table" and frame.dungeonMapBossMarkers or {}) do
-        MarkOne(m, m.bossName ~= nil and names[m.bossName] == true)
+        local onPath = m.bossName ~= nil and names[m.bossName] == true
+        local onWeek = m.bossName ~= nil and weekNames[m.bossName] == true
+        MarkOne(m, onPath or onWeek, onWeek and not onPath)
     end
 
     local titles = {}
@@ -1153,6 +1307,70 @@ local PATH_NOTES = {
         koKR = "NPC와 대화하여 호위를 시작하세요.",
         zhCN = "与NPC对话以开始护送。",
         zhTW = "與NPC對話以開始護送。",
+    },
+
+
+    dmGunpowder = {
+        enUS = "Pick up the Gunpowder",
+        deDE = "Nimm das Schießpulver auf",
+        frFR = "Ramassez la poudre à canon",
+        esES = "Recoge la pólvora",
+        itIT = "Raccogli la polvere da sparo",
+        ptBR = "Pegue a pólvora",
+        ruRU = "Возьмите порох",
+        koKR = "화약을 집으세요",
+        zhCN = "拾取火药",
+        zhTW = "拾取火藥",
+    },
+
+
+    stRedCrystals = {
+        enUS = "Collect 15 Red Crystals on the way",
+        deDE = "Sammle unterwegs 15 rote Kristalle",
+        frFR = "Ramassez 15 cristaux rouges en chemin",
+        esES = "Recoge 15 cristales rojos por el camino",
+        itIT = "Raccogli 15 cristalli rossi lungo la strada",
+        ptBR = "Colete 15 cristais vermelhos no caminho",
+        ruRU = "Соберите по пути 15 красных кристаллов",
+        koKR = "가는 길에 붉은 수정 15개를 모으세요",
+        zhCN = "沿途收集15个红色水晶",
+        zhTW = "沿途收集15個紅色水晶",
+    },
+    stBlueCrystals = {
+        enUS = "Collect 15 Blue Crystals on the way",
+        deDE = "Sammle unterwegs 15 blaue Kristalle",
+        frFR = "Ramassez 15 cristaux bleus en chemin",
+        esES = "Recoge 15 cristales azules por el camino",
+        itIT = "Raccogli 15 cristalli blu lungo la strada",
+        ptBR = "Colete 15 cristais azuis no caminho",
+        ruRU = "Соберите по пути 15 синих кристаллов",
+        koKR = "가는 길에 푸른 수정 15개를 모으세요",
+        zhCN = "沿途收集15个蓝色水晶",
+        zhTW = "沿途收集15個藍色水晶",
+    },
+    stYellowCrystals = {
+        enUS = "Collect 15 Yellow Crystals on the way",
+        deDE = "Sammle unterwegs 15 gelbe Kristalle",
+        frFR = "Ramassez 15 cristaux jaunes en chemin",
+        esES = "Recoge 15 cristales amarillos por el camino",
+        itIT = "Raccogli 15 cristalli gialli lungo la strada",
+        ptBR = "Colete 15 cristais amarelos no caminho",
+        ruRU = "Соберите по пути 15 жёлтых кристаллов",
+        koKR = "가는 길에 노란 수정 15개를 모으세요",
+        zhCN = "沿途收集15个黄色水晶",
+        zhTW = "沿途收集15個黃色水晶",
+    },
+    stGreenCrystals = {
+        enUS = "Collect 15 Green Crystals on the way",
+        deDE = "Sammle unterwegs 15 grüne Kristalle",
+        frFR = "Ramassez 15 cristaux verts en chemin",
+        esES = "Recoge 15 cristales verdes por el camino",
+        itIT = "Raccogli 15 cristalli verdi lungo la strada",
+        ptBR = "Colete 15 cristais verdes no caminho",
+        ruRU = "Соберите по пути 15 зелёных кристаллов",
+        koKR = "가는 길에 초록 수정 15개를 모으세요",
+        zhCN = "沿途收集15个绿色水晶",
+        zhTW = "沿途收集15個綠色水晶",
     },
 }
 local function NoteText(note)
@@ -2000,6 +2218,10 @@ if type(render) == "function" then
                 local live = panel.fdjLiveToggle
                 local over = (live and live:IsShown() and live) or panel.fdjQuestToggle
 
+
+                if not (over and over:IsShown()) and panel.fdjKillToggle and panel.fdjKillToggle:IsShown() then over = panel.fdjKillToggle end
+                if not (over and over:IsShown()) and panel.fdjBossSizer and panel.fdjBossSizer:IsShown() then over = panel.fdjBossSizer end
+
                 local room = Path.CONTROLS_ROOM + (Path.Variants(FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()) and 26 or 0)
                 if over and over:IsShown() then
                     btn:SetPoint("BOTTOMLEFT", over, "TOPLEFT", 0, 4 + room)
@@ -2185,5 +2407,185 @@ do
         end
         local ok, shown = pcall(Show, f)
         return ok and shown
+    end
+end
+
+
+
+
+
+
+
+
+
+
+do
+    local DUNGEON = "Upper Blackrock Spire"
+    local VIDEO = "https://youtu.be/8jwMAU4oBSg"
+    local WORDS = {
+        button = { enUS = "Last Boss\nSkip Run", deDE = "Skip zum\nEndboss", frFR = "Skip jusqu'au\ndernier boss",
+            esES = "Atajo al\njefe final", itIT = "Skip al\nboss finale", ptBR = "Atalho para o\nchefe final",
+            ruRU = "Скип к\nпоследнему боссу", koKR = "막보스\n스킵 런", zhCN = "直达\n尾王", zhTW = "直達\n尾王" },
+        title = { enUS = "Last Boss Skip Run", deDE = "Skip zum Endboss", frFR = "Skip jusqu'au dernier boss",
+            esES = "Atajo al jefe final", itIT = "Skip al boss finale", ptBR = "Atalho para o chefe final",
+            ruRU = "Скип к последнему боссу", koKR = "막보스 스킵 런", zhCN = "直达尾王", zhTW = "直達尾王" },
+
+
+        body = { enUS = "You can skip directly to the last boss. After killing the first boss, you can skip directly to Drakkisath by doing a specific jump.",
+            deDE = "Ihr könnt direkt zum letzten Boss springen. Nach dem ersten Boss kommt ihr mit einem bestimmten Sprung direkt zu %s.",
+            frFR = "Vous pouvez aller directement au dernier boss. Après avoir tué le premier boss, vous pouvez rejoindre directement %s grâce à un saut précis.",
+            esES = "Puedes ir directamente al último jefe. Después de matar al primer jefe, puedes llegar directamente a %s haciendo un salto concreto.",
+            itIT = "Puoi saltare direttamente all'ultimo boss. Dopo aver ucciso il primo boss, puoi arrivare direttamente da %s con un salto preciso.",
+            ptBR = "Você pode ir direto ao último chefe. Depois de matar o primeiro chefe, você pode chegar direto a %s fazendo um salto específico.",
+            ruRU = "Можно сразу пройти к последнему боссу. После убийства первого босса можно попасть прямо к боссу %s с помощью особого прыжка.",
+            koKR = "마지막 보스로 바로 건너뛸 수 있습니다. 첫 번째 보스를 처치한 후 특정 점프를 하면 %s에게 바로 갈 수 있습니다.",
+            zhCN = "你可以直接跳到最后一个首领。击杀第一个首领后，通过一个特定的跳跃即可直接前往%s。",
+            zhTW = "你可以直接跳到最後一個首領。擊殺第一個首領後，透過一個特定的跳躍即可直接前往%s。" },
+        video = { enUS = "Video:", deDE = "Video:", frFR = "Vidéo :", esES = "Vídeo:", itIT = "Video:", ptBR = "Vídeo:",
+            ruRU = "Видео:", koKR = "영상:", zhCN = "视频：", zhTW = "影片：" },
+    }
+    local function W(key)
+        local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
+        if lang == "esMX" then lang = "esES" end
+        local t = WORDS[key]
+        return t[lang] or t.enUS
+    end
+    local function Body()
+        local text = W("body")
+        if not text:find("%s", 1, true) then return text end
+        local boss = "General Drakkisath"
+        if FDJ.LocalizeBossName then
+            local ok, name = pcall(FDJ.LocalizeBossName, boss)
+            if ok and type(name) == "string" and name ~= "" then boss = name end
+        end
+        return string.format(text, boss)
+    end
+    local BACKDROP = {
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+        edgeSize = 12,
+        insets = { left = 4, right = 4, top = 4, bottom = 4 },
+    }
+    local popup
+    local function ShowPopup()
+        local journal = _G.ForeverDungeonJournalFrame
+        if not journal then return end
+        if not popup then
+            local w = CreateFrame("Frame", nil, journal, "BackdropTemplate")
+            popup = w
+            w:SetSize(420, 220)
+            w:SetPoint("CENTER", journal, "CENTER", 0, 20)
+            w:SetFrameStrata("TOOLTIP")
+            w:SetFrameLevel(200)
+            w:SetBackdrop(BACKDROP)
+            w:SetBackdropColor(0.07, 0.065, 0.06, 1)
+            w:SetBackdropBorderColor(0.48, 0.40, 0.27, 1)
+            w:EnableMouse(true)
+            w.title = w:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalLarge")
+            w.title:SetPoint("TOP", 0, -16)
+            w.title:SetTextColor(1.00, 0.82, 0.27)
+            w.body = w:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlight")
+            w.body:SetPoint("TOPLEFT", 22, -48)
+            w.body:SetPoint("TOPRIGHT", -22, -48)
+            w.body:SetJustifyH("CENTER")
+            w.body:SetSpacing(3)
+            w.videoLabel = w:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+            w.videoLabel:SetPoint("TOP", w.body, "BOTTOM", 0, -14)
+
+            local link = CreateFrame("EditBox", nil, w, "InputBoxTemplate")
+            w.link = link
+            link:SetSize(300, 22)
+            link:SetPoint("TOP", w.videoLabel, "BOTTOM", 0, -6)
+            link:SetAutoFocus(false)
+            link:SetJustifyH("CENTER")
+            link:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+            link:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+            link:SetScript("OnTextChanged", function(self, user)
+                if user then self:SetText(VIDEO); self:HighlightText() end
+            end)
+            w.close = CreateFrame("Button", nil, w, "UIPanelButtonTemplate")
+            if FDJ.OwnFonts then FDJ.OwnFonts(w.close) end
+            w.close:SetSize(110, 24)
+            w.close:SetPoint("BOTTOM", 0, 14)
+            w.close:SetScript("OnClick", function() w:Hide() end)
+            w:Hide()
+        end
+        local w = popup
+        w.title:SetText(W("title"))
+        w.body:SetText(Body())
+        w.videoLabel:SetText(W("video"))
+        w.link:SetText(VIDEO)
+        w.close:SetText((FDJ.L and FDJ.L("LF_OK")) or OKAY or "OK")
+        w:SetHeight(math.max(200, (w.body:GetStringHeight() or 40) + 150))
+        w:Show()
+        w.link:SetFocus()
+        w.link:HighlightText()
+    end
+    FDJ.ShowUBRSSkipPopup = ShowPopup
+    local button
+    local function Button(panel)
+        if button then return button end
+        local b = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+        if FDJ.OwnFonts then FDJ.OwnFonts(b) end
+        b:SetSize(80, 32)
+        b:SetScript("OnClick", function()
+            if popup and popup:IsShown() then popup:Hide() return end
+            ShowPopup()
+        end)
+        button = b
+        return b
+    end
+    local render = FDJ.RenderCustomDungeonMap
+    if type(render) == "function" then
+        FDJ.RenderCustomDungeonMap = function(data, floorIndex, ...)
+            local a, b, c = render(data, floorIndex, ...)
+            pcall(function()
+                local journal = _G.ForeverDungeonJournalFrame
+                local panel = journal and journal.dungeonMapPanel
+                if not panel then return end
+                local here = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
+                local small = FDJ.SmallMapShown and FDJ.SmallMapShown()
+                if here == DUNGEON and not small and FDJ.DUNGEON_MAPS and data == FDJ.DUNGEON_MAPS[DUNGEON] then
+                    local btn = Button(panel)
+                    btn:SetText(W("button"))
+                    local fs = btn:GetFontString()
+                    if fs then
+                        fs:SetWordWrap(true)
+                        fs:SetJustifyH("CENTER")
+                        local wide = 0
+                        for line in (W("button") .. "\n"):gmatch("(.-)\n") do
+                            btn:SetText(line)
+                            wide = math.max(wide, fs:GetStringWidth() or 0)
+                        end
+                        btn:SetText(W("button"))
+
+
+                        btn:SetWidth(math.max(60, math.ceil(wide) + 16))
+                        fs:SetWidth(btn:GetWidth() - 8)
+                    end
+                    btn:ClearAllPoints()
+
+
+
+                    local over
+                    for _, k in ipairs({ "fdjLiveToggle", "fdjQuestToggle", "fdjKillToggle", "fdjBossSizer" }) do
+                        local f = panel[k]
+                        if f and f:IsShown() then over = f break end
+                    end
+                    if over then
+                        btn:SetPoint("BOTTOMLEFT", over, "TOPLEFT", 0, 6)
+                    else
+                        btn:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 10, 110)
+                    end
+                    local holder = journal.dungeonMapArtHolder
+                    btn:SetFrameLevel(((holder and holder:GetFrameLevel()) or panel:GetFrameLevel()) + 40)
+                    btn:Show()
+                elseif button then
+                    button:Hide()
+                    if popup then popup:Hide() end
+                end
+            end)
+            return a, b, c
+        end
     end
 end

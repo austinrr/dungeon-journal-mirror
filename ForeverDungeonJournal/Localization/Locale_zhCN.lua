@@ -137,6 +137,7 @@ FDJ.Locales.zhCN = {
     ["REP_REQUIRES"] = "需要声望：%s（%s）",
     ["HOW_TO_SUMMON"] = "如何召唤%s",
     ["MAP_WREX_KEYRING"] = "用雷克斯的钥匙串打开，前往第%d层",
+    ["MAP_BARROW_BROOCH"] = "需要守望者胸针",
     ["OPT_MY_LEVEL_RANGE"] = "只显示我的等级范围",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "只显示等级范围包含你当前等级的地下城（与寻求组队面板相同）。",
     ["OPT_HIDE_OUTLEVELED"] = "自动隐藏等级已超过的地下城",

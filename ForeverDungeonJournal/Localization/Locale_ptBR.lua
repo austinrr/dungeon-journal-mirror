@@ -134,6 +134,7 @@ FDJ.Locales.ptBR = {
     ["REP_REQUIRES"] = "Requer %s com %s",
     ["HOW_TO_SUMMON"] = "Como invocar %s",
     ["MAP_WREX_KEYRING"] = "Abra com o chaveiro de Wrex para o nível %d",
+    ["MAP_BARROW_BROOCH"] = "Requer o Broche dos Guardiões",
     ["OPT_MY_LEVEL_RANGE"] = "Mostrar só a minha faixa de nível",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "Mostra só as masmorras cuja faixa de nível inclui o seu nível (as faixas do painel Procurar Grupo).",
     ["OPT_HIDE_OUTLEVELED"] = "Ocultar masmorras ultrapassadas",

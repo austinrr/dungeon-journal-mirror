@@ -2612,7 +2612,7 @@ do
                         if Shown(q, faction) then
                             shown = true
                             for _, act in ipairs(q.acts or {}) do
-                                if act == "loot" then loot = true end
+                                if act == "loot" or act == "start" then loot = true end
                             end
                         end
                     end

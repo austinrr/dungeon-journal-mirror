@@ -137,6 +137,7 @@ FDJ.Locales.zhTW = {
     ["REP_REQUIRES"] = "需要聲望：%s（%s）",
     ["HOW_TO_SUMMON"] = "如何召喚%s",
     ["MAP_WREX_KEYRING"] = "用雷克斯的鑰匙串打開，前往第%d層",
+    ["MAP_BARROW_BROOCH"] = "需要看守者胸針",
     ["OPT_MY_LEVEL_RANGE"] = "只顯示我的等級範圍",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "只顯示等級範圍包含你目前等級的地城（與尋求組隊面板相同）。",
     ["OPT_HIDE_OUTLEVELED"] = "自動隱藏等級已超過的地城",

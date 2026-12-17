@@ -495,6 +495,7 @@ local function WingBlockers(buttons, panel)
     if panel then
         list[#list + 1] = panel.fdjBossSizer
         list[#list + 1] = panel.fdjQuestToggle
+        list[#list + 1] = panel.fdjKillToggle
     end
     local lowest, lowestBottom
     for _, btn in ipairs(buttons) do
@@ -799,6 +800,40 @@ function FDJ.SetFrameLevelKeepingChildren(f, level)
     for _, p in ipairs(parts) do p[1]:SetFrameLevel(math.max(0, math.min(level + p[2], 9500))) end
 end
 
+
+
+
+
+
+local function TrackerTopLevel()
+    local tr = _G.ForeverDungeonJournalRunTracker
+    if not tr or not tr.GetFrameLevel then return 0 end
+    local top = tr:GetFrameLevel() or 0
+    local function Walk(frame, depth)
+        if depth > 8 then return end
+        for _, child in ipairs({ frame:GetChildren() }) do
+            local level = child.GetFrameLevel and child:GetFrameLevel()
+            if type(level) == "number" and level > top then top = level end
+            Walk(child, depth + 1)
+        end
+    end
+    pcall(Walk, tr, 0)
+    for i = 1, 40 do
+        local b = _G["ForeverDungeonJournalRareTarget" .. i]
+        if not b then break end
+        local level = b:GetFrameLevel()
+        if type(level) == "number" and level > top then top = level end
+    end
+    return top
+end
+
+local function KeepSmallAboveTracker()
+    if not small then return end
+    local tr = _G.ForeverDungeonJournalRunTracker
+    local target = math.max(((tr and tr:GetFrameLevel()) or 1) + 100, TrackerTopLevel() + 20)
+    if small:GetFrameLevel() < target then FDJ.SetFrameLevelKeepingChildren(small, target) end
+end
+
 local function MakeSmall()
     if small then return end
     small = CreateFrame("Frame", "ForeverDungeonJournalSmallMap", UIParent, "BackdropTemplate")
@@ -960,11 +995,7 @@ local function SmallTake(dungeonName)
 
 
 
-    do
-        local tr = _G.ForeverDungeonJournalRunTracker
-        local target = ((tr and tr:GetFrameLevel()) or 1) + 100
-        if small:GetFrameLevel() < target then FDJ.SetFrameLevelKeepingChildren(small, target) end
-    end
+    KeepSmallAboveTracker()
     panel:SetParent(small.body)
     panel:ClearAllPoints()
     panel:SetAllPoints(small.body)
@@ -1017,6 +1048,7 @@ SmallUpdate = function()
     if on and not busy and not name and IsInInstance and not IsInInstance() then SmallOff() return end
     if not name then SmallRelease() return end
     if not small then MakeSmall(); smallTick:SetShown(on) end
+    if smallHolds and small:IsShown() then pcall(KeepSmallAboveTracker) end
     if smallHolds and smallName == name and small:IsShown() then return end
     if not SmallTake(name) then SmallRelease() end
 end

@@ -542,6 +542,12 @@ local OPTIONS = {
         set = function(on) if FDJ.SetMapButtonHidden then FDJ.SetMapButtonHidden("quests", on) end end,
     },
     {
+        label = "OPT_HIDE_MAP_KILLS_BUTTON",
+        tip = "OPT_HIDE_MAP_KILLS_BUTTON_TIP",
+        get = function() return FDJ.IsMapButtonHidden and FDJ.IsMapButtonHidden("kills") or false end,
+        set = function(on) if FDJ.SetMapButtonHidden then FDJ.SetMapButtonHidden("kills", on) end end,
+    },
+    {
         label = "OPT_HIDE_MAP_LIVE_BUTTON",
         tip = "OPT_HIDE_MAP_LIVE_BUTTON_TIP",
         get = function() return FDJ.IsMapButtonHidden and FDJ.IsMapButtonHidden("live") or false end,
@@ -2482,6 +2488,32 @@ do
             OPT_HIDE_QUEST_DROPS = "隐藏任务物品掉落", OPT_HIDE_QUEST_DROPS_TIP = "首领掉落页面不列出首领掉落的任务物品。" },
         zhTW = { OPT_LOOT = "掉落",
             OPT_HIDE_QUEST_DROPS = "隱藏任務物品掉落", OPT_HIDE_QUEST_DROPS_TIP = "首領掉落頁面不列出首領掉落的任務物品。" },
+    }
+    strings.esMX = strings.esES
+    for locale, entries in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            for key, value in pairs(entries) do
+                if t[key] == nil then t[key] = value end
+            end
+        end
+    end
+end
+
+
+
+do
+    local strings = {
+        enUS = { OPT_HIDE_MAP_KILLS_BUTTON = "Hide \"Hide kill marks\" button", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Hides the Hide kill marks box on the raid maps. The kill marks stay shown or hidden as you left them." },
+        deDE = { OPT_HIDE_MAP_KILLS_BUTTON = "Schaltfläche „Kreuze ausblenden“ ausblenden", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Blendet das Feld „Kreuze ausblenden“ auf den Schlachtzugskarten aus. Die Kreuze bleiben so angezeigt oder ausgeblendet, wie du sie gelassen hast." },
+        frFR = { OPT_HIDE_MAP_KILLS_BUTTON = "Masquer le bouton « Masquer les croix »", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Masque le cadre « Masquer les croix » sur les cartes de raid. Les croix restent affichées ou masquées comme vous les avez laissées." },
+        esES = { OPT_HIDE_MAP_KILLS_BUTTON = "Ocultar el botón «Ocultar las cruces»", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Oculta el recuadro «Ocultar las cruces» de los mapas de banda. Las cruces siguen mostradas u ocultas como las dejaste." },
+        itIT = { OPT_HIDE_MAP_KILLS_BUTTON = "Nascondi il pulsante «Nascondi le croci»", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Nasconde il riquadro «Nascondi le croci» sulle mappe delle incursioni. Le croci restano mostrate o nascoste come le hai lasciate." },
+        ptBR = { OPT_HIDE_MAP_KILLS_BUTTON = "Ocultar o botão “Ocultar as cruzes”", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Oculta a caixa “Ocultar as cruzes” nos mapas de raide. As cruzes continuam mostradas ou ocultas como você deixou." },
+        ruRU = { OPT_HIDE_MAP_KILLS_BUTTON = "Скрыть кнопку «Скрыть крестики»", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "Скрывает поле «Скрыть крестики» на картах рейдов. Крестики остаются показанными или скрытыми, как вы их оставили." },
+        koKR = { OPT_HIDE_MAP_KILLS_BUTTON = "'처치 표시 숨기기' 버튼 숨기기", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "공격대 지도의 '처치 표시 숨기기' 상자를 숨깁니다. 처치 표시는 마지막으로 둔 대로 보이거나 숨겨집니다." },
+        zhCN = { OPT_HIDE_MAP_KILLS_BUTTON = "隐藏“隐藏击杀标记”按钮", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "隐藏团队副本地图上的“隐藏击杀标记”框。击杀标记保持你上次设置的显示或隐藏状态。" },
+        zhTW = { OPT_HIDE_MAP_KILLS_BUTTON = "隱藏「隱藏擊殺標記」按鈕", OPT_HIDE_MAP_KILLS_BUTTON_TIP = "隱藏團隊副本地圖上的「隱藏擊殺標記」框。擊殺標記保持你上次設定的顯示或隱藏狀態。" },
     }
     strings.esMX = strings.esES
     for locale, entries in pairs(strings) do

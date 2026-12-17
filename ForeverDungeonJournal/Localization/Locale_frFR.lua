@@ -134,6 +134,7 @@ FDJ.Locales.frFR = {
     ["REP_REQUIRES"] = "Requiert %s auprès de %s",
     ["HOW_TO_SUMMON"] = "Comment invoquer %s",
     ["MAP_WREX_KEYRING"] = "Ouvrez avec le trousseau de Wrex pour le niveau %d",
+    ["MAP_BARROW_BROOCH"] = "Nécessite la Broche des Gardiennes",
     ["OPT_MY_LEVEL_RANGE"] = "Afficher seulement ma tranche de niveaux",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "N'affiche que les donjons dont la tranche de niveaux inclut votre niveau (les tranches du panneau Recherche de groupe).",
     ["OPT_HIDE_OUTLEVELED"] = "Masquer les donjons dépassés",

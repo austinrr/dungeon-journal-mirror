@@ -28,8 +28,9 @@ local HIDE_TIP = {
     zhCN = "右键点击隐藏按钮", zhTW = "右鍵點擊隱藏按鈕",
 }
 HIDE_TIP.esMX = HIDE_TIP.esES
-local OPTION_OF = { boss = "OPT_HIDE_MAP_BOSS_BUTTON", quests = "OPT_HIDE_MAP_QUESTS_BUTTON" }
-local DB_KEY = { boss = "mapHideBossButton", quests = "mapHideQuestsButton" }
+
+local OPTION_OF = { boss = "OPT_HIDE_MAP_BOSS_BUTTON", quests = "OPT_HIDE_MAP_QUESTS_BUTTON", kills = "OPT_HIDE_MAP_KILLS_BUTTON" }
+local DB_KEY = { boss = "mapHideBossButton", quests = "mapHideQuestsButton", kills = "mapHideKillsButton" }
 
 function FDJ.IsMapButtonHidden(which)
     local key = DB_KEY[which]
@@ -159,6 +160,7 @@ function FDJ.UpdateMapBossSizer(panel, holder, floorButtons)
     if FDJ.SmallMapShown and FDJ.SmallMapShown() then
         c:Hide()
         if panel.fdjQuestToggle then panel.fdjQuestToggle:Hide() end
+        if panel.fdjKillToggle then panel.fdjKillToggle:Hide() end
         if panel.fdjLiveToggle then panel.fdjLiveToggle:Hide() end
     end
 end
@@ -216,6 +218,41 @@ function FDJ.SetMapQuestsHidden(on)
     Redraw()
 end
 
+
+
+
+
+
+
+
+function FDJ.MapHasQuestMarks(dungeonName)
+    if not dungeonName then return false end
+    local pins = FDJ.MAP_QUEST_PINS and FDJ.MAP_QUEST_PINS[dungeonName]
+    if type(pins) == "table" and #pins > 0 then return true end
+    local data = FDJ.DUNGEON_MAPS and FDJ.DUNGEON_MAPS[dungeonName]
+    if type(data) ~= "table" then return false end
+    if type(data.objectives) == "table" and #data.objectives > 0 then return true end
+    for _, boss in ipairs(type(data.bosses) == "table" and data.bosses or {}) do
+        if type(boss) == "table" and boss.quest then return true end
+    end
+    return false
+end
+function FDJ.RaidKillMarksHidden()
+    return ForeverDungeonJournalDB ~= nil and ForeverDungeonJournalDB.mapHideKillMarks == true
+end
+function FDJ.SetRaidKillMarksHidden(on)
+    ForeverDungeonJournalDB = ForeverDungeonJournalDB or {}
+    ForeverDungeonJournalDB.mapHideKillMarks = on and true or nil
+    Redraw()
+    if FDJ.MapPathMarkKills then pcall(FDJ.MapPathMarkKills) end
+end
+local function KillMode(name)
+    local page = name and FDJ.DB and FDJ.DB[name]
+    if not (page and page.raidPage and FDJ.RaidWeekKilledBosses) then return false end
+    local killed = FDJ.RaidWeekKilledBosses(name)
+    return type(killed) == "table" and next(killed) ~= nil
+end
+
 function FDJ.UpdateMapQuestToggle(panel, holder, sizer)
     local q = panel.fdjQuestToggle
     if not q then
@@ -242,6 +279,7 @@ function FDJ.UpdateMapQuestToggle(panel, holder, sizer)
         end)
     end
     local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
+    local name = Selected()
     q.label:SetText(HIDE_LABEL[lang] or HIDE_LABEL.enUS)
     q.check:SetChecked(FDJ.MapQuestsHidden())
     local w = math.max(sizer and sizer:GetWidth() or 92, 4 + 22 + (q.label:GetStringWidth() or 60) + 10)
@@ -258,10 +296,55 @@ function FDJ.UpdateMapQuestToggle(panel, holder, sizer)
 
 
     LabelHint(q, q.label, "quests", function() q.check:Click() end)
-    q:SetShown(not FDJ.IsMapButtonHidden("quests"))
+    q:SetShown(FDJ.MapHasQuestMarks(name) and not FDJ.IsMapButtonHidden("quests"))
+
+
+
+
+
+    local k = panel.fdjKillToggle
+    if not k then
+        k = CreateFrame("Frame", nil, panel, "BackdropTemplate")
+        panel.fdjKillToggle = k
+        k:SetHeight(28)
+        k:SetBackdrop({
+            bgFile = "Interface\\Buttons\\WHITE8X8",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            edgeSize = 10,
+            insets = { left = 2, right = 2, top = 2, bottom = 2 },
+        })
+        k:SetBackdropColor(0, 0, 0, 0.75)
+        k:SetBackdropBorderColor(0.45, 0.38, 0.25, 1)
+        k.check = CreateFrame("CheckButton", nil, k, "UICheckButtonTemplate")
+        FDJ.OwnFonts(k.check)
+        k.check:SetSize(22, 22)
+        k.check:SetPoint("LEFT", 4, 0)
+        k.label = k:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontHighlightSmall")
+        k.label:SetPoint("LEFT", k.check, "RIGHT", 0, 1)
+        k.label:SetJustifyH("LEFT")
+        k.check:SetScript("OnClick", function(self)
+            FDJ.SetRaidKillMarksHidden(self:GetChecked() and true or false)
+        end)
+    end
+    k.label:SetText(FDJ.L and FDJ.L("MAP_HIDE_KILL_MARKS") or "Hide kill marks")
+    k.check:SetChecked(FDJ.RaidKillMarksHidden())
+    local kw = math.max(sizer and sizer:GetWidth() or 92, 4 + 22 + (k.label:GetStringWidth() or 60) + 10)
+    k:SetWidth(kw)
+    if sizer and sizer.GetWidth and sizer:GetWidth() < kw then sizer:SetWidth(kw) end
+    if q:GetWidth() and q:GetWidth() < kw then q:SetWidth(kw) end
+    k:ClearAllPoints()
+    local under = (q:IsShown() and q) or sizer
+    if under then
+        k:SetPoint("BOTTOMLEFT", under, "TOPLEFT", 0, 4)
+    else
+        k:SetPoint("BOTTOMLEFT", panel, "BOTTOMLEFT", 8, 8)
+    end
+    k:SetFrameLevel(holder:GetFrameLevel() + 30)
+    LabelHint(k, k.label, "kills", function() k.check:Click() end)
+    k:SetShown(KillMode(name) and not FDJ.IsMapButtonHidden("kills"))
 
     if FDJ.UpdateMapLiveToggle then
-        local below = (q:IsShown() and q) or sizer
+        local below = (k:IsShown() and k) or (q:IsShown() and q) or sizer
         pcall(FDJ.UpdateMapLiveToggle, panel, holder, below)
     end
 end

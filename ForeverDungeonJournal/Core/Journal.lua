@@ -246,6 +246,10 @@ FDJ.DUNGEON_MAPS = {
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsVordanaarPrisonMap.blp",  texBottom = 683 / 1024, label = "Vor'danaar Prison" },
             { texture = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\BarrowDeepsShadowExpanseMap.blp",    texBottom = 683 / 1024, label = "The Shadow Expanse" },
         },
+        transitions = {
+            { floor = 1, to = 2, x = 0.6443, y = 0.4825, tipLineKey = "MAP_BARROW_BROOCH" },
+            { floor = 2, to = 3, x = 0.7099, y = 0.4380 },
+        },
 
 
 
@@ -665,6 +669,7 @@ FDJ.DUNGEON_MAPS = {
             { name = "Tuten'kash",               x = 0.589952, y = 0.342861 },
             { name = "Mordresh Fire Eye",        x = 0.860997, y = 0.467439 },
             { name = "Glutton",                  x = 0.345374, y = 0.664475 },
+            { name = "Plaguemaw the Rotting",    x = 0.465480, y = 0.228370 },
             { name = "Amnennar the Coldbringer", x = 0.455229, y = 0.582558 },
         },
     },
@@ -831,7 +836,7 @@ FDJ.DUNGEON_MAPS = {
         },
     },
     ["Ragefire Chasm"] = {
-        floors = { { uiMapID = 213, tiles = "Interface\\WorldMap\\Ragefire\\Ragefire1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s1", x0 = 0.5259, y0 = 0.2725, x1 = 0.5599, y1 = 0.3234 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s2", x0 = 0.3752, y0 = 0.5584, x1 = 0.4092, y1 = 0.6093 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s3", x0 = 0.6806, y0 = 0.6213, x1 = 0.7146, y1 = 0.6722 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s4", x0 = 0.3253, y0 = 0.7904, x1 = 0.3593, y1 = 0.8413 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_1.blp", x0 = 0.0150, y0 = 0.0120, x1 = 0.5948, y1 = 0.1497 } } } },
+        floors = { { uiMapID = 213, tiles = "Interface\\WorldMap\\Ragefire\\Ragefire1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s1", x0 = 0.510978, y0 = 0.250000, x1 = 0.574850, y1 = 0.345808 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s2", x0 = 0.364271, y0 = 0.534431, x1 = 0.428144, y1 = 0.630240 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s3", x0 = 0.670659, y0 = 0.597305, x1 = 0.734531, y1 = 0.693114 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_s4", x0 = 0.308383, y0 = 0.784431, x1 = 0.372255, y1 = 0.880240 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\Ragefire1_1.blp", x0 = 0.0150, y0 = 0.0120, x1 = 0.5948, y1 = 0.1497 } } } },
         entrance = { floor = 1, x = 0.61051, y = 0.07557, angle = 200 },
         bosses = {
             { name = "Oggleflint",             x = 0.561173, y = 0.378132 },
@@ -861,20 +866,21 @@ FDJ.DUNGEON_MAPS = {
         },
         floors = {
             { uiMapID = 291, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s1", x0 = 0.3313, y0 = 0.5898, x1 = 0.3653, y1 = 0.6407 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_s2", x0 = 0.4671, y0 = 0.8323, x1 = 0.5230, y1 = 0.8982 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines1_1.blp", x0 = 0.3194, y0 = 0.0150, x1 = 0.6996, y1 = 0.1347 } } },
-            { uiMapID = 292, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s1", x0 = 0.1088, y0 = 0.7365, x1 = 0.1427, y1 = 0.7874 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s2", x0 = 0.5908, y0 = 0.3428, x1 = 0.6248, y1 = 0.3937 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s3", x0 = 0.5650, y0 = 0.4160, x1 = 0.6168, y1 = 0.4840, alpha = 1.0 } } },
+            { uiMapID = 292, tiles = "Interface\\WorldMap\\TheDeadmines\\TheDeadmines2_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s1", x0 = 0.1088, y0 = 0.7365, x1 = 0.1427, y1 = 0.7874 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s2", x0 = 0.5908, y0 = 0.3428, x1 = 0.6248, y1 = 0.3937 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\TheDeadmines2_s3", x0 = 0.530938, y0 = 0.359281, x1 = 0.658683, y1 = 0.550898, alpha = 1.0 } } },
         },
         entrance = { floor = 1, x = 0.29555, y = 0.13524, angle = -15 },
+        spreadSome = true,
         bosses = {
             { name = "Rhahk'Zor",         floor = 1, x = 0.365989, y = 0.610182 },
 
 
             { name = "Miner Johnson",     floor = 1, x = 0.523742, y = 0.502311 },
-            { name = "Sneed's Shredder",  floor = 1, x = 0.475559, y = 0.865646 },
-            { name = "Sneed",             floor = 1, x = 0.535716, y = 0.865869 },
+            { name = "Sneed's Shredder",  floor = 1, x = 0.475559, y = 0.865646, spread = true },
+            { name = "Sneed",             floor = 1, x = 0.488559, y = 0.865869, spread = true },
             { name = "Gilnid",            floor = 2, x = 0.122334, y = 0.755835 },
             { name = "Mr. Smite",         floor = 2, x = 0.515981, y = 0.170755 },
             { name = "Captain Greenskin", floor = 2, x = 0.575205, y = 0.350486 },
-            { name = "Edwin VanCleef",    floor = 2, x = 0.605984, y = 0.452755 },
+            { name = "Edwin VanCleef",    floor = 2, x = 0.604291, y = 0.455838 },
             { name = "Cookie",            floor = 2, x = 0.665792, y = 0.430508 },
         },
     },
@@ -4325,6 +4331,12 @@ end
 FDJ.ItemStepDone = function(chain, index, parentID)
     if type(chain) ~= "table" or not chain[index] or not chain[index].itemStep then return false end
     if parentID and (FDJ.QuestTurnedIn(parentID) or IsQuestFinished(parentID)) then return true end
+
+
+    for i = index + 1, #chain do
+        local later = chain[i]
+        if type(later) == "table" and later.id and not later.itemStep and FDJ.QuestTurnedIn(later.id) then return true end
+    end
     local getCount = (C_Item and C_Item.GetItemCount) or GetItemCount
     if not getCount then return false end
     for i = index, #chain do
@@ -8026,6 +8038,7 @@ local function BuildVisibleQuestIndexes()
 
 
     local unavailable = {}
+    local done = {}
     for index, quest in ipairs(quests) do
         if QuestMatchesFaction(quest, selectedQuestFaction) and not quest.hideFromMainList then
             if quest.repeatable then
@@ -8037,13 +8050,18 @@ local function BuildVisibleQuestIndexes()
                 if ForeverDungeonJournalDB.hideDoneQuests then
                     FDJ.questDoneHidden = FDJ.questDoneHidden + 1
                 else
-                    table.insert(visibleQuestIndexes, index)
+                    done[#done + 1] = index
                 end
             else
                 table.insert(visibleQuestIndexes, index)
             end
         end
     end
+
+
+
+
+    for _, index in ipairs(done) do table.insert(visibleQuestIndexes, index) end
     for _, index in ipairs(unavailable) do table.insert(visibleQuestIndexes, index) end
 
 
@@ -8228,6 +8246,11 @@ RefreshQuestList = function()
 
     if crumbLine then crumbLine:ClearAllPoints() end
     if repeatLine then repeatLine:ClearAllPoints() end
+    local listHasChain = false
+    for _, qi in ipairs(visibleQuestIndexes) do
+        local q = quests[qi]
+        if q and not (FDJ.RPGQuestHidden and FDJ.RPGQuestHidden(selectedDungeon, q)) and GetQuestPrereqChain(q) then listHasChain = true break end
+    end
     for displayIndex = 1, math.max(#questButtons, #visibleQuestIndexes) do
         local button = questButtons[displayIndex]
         local questIndex = visibleQuestIndexes[displayIndex]
@@ -8279,7 +8302,12 @@ RefreshQuestList = function()
                     button.pickUpLabel:SetJustifyH("RIGHT")
                     button.pickUpLabel:SetTextColor(1.00, 0.82, 0.10)
                 end
-                button.pickUpLabel:SetText(L("PICK_IT_UP"))
+
+
+
+
+
+                button.pickUpLabel:SetText(L(quest.startItem and "QUEST_ROW_AVAILABLE" or "PICK_IT_UP"))
                 button.pickUpLabel:Show()
                 local _, _, _, _, classToken = GetQuestClassRestriction(quest)
                 button.fdjTextRoom = math.max(120, math.min(182, 203 - (button.pickUpLabel:GetStringWidth() or 0) - (classToken and 22 or 0)))
@@ -8294,9 +8322,30 @@ RefreshQuestList = function()
             elseif button.pickUpLabel then
                 button.pickUpLabel:Hide()
             end
+
+
+
+
+
+            local rowClassToken, rowClassMore = nil, nil
+            if not rpgHidden and not ready then
+                rowClassToken, rowClassMore = select(5, GetQuestClassRestriction(quest))
+            end
+            if rowClassToken and type(rowClassMore) == "table" and rowClassMore[1] then
+                local w = button:GetWidth() or 0
+                local pickShown = FDJ.QuestRowTrial(selectedDungeon) and (not complete) and (not inLog) and not FDJ.QuestTurnedIn(quest.id)
+                local iconsLeft = w - (pickShown and 90 or 73)
+                local room = math.floor(iconsLeft - 4 - 42)
+                if w > 0 and room < (button.fdjTextRoom or 182) then button.name:SetWidth(math.max(120, room)) end
+            end
             button.name:SetText(rpgHidden and "???" or QuestField(quest.id, "name", quest.name))
             button.meta:SetText(rpgHidden and "" or L("AVAILABLE_FROM_LEVEL", FDJ.QuestLevelText(quest.requires)))
             local titleHeight = math.max(14, button.name:GetStringHeight() or 14)
+
+
+            local titleTwoLines = false
+            if button.name.GetNumLines then titleTwoLines = (button.name:GetNumLines() or 1) > 1 end
+            if not titleTwoLines then titleTwoLines = titleHeight >= 22 end
             local metaHeight = math.max(12, button.meta:GetStringHeight() or 12)
             local baseRowHeight = math.max(48, 9 + titleHeight + 5 + metaHeight + 10)
             local rowHeight = baseRowHeight
@@ -8351,17 +8400,26 @@ RefreshQuestList = function()
                 or (rawChain and not button.fdjGuide and FDJ.ChainStartsInside(quest, selectedDungeon) == true)), rowIconOffset, metaWrappedY)
 
 
+            local function IconFits(offset)
+                local w = button:GetWidth() or 0
+
+
+                local limit = w - 48 - ((rowClassToken and not titleTwoLines) and 22 or 0)
+                return w > 0 and (42 + offset + 26 + 2) <= limit
+            end
             if not metaWrappedY and chain and button.chainToggle and button.dungeonStartIcon and button.dungeonStartIcon:IsShown() then
-                button.dungeonStartIcon:ClearAllPoints()
-
-
                 if selectedDungeon == "Alcaz Prison" or (button.pickUpLabel and button.pickUpLabel:IsShown()) then
-
-
-
+                    button.dungeonStartIcon:ClearAllPoints()
                     button.dungeonStartIcon:SetPoint("LEFT", FDJ.RowChainControl(button), "RIGHT", 2, 0)
-                else
+                elseif not IconFits(rowIconOffset) then
+                    button.dungeonStartIcon:ClearAllPoints()
                     button.dungeonStartIcon:SetPoint("BOTTOM", FDJ.RowChainControl(button), "TOP", 0, -2)
+                end
+            elseif listHasChain and not metaWrappedY and not chain and button.dungeonStartIcon and button.dungeonStartIcon:IsShown() then
+                local slot = ((button.chainToggle and button.chainToggle:GetWidth()) or 16) + 4
+                if IconFits(rowIconOffset + slot) then
+                    button.dungeonStartIcon:ClearAllPoints()
+                    button.dungeonStartIcon:SetPoint("LEFT", button.meta, "LEFT", rowIconOffset + slot, 0)
                 end
             end
 
@@ -11768,8 +11826,31 @@ RefreshQuestDetail = function()
     end
     if frame.questAlsoReceiveHeader then frame.questAlsoReceiveHeader:Hide() end
 
-    local rewardY = cursorY + 22
+
+
+    local rewardY = cursorY + 12
     local rewardItems = quest.rewardItems or {}
+
+
+
+
+    if quest.noRewards then
+        frame.questRewardHeader:SetText("")
+        for _, button in ipairs(questRewardButtons) do
+            button.item = nil
+            button:Hide()
+        end
+        if frame.questRewardTBD then frame.questRewardTBD:Hide() end
+        if frame.questXPReward then frame.questXPReward:Hide() end
+        if frame.questMoneyReward then frame.questMoneyReward:Hide() end
+        FDJ.LayoutRepPills({}, cursorY, 0)
+        frame.questRewardSummary:SetText("")
+        local totalHeight = cursorY + 18
+        frame.questDetailContent:SetHeight(math.max(1, totalHeight))
+        FDJ.ApplyQuestDetailScroll("quest:" .. tostring(selectedDungeon) .. ":" .. tostring(selectedQuestFaction) .. ":" .. tostring(quest.id or quest.name), totalHeight)
+        UpdateScrollBarVisibility(frame.questDetailScroll, totalHeight)
+        return
+    end
 
     frame.questRewardHeader:ClearAllPoints()
     frame.questRewardHeader:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -rewardY)
@@ -12447,11 +12528,11 @@ end
 
 
 
-function FDJ.SpreadMapPins(markers, count, size)
+function FDJ.SpreadMapPins(markers, count, size, onlyMarked)
     local gap, pins = size * 1.32, {}
     for i = 1, count do
         local m = markers[i]
-        if m and m.fdjPX and not m.altSpawn and m:IsShown() then
+        if m and m.fdjPX and not m.altSpawn and m:IsShown() and (not onlyMarked or m.fdjSpread) then
             m.fdjSX, m.fdjSY = m.fdjPX, m.fdjPY
             pins[#pins + 1] = m
         end
@@ -13323,6 +13404,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
                     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                     GameTooltip:SetText(self.bossName or "")
                     if self.rareText then GameTooltip:AddLine(self.rareText, 1, 0.82, 0) end
+                    if self.spawnText then GameTooltip:AddLine(self.spawnText, 1, 1, 1, true) end
                     if self.altSpawn then GameTooltip:AddLine(L("MAP_ALT_SPAWN"), 0.85, 0.85, 0.85) end
                     if self.questTitle then
                         GameTooltip:AddLine(self.questTitle, 1, 0.82, 0)
@@ -13383,6 +13465,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
 
 
             marker.rareText = nil
+            marker.spawnText = (bossRecord and not rpgHidden and FDJ.BossSpawnText and FDJ.BossSpawnText(bossRecord)) or nil
             if bossRecord and bossRecord.rare == true and not rpgHidden then
                 marker.rareText = (bossRecord.rareLabel and FDJ.RareLabelText and FDJ.RareLabelText(bossRecord.rareLabel)) or bossRecord.rareLabel or L("MAP_PIN_RARE")
             end
@@ -13419,6 +13502,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
             marker:SetAlpha(mapBoss.alt and 0.45 or 1)
             if mapBoss.alt then marker:SetFrameLevel(holder:GetFrameLevel() + 8) end
             marker:SetShown(size > 0)
+            marker.fdjSpread = mapBoss.spread and true or nil
             marker.fdjPX, marker.fdjPY = mapBoss.x * artW, mapBoss.y * artH
             if FDJ.WalkMapPin then FDJ.WalkMapPin(marker, mapBoss, artW, artH) end
         end
@@ -13426,7 +13510,7 @@ FDJ.RenderCustomDungeonMap = function(data, floorIndex)
     for i = shown + 1, #frame.dungeonMapBossMarkers do
         frame.dungeonMapBossMarkers[i]:Hide()
     end
-    if data.spreadPins and FDJ.SpreadMapPins then FDJ.SpreadMapPins(frame.dungeonMapBossMarkers, shown, size) end
+    if (data.spreadPins or data.spreadSome) and FDJ.SpreadMapPins then FDJ.SpreadMapPins(frame.dungeonMapBossMarkers, shown, size, not data.spreadPins) end
     if FDJ.RenderMapBossGroups then pcall(FDJ.RenderMapBossGroups, holder, data, floorIndex, artW, artH, size, selectedDungeon) end
 
 
@@ -14462,6 +14546,15 @@ RefreshHomeDungeonCards = function()
     if FDJ.ApplyHomeEditChrome then pcall(FDJ.ApplyHomeEditChrome, frame) end
 end
 
+
+
+FDJ.RaidKillsChanged = function()
+    if not (frame and frame:IsShown()) then return end
+    local d = selectedDungeon and DB[selectedDungeon]
+    if not (d and d.raidPage) then return end
+    if frame.currentView == "dungeon" and RefreshBossList then pcall(RefreshBossList) end
+    if FDJ.MapPathMarkKills then pcall(FDJ.MapPathMarkKills) end
+end
 RefreshBossList = function()
     local dungeon = DB[selectedDungeon]
     local listY = 0
@@ -14610,6 +14703,8 @@ RefreshBossList = function()
         frame.bossCompactButton.text:SetText(L(compact and "LOOT_DETAILED" or "LOOT_COMPACT"))
     end
 
+
+    local weekDead = (dungeon.raidPage and FDJ.RaidWeekKilledBosses) and FDJ.RaidWeekKilledBosses(selectedDungeon) or nil
     for i = 1, math.max(#bossButtons, #dungeon.bosses) do
         local button = bossButtons[i]
 
@@ -14731,6 +14826,49 @@ RefreshBossList = function()
             if FDJ.ApplyResultQuestMark then FDJ.ApplyResultQuestMark(button, boss) end
             if FDJ.ApplyBossRealMark then
                 pcall(FDJ.ApplyBossRealMark, button, dungeon.bosses[i], (type(dungeon.bosses[i]) == "table" and rawget(dungeon.bosses[i], "fdjDungeon")) or selectedDungeon, compact)
+            end
+
+
+
+
+
+            local dead = weekDead and type(dungeon.bosses[i]) == "table" and weekDead[dungeon.bosses[i].name] == true
+
+
+
+
+            if dead and not button.fdjDeadX then
+                local x = CreateFrame("Frame", nil, button)
+                x:SetFrameLevel(button:GetFrameLevel() + 4)
+                x:EnableMouse(true)
+                if x.SetMouseClickEnabled then pcall(x.SetMouseClickEnabled, x, false) end
+                x.tex = x:CreateTexture(nil, "OVERLAY")
+                x.tex:SetAllPoints()
+                x.tex:SetTexture("Interface\\RaidFrame\\ReadyCheck-NotReady")
+                x:SetScript("OnEnter", function(self)
+                    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                    GameTooltip:SetText(L("RAID_KILLED_WEEK"), 1.00, 0.82, 0.00)
+                    GameTooltip:Show()
+                end)
+                x:SetScript("OnLeave", function() GameTooltip:Hide() end)
+                button.fdjDeadX = x
+            end
+            if button.fdjDeadX then
+                if dead then
+                    local s = compact and 14 or 22
+                    button.fdjDeadX:SetSize(s, s)
+                    button.fdjDeadX:ClearAllPoints()
+                    local coin = button.fdjRealMark and button.fdjRealMark:IsShown() and button.fdjRealMark
+                    if coin then
+                        button.fdjDeadX:SetPoint("RIGHT", coin, "LEFT", -4, 0)
+                    else
+                        button.fdjDeadX:SetPoint("RIGHT", button, "RIGHT", compact and -4 or -18, 0)
+                    end
+                    button.fdjDeadX:Show()
+                    if not coin then button.name:SetPoint("RIGHT", button.fdjDeadX, "LEFT", -6, 0) end
+                else
+                    button.fdjDeadX:Hide()
+                end
             end
 
             if textList then
@@ -14971,6 +15109,22 @@ end
 
 
 
+
+
+
+
+
+FDJ.IsMountLoot = function(item)
+    if type(item) ~= "table" then return false end
+    local slot = type(item[3]) == "string" and item[3] or ""
+    if slot == "Mount" or slot:find("^Mount,") then return true end
+    local id = tonumber(item[1])
+    if id and id > 0 and C_Item and C_Item.GetItemInfoInstant then
+        local ok, _, _, _, _, _, classID, subclassID = pcall(C_Item.GetItemInfoInstant, id)
+        if ok and classID == 15 and subclassID == 5 then return true end
+    end
+    return false
+end
 FDJ.SortLootRange = function(list, first, last, byMobs, uniqueFirst)
     if type(list) ~= "table" or not first or not last or last - first < 1 then return end
     local slice = {}
@@ -14982,7 +15136,7 @@ FDJ.SortLootRange = function(list, first, last, byMobs, uniqueFirst)
             material = FDJ.IsLootMaterial(item) and 1 or 0,
             quality = type(item) == "table" and tonumber(item[4]) or 3,
             unique = (uniqueFirst and type(item) == "table" and FDJ.IsUniqueRecipe and FDJ.IsUniqueRecipe(item[1])) and 0 or 1,
-            pin = (type(item) == "table" and tonumber(item.lootFirst)) or 1000,
+            pin = (type(item) == "table" and tonumber(item.lootFirst)) or (FDJ.IsMountLoot(item) and 0.5) or 1000,
         }
         if byMobs then
             local source = type(item) == "table" and type(item[5]) == "string" and item[5] or ""
@@ -15297,11 +15451,33 @@ RefreshLoot = function()
                 for i, line in ipairs(self.tips or {}) do
                     if i == 1 then GameTooltip:AddLine(line, 1.00, 0.13, 0.13, true) else GameTooltip:AddLine(line, 1.00, 0.82, 0.00, true) end
                 end
+
+                if FDJ.BossNoteItemQuest and FDJ.BossNoteItemQuest(self.itemID) then GameTooltip:AddLine(L("PVP_CLICK_QUEST"), 0.25, 1.00, 0.25, true) end
                 GameTooltip:Show()
             end)
             b:SetScript("OnLeave", function() GameTooltip:Hide() end)
             b:SetScript("OnClick", function(self)
-                if not (IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink) then return end
+
+
+
+                if not (IsModifiedClick and IsModifiedClick("CHATLINK")) then
+                    local page, quest = nil, nil
+                    if FDJ.BossNoteItemQuest then page, quest = FDJ.BossNoteItemQuest(self.itemID) end
+                    if not (page and quest and FDJ.OpenQuestPage) then return end
+                    local from, bossIndex = nil, nil
+                    if FDJ.GetSelectedDungeon then from, bossIndex = FDJ.GetSelectedDungeon() end
+                    local function go() FDJ.OpenQuestPage(page, quest) end
+                    if from and FDJ.OpenFromPage and FDJ.OpenBossPage then
+                        FDJ.OpenFromPage(page, go, {
+                            text = function() return L("BACK_TO_BOSS") end,
+                            open = function() FDJ.OpenBossPage(from, bossIndex) end,
+                        })
+                    else
+                        go()
+                    end
+                    return
+                end
+                if not ChatEdit_InsertLink then return end
                 local id = self.itemID
                 local _, link = ItemInfo(id)
                 if link then ChatEdit_InsertLink(link) return end

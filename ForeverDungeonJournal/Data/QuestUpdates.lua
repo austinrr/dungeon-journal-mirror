@@ -2501,7 +2501,7 @@ do
                 t[standIn] = nil
             end
         end
-        Saved()[quest.learnTitle] = real
+        Saved()[quest.learnKey or quest.learnTitle] = real
         if not quiet then
             if FDJ.RPGStateChanged then pcall(FDJ.RPGStateChanged) end
             if FDJ.ScheduleQuestRefresh then pcall(FDJ.ScheduleQuestRefresh) end
@@ -2533,8 +2533,16 @@ do
         end
         title = Plain(title)
         local faction = UnitFactionGroup and Plain(UnitFactionGroup("player"))
+
+
+        local class
+        if UnitClass then
+            local ok, _, token = pcall(UnitClass, "player")
+            if ok then class = Plain(token) end
+        end
         for standIn, quest in pairs(pending) do
-            if quest.faction == "Both" or quest.faction == faction then
+            if (quest.faction == "Both" or quest.faction == faction)
+                and (not quest.classOnly or not FDJ.QuestClassMatches or FDJ.QuestClassMatches(quest.classOnly, class)) then
                 local hit = type(title) == "string" and title:lower() == quest.learnTitle:lower()
                 if not hit and quest.learnItem and C_QuestLog and C_QuestLog.GetQuestObjectives then
                     local item = ItemName(quest.learnItem)
@@ -2560,7 +2568,8 @@ do
         if event == "PLAYER_LOGIN" then
             local saved = Saved()
             for standIn, quest in pairs(pending) do
-                if type(saved[quest.learnTitle]) == "number" then Use(standIn, saved[quest.learnTitle], true) end
+                local key = quest.learnKey or quest.learnTitle
+                if type(saved[key]) == "number" then Use(standIn, saved[key], true) end
             end
             return
         end
@@ -5078,13 +5087,16 @@ do
 
 
 
+
+
+
+
     FDJ.QUEST_PREREQ_CHAINS[92065] = {
         { id = 86746, name = "The Legashi Threat" },
         { id = 86752, name = "Report to Rageroar" },
         { id = 86791, name = "Missing Blackmaw Scouts" },
         { id = 86777, name = "Master Feardred" },
         { id = 86792, name = "Thinning Their Forces" },
-        { id = 86796, name = "Later, Satyr" },
         { id = 86797, name = "Return to Rageroar" },
         { id = 86798, name = "Timbermaw Reinforcements" },
         { id = 87346, name = "Chieftain Bloodmaw" },
@@ -10203,6 +10215,43 @@ do
         FDJ.ContentLocales[lang] = content
         content.places = content.places or {}
         if content.places[WAY] == nil then content.places[WAY] = line end
+    end
+end
+
+
+
+
+
+do
+    FDJ.QUEST_PREREQ_CHAINS = FDJ.QUEST_PREREQ_CHAINS or {}
+    FDJ.QUEST_PREREQ_DETAILS = FDJ.QUEST_PREREQ_DETAILS or {}
+    FDJ.QUEST_PREREQ_CHAINS[5582] = { { id = 5529, name = "Plagued Hatchlings" } }
+    local scholo = FDJ.DB and FDJ.DB["Scholomance"]
+    for _, q in ipairs((scholo and scholo.quests) or {}) do
+        if q.id == 5529 and FDJ.QUEST_PREREQ_DETAILS[5529] == nil then
+            FDJ.QUEST_PREREQ_DETAILS[5529] = {
+                level = q.level, requires = q.requires, objective = q.objective,
+                pickup = q.pickup, turnin = q.turnin, note = q.note,
+                map = FDJ.QUEST_START_MAPS and FDJ.QUEST_START_MAPS[5529],
+            }
+        end
+    end
+end
+
+
+
+
+
+do
+    local strings = {
+        enUS = "Available", deDE = "Verfügbar", frFR = "Disponible", esES = "Disponible",
+        itIT = "Disponibile", ptBR = "Disponível", ruRU = "Доступно",
+        koKR = "이용 가능", zhCN = "可获得", zhTW = "可獲得",
+    }
+    strings.esMX = strings.esES
+    for locale, text in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.QUEST_ROW_AVAILABLE == nil then t.QUEST_ROW_AVAILABLE = text end
     end
 end
 

@@ -7921,6 +7921,28 @@ FDJ.DB["Scholomance"] = {
         liveXPFallback = 6200,
     },
     {
+
+
+
+
+
+
+        objective = "Bring the Healthy Dragon Scale to Betina Bigglezink at the Light's Hope Chapel in Eastern Plaguelands.",
+        rewardSummary = "Argent Dawn +50",
+        id = 5582,
+        repeatable = true,
+        name = "Healthy Dragon Scale",
+        faction = "Both",
+        pickup = "Item start: Healthy Dragon Scale, dropped by Plagued Hatchlings",
+        startItem = {13920, "Healthy Dragon Scale", 1, "Dropped by Plagued Hatchlings in Rattlegore's room, once Plagued Hatchlings is turned in"},
+        startsInDungeon = true,
+        level = 58,
+        requires = 55,
+        note = "Repeatable. Turn in Plagued Hatchlings first; after that, the hatchlings can drop the scale. Hand one in every time you loot it.",
+        turnin = "Betina Bigglezink, Light's Hope Chapel, Eastern Plaguelands",
+        liveXPFallback = 0,
+    },
+    {
         classOnly = "WARLOCK",
         objective = "Bring the Imp in a Jar to the alchemy lab in the Scholomance. After the parchment is created, return the jar to Gorzeeki Wildeyes.",
         rewardSummary = "",
@@ -9528,7 +9550,11 @@ FDJ.DB["Dire Maul: North"] = {
         startsInDungeon = true,
         level = 60,
         requires = 60,
-        note = "Warriors and Paladins. Lydros then gives The Forging of Quel'Serrar, which is finished in Onyxia's Lair.",
+
+
+
+        noRewards = true,
+        leadsToQuestLink = { id = 7509, name = "The Forging of Quel'Serrar", dungeon = "Onyxia's Lair" },
         turnin = "Lorekeeper Lydros, Athenaeum, Dire Maul",
         liveXPFallback = 0,
     },

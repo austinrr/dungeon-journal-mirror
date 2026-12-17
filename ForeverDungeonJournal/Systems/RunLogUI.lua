@@ -2299,7 +2299,7 @@ end
 
 local queued = false
 function FDJ.RunLogChanged()
-    if FDJ.UpdateRunTracker then FDJ.UpdateRunTracker() end
+    if FDJ.RunTrackerChanged then FDJ.RunTrackerChanged() elseif FDJ.UpdateRunTracker then FDJ.UpdateRunTracker() end
     if queued or not window or not window:IsShown() then return end
     queued = true
     C_Timer.After(0.25, function()
@@ -3332,6 +3332,10 @@ local function BuildTracker()
     local close = CreateFrame("Button", nil, t, "UIPanelCloseButton")
     close:SetSize(22, 22)
     close:SetPoint("TOPRIGHT", -2, -2)
+
+
+
+    close:SetFrameLevel(t:GetFrameLevel() + 5)
     close:SetScript("OnClick", function()
 
 
@@ -3496,7 +3500,7 @@ local function BuildTracker()
         acc = acc + elapsed
         if acc < 1 then return end
         acc = 0
-        FDJ.UpdateRunTracker()
+        FDJ.RunTrackerTick()
         if FDJ.RunLogChimeTick then pcall(FDJ.RunLogChimeTick) end
     end)
     t:Hide()
@@ -4330,11 +4334,46 @@ local function ShouldShow(run)
     return RunInProgress(run) and Now() - (run.lastSeen or run.created or 0) < 90 * 60
 end
 
+
+
+
+
+
+
+
+
+local trackerDirty, trackerQueued, trackerSinceFull = true, false, 0
+
+function FDJ.RunTrackerChanged()
+    trackerDirty = true
+    if trackerQueued then return end
+    if not (C_Timer and C_Timer.After) then FDJ.UpdateRunTracker() return end
+    trackerQueued = true
+    C_Timer.After(0.2, function()
+        trackerQueued = false
+        if trackerDirty then FDJ.UpdateRunTracker() end
+    end)
+end
+
+function FDJ.RunTrackerTick()
+    trackerSinceFull = trackerSinceFull + 1
+    local t = tracker
+    if trackerDirty or trackerSinceFull >= 5 or not t or not t:IsShown() or not t.run or not t.time then
+        FDJ.UpdateRunTracker()
+        return
+    end
+    local run = t.run
+    local secs = Speed(run)
+    t.time:SetText(secs and Duration(secs) or "0:00")
+    if run.completed then t.time:SetTextColor(0.25, 1.0, 0.35) else t.time:SetTextColor(1, 1, 1) end
+end
+
 function FDJ.IsRunTrackerOn()
     return tracker ~= nil and tracker:IsShown()
 end
 
 function FDJ.UpdateRunTracker()
+    trackerDirty, trackerSinceFull = false, 0
     local run = TrackedRun()
     if not ShouldShow(run) then
         if tracker and tracker.lootRow then tracker.lootRow:Hide() end

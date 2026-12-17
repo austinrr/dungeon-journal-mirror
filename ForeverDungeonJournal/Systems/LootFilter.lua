@@ -504,6 +504,30 @@ local function SpellDamageLine(l)
 
     return lineSchool ~= nil and schoolsWanted[lineSchool] == true
 end
+local dodgedWords
+function FDJ.LootFilterDodgedLine(l)
+    if Has(l, "dodged or parried") or Has(l, "be dodged") or Has(l, "be parried") then return true end
+    if dodgedWords == nil then
+        dodgedWords = false
+        local locale = GetLocale and GetLocale() or "enUS"
+        if locale == "esMX" then locale = "esES" elseif locale == "ptPT" then locale = "ptBR" end
+        for _, row in pairs(FDJ.ITEM_PREVIEW_TEXTS or {}) do
+            if type(row) == "table" and type(row.enUS) == "string" and row.enUS:find("Reduces chance to be Dodged or Parried", 1, true) then
+                local t = type(row[locale]) == "string" and row[locale] or nil
+                local a, b
+                if t then a, b = t:match("^(.-){1}(.*)$") end
+                if a then
+                    local part = (#b > #a) and b or a
+                    part = part:gsub("^%%", ""):gsub("^%s+", ""):gsub("[%s%.]+$", "")
+                    part = part:gsub("\227\128\130$", "")
+                    if #part >= 8 then dodgedWords = part:lower() end
+                end
+                break
+            end
+        end
+    end
+    return dodgedWords and Has(l, dodgedWords) or false
+end
 local STATS = {
     { key = "STR", global = "SPELL_STAT1_NAME", label = "Strength" },
     { key = "AGI", global = "SPELL_STAT2_NAME", label = "Agility" },
@@ -528,7 +552,7 @@ local STATS = {
 
 
     { key = "DODGE", test = function(l)
-        if Has(l, "dodged or parried") or Has(l, "be dodged") or Has(l, "be parried") then return false end
+        if FDJ.LootFilterDodgedLine(l) then return true end
         return Has(l, "chance to dodge") or Has(l, "chance to parry") or Has(l, "dodge rating") or Has(l, "parry rating")
     end },
 

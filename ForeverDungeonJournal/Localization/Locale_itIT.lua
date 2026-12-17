@@ -134,6 +134,7 @@ FDJ.Locales.itIT = {
     ["REP_REQUIRES"] = "Richiede %s con %s",
     ["HOW_TO_SUMMON"] = "Come evocare %s",
     ["MAP_WREX_KEYRING"] = "Apri con il portachiavi di Wrex per il livello %d",
+    ["MAP_BARROW_BROOCH"] = "Richiede la Brooch of the Wardens",
     ["OPT_MY_LEVEL_RANGE"] = "Mostra solo il mio intervallo di livelli",
     ["OPT_MY_LEVEL_RANGE_TIP"] = "Mostra solo le spedizioni il cui intervallo di livelli comprende il tuo livello (gli intervalli del pannello Cerca gruppo).",
     ["OPT_HIDE_OUTLEVELED"] = "Nascondi spedizioni superate",
