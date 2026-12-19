@@ -517,6 +517,131 @@ for name, floors in pairs({
             { boss = "Nanaya", pts = { 0.5088, 0.3044, 0.5182, 0.3329, 0.5306, 0.3460, 0.5802, 0.3493, 0.6290, 0.3908, 0.6691, 0.3919, 0.7267, 0.4258, 0.7369, 0.4444, 0.7391, 0.4684, 0.7340, 0.5865 } },
         },
     },
+
+
+
+
+
+
+
+
+
+
+
+    ["Scholomance"] = {
+        [1] = {
+            { to = 2, pts = { 0.3909, 0.6521, 0.3952, 0.5597, 0.3998, 0.5474, 0.4089, 0.5433, 0.4381, 0.5488, 0.4909, 0.5406, 0.5884, 0.5406, 0.6057, 0.5310, 0.6157, 0.5078, 0.6212, 0.3957, 0.6303, 0.3698, 0.6403, 0.3657, 0.6777, 0.3698, 0.6986, 0.3971, 0.7460, 0.4053, 0.7897, 0.4586, 0.8170, 0.4558, 0.8541, 0.4395, 0.8365, 0.4507, 0.7966, 0.4586, 0.7548, 0.4043, 0.7032, 0.4043, 0.6794, 0.3718, 0.6540, 0.3651, 0.6465, 0.3527, 0.6495, 0.3315 } },
+        },
+        [2] = {
+            { spot = "blood", note = "schoBlood", pts = { 0.6227, 0.2953, 0.6213, 0.2712, 0.6145, 0.2611, 0.5735, 0.2606, 0.5470, 0.2544, 0.5380, 0.1967, 0.4950, 0.1824, 0.4945, 0.0434 } },
+            { boss = "Kirtonos the Herald", pts = { 0.4945, 0.0434, 0.4945, 0.0430 } },
+            { to = 3, pts = { 0.4945, 0.0430, 0.4986, 0.1452, 0.4943, 0.1753, 0.4305, 0.1943, 0.4228, 0.2021, 0.4183, 0.2294, 0.4092, 0.2462, 0.3899, 0.2552, 0.3607, 0.2587, 0.3473, 0.2907, 0.3420, 0.3590, 0.3368, 0.3685, 0.3245, 0.3724, 0.3193, 0.3831, 0.3140, 0.4531, 0.3088, 0.4631, 0.2924, 0.4715, 0.2674, 0.4671, 0.2655, 0.4598, 0.2711, 0.3439, 0.2816, 0.3338 } },
+            { to = 3, pts = { 0.2804, 0.3310, 0.2641, 0.4027, 0.2606, 0.4482, 0.2740, 0.4718, 0.3009, 0.4736, 0.3125, 0.4797, 0.3189, 0.5470, 0.3475, 0.5514, 0.3604, 0.5846, 0.3651, 0.8433 } },
+            { spot = "dawn", note = "schoDawn", pts = { 0.3596, 0.8241, 0.3631, 0.7209, 0.3561, 0.6816, 0.3561, 0.6003, 0.3678, 0.5189, 0.3958, 0.4699, 0.4681, 0.4682, 0.4874, 0.5347, 0.5300, 0.5338, 0.5399, 0.5443, 0.5397, 0.6631, 0.5232, 0.7163 } },
+            { to = 4, pts = { 0.5232, 0.7163, 0.5088, 0.7410, 0.4849, 0.8092, 0.4831, 0.8652, 0.4773, 0.8809, 0.4435, 0.8914, 0.4015, 0.8888, 0.3962, 0.8844 } },
+            { boss = "Lorekeeper Polkelt", pts = { 0.4106, 0.8833, 0.4528, 0.8855, 0.4740, 0.8625, 0.4849, 0.8450, 0.4863, 0.8013, 0.5191, 0.7466, 0.5337, 0.7029, 0.5395, 0.6963, 0.5935, 0.6821, 0.6051, 0.6668, 0.6102, 0.6450, 0.6051, 0.5717, 0.6117, 0.5499, 0.6175, 0.5411, 0.6620, 0.5346, 0.6615, 0.4653, 0.7054, 0.4576, 0.7086, 0.4519, 0.7077, 0.3294 } },
+            { boss = "Doctor Theolen Krastinov", pts = { 0.7077, 0.3294, 0.7124, 0.4477, 0.7203, 0.4569, 0.7502, 0.4576, 0.7646, 0.5311, 0.8467, 0.5290 } },
+            { boss = "Instructor Malicia", pts = { 0.8467, 0.5290, 0.8332, 0.5325, 0.7688, 0.5304, 0.7632, 0.5892, 0.7567, 0.6011, 0.7161, 0.6081, 0.7091, 0.7363 } },
+            { to = 4, pts = { 0.7091, 0.7363, 0.7049, 0.6698, 0.7114, 0.6417, 0.7063, 0.5717 } },
+        },
+        [3] = {
+            { boss = "Jandice Barov", pts = { 0.2847, 0.2853, 0.4232, 0.2813, 0.4833, 0.2741, 0.4912, 0.2595, 0.4878, 0.1778, 0.4934, 0.1593, 0.5124, 0.1374, 0.5442, 0.1453 } },
+            { to = 2, pts = { 0.5442, 0.1453, 0.5233, 0.1402, 0.5020, 0.1559, 0.4994, 0.2293, 0.4874, 0.2634, 0.4736, 0.2763, 0.4620, 0.2825, 0.2840, 0.2825, 0.2840, 0.2903 } },
+            { boss = "Rattlegore", pts = { 0.3535, 0.8073, 0.3550, 0.8674, 0.3470, 0.8871, 0.3324, 0.8937, 0.2938, 0.8915, 0.2814, 0.8740, 0.2763, 0.7701, 0.3069, 0.6838, 0.3098, 0.6411 } },
+            { spot = "rattlekey", note = "schoKey", pts = { 0.3098, 0.6411, 0.3101, 0.6381 } },
+            { to = 2, pts = { 0.3101, 0.6381, 0.3113, 0.6766, 0.2979, 0.7063, 0.2850, 0.7579, 0.2780, 0.8357, 0.2839, 0.8742, 0.2926, 0.8899, 0.3066, 0.8961, 0.3451, 0.8891, 0.3510, 0.8725, 0.3521, 0.8007 } },
+        },
+        [4] = {
+            { boss = "Ras Frostwhisper", pts = { 0.4836, 0.5630, 0.4803, 0.5805, 0.4705, 0.5910, 0.4239, 0.5959, 0.4108, 0.6085, 0.4062, 0.6610, 0.4113, 0.6744, 0.4248, 0.6856, 0.4267, 0.7003, 0.4206, 0.8221, 0.4160, 0.8642, 0.4090, 0.8817 } },
+            { to = 2, pts = { 0.4090, 0.8817, 0.3726, 0.8852, 0.3898, 0.8733, 0.4038, 0.8719, 0.4183, 0.8319, 0.4234, 0.7969, 0.4276, 0.6898, 0.4062, 0.6610, 0.4038, 0.6337, 0.4183, 0.6078, 0.4850, 0.5966, 0.4808, 0.5476 } },
+            { boss = "The Ravenian", pts = { 0.6686, 0.3443, 0.6739, 0.3610, 0.6791, 0.5192 } },
+            { boss = "Lord Alexei Barov", pts = { 0.6791, 0.5192, 0.6739, 0.3732, 0.6832, 0.3583, 0.7112, 0.3478, 0.7095, 0.3032, 0.7649, 0.3006, 0.8419, 0.3094 } },
+            { boss = "Lady Illucia Barov", pts = { 0.8419, 0.3094, 0.8349, 0.2560, 0.7865, 0.2656, 0.7637, 0.2822, 0.7206, 0.2962, 0.7095, 0.2875, 0.7001, 0.2639, 0.6786, 0.2438, 0.6721, 0.2280, 0.6719, 0.0676 } },
+            { boss = "Darkmaster Gandling", pts = { 0.6719, 0.0676, 0.6747, 0.2532, 0.6850, 0.3050 } },
+        },
+    },
+
+
+
+
+
+
+
+
+
+
+
+
+    ["Dire Maul: West"] = {
+        [1] = {
+            { spot = "pylon1", note = "dmwPylon1", pts = { 0.9372, 0.7346, 0.9358, 0.7564, 0.9248, 0.7728, 0.8869, 0.7717, 0.8716, 0.7455, 0.8680, 0.6646, 0.8418, 0.6012, 0.8155, 0.5750, 0.7339, 0.5487, 0.7120, 0.5258 } },
+            { spot = "trees", note = "dmwTrees", pts = { 0.7120, 0.5258, 0.7222, 0.4749, 0.7487, 0.4298, 0.7760, 0.4134, 0.8042, 0.4093, 0.8197, 0.3916, 0.8197, 0.3451, 0.8133, 0.2577, 0.8070, 0.2440, 0.7887, 0.2344, 0.6986, 0.2372 } },
+            { to = 2, passby = true, pts = { 0.6986, 0.2372, 0.6320, 0.2508, 0.6193, 0.2549, 0.6111, 0.2645, 0.6020, 0.4845, 0.5947, 0.5255, 0.5847, 0.5296, 0.4579, 0.5311, 0.4538, 0.5154, 0.4579, 0.4157, 0.4532, 0.3597, 0.4060, 0.3580, 0.3943, 0.3527, 0.3890, 0.3475, 0.3867, 0.3239 } },
+            { spot = "pylon2", note = "dmwPylon2", pts = { 0.2247, 0.1891, 0.2174, 0.1858, 0.2028, 0.1923, 0.1992, 0.2186, 0.2028, 0.2437, 0.2086, 0.2514, 0.2268, 0.2557, 0.3099, 0.2481, 0.3741, 0.2077, 0.4039, 0.2011 } },
+            { spot = "pylon3", note = "dmwPylon3", pts = { 0.4039, 0.2011, 0.4586, 0.2219, 0.4739, 0.2492, 0.4841, 0.3902, 0.4801, 0.7630, 0.4743, 0.7958, 0.4641, 0.8122, 0.4298, 0.8297 } },
+            { boss = "Illyanna Ravenoak", pts = { 0.4298, 0.8297, 0.4028, 0.8209, 0.3540, 0.8144, 0.3205, 0.8034, 0.2702, 0.7980, 0.2112, 0.7772, 0.1944, 0.7827 } },
+            { spot = "jump", note = "dmwJump", pts = { 0.1944, 0.7827, 0.2157, 0.7961, 0.2385, 0.7974, 0.2795, 0.7838, 0.3615, 0.7879, 0.3916, 0.7810, 0.4763, 0.7783, 0.4863, 0.7551, 0.4826, 0.6403, 0.4735, 0.5993, 0.4544, 0.5774 } },
+            { boss = "Tendris Warpwood", pts = { 0.4544, 0.5774, 0.4487, 0.5610, 0.4393, 0.5277, 0.4078, 0.5295, 0.3746, 0.5400, 0.3355, 0.5382 } },
+            { to = 3, pts = { 0.3355, 0.5382, 0.3355, 0.4910, 0.3285, 0.4481, 0.2935, 0.4307 } },
+        },
+        [2] = {
+            { boss = "Tsu'zee", pts = { 0.5646, 0.2470, 0.5573, 0.2251, 0.4918, 0.2175, 0.4633, 0.1978, 0.3591, 0.1891, 0.3241, 0.1442 } },
+            { boss = "Magister Kalendris", pts = { 0.3241, 0.1442, 0.3409, 0.3224, 0.3424, 0.4503 } },
+            { to = 1, pts = { 0.3424, 0.4503, 0.3482, 0.2700, 0.3628, 0.2142, 0.3788, 0.2033, 0.4786, 0.1978, 0.5071, 0.1694, 0.5078, 0.1475, 0.4903, 0.1246, 0.4007, 0.1278 } },
+        },
+        [3] = {
+            { spot = "pylon4", note = "dmwPylon4", pts = { 0.7596, 0.3957, 0.7231, 0.3998, 0.7068, 0.4162, 0.6986, 0.4421, 0.6940, 0.5105, 0.6740, 0.5610, 0.6639, 0.5679, 0.6002, 0.5774, 0.5892, 0.5870, 0.5747, 0.6649, 0.5583, 0.7031, 0.5419, 0.7223 } },
+            { spot = "pylon5", note = "dmwPylon5", pts = { 0.5419, 0.7223, 0.5783, 0.5583, 0.5792, 0.4722, 0.5655, 0.4298, 0.5355, 0.3806, 0.5127, 0.3533, 0.4908, 0.3492 } },
+            { boss = "Immol'thar", pts = { 0.4908, 0.3492, 0.4663, 0.4367, 0.4307, 0.4654, 0.4107, 0.4968, 0.3697, 0.5392, 0.3606, 0.5651, 0.3442, 0.5897 } },
+            { boss = "Prince Tortheldrin", passby = true, pts = { 0.3442, 0.5897, 0.3788, 0.5419, 0.4216, 0.4763, 0.4398, 0.4681, 0.4726, 0.4312, 0.5027, 0.4216, 0.5637, 0.3724, 0.5883, 0.3315, 0.5993, 0.2905, 0.6320, 0.2590, 0.6339, 0.2440, 0.6175, 0.2344 } },
+            { spot = "turnin", note = "dmwTurnIn", pts = { 0.6175, 0.2344, 0.6016, 0.2554, 0.5811, 0.2665 } },
+        },
+    },
+
+
+
+
+
+
+
+
+    ["Ruins of Lordaeron"] = {
+        [1] = {
+            { boss = "Witherfang", pts = { 0.6258, 0.2310, 0.6265, 0.2540, 0.6392, 0.2610, 0.6465, 0.2550, 0.6552, 0.2270, 0.6625, 0.2220, 0.6798, 0.2240, 0.6952, 0.2430, 0.7052, 0.2860, 0.7052, 0.3660 } },
+            { boss = "The Baron", pts = { 0.7052, 0.3660, 0.7010, 0.5147, 0.6834, 0.5434, 0.6618, 0.5547, 0.6351, 0.6348, 0.6284, 0.6461, 0.6151, 0.6518, 0.6024, 0.6721, 0.5927, 0.7106 } },
+            { spot = "fireplace", note = "rolFireplace", pts = { 0.5927, 0.7106, 0.5901, 0.7318, 0.5823, 0.7418, 0.5536, 0.7468, 0.5327, 0.7441, 0.5131, 0.7354, 0.4890, 0.7116, 0.4443, 0.6896, 0.4257, 0.6706, 0.3990, 0.6606, 0.3750, 0.6666 } },
+            { boss = "Viktor the Vile", pts = { 0.3750, 0.6666, 0.3766, 0.6654 } },
+            { boss = "The Abandoned", pts = { 0.3766, 0.6654, 0.3862, 0.6422, 0.4102, 0.6286, 0.4177, 0.6182, 0.4166, 0.5238 } },
+            { boss = "Bjork", pts = { 0.4166, 0.5238, 0.4141, 0.4400, 0.4014, 0.3580, 0.4068, 0.3130, 0.4028, 0.2819, 0.3894, 0.2519, 0.3461, 0.2179 } },
+            { boss = "Rath'mael", pts = { 0.3461, 0.2179, 0.3584, 0.2249, 0.3879, 0.2577, 0.4050, 0.3120, 0.4107, 0.3619, 0.4335, 0.4175, 0.4535, 0.4489, 0.4611, 0.4888, 0.4621, 0.6244 } },
+
+
+
+            { spot = "edward", doneFaction = { Horde = { 92401 } }, pts = { 0.4621, 0.6244, 0.4857, 0.6381 } },
+        },
+    },
+
+
+
+
+
+
+    ["Scarlet Monastery: Graveyard"] = {
+        [1] = {
+            { boss = "Interrogator Vishas", pts = { 0.8338, 0.8202, 0.8295, 0.8164, 0.8304, 0.7997, 0.8219, 0.7908, 0.8014, 0.7946, 0.7623, 0.7908, 0.7571, 0.7857, 0.7580, 0.6693, 0.7452, 0.6502, 0.7333, 0.6489, 0.7239, 0.6399, 0.7205, 0.6003 } },
+            { spot = "rares", note = "smgRares", pts = { 0.7205, 0.6003, 0.7264, 0.5802, 0.7089, 0.5902, 0.6507, 0.5977, 0.6399, 0.5665, 0.6204, 0.5621, 0.3585, 0.5629 } },
+            { boss = "Bloodmage Thalnos", pts = { 0.3585, 0.5629, 0.2714, 0.5640, 0.2653, 0.5865, 0.2550, 0.5906, 0.2216, 0.5876, 0.2169, 0.5375, 0.2182, 0.5303, 0.2312, 0.5262, 0.2407, 0.5283, 0.2448, 0.5385, 0.2448, 0.5671 } },
+        },
+    },
+
+
+
+
+    ["Scarlet Monastery: Armory"] = {
+        [1] = {
+            { boss = "Herod", pts = { 0.6145, 0.9402, 0.6322, 0.9310, 0.6322, 0.7368, 0.6744, 0.7348, 0.6744, 0.6336, 0.7059, 0.6239, 0.7141, 0.5649, 0.7472, 0.5649, 0.7546, 0.5035, 0.7771, 0.5055, 0.7832, 0.4902, 0.7805, 0.3859, 0.7171, 0.3859, 0.7076, 0.3767, 0.7124, 0.3276, 0.7390, 0.3266, 0.7451, 0.3195, 0.7458, 0.2643, 0.7373, 0.2576, 0.6774, 0.2576, 0.6767, 0.2086, 0.6883, 0.1973, 0.7612, 0.2024, 0.7823, 0.1963, 0.7885, 0.1738, 0.7871, 0.1145 } },
+        },
+    },
 }) do FDJ.MAP_PATHS[name] = floors end
 
 
@@ -676,6 +801,46 @@ do
         [2] = {
             { boss = "Archaedas", pts = { 0.6429, 0.4154, 0.6857, 0.5501, 0.6900, 0.5677, 0.6857, 0.5837, 0.5916, 0.6350, 0.5777, 0.6222, 0.5531, 0.4988 } },
             { pts = { 0.5531, 0.4988, 0.5231, 0.4170, 0.5028, 0.3320 } },
+        },
+    }
+end
+
+
+
+
+
+
+
+
+do
+    local esw = FDJ.MAP_PATHS_FACTION["Excavation Site: Wetlands"] or {}
+    FDJ.MAP_PATHS_FACTION["Excavation Site: Wetlands"] = esw
+    esw.Alliance = {
+        [1] = {
+            { boss = "Saltspine", pts = { 0.8790, 0.2537, 0.8690, 0.2512, 0.8557, 0.2312, 0.8158, 0.2287, 0.7958, 0.2362, 0.7809, 0.2113, 0.7709, 0.2038, 0.7609, 0.2063, 0.7376, 0.2337, 0.7060, 0.2437, 0.6711, 0.2736, 0.6279, 0.2986, 0.5863, 0.3485, 0.5464, 0.3684 } },
+            { spot = "grass", note = "eswGrass", pts = { 0.5464, 0.3684, 0.5198, 0.4009, 0.4350, 0.4732, 0.4150, 0.4832, 0.3868, 0.4857 } },
+            { boss = "Shadetooth", pts = { 0.3868, 0.4857, 0.3574, 0.4795, 0.3455, 0.4859, 0.3259, 0.5191, 0.3157, 0.5255, 0.2987, 0.5076, 0.2953, 0.4910 } },
+            { boss = "Highland Horror", pts = { 0.2953, 0.4910, 0.2867, 0.4437, 0.2723, 0.4373, 0.2620, 0.4373, 0.2578, 0.4450, 0.2501, 0.5000, 0.2348, 0.5128, 0.2186, 0.5102, 0.1905, 0.4846, 0.1462, 0.4770, 0.1147, 0.4808, 0.0926, 0.4449, 0.0839, 0.4016 } },
+            { boss = "Relic Guardian", pts = { 0.0839, 0.4016, 0.0922, 0.4451, 0.1045, 0.4706, 0.0949, 0.4962, 0.0820, 0.5023, 0.0724, 0.5003, 0.0818, 0.5223, 0.0848, 0.6076, 0.0980, 0.6290, 0.1305, 0.6610, 0.1549, 0.7113, 0.1782, 0.7159, 0.1963, 0.7286, 0.2134, 0.7324, 0.2432, 0.7107, 0.2696, 0.7248, 0.2977, 0.7260, 0.3096, 0.7120, 0.3130, 0.6954, 0.3045, 0.6723, 0.3181, 0.6826, 0.3607, 0.6877 } },
+        },
+    }
+end
+
+
+
+
+
+
+
+
+do
+    local sml = FDJ.MAP_PATHS_FACTION["Scarlet Monastery: Library"] or {}
+    FDJ.MAP_PATHS_FACTION["Scarlet Monastery: Library"] = sml
+    sml.Alliance = {
+        [1] = {
+            { boss = "Houndmaster Loksey", pts = { 0.1439, 0.2352, 0.1524, 0.1764, 0.2001, 0.1802, 0.2103, 0.2020, 0.2129, 0.4935, 0.2542, 0.5048, 0.2542, 0.6991, 0.3079, 0.7017, 0.3079, 0.7886, 0.2985, 0.8091, 0.2977, 0.8449 } },
+            { boss = "Arcanist Doan", pts = { 0.2977, 0.8449, 0.2977, 0.8129, 0.3087, 0.7682, 0.3079, 0.7017, 0.3784, 0.6998, 0.3844, 0.6883, 0.3844, 0.6295, 0.3971, 0.6244, 0.4457, 0.6295, 0.4491, 0.6231, 0.4491, 0.4032, 0.5215, 0.4028, 0.5215, 0.2402, 0.5177, 0.2402, 0.5242, 0.2377, 0.5217, 0.2058, 0.5336, 0.1943, 0.5915, 0.2007, 0.6009, 0.1649, 0.5932, 0.1239, 0.5986, 0.1361, 0.6347, 0.1443, 0.6456, 0.1535, 0.6538, 0.1974, 0.8009, 0.1995, 0.8208, 0.1888, 0.8308, 0.1913, 0.8391, 0.2038, 0.8391, 0.7326, 0.8324, 0.7326 } },
+            { spot = "scarletkey", note = "smlKey", pts = { 0.8324, 0.7326, 0.8252, 0.7448, 0.8116, 0.7882, 0.8372, 0.8125 } },
         },
     }
 end
@@ -1372,6 +1537,196 @@ local PATH_NOTES = {
         zhCN = "沿途收集15个绿色水晶",
         zhTW = "沿途收集15個綠色水晶",
     },
+
+
+    schoBlood = {
+        enUS = "You need Blood of the Innocents",
+        deDE = "Du brauchst Blood of the Innocents",
+        frFR = "Il vous faut Blood of the Innocents",
+        esES = "Necesitas Blood of the Innocents",
+        itIT = "Ti serve Blood of the Innocents",
+        ptBR = "Você precisa de Blood of the Innocents",
+        ruRU = "Вам нужен Blood of the Innocents",
+        koKR = "Blood of the Innocents가 필요합니다",
+        zhCN = "你需要Blood of the Innocents",
+        zhTW = "你需要Blood of the Innocents",
+    },
+    schoKey = {
+        enUS = "Loot his key",
+        deDE = "Plündere seinen Schlüssel",
+        frFR = "Ramassez sa clé",
+        esES = "Saquea su llave",
+        itIT = "Raccogli la sua chiave",
+        ptBR = "Saqueie a chave dele",
+        ruRU = "Заберите его ключ",
+        koKR = "그의 열쇠를 획득하세요",
+        zhCN = "拾取他的钥匙",
+        zhTW = "拾取他的鑰匙",
+    },
+    schoDawn = {
+        enUS = "You can activate Vectus and Marduk if someone in your group has the Dawn's Gambit",
+        deDE = "Du kannst Vectus und Marduk aktivieren, wenn jemand in deiner Gruppe Dawn's Gambit hat",
+        frFR = "Vous pouvez activer Vectus et Marduk si quelqu'un de votre groupe a Dawn's Gambit",
+        esES = "Puedes activar a Vectus y Marduz si alguien de tu grupo tiene Dawn's Gambit",
+        itIT = "Puoi attivare Vectus e Marduk se qualcuno nel tuo gruppo ha Dawn's Gambit",
+        ptBR = "Você pode ativar Vectus e Marduque se alguém do seu grupo tiver Dawn's Gambit",
+        ruRU = "Вы можете активировать Вектуса и Мардука, если у кого-то в группе есть Рассветный гамбит",
+        koKR = "파티원 중 누군가 Dawn's Gambit을 가지고 있다면 벡투스와 마르두크를 활성화할 수 있습니다",
+        zhCN = "如果队伍中有人持有Dawn's Gambit，你可以激活维克图斯和马杜克",
+        zhTW = "如果隊伍中有人持有Dawn's Gambit，你可以啟動維克圖斯和馬杜克",
+    },
+
+
+    dmwPylon1 = {
+        enUS = "Clear the first Pylon",
+        deDE = "Räume den ersten Pylon frei",
+        frFR = "Nettoyez le premier pylône",
+        esES = "Limpia el primer pilón",
+        itIT = "Ripulisci il primo pilone",
+        ptBR = "Limpe o primeiro pilar",
+        ruRU = "Зачистите первый пилон",
+        koKR = "첫 번째 수정탑을 정리하세요",
+        zhCN = "清理第一个水晶塔",
+        zhTW = "清理第一個水晶塔",
+    },
+    dmwTrees = {
+        enUS = "Clear all trees",
+        deDE = "Erledige alle Bäume",
+        frFR = "Éliminez tous les arbres",
+        esES = "Elimina todos los árboles",
+        itIT = "Elimina tutti gli alberi",
+        ptBR = "Elimine todas as árvores",
+        ruRU = "Уничтожьте все деревья",
+        koKR = "나무를 모두 처치하세요",
+        zhCN = "清理所有的树",
+        zhTW = "清理所有的樹",
+    },
+    dmwPylon2 = {
+        enUS = "Clear the second pylon",
+        deDE = "Räume den zweiten Pylon frei",
+        frFR = "Nettoyez le deuxième pylône",
+        esES = "Limpia el segundo pilón",
+        itIT = "Ripulisci il secondo pilone",
+        ptBR = "Limpe o segundo pilar",
+        ruRU = "Зачистите второй пилон",
+        koKR = "두 번째 수정탑을 정리하세요",
+        zhCN = "清理第二个水晶塔",
+        zhTW = "清理第二個水晶塔",
+    },
+    dmwPylon3 = {
+        enUS = "Clear the third pylon",
+        deDE = "Räume den dritten Pylon frei",
+        frFR = "Nettoyez le troisième pylône",
+        esES = "Limpia el tercer pilón",
+        itIT = "Ripulisci il terzo pilone",
+        ptBR = "Limpe o terceiro pilar",
+        ruRU = "Зачистите третий пилон",
+        koKR = "세 번째 수정탑을 정리하세요",
+        zhCN = "清理第三个水晶塔",
+        zhTW = "清理第三個水晶塔",
+    },
+    dmwJump = {
+        enUS = "Jump down",
+        deDE = "Spring hinunter",
+        frFR = "Sautez en bas",
+        esES = "Salta abajo",
+        itIT = "Salta giù",
+        ptBR = "Pule lá embaixo",
+        ruRU = "Спрыгните вниз",
+        koKR = "아래로 뛰어내리세요",
+        zhCN = "跳下去",
+        zhTW = "跳下去",
+    },
+    dmwPylon4 = {
+        enUS = "Clear the fourth pylon",
+        deDE = "Räume den vierten Pylon frei",
+        frFR = "Nettoyez le quatrième pylône",
+        esES = "Limpia el cuarto pilón",
+        itIT = "Ripulisci il quarto pilone",
+        ptBR = "Limpe o quarto pilar",
+        ruRU = "Зачистите четвёртый пилон",
+        koKR = "네 번째 수정탑을 정리하세요",
+        zhCN = "清理第四个水晶塔",
+        zhTW = "清理第四個水晶塔",
+    },
+    dmwPylon5 = {
+        enUS = "Clear the fifth pylon",
+        deDE = "Räume den fünften Pylon frei",
+        frFR = "Nettoyez le cinquième pylône",
+        esES = "Limpia el quinto pilón",
+        itIT = "Ripulisci il quinto pilone",
+        ptBR = "Limpe o quinto pilar",
+        ruRU = "Зачистите пятый пилон",
+        koKR = "다섯 번째 수정탑을 정리하세요",
+        zhCN = "清理第五个水晶塔",
+        zhTW = "清理第五個水晶塔",
+    },
+    dmwTurnIn = {
+        quest = 7461, questName = "The Madness Within", ping = { floor = 1, x = 0.48481, y = 0.53827 },
+        enUS = "Go back to turn in %s. Be careful of ghosts spawning.",
+        deDE = "Geh zurück und gib %s ab. Vorsicht, es erscheinen Geister.",
+        frFR = "Retournez rendre %s. Attention aux fantômes qui apparaissent.",
+        esES = "Vuelve para entregar %s. Cuidado con los fantasmas que aparecen.",
+        itIT = "Torna indietro a consegnare %s. Attento ai fantasmi che compaiono.",
+        ptBR = "Volte para entregar %s. Cuidado com os fantasmas que surgem.",
+        ruRU = "Вернитесь, чтобы сдать %s. Осторожно: появляются призраки.",
+        koKR = "%s 퀘스트를 완료하러 돌아가세요. 유령이 나타나니 조심하세요.",
+        zhCN = "回去交付%s。小心出现的幽灵。",
+        zhTW = "回去交付%s。小心出現的幽靈。",
+    },
+
+
+    rolFireplace = {
+        enUS = "Click inside the fireplace to activate the boss event",
+        deDE = "Klicke in den Kamin, um das Boss-Event zu starten",
+        frFR = "Cliquez à l'intérieur de la cheminée pour lancer l'événement du boss",
+        esES = "Haz clic dentro de la chimenea para activar el evento del jefe",
+        itIT = "Clicca dentro il camino per attivare l'evento del boss",
+        ptBR = "Clique dentro da lareira para ativar o evento do chefe",
+        ruRU = "Щёлкните внутри камина, чтобы запустить событие с боссом",
+        koKR = "벽난로 안을 클릭하면 우두머리 이벤트가 시작됩니다",
+        zhCN = "点击壁炉内部以触发首领事件",
+        zhTW = "點擊壁爐內部以觸發首領事件",
+    },
+
+    smgRares = {
+        enUS = "Check the sides for Rare bosses",
+        deDE = "Sieh an den Seiten nach seltenen Bossen",
+        frFR = "Vérifiez les côtés pour les boss rares",
+        esES = "Revisa los lados en busca de jefes raros",
+        itIT = "Controlla i lati per i boss rari",
+        ptBR = "Verifique as laterais em busca de chefes raros",
+        ruRU = "Проверьте стороны: там бывают редкие боссы",
+        koKR = "양옆에서 희귀 우두머리를 확인하세요",
+        zhCN = "检查两侧是否有稀有首领",
+        zhTW = "檢查兩側是否有稀有首領",
+    },
+
+    eswGrass = {
+        enUS = "Stepping on the tall grass will spawn dinosaurs",
+        deDE = "Wenn du auf das hohe Gras trittst, erscheinen Dinosaurier",
+        frFR = "Marcher dans les hautes herbes fait apparaître des dinosaures",
+        esES = "Pisar la hierba alta hace aparecer dinosaurios",
+        itIT = "Calpestare l'erba alta fa comparire dei dinosauri",
+        ptBR = "Pisar no mato alto faz surgir dinossauros",
+        ruRU = "Если наступить на высокую траву, появятся динозавры",
+        koKR = "키 큰 풀을 밟으면 공룡이 나타납니다",
+        zhCN = "踩到高草会刷出恐龙",
+        zhTW = "踩到高草會刷出恐龍",
+    },
+
+    smlKey = {
+        enUS = "Loot the Scarlet Key in the little box",
+        deDE = "Nimm den Scharlachroten Schlüssel aus der kleinen Kiste",
+        frFR = "Ramassez la Clé écarlate dans la petite boîte",
+        esES = "Despoja la Llave Escarlata de la cajita",
+        itIT = "Raccogli la Chiave Scarlatta nella piccola scatola",
+        ptBR = "Saqueie a Chave Escarlate na caixinha",
+        ruRU = "Заберите Алый ключ из маленькой шкатулки",
+        koKR = "작은 상자에서 붉은십자군 열쇠를 획득하세요",
+        zhCN = "从小箱子里拾取血色十字军钥匙",
+        zhTW = "從小箱子裡拾取血色十字軍鑰匙",
+    },
 }
 local function NoteText(note)
     local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
@@ -1430,10 +1785,35 @@ local function ShowNote(key, moving)
         p.ok:SetSize(70, 22)
         p.ok:SetPoint("BOTTOMRIGHT", -10, 9)
         p.ok:SetScript("OnClick", HideNote)
-        p:SetScript("OnEnter", function(self) self:SetBackdropBorderColor(1, 0.82, 0.35, 1) end)
-        p:SetScript("OnLeave", function(self) self:SetBackdropBorderColor(0.6, 0.6, 0.6, 1) end)
+
+
+
+
+        p:SetScript("OnClick", function(self)
+            local n = self.fdjKey and PATH_NOTES[self.fdjKey]
+            if not (n and type(n.ping) == "table") then return end
+            local dungeon = FDJ.GetSelectedDungeon and FDJ.GetSelectedDungeon()
+            if Path.StopPath then pcall(Path.StopPath) else HideNote() end
+            if dungeon and FDJ.ShowQuestSpotOnDungeonMap then
+                pcall(FDJ.ShowQuestSpotOnDungeonMap, { dungeon = dungeon, floor = n.ping.floor or 1, x = n.ping.x, y = n.ping.y, questID = n.quest })
+            end
+        end)
+        p:SetScript("OnEnter", function(self)
+            self:SetBackdropBorderColor(1, 0.82, 0.35, 1)
+            local n = self.fdjKey and PATH_NOTES[self.fdjKey]
+            if n and type(n.ping) == "table" and GameTooltip then
+                GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+                GameTooltip:SetText((FDJ.L and FDJ.L("ITEM_CLICK_MAP")) or "Click to show it on the map.", 0.35, 1.00, 0.35, true)
+                GameTooltip:Show()
+            end
+        end)
+        p:SetScript("OnLeave", function(self)
+            self:SetBackdropBorderColor(0.6, 0.6, 0.6, 1)
+            if GameTooltip then GameTooltip:Hide() end
+        end)
         Path.note = p
     end
+    p.fdjKey = key
     p.text:SetWidth(400)
     p.text:SetText(NoteText(note))
     local h = p.text:GetStringHeight() or 20
@@ -1549,7 +1929,11 @@ local function BuildPlan(dungeon, floor)
 
         if #spots > 0 then
             local sub = {}
-            for i = from, last do sub[#sub + 1] = legs[i] end
+            local quiet = false
+            for i = from, last do
+                sub[#sub + 1] = legs[i]
+                if legs[i].passby then quiet = true end
+            end
             local list = Stretches(sub)
             for _, spot in ipairs(spots) do
                 local key = ItemKey(spot.floor, spot.x, spot.y)
@@ -1560,7 +1944,25 @@ local function BuildPlan(dungeon, floor)
                     sf = sx and 1 or 0
                 end
                 if sf == floor and not taken[key] then
-                    local at = Along(list, sx, sy)
+                    local at
+                    if quiet then
+
+
+
+
+
+                        local off = 0
+                        for i = from, last do
+                            local one, len = Stretches({ legs[i] })
+                            if not legs[i].passby then
+                                local a = Along(one, sx, sy)
+                                if a then at = off + a break end
+                            end
+                            off = off + (len or 0)
+                        end
+                    else
+                        at = Along(list, sx, sy)
+                    end
                     if at then
                         taken[key] = true
                         plan.items[#plan.items + 1] = { g = g + at, key = key }
@@ -1732,6 +2134,8 @@ local function Stop()
     if Path.controls then Path.controls:Hide() end
     if Path.bar then Path.settingBar = true Path.bar:SetValue(0) Path.settingBar = nil end
 end
+Path.StopPath = Stop
+FDJ.MapPathShowNote = ShowNote
 
 local function Draw()
     local holder, list = Path.holder, Path.list

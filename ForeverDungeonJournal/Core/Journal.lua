@@ -312,7 +312,7 @@ FDJ.DUNGEON_MAPS = {
 
         bosses = {
             { name = "Witherfang",        x = 0.704829, y = 0.368982 },
-            { name = "The Baron",         x = 0.615743, y = 0.650449 },
+            { name = "The Baron",         x = 0.596838, y = 0.712291 },
             { name = "Viktor the Vile",   x = 0.376783, y = 0.665202 },
             { name = "The Abandoned",     x = 0.419389, y = 0.524849 },
             { name = "Bjork",             x = 0.345808, y = 0.220173 },
@@ -809,6 +809,9 @@ FDJ.DUNGEON_MAPS = {
         bosses = {
             { name = "Interrogator Vishas", x = 0.724529, y = 0.600655 },
             { name = "Bloodmage Thalnos",   x = 0.246923, y = 0.566975 },
+            { name = "Azshir the Sleepless", x = 0.279861, y = 0.472194 },
+            { name = "Fallen Champion",      x = 0.393122, y = 0.479192 },
+            { name = "Ironspine",            x = 0.318824, y = 0.681477 },
         },
     },
     ["Excavation Site: Wetlands"] = {
@@ -819,7 +822,7 @@ FDJ.DUNGEON_MAPS = {
 
 
         turnins = {
-            { npc = "Ardin Grassman", x = 0.26214, y = 0.66848 },
+            { npc = "Ardin Grassman", x = 0.304487, y = 0.675186 },
             { npc = "Daewyn Songblade", x = 0.07486, y = 0.49721 },
         },
 
@@ -831,7 +834,7 @@ FDJ.DUNGEON_MAPS = {
         bosses = {
             { name = "Saltspine",       x = 0.550262, y = 0.361568 },
             { name = "Shadetooth",      x = 0.298879, y = 0.494181 },
-            { name = "Relic Guardian",  x = 0.324493, y = 0.687495 },
+            { name = "Relic Guardian",  x = 0.357215, y = 0.684877 },
             { name = "Highland Horror", x = 0.082416, y = 0.405895, npcID = 260808, quest = 95646 },
         },
     },
@@ -11307,7 +11310,7 @@ RefreshQuestDetail = function()
     cursorY = FDJ.PlaceSummonHelp(quest, cursorY)
     if FDJ.PlaceRepNeeds then cursorY = FDJ.PlaceRepNeeds(quest, cursorY) end
 
-    local objectiveInside = quest.objectiveInDungeon ~= false and FDJ.TurnInInsideDungeon(quest.turnin, selectedDungeon)
+    local objectiveInside = quest.objectiveInDungeon ~= false and (quest.turninInDungeon == true or FDJ.TurnInInsideDungeon(quest.turnin, selectedDungeon))
     cursorY = FDJ.HeaderIconRoom(cursorY, objectiveInside)
     cursorY = PlaceHeader(frame.questObjectiveHeader, cursorY)
 
@@ -11604,7 +11607,7 @@ RefreshQuestDetail = function()
 
     cursorY = PlaceHeader(frame.questTurninHeader, cursorY)
     FDJ.SetHeaderDungeonIcon("questTurninDungeonIcon", frame.questTurninHeader,
-        FDJ.TurnInInsideDungeon(quest.turnin, selectedDungeon))
+        quest.turninInDungeon == true or FDJ.TurnInInsideDungeon(quest.turnin, selectedDungeon))
     frame.questTurninText:ClearAllPoints()
     frame.questTurninText:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
     frame.questTurninText:SetText(QuestField(quest.id, "turnin", quest.turnin))
@@ -11757,6 +11760,33 @@ RefreshQuestDetail = function()
             frame.questNoteItemButton.fdjSourceText = nil
             frame.questNoteItemButton.mapLocation = nil
             frame.questNoteItemButton:Hide()
+        end
+
+        local noteSpell = type(quest.noteSpell) == "table" and tonumber(quest.noteSpell[1]) or nil
+        if noteSpell and frame.questNoteSpellButton then
+            cursorY = cursorY + 7
+            local b = frame.questNoteSpellButton
+            b.spellID = noteSpell
+            local spellName, icon
+            if C_Spell and type(C_Spell.GetSpellName) == "function" then spellName = C_Spell.GetSpellName(noteSpell) end
+            if not spellName and type(GetSpellInfo) == "function" then
+                local n, _, i = GetSpellInfo(noteSpell)
+                spellName, icon = n, i
+            end
+            if not icon and C_Spell and type(C_Spell.GetSpellTexture) == "function" then icon = C_Spell.GetSpellTexture(noteSpell) end
+            if not icon and type(GetSpellTexture) == "function" then icon = GetSpellTexture(noteSpell) end
+            b.icon:SetTexture(icon or quest.noteSpell[3] or "Interface\\Icons\\INV_Misc_QuestionMark")
+            b.name:SetText(spellName or quest.noteSpell[2] or "")
+            b.name:SetTextColor(1.00, 1.00, 1.00)
+            b:SetBackdropColor(unpack(theme.lootRow))
+            b:SetBackdropBorderColor(unpack(theme.border))
+            b:ClearAllPoints()
+            b:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
+            b:Show()
+            cursorY = cursorY + 38
+        elseif frame.questNoteSpellButton then
+            frame.questNoteSpellButton.spellID = nil
+            frame.questNoteSpellButton:Hide()
         end
 
         local noteRewardItems = quest.noteRewardItems or {}
@@ -18838,6 +18868,34 @@ local function CreateMainFrame()
     end)
     frame.questNoteItemButton.fdjBossJump = true
     frame.questNoteItemButton:Hide()
+
+
+
+
+
+
+    frame.questNoteSpellButton = CreateFrame("Button", nil, frame.questDetailContent, "BackdropTemplate")
+    frame.questNoteSpellButton:SetSize(210, 34)
+    SetBackdrop(frame.questNoteSpellButton, "Interface\\Buttons\\WHITE8X8", "Interface\\Tooltips\\UI-Tooltip-Border", 9, 2)
+    frame.questNoteSpellButton.icon = frame.questNoteSpellButton:CreateTexture(nil, "ARTWORK")
+    frame.questNoteSpellButton.icon:SetSize(26, 26)
+    frame.questNoteSpellButton.icon:SetPoint("LEFT", 5, 0)
+    frame.questNoteSpellButton.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    frame.questNoteSpellButton.name = frame.questNoteSpellButton:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
+    frame.questNoteSpellButton.name:SetPoint("LEFT", frame.questNoteSpellButton.icon, "RIGHT", 7, 0)
+    frame.questNoteSpellButton.name:SetPoint("RIGHT", -6, 0)
+    frame.questNoteSpellButton.name:SetJustifyH("LEFT")
+    frame.questNoteSpellButton:SetScript("OnEnter", function(self)
+        if not (self.spellID and GameTooltip) then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        local ok = GameTooltip.SetSpellByID and pcall(GameTooltip.SetSpellByID, GameTooltip, self.spellID)
+        if not ok then GameTooltip:SetText(self.name:GetText() or "", 1, 1, 1) end
+        GameTooltip:Show()
+    end)
+    frame.questNoteSpellButton:SetScript("OnLeave", function()
+        if GameTooltip then GameTooltip:Hide() end
+    end)
+    frame.questNoteSpellButton:Hide()
 
     frame.noQuestMessage = questInset:CreateFontString(nil, "OVERLAY")
     frame.noQuestMessage:SetPoint("TOPLEFT", 16, -82)

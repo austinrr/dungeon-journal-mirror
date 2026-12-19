@@ -8,6 +8,7 @@ FDJ.Locales.itIT = {
     ["MAP_RFK_VINE"] = "Salta su questa liana per raggiungere l'area chiusa",
     ["MAP_OBJ_BFD_CHEST"] = "Raccogli il Manoscritto di Lorgalis dal Forziere di Ferro Butterato, sott’acqua in questa rientranza della vasca.",
     ["MAP_OBJ_BRD_EVERAFTER"] = "Salta giù da qui.",
+    ["MAP_OBJ_ROL_EDWARD"] = "Mettiti accanto al corpo di Edward Heartweaver.",
     ["QUEST_TIP_BRD_EVERAFTER"] = "Consiglio: se hai un paladino nel gruppo, potete saltare tutti direttamente giù e morire, e il paladino può usare Scudo Divino e resuscitare tutti.",
     ["MAP_OBJ_BFD_FATHOM"] = "Clicca sulla Pietra degli Abissi sott’acqua, sotto la passerella, per ottenere il Nucleo degli Abissi. Così appare il Barone Aquanis.",
     ["MAP_OBJ_LOOT"] = "Da raccogliere qui: %s",

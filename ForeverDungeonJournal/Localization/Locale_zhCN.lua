@@ -11,6 +11,7 @@ FDJ.Locales.zhCN = {
     ["MAP_RFK_VINE"] = "跳上这根藤蔓以抵达封闭区域",
     ["MAP_OBJ_BFD_CHEST"] = "在水池这处凹壁的水下，从锈蚀的铁箱中拾取洛迦里斯手稿。",
     ["MAP_OBJ_BRD_EVERAFTER"] = "从这里跳下去。",
+    ["MAP_OBJ_ROL_EDWARD"] = "站到爱德华·织心的尸体旁。",
     ["QUEST_TIP_BRD_EVERAFTER"] = "提示：如果队伍里有圣骑士，大家可以直接跳下去死掉，然后由圣骑士开圣盾术，再把所有人复活。",
     ["MAP_OBJ_BFD_FATHOM"] = "点击走道下方水中的深渊之石获得深渊核心。此时男爵阿奎尼斯会出现。",
     ["MAP_OBJ_LOOT"] = "在此拾取：%s",

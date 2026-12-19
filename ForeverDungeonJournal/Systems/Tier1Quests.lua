@@ -326,6 +326,7 @@ local function TokenQuest(itemID)
     return id
 end
 function FDJ.ItemQuestHint(itemID)
+    if FDJ.RaidItemUpgrade and FDJ.RaidItemUpgrade(itemID) then return L("LOOT_UPGRADE_QUEST") end
     if TokenQuest(itemID) then return L("PVP_CLICK_QUEST") end
     return nil
 end
@@ -334,6 +335,30 @@ function FDJ.ItemQuestJump(itemID)
     if FDJ.RaidItemQuest and FDJ.OpenQuestPage then
         local page, quest = FDJ.RaidItemQuest(itemID)
         if page and quest then FDJ.OpenQuestPage(page, quest) return true end
+    end
+
+
+    if FDJ.RaidItemUpgrade and FDJ.OpenQuestPage then
+        local page, quest = FDJ.RaidItemUpgrade(itemID)
+        if page and quest then
+            local from, boss = nil, nil
+            if FDJ.GetSelectedDungeon then from, boss = FDJ.GetSelectedDungeon() end
+            local function go() FDJ.OpenQuestPage(page, quest) end
+            if from and FDJ.OpenFromPage and FDJ.OpenBossPage then
+                FDJ.OpenFromPage(page, go, {
+                    text = function() return L("BACK_TO_BOSS") end,
+                    open = function()
+                        FDJ.OpenBossPage(from, boss)
+                        if FDJ.FocusBossLootItem and C_Timer and C_Timer.After then
+                            C_Timer.After(0.05, function() pcall(FDJ.FocusBossLootItem, itemID) end)
+                        end
+                    end,
+                })
+            else
+                go()
+            end
+            return true
+        end
     end
     local id = TokenQuest(itemID)
     if not (id and FDJ.OpenQuestPage) then return false end

@@ -247,6 +247,7 @@ FDJ.QUEST_START_MAPS = {
     [7643] = { mapID = 1453, x = 0.484, y = 0.502, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
     [7631] = { mapID = 1428, x = 0.126, y = 0.314, label = "Mor'zul Bloodbringer — Burning Steppes", targetName = "Mor'zul Bloodbringer" },
     [7629] = { mapID = 1428, x = 0.124, y = 0.314, label = "Gorzeeki Wildeyes — Burning Steppes", targetName = "Gorzeeki Wildeyes" },
+    [7581] = { mapID = 1419, x = 0.341, y = 0.503, label = "Daio the Decrepit — Blasted Lands", targetName = "Daio the Decrepit" },
     [7647] = { mapID = 1453, x = 0.484, y = 0.502, label = "Lord Grayson Shadowbreaker — Stormwind", targetName = "Lord Grayson Shadowbreaker" },
     [8258] = { mapID = 1454, x = 0.384, y = 0.360, label = "Sagorne Creststrider — Orgrimmar", targetName = "Sagorne Creststrider" },
     [97169] = { mapID = 1455, x = 0.471, y = 0.138, label = "Eldrun Stormbreaker — Ironforge", targetName = "Eldrun Stormbreaker" },
@@ -499,7 +500,9 @@ FDJ.MAP_QUEST_PINS = {
 
 
     ["Excavation Site: Wetlands"] = {
-        { floor = 1, x = 0.26214, y = 0.66848, spots = {
+
+
+        { floor = 1, x = 0.304487, y = 0.675186, spots = {
             { name = "Ardin Grassman", quests = {
                 { id = 95647, name = "Lost in the Thicket Things", dungeon = "Excavation Site: Wetlands", main = 95809, acts = { "end" } },
                 { id = 95809, name = "Heartwoven", dungeon = "Excavation Site: Wetlands", acts = { "start" } },
@@ -593,9 +596,21 @@ FDJ.MAP_QUEST_PINS = {
                 { id = 95250, name = "Abominable Creatures", dungeon = "Ruins of Lordaeron", acts = { "start", "end" } },
             } },
         } },
+
+
+
+        { floor = 1, x = 0.485705, y = 0.638150, spots = {
+            { quests = {
+                { id = 92401, name = "A Frightened Request", dungeon = "Ruins of Lordaeron", acts = { "explore" }, textKey = "MAP_OBJ_ROL_EDWARD" },
+            } },
+        } },
     },
     ["Scarlet Monastery: Graveyard"] = {
-        { floor = 1, x = 0.71934, y = 0.51467, spots = {
+
+
+
+
+        { floor = 1, x = 0.725242, y = 0.580209, spots = {
             { name = "Vorrel Sengutz", quests = {
                 { id = 1051, name = "Vorrel's Revenge", dungeon = "Scarlet Monastery: Graveyard", acts = { "start" } },
             } },
@@ -974,6 +989,40 @@ do
                     { id = 4982, name = "Bijou's Belongings", dungeon = "Lower Blackrock Spire", acts = { "start", "end" } },
                 } },
             } }
+        end
+    end
+end
+
+
+
+
+
+
+
+
+do
+    local pins = FDJ.MAP_QUEST_PINS
+    if pins then
+        pins["Scholomance"] = pins["Scholomance"] or {}
+        local list = pins["Scholomance"]
+        for _, d in ipairs({
+            { 13450, "The Deed to Southshore", 1, 0.854560, 0.438136 },
+            { 13451, "The Deed to Tarren Mill", 2, 0.314698, 0.553428 },
+            { 13448, "The Deed to Caer Darrow", 4, 0.838122, 0.262294 },
+            { 13471, "The Deed to Brill", 4, 0.373142, 0.882625 },
+        }) do
+            local have = false
+            for _, pin in ipairs(list) do
+                if pin.itemIcon == d[1] then have = true end
+            end
+            if not have then
+                list[#list + 1] = { floor = d[3], x = d[4], y = d[5], itemIcon = d[1], spots = {
+                    { name = d[2], quests = {
+                        { id = 5343, name = "Barov Family Fortune", dungeon = "Scholomance", acts = { "loot" }, item = d[1], itemName = d[2] },
+                        { id = 5341, name = "Barov Family Fortune", dungeon = "Scholomance", acts = { "loot" }, item = d[1], itemName = d[2] },
+                    } },
+                } }
+            end
         end
     end
 end

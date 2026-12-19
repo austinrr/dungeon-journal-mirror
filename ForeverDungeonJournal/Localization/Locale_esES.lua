@@ -8,6 +8,7 @@ FDJ.Locales.esES = {
     ["MAP_RFK_VINE"] = "Salta sobre esta enredadera para llegar a la zona cerrada",
     ["MAP_OBJ_BFD_CHEST"] = "Saquea el Manuscrito de Lorgalis del Cofre de hierro picado, bajo el agua en este recoveco del estanque.",
     ["MAP_OBJ_BRD_EVERAFTER"] = "Salta hacia abajo desde aquí.",
+    ["MAP_OBJ_ROL_EDWARD"] = "Ponte junto al cuerpo de Edward Tejecorazón.",
     ["QUEST_TIP_BRD_EVERAFTER"] = "Consejo: si tienes un paladín en el grupo, todos pueden saltar directamente abajo y morir, y el paladín puede usar Escudo divino y resucitar a todos.",
     ["MAP_OBJ_BFD_FATHOM"] = "Haz clic en la Piedra abisal bajo el agua, debajo de la pasarela, para obtener el Núcleo abisal. Al hacerlo aparece el Barón Aquanis.",
     ["MAP_OBJ_LOOT"] = "Saquea aquí: %s",

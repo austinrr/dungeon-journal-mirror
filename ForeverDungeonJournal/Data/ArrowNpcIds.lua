@@ -73,6 +73,7 @@ FDJ.ARROW_NPC_IDS = {
     ["Curator Thorius"] = 8256,
     ["Cyrus Therepentous"] = 9459,
     ["Da'grosh"] = 258570,
+    ["Daio the Decrepit"] = 14463,
     ["Dalar Dawnweaver"] = 1938,
     ["Danitha Morr"] = 246378,
     ["Daphne Stilwell"] = 6182,

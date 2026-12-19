@@ -8,6 +8,7 @@ FDJ.Locales.ptBR = {
     ["MAP_RFK_VINE"] = "Pule nesta trepadeira para chegar à área fechada",
     ["MAP_OBJ_BFD_CHEST"] = "Pegue o Manuscrito de Lorgalis do Baú de Ferro Corroído, debaixo d’água nesta reentrância do lago.",
     ["MAP_OBJ_BRD_EVERAFTER"] = "Pule daqui para baixo.",
+    ["MAP_OBJ_ROL_EDWARD"] = "Fique ao lado do corpo de Edward Tececórdio.",
     ["QUEST_TIP_BRD_EVERAFTER"] = "Dica: se você tiver um paladino no grupo, todos podem pular direto para baixo e morrer, e o paladino pode usar Escudo Divino e ressuscitar todo mundo.",
     ["MAP_OBJ_BFD_FATHOM"] = "Clique na Pedra Abissal debaixo d’água, sob a passarela, para obter o Núcleo Abissal. O Barão Aquanis aparece ao fazer isso.",
     ["MAP_OBJ_LOOT"] = "Pegue aqui: %s",

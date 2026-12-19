@@ -528,6 +528,70 @@ function FDJ.LootFilterDodgedLine(l)
     end
     return dodgedWords and Has(l, dodgedWords) or false
 end
+
+
+
+
+
+
+
+
+local REFLECT_WORDS = {
+    enUS = { attacker = { "attacker" }, damage = { "damage" }, block = { "you block", "blocking" }, reflect = { "reflect" }, spell = { "spell" } },
+    deDE = { attacker = { "angreifer" }, damage = { "schaden" }, block = { "blockt", "blocken" }, reflect = { "reflekt" }, spell = { "zauber" } },
+    frFR = { attacker = { "assaillant", "attaquant" }, damage = { "dégâts" }, block = { "bloquez" }, reflect = { "renvoie", "réfléchi" }, spell = { "sort" } },
+    esES = { attacker = { "atacante" }, damage = { "daño" }, block = { "bloqueas" }, reflect = { "refleja" }, spell = { "hechizo" } },
+    ptBR = { attacker = { "atacante" }, damage = { "dano" }, block = { "bloqueia" }, reflect = { "reflet" }, spell = { "feitiço" } },
+    itIT = { attacker = { "attaccante", "aggressore" }, damage = { "danni", "danno" }, block = { "blocchi", "bloccare" }, reflect = { "riflett" }, spell = { "incantesim" } },
+    ruRU = { attacker = { "атакующ", "нападающ" }, damage = { "урон" }, block = { "блок" }, reflect = { "отраж" }, spell = { "заклинан" } },
+    koKR = { attacker = { "공격자" }, damage = { "피해" }, block = { "방패 막기" }, reflect = { "반사" }, spell = { "주문" } },
+    zhCN = { attacker = { "攻击者" }, damage = { "伤害" }, block = { "格挡" }, reflect = { "反射" }, spell = { "法术" } },
+    zhTW = { attacker = { "攻擊者" }, damage = { "傷害" }, block = { "格擋" }, reflect = { "反射" }, spell = { "法術" } },
+}
+local reflectSets
+local function AnyOf(line, list)
+    for _, w in ipairs(list or {}) do
+        if line:find(w, 1, true) then return true end
+    end
+    return false
+end
+function FDJ.LootFilterReflectLine(l)
+    if type(l) ~= "string" then return false end
+    if not reflectSets then
+        reflectSets = { REFLECT_WORDS.enUS }
+        local locale = GetLocale and GetLocale() or "enUS"
+        if locale == "esMX" then locale = "esES" elseif locale == "ptPT" then locale = "ptBR" end
+        if REFLECT_WORDS[locale] and locale ~= "enUS" then reflectSets[2] = REFLECT_WORDS[locale] end
+    end
+    for _, w in ipairs(reflectSets) do
+        local damage = AnyOf(l, w.damage)
+        if damage and (AnyOf(l, w.attacker) or AnyOf(l, w.block)) then return true end
+        if AnyOf(l, w.reflect) and (damage or AnyOf(l, w.spell)) then return true end
+    end
+    return false
+end
+do
+    local strings = {
+        enUS = { "Reflect Damage", "Damage back to attackers, when hit or when you block" },
+        deDE = { "Schadensreflexion", "Schaden zurück an Angreifer, bei Treffern oder beim Blocken" },
+        frFR = { "Renvoi de dégâts", "Dégâts renvoyés aux attaquants, quand vous êtes touché ou bloquez" },
+        esES = { "Reflejo de daño", "Daño devuelto a los atacantes, al recibir golpes o al bloquear" },
+        itIT = { "Riflessione danni", "Danni restituiti agli attaccanti, quando vieni colpito o blocchi" },
+        ptBR = { "Reflexão de dano", "Dano devolvido aos atacantes, ao ser atingido ou ao bloquear" },
+        ruRU = { "Отражение урона", "Урон атакующим при ударе по вам или при блоке" },
+        koKR = { "피해 반사", "공격받거나 방패 막기 시 공격자에게 피해" },
+        zhCN = { "反射伤害", "受到攻击或格挡时对攻击者造成伤害" },
+        zhTW = { "反射傷害", "受到攻擊或格擋時對攻擊者造成傷害" },
+    }
+    strings.esMX = strings.esES
+    for locale, pair in pairs(strings) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t then
+            if t.LF_STAT_REFLECT == nil then t.LF_STAT_REFLECT = pair[1] end
+            if t.LF_STAT_REFLECT_TIP == nil then t.LF_STAT_REFLECT_TIP = pair[2] end
+        end
+    end
+end
 local STATS = {
     { key = "STR", global = "SPELL_STAT1_NAME", label = "Strength" },
     { key = "AGI", global = "SPELL_STAT2_NAME", label = "Agility" },
@@ -557,6 +621,7 @@ local STATS = {
     end },
 
     { key = "WSKILL", test = function(l) return FDJ.LootFilterWeaponSkillLine(l) end },
+    { key = "REFLECT", tip = "LF_STAT_REFLECT_TIP", test = function(l) return FDJ.LootFilterReflectLine(l) end },
 }
 FDJ.LOOT_FILTER_STATS = STATS
 

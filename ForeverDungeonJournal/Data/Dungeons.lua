@@ -420,6 +420,10 @@ FDJ.DB = {
         rewardChoice = true,
         name = "A Frightened Request",
         faction = "Horde",
+
+
+
+        note = "Edward Heartweaver's body lies in the walled in graveyard beside Rath'mael, the last boss. Stand next to it to get credit. If it doesn't count, kill the mobs still in the graveyard and walk up to the body again. Then go back to Tabitha.",
         pickup = "Tabitha Heartweaver, Silverpine Forest / The Sepulcher",
         level = 22,
         requires = 15,
@@ -7878,6 +7882,15 @@ FDJ.DB["Scholomance"] = {
         note = "The four deeds: Southshore in the first large chamber, Tarren Mill before the hatchlings, Brill by Ras Frostwhisper, Caer Darrow by Lord Alexei Barov. The follow-up The Last Barov sends you to kill the rival brother.",
         turnin = "Weldon Barov, Chillwind Camp, Western Plaguelands",
         liveXPFallback = 6600,
+
+
+
+        requiredItems = {
+            {13450, "The Deed to Southshore", 1, "In the first large chamber", map = { dungeon = "Scholomance", floor = 1, x = 0.854560, y = 0.438136, questID = 5343, label = "The Deed to Southshore" }},
+            {13451, "The Deed to Tarren Mill", 1, "In the room before the hatchlings", map = { dungeon = "Scholomance", floor = 2, x = 0.314698, y = 0.553428, questID = 5343, label = "The Deed to Tarren Mill" }},
+            {13448, "The Deed to Caer Darrow", 1, "By Lord Alexei Barov", map = { dungeon = "Scholomance", floor = 4, x = 0.838122, y = 0.262294, questID = 5343, label = "The Deed to Caer Darrow" }},
+            {13471, "The Deed to Brill", 1, "By Ras Frostwhisper", map = { dungeon = "Scholomance", floor = 4, x = 0.373142, y = 0.882625, questID = 5343, label = "The Deed to Brill" }},
+        },
     },
     {
         objective = "Venture to the Scholomance and recover the Barov family fortune. Four deeds make up this fortune: The Deed to Caer Darrow; The Deed to Brill; The Deed to Tarren Mill; and The Deed to Southshore. Return to Alexi Barov when you have completed this task.",
@@ -7891,6 +7904,15 @@ FDJ.DB["Scholomance"] = {
         note = "The four deeds: Southshore in the first large chamber, Tarren Mill before the hatchlings, Brill by Ras Frostwhisper, Caer Darrow by Lord Alexei Barov. The follow-up The Last Barov sends you to kill the rival brother.",
         turnin = "Alexi Barov, The Bulwark, Tirisfal Glades",
         liveXPFallback = 6600,
+
+
+
+        requiredItems = {
+            {13450, "The Deed to Southshore", 1, "In the first large chamber", map = { dungeon = "Scholomance", floor = 1, x = 0.854560, y = 0.438136, questID = 5341, label = "The Deed to Southshore" }},
+            {13451, "The Deed to Tarren Mill", 1, "In the room before the hatchlings", map = { dungeon = "Scholomance", floor = 2, x = 0.314698, y = 0.553428, questID = 5341, label = "The Deed to Tarren Mill" }},
+            {13448, "The Deed to Caer Darrow", 1, "By Lord Alexei Barov", map = { dungeon = "Scholomance", floor = 4, x = 0.838122, y = 0.262294, questID = 5341, label = "The Deed to Caer Darrow" }},
+            {13471, "The Deed to Brill", 1, "By Ras Frostwhisper", map = { dungeon = "Scholomance", floor = 4, x = 0.373142, y = 0.882625, questID = 5341, label = "The Deed to Brill" }},
+        },
     },
     {
         note = "Use Dawn's Gambit in the Viewing Room and defeat Vectus.",
@@ -8912,6 +8934,27 @@ FDJ.DB["Dire Maul: East"] = {
         note = "Mage class quest. Lydros is in the Athenaeum (North/West); Hydrospawn Essence drops from Hydrospawn in East. Rewards Conjure Water (Rank 7).",
         turnin = "Lorekeeper Lydros, Dire Maul",
         liveXPFallback = 6600,
+    },
+
+
+
+
+    {
+        classOnly = "WARLOCK",
+        objective = "Travel to Dire Maul in Feralas and recover 15 Satyr Blood from the Wildspawn Satyr that inhabit the Warpwood Quarter. Return to Daio in the Tainted Scar when this is done.",
+        rewardSummary = "1g 98s",
+        id = 7581,
+        name = "The Prison's Bindings",
+        faction = "Both",
+        pickup = "Daio the Decrepit, The Tainted Scar, Blasted Lands",
+        level = 60,
+        requires = 60,
+
+
+        note = "This is part of the quests that unlock the spell:",
+        noteSpell = { 18540, "Ritual of Doom", "Interface\\Icons\\Spell_Shadow_AntiMagicShell" },
+        turnin = "Daio the Decrepit, The Tainted Scar, Blasted Lands",
+        liveXPFallback = 13200,
     },
     },
     bosses = {

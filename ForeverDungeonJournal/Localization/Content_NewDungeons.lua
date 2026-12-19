@@ -13339,3 +13339,129 @@ do
     end
 end
 
+
+
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local TEXT = {
+        ["In the first large chamber"] = {
+            "In der ersten großen Halle",
+            "Dans la première grande salle",
+            "En la primera sala grande",
+            "Nella prima grande sala",
+            "Na primeira sala grande",
+            "В первом большом зале",
+            "첫 번째 큰 방",
+            "在第一个大厅里",
+            "在第一個大廳裡",
+        },
+        ["In the room before the hatchlings"] = {
+            "Im Raum vor den Drachenwelpen",
+            "Dans la salle avant les dragonnets",
+            "En la sala anterior a las crías de dragón",
+            "Nella stanza prima dei draghetti",
+            "Na sala antes dos filhotes de dragão",
+            "В комнате перед дракончиками",
+            "새끼 용들이 있는 방 바로 앞 방",
+            "在幼龙之前的房间里",
+            "在幼龍之前的房間裡",
+        },
+        ["By Lord Alexei Barov"] = {
+            "Bei Lord Alexei Barov",
+            "Près du Seigneur Alexei Barov",
+            "Junto a Lord Alexei Barov",
+            "Vicino a Lord Alexei Barov",
+            "Perto do Lorde Alexei Barov",
+            "Рядом с лордом Алексеем Баровым",
+            "군주 알렉세이 바로브 근처",
+            "在阿雷克斯·巴罗夫旁边",
+            "在阿萊克斯·巴羅夫旁邊",
+        },
+        ["By Ras Frostwhisper"] = {
+            "Bei Ras Frostraunen",
+            "Près de Ras Murmegivre",
+            "Junto a Ras Levescarcha",
+            "Vicino a Ras Frostwhisper",
+            "Perto de Ras Friomúrmuro",
+            "Рядом с Расом Снегошепотом",
+            "라스 프로스트위스퍼 근처",
+            "在莱斯·霜语旁边",
+            "在萊斯·霜語旁邊",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+end
+
+
+
+
+
+
+local PRISON = {
+    deDE = { "Das Fundament des Gefängnisses", "Reist nach Düsterbruch in Feralas und holt Euch das Blut von 15 Satyrn der Wildhufe, die im Wucherborkenviertel ansässig sind. Kehrt anschließend zu Daio in der faulenden Narbe zurück.", "Daio der Klapprige", "Die faulende Narbe" },
+    frFR = { "Les ancrages de la prison", "Rendez-vous à Hache-tripes en Feralas et récupérez 15 doses de Sang de satyre sur les satyres Follengeance qui habitent le quartier de Crochebois. Lorsque ce sera fait, retournez voir Levandre à la Balafre impure.", "Daio le Décrépit", "La Balafre impure" },
+    esES = { "Las selladuras de la prisión", "Viaja a La Masacre en Feralas y consigue 15 muestras de sangre de sátiro del sátiro Mala Hierba que habita en el Barrio Alabeo. Cuando hayas acabado, ve a ver a Daio a la Escara Impía.", "Daio el Decrépito", "La Escara Impía" },
+    ptBR = { "Montando a prisão", "Vá até o Gládio Cruel, em Feralas, e obtenha 15 amostras de Sangue de Sátiro dos Sátiros Criasselvagem que habitam o Distrito Lenhatorta. Fale novamente com Daio no Rasgo Infecto quando tiver feito isso.", "Daio, o Decrépito", "Rasgo Infecto" },
+    ruRU = { "Тюремные кандалы", "Отправляйтесь в Забытый Город, что в Фераласе и добудьте 15 порций крови сатиров из племени Исчадий Природы, что живут в Квартале Криводревов. Вернитесь к Дайо из Гниющего шрама по выполнении поручения.", "Дайо Дряхлый", "Гниющий шрам" },
+    koKR = { "감옥벽의 재료", "페랄라스에 있는 혈투의 전장으로 간 다음 굽이나무 지구에 서식하는 야생혈족 사티르로부터 사티르의 피 15개를 회수한 후 타락의 흉터에 있는 다이오에게 돌아가야 합니다.", "노쇠한 다이오", "타락의 흉터" },
+    zhCN = { "监牢之链", "到菲拉斯的厄运之槌去，从扭木广场的荒野萨特身上找到15份萨特之血，然后把它们交给腐烂之痕的戴奥。", "衰老的戴奥", "腐烂之痕" },
+    zhTW = { "監牢之鏈", "到菲拉斯的厄運之槌去，從扭木廣場的荒野薩特身上找到15份薩特之血，然後把它們交給腐爛之痕的戴奧。", "衰老的戴奧", "腐爛之痕" },
+}
+
+local PRISON_NOTE = {
+    deDE = "Dies ist Teil der Quests, die diesen Zauber freischalten:",
+    frFR = "Cette quête fait partie de celles qui débloquent le sort :",
+    esES = "Esta misión forma parte de las que desbloquean el hechizo:",
+    ptBR = "Esta missão faz parte das que desbloqueiam o feitiço:",
+    ruRU = "Это часть заданий, открывающих заклинание:",
+    koKR = "이 퀘스트는 다음 주문을 배우게 해 주는 퀘스트 중 하나입니다:",
+    zhCN = "这是解锁以下法术的任务之一：",
+    zhTW = "這是解鎖以下法術的任務之一：",
+}
+do
+    local target = FDJ.ContentLocales.itIT or {}
+    FDJ.ContentLocales.itIT = target
+    target.quests = target.quests or {}
+    target.quests[7581] = target.quests[7581] or {}
+    target.quests[7581].note = "Questa missione fa parte di quelle che sbloccano l'incantesimo:"
+end
+for lang, t in pairs(PRISON) do
+    local target = FDJ.ContentLocales[lang] or {}
+    FDJ.ContentLocales[lang] = target
+    target.quests = target.quests or {}
+    target.places = target.places or {}
+    target.quests[7581] = { name = t[1], objective = t[2], note = PRISON_NOTE[lang] }
+    if target.places["Daio the Decrepit"] == nil then target.places["Daio the Decrepit"] = t[3] end
+    if target.places["The Tainted Scar"] == nil then target.places["The Tainted Scar"] = t[4] end
+end
+
+
+do
+    local NOTE = {
+        deDE = "Edward Heartweavers Leiche liegt im ummauerten Friedhof neben Rath'mael, dem letzten Boss. Stell dich daneben, um die Quest abzuschließen. Zählt es nicht, töte die restlichen Gegner im Friedhof und geh noch einmal zur Leiche. Kehre dann zu Tabitha zurück.",
+        frFR = "Le corps d'Edward Tissecœur se trouve dans le cimetière clos à côté de Rath'mael, le dernier boss. Placez-vous à côté pour valider la quête. Si rien ne se passe, tuez les monstres restants dans le cimetière et approchez-vous à nouveau du corps. Retournez ensuite voir Tabitha.",
+        esES = "El cuerpo de Edward Tejecorazón está en el cementerio cercado junto a Rath’mael, el último jefe. Ponte a su lado para completar la misión. Si no cuenta, mata a los enemigos que queden en el cementerio y vuelve a acercarte al cuerpo. Después regresa con Tabitha.",
+        itIT = "Il corpo di Edward Heartweaver si trova nel cimitero recintato accanto a Rath'mael, l'ultimo boss. Mettiti accanto al corpo per completare la missione. Se non conta, uccidi i mostri rimasti nel cimitero e avvicinati di nuovo al corpo. Poi torna da Tabitha.",
+        ptBR = "O corpo de Edward Tececórdio fica no cemitério cercado ao lado de Rath'mael, o último chefe. Fique ao lado dele para concluir a missão. Se não contar, mate os inimigos que restarem no cemitério e aproxime-se do corpo de novo. Depois volte até Tabitha.",
+        ruRU = "Тело Эдварда Хартвивера лежит на огороженном кладбище рядом с Рат'маэлем, последним боссом. Встаньте рядом с ним, чтобы выполнить задание. Если не засчиталось, убейте оставшихся на кладбище противников и снова подойдите к телу. Затем вернитесь к Табите.",
+        koKR = "에드워드 하트위버의 시체는 마지막 우두머리인 라스마엘 옆, 담으로 둘러싸인 묘지에 있습니다. 시체 옆에 서면 퀘스트가 완료됩니다. 완료되지 않으면 묘지에 남은 적을 처치하고 다시 시체로 다가가세요. 그런 다음 Tabitha에게 돌아가세요.",
+        zhCN = "爱德华·织心的尸体位于最后一个首领拉斯玛尔旁边的围墙墓地中。站到尸体旁即可完成任务。如果没有完成，就清掉墓地里剩下的怪物，再走到尸体旁。然后回去找Tabitha。",
+        zhTW = "愛德華·織心的屍體位於最後一個首領拉斯梅爾旁邊的圍牆墓地中。站到屍體旁即可完成任務。如果沒有完成，就清掉墓地裡剩下的怪物，再走到屍體旁。然後回去找Tabitha。",
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, text in pairs(NOTE) do
+        local target = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = target
+        target.quests = target.quests or {}
+        target.quests[92401] = target.quests[92401] or {}
+        target.quests[92401].note = text
+    end
+end

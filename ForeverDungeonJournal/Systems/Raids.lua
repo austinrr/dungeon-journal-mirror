@@ -795,6 +795,25 @@ end
 
 
 
+
+
+
+
+
+
+
+
+
+local GAME_NAMES = {
+    ["Sylvestris Dusksong"] = { "Sylvestris and Stormwraith" },
+    ["Anara Chillwind"] = { "Priestess of the Eclipse" },
+    ["Elder Minderel"] = { "The Restoration of Ala'ro" },
+}
+local ENCOUNTER_ORDER = {
+    HYJAL = { "Bandalar", "Old Gloomlurker", "Time-Lost Battalion", "Sylvestris Dusksong", "Anara Chillwind",
+        "Elder Minderel", "Tracker Stillwind", "Ancient of Decay", "Gharalis the Abyssal", "Kathris the Haunted",
+        "Council of Thorns", "Nythus the Dreambound", "The Wild King" },
+}
 function FDJ.RaidWeekKilledBosses(page)
     local raid
     for _, r in ipairs(RAIDS) do if r.page == page then raid = r end end
@@ -809,20 +828,38 @@ function FDJ.RaidWeekKilledBosses(page)
             if k then byName[k] = english end
         end
     end
+    for _, english in ipairs(raid.bosses) do
+        for _, other in ipairs(GAME_NAMES[english] or {}) do
+            local k = SameName(other)
+            if k then byName[k] = english end
+        end
+    end
+    local function Match(key)
+        local english = byName[key]
+        if not english then
+            for k, e in pairs(byName) do
+                if #k >= 4 and (key:find(k, 1, true) or k:find(key, 1, true)) then english = e break end
+            end
+        end
+        return english
+    end
     local killed = {}
+    local order = ENCOUNTER_ORDER[raid.key]
     for _, s in ipairs(SavedOf(raid)) do
+
+
+        local found, agree = {}, (order ~= nil and s[2] == #order)
         for j = 1, s[2] do
             local ok, bossName, _, isKilled = pcall(GetSavedInstanceEncounterInfo, s[1], j)
-            local key = ok and isKilled and SameName(bossName)
-            if key then
-                local english = byName[key]
-                if not english then
-                    for k, e in pairs(byName) do
-                        if #k >= 4 and (key:find(k, 1, true) or k:find(key, 1, true)) then english = e break end
-                    end
-                end
-                if english then killed[english] = true end
-            end
+            local key = ok and SameName(bossName)
+            local english = key and Match(key) or nil
+            if english and order and order[j] ~= english then agree = false end
+            found[j] = { english = english, killed = ok and isKilled }
+        end
+        for j = 1, s[2] do
+            local f = found[j]
+            local english = f.english or (agree and order[j]) or nil
+            if f.killed and english then killed[english] = true end
         end
     end
     return killed
@@ -1767,6 +1804,8 @@ do
             {278544, "Wildfang Chainmail", "Chest, Mail", 4},
 
             {278316, "Froststride Sabatons", "Feet, Plate", 4},
+
+            {278223, "Fang of the Forlorn", "Main Hand, Dagger", 4},
         },
         ["Council of Thorns"] = {
 
@@ -1796,6 +1835,10 @@ do
 
             {278458, "Bracers of Natural Order", "Wrist, Mail", 4},
             {278460, "Idol of the Wild Court", "Relic, Idol", 4},
+
+            {278392, "Grovemender's Cinch", "Waist, Mail", 4},
+            {278446, "Cloak of the Verdant Conclave", "Back", 4},
+            {278522, "Footpads of the Sisterhood", "Feet, Leather", 4},
         },
         ["Anara Chillwind"] = {
             {278302, "Crown of the Crescent Hunt", "Head, Mail", 4},
@@ -1822,6 +1865,8 @@ do
             {279487, "Shoulders of the First Priestess", "Shoulder, Cloth", 4},
 
             {278308, "Moonsplitter Cord", "Waist, Leather", 4},
+
+            {278540, "Starlight Throwing Knives", "Thrown", 4},
         },
         ["Tracker Stillwind"] = {
             {279042, "Corrupted Boots of the Harbinger", "", 4},
@@ -1838,6 +1883,8 @@ do
             {278224, "Yjn'raathma, Sword of the Still Wind", "One-Hand, Sword", 4},
             {278451, "Crown of Vigilance", "Head, Plate", 4},
             {278411, "Legplates of Predatory Instinct", "Legs, Plate", 4},
+
+            {278393, "Primeval Beast Girdle", "Waist, Plate", 4},
         },
         ["Nythus the Dreambound"] = {
             {278405, "Despair's End", "Held In Off-hand", 4},
@@ -1856,6 +1903,12 @@ do
 
             {278461, "Secare'alas, Edge of Shattering Skies", "One-Hand, Dagger", 4},
             {278395, "Band of the Bound Wyrm", "Finger", 4},
+
+
+            {278444, "Boots of Emerald Lightning", "Feet, Mail", 4},
+            {278476, "Bark of the Scale", "Trinket", 4},
+
+            {278448, "Lucid Slumber Leggings", "Legs, Cloth", 4},
         },
         ["The Wild King"] = {
             {278477, "Sorlandris, Branch of a Thousand Shapes", "Two-Hand, Staff", 4},
@@ -1883,6 +1936,11 @@ do
             {278495, "King's Covenant", "Neck", 4},
             {280208, "Bracers of the Unmade King", "Wrist, Cloth", 4},
             {280210, "Ritualforged Breastplate", "Chest, Mail", 4},
+
+            {278486, "Mortal King Legguards", "Legs, Plate", 4},
+            {280209, "Gloves of Stolen Divinity", "Hands, Leather", 4},
+            {280211, "Bracers of Borrowed Power", "Wrist, Plate", 4},
+            {280212, "Band of Fallen Ambition", "Finger", 4},
         },
 
         ["Chillhowl"] = {
@@ -1971,6 +2029,7 @@ do
             {278940, "Circlet of Preserved Moments", "Head, Cloth", 4},
             {278945, "The Uncertain Circle", "Finger", 4},
             {278665, "Riftbite", "One-Hand, Axe", 4},
+            {279499, "Paradox Band", "Finger", 4},
         },
 
 
@@ -1986,6 +2045,9 @@ do
             {278965, "Lover's Guile", "Waist, Leather", 4},
             {279498, "Locket of Forbidden Love", "Neck", 4},
             {278556, "Sayaadstep Sandals", "Feet, Cloth", 4},
+
+            {278966, "Footpads of Secret Trysts", "Feet, Leather", 4},
+            {278968, "Mantle of Desire", "Shoulder, Plate", 4},
             {279034, "Corrupted Gloves of the Warden", "", 4},
             {279035, "Corrupted Gloves of the Sentinel", "", 4},
             {279036, "Corrupted Gloves of the Harbinger", "", 4},
@@ -2006,6 +2068,10 @@ do
 
 
             {269027, "Sonya's Darkened Glaive", "One-Hand, Sword", 4},
+
+
+            {278979, "Warden's Resolve", "Chest, Plate", 4},
+            {278980, "Hunter's Trophy", "Neck", 4},
         },
 
 
@@ -2024,6 +2090,9 @@ do
 
             {278923, "Grips of Tortured Worlds", "Hands, Cloth", 4},
             {278608, "Demonhide Harness", "Chest, Leather", 4},
+
+
+            {278926, "Fallen World Girdle", "Waist, Plate", 4},
         },
         ["Sylvestris Dusksong"] = {
             {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
@@ -2078,7 +2147,8 @@ do
             {278250, "Sporebloom Bracers", "Wrist, Leather", 4},
             {278248, "Leggings of Forgotten Duty", "Legs, Leather", 4},
             {278239, "Grips of Fading Life", "Hands, Plate", 4},
-            {272403, "Valiant's Waistguard", "Waist, Plate", 4},
+
+
 
             {278497, "Cord of Ancient Burden", "Waist, Leather", 4},
         },
@@ -2418,6 +2488,12 @@ do
                 startsInDungeon = true,
                 pickup = "Jereman, beside Nythus the Dreambound",
                 objective = "Kill the Wild King.",
+
+
+
+
+                turnin = "Jereman, beside Nythus the Dreambound",
+                turninInDungeon = true,
                 rewards = "Big Bauble Bag\nGuardians of Hyjal +200",
 
 
@@ -2450,6 +2526,29 @@ do
                 rewards = "Brooch of the Wardens",
                 rewardItems = {{277136, "Brooch of the Wardens", 2}},
                 rewardSummary = "90s",
+            },
+
+
+
+
+
+
+
+
+
+            {
+                id = 97273,
+                name = "The Darkened Glaive",
+                level = 60,
+                requires = 60,
+                faction = "Both",
+                pickup = "Maerion Thaelemaches, Dae'gun, Mount Hyjal",
+                startMap = { mapID = 2482, x = 0.633, y = 0.259, label = "Maerion Thaelemaches — Mount Hyjal", targetName = "Maerion Thaelemaches" },
+                objective = "Return to the Barrow Deeps and kill Umbrinoth while wielding the glaive, letting it drink in his power.",
+                turnin = "Not known yet",
+                note = "Kill Sonya Darkhallow, then resurrect her with a normal Resurrection spell: she opens the way to Umbrinoth. Keep the glaive equipped for the whole fight, his minions too, until the blade tells you it's time.",
+                rewards = "Quel'Shalla, the Perfect Darkness",
+                rewardItems = {{276786, "Quel'Shalla, the Perfect Darkness", 4}},
             },
             {
                 id = 97267,
@@ -2512,6 +2611,36 @@ do
         if e and FDJ.DB and FDJ.DB[e[1]] then return e[1], e[2] end
         return nil
     end
+
+
+
+
+
+    local UPGRADE_QUESTS = { [269027] = { "Barrow Deeps", 97273 } }
+    function FDJ.RaidItemUpgrade(itemID)
+        local e = UPGRADE_QUESTS[tonumber(itemID) or 0]
+        if e and FDJ.DB and FDJ.DB[e[1]] then return e[1], e[2] end
+        return nil
+    end
+    do
+        local strings = {
+            enUS = "You can upgrade this through a quest.\nClick to show.",
+            deDE = "Ihr könnt dies durch eine Quest aufwerten.\nKlicken zum Anzeigen.",
+            frFR = "Vous pouvez améliorer cet objet grâce à une quête.\nCliquez pour l'afficher.",
+            esES = "Puedes mejorar esto mediante una misión.\nHaz clic para verla.",
+            itIT = "Puoi potenziarlo con una missione.\nClicca per vederla.",
+            ptBR = "Você pode aprimorar isto com uma missão.\nClique para ver.",
+            ruRU = "Этот предмет можно улучшить с помощью задания.\nЩелкните, чтобы посмотреть.",
+            koKR = "퀘스트로 이 아이템을 강화할 수 있습니다.\n클릭하여 보기.",
+            zhCN = "你可以通过任务升级此物品。\n点击查看。",
+            zhTW = "你可以透過任務升級此物品。\n點擊查看。",
+        }
+        strings.esMX = strings.esES
+        for locale, text in pairs(strings) do
+            local t = FDJ.Locales and FDJ.Locales[locale]
+            if t and t.LOOT_UPGRADE_QUEST == nil then t.LOOT_UPGRADE_QUEST = text end
+        end
+    end
     function FDJ.RaidItemQuest(itemID)
         local q = HEAD_QUESTS[tonumber(itemID) or 0]
         if q and FDJ.DB and FDJ.DB["Onyxia's Lair"] then return "Onyxia's Lair", q end
@@ -2544,6 +2673,16 @@ do
             {279303, "Pattern: Elderwild Pants", "Recipe, Leatherworking", 4},
             {279316, "Pattern: Mana-infused Cord", "Recipe, Tailoring", 4},
             {279318, "Pattern: Fel Cape", "Recipe, Tailoring", 4},
+
+
+
+            {279306, "Pattern: Mourning Handguards", "Recipe, Leatherworking", 4},
+            {279315, "Pattern: Robes of Fiery Devastation", "Recipe, Tailoring", 4},
+            {279296, "Formula: Steadfast Libram", "Recipe, Enchanting", 4},
+            {279299, "Formula: Idol of Swiftness", "Recipe, Enchanting", 4},
+            {279312, "Plans: Depleted Thorium Sabatons", "Recipe, Blacksmithing", 4},
+            {279313, "Plans: Heavy Thorium Gauntlets", "Recipe, Blacksmithing", 4},
+            {279320, "Pattern: Felblood Soul Bag", "Recipe, Tailoring", 4},
             {18291, "Schematic: Force Reactive Disk", "Recipe, Engineering", 3},
             {278992, "Barrow Bastion", "Off Hand, Shield", 4},
             {279512, "Ring of Feral Hunger", "Finger", 4},
@@ -2568,6 +2707,24 @@ do
             {279316, "Pattern: Mana-infused Cord", "Recipe, Tailoring", 4},
             {279318, "Pattern: Fel Cape", "Recipe, Tailoring", 4},
             {279302, "Pattern: Outlaw's Collar", "Recipe, Leatherworking", 4},
+
+
+
+            {279295, "Formula: Torch of Light", "Recipe, Enchanting", 4},
+            {279298, "Formula: Totem of Urgency", "Recipe, Enchanting", 4},
+            {279301, "Pattern: Elderwild Waistcord", "Recipe, Leatherworking", 4},
+            {279304, "Pattern: Eternity Pauldrons", "Recipe, Leatherworking", 4},
+            {279307, "Pattern: Wild Leather Armor Kit", "Recipe, Leatherworking", 4},
+            {279308, "Plans: Ironwood Blade", "Recipe, Blacksmithing", 4},
+            {279309, "Plans: Forest Defender's Axe", "Recipe, Blacksmithing", 4},
+            {279319, "Pattern: Cloak of Earth and Sky", "Recipe, Tailoring", 4},
+            {279321, "Schematic: SAF-T Ultra Precision Scope", "Recipe, Engineering", 4},
+            {279322, "Schematic: Hyper Deluxe Sniper Rifle Mk XVII", "Recipe, Engineering", 4},
+            {279296, "Formula: Steadfast Libram", "Recipe, Enchanting", 4},
+            {279299, "Formula: Idol of Swiftness", "Recipe, Enchanting", 4},
+            {279312, "Plans: Depleted Thorium Sabatons", "Recipe, Blacksmithing", 4},
+            {279313, "Plans: Heavy Thorium Gauntlets", "Recipe, Blacksmithing", 4},
+            {279320, "Pattern: Felblood Soul Bag", "Recipe, Tailoring", 4},
         },
     }
 
@@ -2891,6 +3048,172 @@ do
 
 
 
+
+
+
+
+        [97273] = {
+            objective = {
+                "Kehrt in den Tiefengrabhügel zurück und tötet Umbrinoth, während Ihr die Gleve führt, damit sie seine Macht in sich aufnimmt.",
+                "Retournez dans les Profondeurs des Saisons et tuez Umbrinoth en maniant le glaive, pour qu'il absorbe sa puissance.",
+                "Vuelve a las Cavernas del Túmulo y mata a Umbrinoth empuñando la guja, para que absorba su poder.",
+                "Torna a Barrow Deeps e uccidi Umbrinoth impugnando la glaive, così che ne assorba il potere.",
+                "Volte às Profundezas Tumulares e mate Umbrinoth empunhando a glaive, para que ela absorva o poder dele.",
+                "Вернитесь в Обитель и убейте Umbrinoth, держа глефу в руках, чтобы она впитала его силу.",
+                "지하굴로 돌아가 글레이브를 든 채 Umbrinoth를 처치하여 글레이브가 그의 힘을 흡수하게 하십시오.",
+                "回到深穴，手持战刃击杀Umbrinoth，让战刃吸收他的力量。",
+                "回到獸深地穴，手持戰刃擊殺Umbrinoth，讓戰刃吸收他的力量。",
+            },
+            pickup = {
+                "Maerion Thaelemaches, Dae'gun, Hyjal",
+                "Maerion Thaelemaches, Dae'gun, mont Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, гора Хиджал",
+                "Maerion Thaelemaches, Dae'gun, 하이잘 산",
+                "Maerion Thaelemaches，Dae'gun，海加尔山",
+                "Maerion Thaelemaches，Dae'gun，海加爾山",
+            },
+            turnin = {
+                "Noch nicht bekannt",
+                "Pas encore connu",
+                "Aún no se sabe",
+                "Non ancora noto",
+                "Ainda não se sabe",
+                "Пока неизвестно",
+                "아직 알려지지 않음",
+                "尚不清楚",
+                "尚不清楚",
+            },
+            note = {
+                "Tötet Sonya Darkhallow und belebt sie dann mit einem normalen Wiederbelebungszauber wieder: Sie öffnet den Weg zu Umbrinoth. Behaltet die Gleve den ganzen Kampf über angelegt, auch gegen seine Diener, bis die Klinge Euch sagt, dass es so weit ist.",
+                "Tuez Sonya Sanctombre, puis ressuscitez-la avec un sort de résurrection normal : elle ouvre le chemin vers Umbrinoth. Gardez le glaive équipé pendant tout le combat, contre ses serviteurs aussi, jusqu'à ce que la lame vous dise que le moment est venu.",
+                "Mata a Sonya Sombrasanto y luego resucítala con un hechizo de resurrección normal: abre el camino hacia Umbrinoth. Lleva la guja equipada durante todo el combate, también contra sus esbirros, hasta que la hoja te diga que ha llegado el momento.",
+                "Uccidi Sonya Darkhallow, poi resuscitala con un normale incantesimo di resurrezione: apre la strada verso Umbrinoth. Tieni la glaive equipaggiata per tutto il combattimento, anche contro i suoi servitori, finché la lama non ti dice che è il momento.",
+                "Mate Sonya Santumbra e depois ressuscite-a com um feitiço de ressurreição normal: ela abre o caminho até Umbrinoth. Mantenha a glaive equipada durante toda a luta, contra os lacaios dele também, até a lâmina dizer que chegou a hora.",
+                "Убейте Соню Священную Тьму, затем воскресите ее обычным заклинанием воскрешения: она откроет путь к Umbrinoth. Держите глефу экипированной весь бой, против его прислужников тоже, пока клинок не даст знать, что время пришло.",
+                "소냐 다크할로우를 처치한 뒤 일반 부활 주문으로 되살리면 Umbrinoth에게 가는 길이 열립니다. 칼날이 때가 되었다고 알려 줄 때까지 전투 내내, 그의 하수인에게도, 글레이브를 장착하고 있으십시오.",
+                "击杀索尼娅·暗影之谷，然后用普通的复活法术复活她：她会打开通往Umbrinoth的道路。整场战斗都要装备战刃，打他的仆从时也一样，直到刀刃告诉你时机已到。",
+                "擊殺索尼婭·暗影之谷，然後用普通的復活法術復活她：她會打開通往Umbrinoth的道路。整場戰鬥都要裝備戰刃，打他的僕從時也一樣，直到刀刃告訴你時機已到。",
+            },
+        },
+        [97273001] = {
+            objective = {
+                "Erbeutet Sonya's Darkened Glaive von Sonya Darkhallow und legt sie an.",
+                "Obtenez Sonya's Darkened Glaive sur Sonya Sanctombre et équipez-le.",
+                "Consigue Sonya's Darkened Glaive de Sonya Sombrasanto y equípatela.",
+                "Ottieni Sonya's Darkened Glaive da Sonya Darkhallow ed equipaggiala.",
+                "Obtenha Sonya's Darkened Glaive de Sonya Santumbra e equipe-a.",
+                "Добудьте Sonya's Darkened Glaive у Сони Священной Тьмы и наденьте ее.",
+                "소냐 다크할로우에게서 Sonya's Darkened Glaive를 얻어 장착하십시오.",
+                "从索尼娅·暗影之谷身上获得Sonya's Darkened Glaive并装备它。",
+                "從索尼婭·暗影之谷身上獲得Sonya's Darkened Glaive並裝備它。",
+            },
+            pickup = {
+                "Sonya Darkhallow, Tiefengrabhügel",
+                "Sonya Sanctombre, Profondeurs des Saisons",
+                "Sonya Sombrasanto, Cavernas del Túmulo",
+                "Sonya Darkhallow, Barrow Deeps",
+                "Sonya Santumbra, Profundezas Tumulares",
+                "Соня Священная Тьма, Обитель",
+                "소냐 다크할로우, 지하굴",
+                "索尼娅·暗影之谷，深穴",
+                "索尼婭·暗影之谷，獸深地穴",
+            },
+            turnin = {
+                "Legt sie an und sprecht mit Maerion Thaelemaches, Dae'gun, Hyjal",
+                "Équipez-le et parlez à Maerion Thaelemaches, Dae'gun, mont Hyjal",
+                "Equípatela y habla con Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Equipaggiala e parla con Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Equipe-a e fale com Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Наденьте ее и поговорите с Maerion Thaelemaches, Dae'gun, гора Хиджал",
+                "장착한 채 하이잘 산 Dae'gun의 Maerion Thaelemaches와 대화하십시오",
+                "装备后与海加尔山Dae'gun的Maerion Thaelemaches交谈",
+                "裝備後與海加爾山Dae'gun的Maerion Thaelemaches交談",
+            },
+            note = {
+                "Maerion reagiert nur, wenn Ihr die Gleve in der Hand haltet.",
+                "Maerion ne réagit que si vous maniez le glaive.",
+                "Maerion solo reacciona si empuñas la guja.",
+                "Maerion reagisce solo se impugni la glaive.",
+                "Maerion só reage se você empunhar a glaive.",
+                "Maerion реагирует, только если глефа у вас в руках.",
+                "Maerion은 글레이브를 들고 있을 때만 반응합니다.",
+                "只有手持战刃时Maerion才会有反应。",
+                "只有手持戰刃時Maerion才會有反應。",
+            },
+        },
+        [97269] = {
+            objective = {
+                "Bringt die Gleve zu Lorekeeper Lydros in Düsterbruch und haltet sie hoch, damit er sie untersuchen kann.",
+                "Apportez le glaive à Lorekeeper Lydros à Hache-Tripes et brandissez-le pour qu'il l'étudie.",
+                "Lleva la guja a Lorekeeper Lydros en La Masacre y levántala para que la estudie.",
+                "Porta la glaive a Lorekeeper Lydros a Dire Maul e sollevala perché la studi.",
+                "Leve a glaive a Lorekeeper Lydros em Gládio Cruel e erga-a para que ele a estude.",
+                "Отнесите глефу Lorekeeper Lydros в Забытый город и поднимите ее, чтобы он мог ее изучить.",
+                "혈투의 전장의 Lorekeeper Lydros에게 글레이브를 가져가 살펴볼 수 있도록 높이 드십시오.",
+                "把战刃带给厄运之槌的Lorekeeper Lydros，举起它让他研究。",
+                "把戰刃帶給厄運之槌的Lorekeeper Lydros，舉起它讓他研究。",
+            },
+            pickup = {
+                "Maerion Thaelemaches, Dae'gun, Hyjal",
+                "Maerion Thaelemaches, Dae'gun, mont Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, гора Хиджал",
+                "Maerion Thaelemaches, Dae'gun, 하이잘 산",
+                "Maerion Thaelemaches，Dae'gun，海加尔山",
+                "Maerion Thaelemaches，Dae'gun，海加爾山",
+            },
+            turnin = {
+                "Lorekeeper Lydros, Athenaeum, Düsterbruch",
+                "Lorekeeper Lydros, Athenaeum, Hache-Tripes",
+                "Lorekeeper Lydros, El Athenaeum, La Masacre",
+                "Lorekeeper Lydros, Athenaeum, Dire Maul",
+                "Lorekeeper Lydros, Athenaeum, Gládio Cruel",
+                "Lorekeeper Lydros, Читальня, Забытый город",
+                "Lorekeeper Lydros, 아테네움, 혈투의 전장",
+                "Lorekeeper Lydros，图书馆，厄运之槌",
+                "Lorekeeper Lydros，圖書館，厄運之槌",
+            },
+        },
+        [97272] = {
+            objective = {
+                "Kehrt zu Maerion Thaelemaches in Hyjal zurück.",
+                "Retournez voir Maerion Thaelemaches au mont Hyjal.",
+                "Vuelve con Maerion Thaelemaches en el Monte Hyjal.",
+                "Torna da Maerion Thaelemaches sul Monte Hyjal.",
+                "Volte a Maerion Thaelemaches no Monte Hyjal.",
+                "Вернитесь к Maerion Thaelemaches на гору Хиджал.",
+                "하이잘 산의 Maerion Thaelemaches에게 돌아가십시오.",
+                "回到海加尔山的Maerion Thaelemaches那里。",
+                "回到海加爾山的Maerion Thaelemaches那裡。",
+            },
+            pickup = {
+                "Lorekeeper Lydros, Athenaeum, Düsterbruch",
+                "Lorekeeper Lydros, Athenaeum, Hache-Tripes",
+                "Lorekeeper Lydros, El Athenaeum, La Masacre",
+                "Lorekeeper Lydros, Athenaeum, Dire Maul",
+                "Lorekeeper Lydros, Athenaeum, Gládio Cruel",
+                "Lorekeeper Lydros, Читальня, Забытый город",
+                "Lorekeeper Lydros, 아테네움, 혈투의 전장",
+                "Lorekeeper Lydros，图书馆，厄运之槌",
+                "Lorekeeper Lydros，圖書館，厄運之槌",
+            },
+            turnin = {
+                "Maerion Thaelemaches, Dae'gun, Hyjal",
+                "Maerion Thaelemaches, Dae'gun, mont Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, Monte Hyjal",
+                "Maerion Thaelemaches, Dae'gun, гора Хиджал",
+                "Maerion Thaelemaches, Dae'gun, 하이잘 산",
+                "Maerion Thaelemaches，Dae'gun，海加尔山",
+                "Maerion Thaelemaches，Dae'gun，海加爾山",
+            },
+        },
         [97252] = {
             objective = {
                 "Kehrt zu Thera Duskwhisper in Winterquell zurück, um die Brosche der Wächterinnen zu erhalten.",
@@ -3033,6 +3356,12 @@ do
                 "야생왕을 처치하십시오.", "杀死荒野之王。", "殺死荒野之王。",
             },
             pickup = {
+                "Jereman, neben Nythus dem Traumgebundenen", "Jereman, à côté de Nythus le Ligerêve", "Jereman, junto a Nythus el Vinculasueño",
+                "Jereman, accanto a Nythus the Dreambound", "Jereman, ao lado de Nythus, o Atado aos Sonhos", "Jereman, рядом с Нифием Гранью Сна",
+                "Jereman, 꿈결속자 니투스 옆", "Jereman，缚梦者尼苏斯旁", "Jereman，縛夢者尼蘇斯旁",
+            },
+
+            turnin = {
                 "Jereman, neben Nythus dem Traumgebundenen", "Jereman, à côté de Nythus le Ligerêve", "Jereman, junto a Nythus el Vinculasueño",
                 "Jereman, accanto a Nythus the Dreambound", "Jereman, ao lado de Nythus, o Atado aos Sonhos", "Jereman, рядом с Нифием Гранью Сна",
                 "Jereman, 꿈결속자 니투스 옆", "Jereman，缚梦者尼苏斯旁", "Jereman，縛夢者尼蘇斯旁",

@@ -8,6 +8,7 @@ FDJ.Locales.frFR = {
     ["MAP_RFK_VINE"] = "Sautez sur cette liane pour atteindre la zone fermée",
     ["MAP_OBJ_BFD_CHEST"] = "Récupérez le Manuscrit de Lorgalis dans le Coffre en fer piqué, sous l’eau dans cette alcôve du bassin.",
     ["MAP_OBJ_BRD_EVERAFTER"] = "Sautez ici pour descendre.",
+    ["MAP_OBJ_ROL_EDWARD"] = "Placez-vous à côté du corps d'Edward Tissecœur.",
     ["QUEST_TIP_BRD_EVERAFTER"] = "Astuce : si vous avez un paladin dans votre groupe, vous pouvez tous sauter directement en bas et mourir, et le paladin peut lancer Bouclier divin et ressusciter tout le monde.",
     ["MAP_OBJ_BFD_FATHOM"] = "Cliquez sur la Pierre des profondeurs sous l’eau, sous la passerelle, pour obtenir le Noyau des profondeurs. Le baron Aquanis apparaît alors.",
     ["MAP_OBJ_LOOT"] = "À récupérer ici : %s",

@@ -33,6 +33,17 @@ FDJ.QUEST_PREREQ_CHAINS = {
         { id = 7507, name = "Nostro's Compendium" },
         { id = 7508, name = "The Forging of Quel'Serrar" },
     },
+
+
+
+
+
+
+    [97273] = {
+        { id = 97273001, name = "Sonya's Darkened Glaive", itemStep = true },
+        { id = 97269, name = "The Darkened Glaive" },
+        { id = 97272, name = "The Darkened Glaive" },
+    },
     [97252] = {
         { id = 97252001, name = "Corrupted Gemstone", itemStep = true },
         { id = 96265, name = "Secret of the Barrow Deeps" },
@@ -712,6 +723,28 @@ FDJ.QUEST_PREREQ_DETAILS = {
             {277179, "Corrupted Amethrax Shard", 1, "Dropped by Amethrax, Barrow Deeps"},
         },
         note = "Each boss drops one shard for the raid. Give all five to the same player: once combined, the gemstone can't be traded." },
+
+    [97273001] = { level = 60, requires = 60, startsInDungeon = true,
+        objective = "Get Sonya's Darkened Glaive from Sonya Darkhallow and equip it.",
+        pickup = "Sonya Darkhallow, Barrow Deeps",
+        startItem = {269027, "Sonya's Darkened Glaive", 4, "Dropped by Sonya Darkhallow, Barrow Deeps"},
+        turnin = "Wield it and talk to Maerion Thaelemaches, Dae'gun, Mount Hyjal",
+        turninMap = { mapID = 2482, x = 0.633, y = 0.259, label = "Maerion Thaelemaches — Mount Hyjal", targetName = "Maerion Thaelemaches" },
+        note = "Maerion only reacts while you wield the glaive.",
+
+
+        turninAlways = true },
+    [97269] = { level = 60, requires = 60,
+        objective = "Take the glaive to Lorekeeper Lydros in Dire Maul and hold it up for him to study.",
+        pickup = "Maerion Thaelemaches, Dae'gun, Mount Hyjal",
+        map = { mapID = 2482, x = 0.633, y = 0.259, label = "Maerion Thaelemaches — Mount Hyjal", targetName = "Maerion Thaelemaches" },
+        turnin = "Lorekeeper Lydros, Athenaeum, Dire Maul",
+        requiredItems = { {269027, "Sonya's Darkened Glaive", 1, "Dropped by Sonya Darkhallow, Barrow Deeps"} } },
+    [97272] = { level = 60, requires = 60,
+        objective = "Return to Maerion Thaelemaches in Mount Hyjal.",
+        pickup = "Lorekeeper Lydros, Athenaeum, Dire Maul",
+        turnin = "Maerion Thaelemaches, Dae'gun, Mount Hyjal",
+        turninMap = { mapID = 2482, x = 0.633, y = 0.259, label = "Maerion Thaelemaches — Mount Hyjal", targetName = "Maerion Thaelemaches" } },
     [96265] = { level = 60, requires = 60,
         objective = "Take the Corrupted Gemstone to Thera Duskwhisper in Winterspring.",
         pickup = "Item start: Corrupted Gemstone",

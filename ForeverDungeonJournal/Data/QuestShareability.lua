@@ -304,6 +304,7 @@ FDJ.QUEST_SHAREABILITY_AUDIT = {
     [5526] = false,
     [5527] = true,
     [7463] = true,
+    [7581] = true,
 
     [7461] = true,
     [7481] = true,
