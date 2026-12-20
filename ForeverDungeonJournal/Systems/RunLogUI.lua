@@ -1430,10 +1430,7 @@ local function RefreshDetail(win)
         win.money:SetPoint("TOPRIGHT", content, "TOPRIGHT", -4, -12)
     end
     local repName, repGain = LogRep(run)
-    if repName then
-        win.money:SetText("|cffa59b8b" .. L("RUNLOG_REP") .. "|r  +" .. Thousands(repGain))
-        win.money:Show()
-    elseif run.money ~= nil or run.itemValue ~= nil then
+    if run.money ~= nil or run.itemValue ~= nil then
         win.money:SetText("|cffa59b8b" .. (GoldName()) .. "|r  " .. GoldText(RunGold(run)))
         win.money:Show()
     else
@@ -1449,14 +1446,6 @@ local function RefreshDetail(win)
         tip:SetScript("OnEnter", function(self)
             local shown = win.selected
             if not shown then return end
-            local rName, rGain = LogRep(shown)
-            if rName then
-                GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
-                GameTooltip:SetText(rName, 1, 0.82, 0)
-                for _, line in ipairs(LogRepLines(shown, rName, rGain)) do GameTooltip:AddLine(line[1], line[2], line[3], line[4], true) end
-                GameTooltip:Show()
-                return
-            end
             local name, what = GoldName()
             GameTooltip:SetOwner(self, "ANCHOR_BOTTOMRIGHT")
 
@@ -1496,6 +1485,10 @@ local function RefreshDetail(win)
 
 
 
+    if repName and (run.money ~= nil or run.itemValue ~= nil) then
+        tiles[#tiles + 1] = { (GoldName()), GoldText(RunGold(run)), nil, GoldName(),
+            { (select(2, GoldName())), L("RUNLOG_GOLD_LOOTED", GoldText(tonumber(run.money) or 0)) } }
+    end
     local xp = MobXP(run)
     local perHour = (secs and secs >= 60 and xp > 0) and math.floor(xp * 3600 / secs + 0.5) or nil
     local isBest = win.best and win.best[run] or false
@@ -1543,7 +1536,7 @@ local function RefreshDetail(win)
             t.rate:Hide()
         end
     end
-    y = y + 2 * 58 + 6
+    y = y + math.ceil(#tiles / 2) * 58 + 6
 
     local function Section(title)
         local d = Pool(win, "divider", Divider, content)
@@ -2759,14 +2752,14 @@ local function TrackedRun()
         return cur
     end
     local blank = BlankRun()
-    if blank then return blank end
+    if blank and api.InsideMap and api.InsideMap() then return blank end
 
 
 
     local map = api.InsideMap and api.InsideMap()
     local runs = api.Runs()
     for i = #runs, 1, -1 do
-        if RunInProgress(runs[i]) and (not map or runs[i].map == map) then return runs[i] end
+        if RunInProgress(runs[i]) and (not map or runs[i].map == map) and (map or RunStart(runs[i])) then return runs[i] end
     end
 end
 

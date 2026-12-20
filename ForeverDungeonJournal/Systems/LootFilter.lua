@@ -834,6 +834,7 @@ local PRIMARY_FROM_GAME = {
     INT = GameStat("ITEM_MOD_INTELLECT_SHORT"),
     SPI = GameStat("ITEM_MOD_SPIRIT_SHORT"),
 }
+local filterWaiting = {}
 
 local arrivalWatcher = CreateFrame and CreateFrame("Frame")
 if arrivalWatcher then
@@ -2540,7 +2541,10 @@ FDJ.ShowLootFilterList = function(frame)
 
         local watcher = CreateFrame("Frame")
         watcher:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-        watcher:SetScript("OnEvent", function()
+        watcher:SetScript("OnEvent", function(_, _, itemID, success)
+            itemID = tonumber(itemID)
+            if not (itemID and filterWaiting[itemID]) then return end
+            if success == false then filterWaiting[itemID] = nil return end
             if not panel:IsShown() or panel.fdjPending then return end
             panel.fdjPending = true
             local function redraw()
@@ -2807,6 +2811,7 @@ local function WarmTooltips(onDone, progress)
     if warmQueue and warmProgress and not progress then return end
     if warmProgress and warmProgress ~= progress then HideLoading(warmProgress) end
     warmProgress = progress
+    if not warmQueue then wipe(filterWaiting) end
     local queue, seen = {}, {}
     local function Add(id)
         if id and id > 0 and not seen[id] and (not textCache[id] or staleText[id]) then
@@ -2868,7 +2873,12 @@ local function WarmTooltips(onDone, progress)
                 if not requestedData and C_Item and type(C_Item.RequestLoadItemDataByID) == "function" then
                     pcall(C_Item.RequestLoadItemDataByID, id)
                 end
-                if not TooltipText(id) then warmLeft = warmLeft + 1 end
+                if not TooltipText(id) then
+                    warmLeft = warmLeft + 1
+                    filterWaiting[id] = true
+                else
+                    filterWaiting[id] = nil
+                end
                 n = n + 1
                 if n >= WARM_PER_FRAME and (not clock or clock() - start >= WARM_BUDGET_MS) then break end
             end
@@ -2987,7 +2997,10 @@ end
 local pageWatcher = CreateFrame and CreateFrame("Frame")
 if pageWatcher then
     pageWatcher:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-    pageWatcher:SetScript("OnEvent", function(self)
+    pageWatcher:SetScript("OnEvent", function(self, _, itemID, success)
+        itemID = tonumber(itemID)
+        if not (itemID and filterWaiting[itemID]) then return end
+        if success == false then filterWaiting[itemID] = nil return end
         local frame = _G.ForeverDungeonJournalFrame
         local function EmptyListShown()
             return frame and frame.lootFilterResults and frame.lootFilterResults:IsShown() and not PageIsOpen(frame)

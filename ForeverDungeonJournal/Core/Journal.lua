@@ -625,6 +625,7 @@ FDJ.DUNGEON_MAPS = {
             { name = "Overlord Ramtusk",       x = 0.576257, y = 0.313388 },
             { name = "Charlga Razorflank",     x = 0.221799, y = 0.313207 },
             { name = "Agathelos the Raging",  x = 0.082993, y = 0.686818 },
+            { name = "Blind Hunter",           x = 0.087099, y = 0.486887 },
         },
     },
 
@@ -1054,7 +1055,7 @@ FDJ.DUNGEON_MAPS = {
 
 
 
-        floors = { { uiMapID = 235, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s1", x0 = 0.5968, y0 = 0.6586, x1 = 0.6208, y1 = 0.7066 } } } },
+        floors = { { uiMapID = 235, tiles = "Interface\\WorldMap\\DireMaul\\DireMaul1_", patches = { { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s1", x0 = 0.5968, y0 = 0.6586, x1 = 0.6208, y1 = 0.7066 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s2", x0 = 0.286427, y0 = 0.215569, x1 = 0.350299, y1 = 0.311377 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s3", x0 = 0.286427, y0 = 0.452096, x1 = 0.350299, y1 = 0.547904 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s4", x0 = 0.231537, y0 = 0.523952, x1 = 0.295409, y1 = 0.619760 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s5", x0 = 0.464072, y0 = 0.733533, x1 = 0.527944, y1 = 0.829341 }, { tex = "Interface\\AddOns\\ForeverDungeonJournal\\Media\\MapPatches\\DireMaul1_s6", x0 = 0.661677, y0 = 0.709581, x1 = 0.725549, y1 = 0.805389 } } } },
         bosses = {
             { name = "Guard Mol'dar",          x = 0.695216, y = 0.760259 },
             { name = "Stomper Kreeg",          x = 0.622367, y = 0.647825 },
@@ -1180,7 +1181,8 @@ FDJ.DUNGEON_MAPS = {
             { name = "Stonespine",           x = 0.649789, y = 0.489622 },
             { name = "Nerub'enkan",          x = 0.572763, y = 0.461689 },
             { name = "Baroness Anastari",    x = 0.745571, y = 0.469158 },
-            { name = "Maleki the Pallid",    x = 0.674264, y = 0.227796 },
+            { name = "Black Guard Swordsmith", x = 0.750868, y = 0.516666 },
+            { name = "Maleki the Pallid",    x = 0.682238, y = 0.202321 },
             { name = "Ramstein the Gorger",  x = 0.456102, y = 0.198334 },
             { name = "Baron Rivendare",      x = 0.372307, y = 0.199161 },
         },
@@ -1383,20 +1385,20 @@ FDJ.DUNGEON_MAPS = {
 
             { x = 0.13574, y = 0.21669, to = 1, angle = 270 },
             { x = 0.12802, y = 0.50657, to = 4, angle = 270, color = { 0.30, 0.60, 1.00 } },
-            { x = 0.34531, y = 0.58506, to = 3, angle = 45, color = { 0.30, 0.60, 1.00 } },
+            { x = 0.38874, y = 0.60105, to = 3, angle = 118, color = { 0.30, 0.60, 1.00 } },
         },
         bosses = {
             { name = "Pyroguard Emberseer",     x = 0.131193, y = 0.289621 },
             { name = "Solakar Flamewreath",     x = 0.226704, y = 0.416644 },
             { name = "Jed Runewatcher",         x = 0.479862, y = 0.438287 },
-            { name = "Goraluk Anvilcrack",      x = 0.430861, y = 0.438426 },
+            { name = "Goraluk Anvilcrack",      x = 0.389866, y = 0.447865 },
             { name = "Gyth",                    x = 0.615955, y = 0.394491 },
             { name = "Warchief Rend Blackhand", x = 0.615629, y = 0.433996 },
             { name = "The Beast",               x = 0.794356, y = 0.506141 },
 
 
             { name = "Lord Valthalak",          x = 0.765196, y = 0.661514 },
-            { name = "General Drakkisath",      x = 0.459642, y = 0.730397 },
+            { name = "General Drakkisath",      x = 0.440776, y = 0.674028 },
         },
     },
     ["Sunken Temple"] = {
@@ -2065,6 +2067,7 @@ FDJ.PlaceNoteImage = function(image, cursorY)
     cursorY = cursorY or 0
     if not frame or not frame.questDetailContent then return cursorY end
     local box = frame.questNoteImage
+    if box and box.tail then box.tail:Hide() end
     if type(image) ~= "table" or type(image.file) ~= "string" then
         if box then box:Hide() end
         return cursorY
@@ -2082,7 +2085,8 @@ FDJ.PlaceNoteImage = function(image, cursorY)
     local size = tonumber(image.size) or 190
     local width = math.max(120, (frame.questDetailContent:GetWidth() or 360) - 8)
     box.art:SetTexture(image.file)
-    box.art:SetSize(size, size)
+    local tall = tonumber(image.height) or size
+    box.art:SetSize(size, tall)
 
 
 
@@ -2125,14 +2129,36 @@ FDJ.PlaceNoteImage = function(image, cursorY)
     local captionHeight = caption ~= "" and ((box.caption:GetStringHeight() or 14) + 4) or 0
     box:ClearAllPoints()
     box:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -(cursorY + 6))
-    box:SetSize(width, size + captionHeight)
+    box:SetSize(width, tall + captionHeight)
     box.fdjY = cursorY + 6
     box:SetScript("OnUpdate", nil)
     box:SetAlpha(1)
     box:Show()
-    return cursorY + 6 + size + captionHeight + 12
+    return cursorY + 6 + tall + captionHeight + 12
 end
 
+
+FDJ.PlaceNoteTail = function(text, cursorY)
+    local box = frame and frame.questNoteImage
+    if not box or not box:IsShown() or type(text) ~= "string" or text == "" then return cursorY end
+    if not box.tail then
+        box.tail = box:CreateFontString(nil, "OVERLAY")
+        box.tail:SetJustifyH("LEFT")
+        box.tail:SetJustifyV("TOP")
+        box.tail:SetWordWrap(true)
+    end
+    local t = box.tail
+    local font, height, flags
+    if frame.questNotesText and frame.questNotesText.GetFont then font, height, flags = frame.questNotesText:GetFont() end
+    if font then t:SetFont(font, height or 12, flags) else t:SetFontObject("GameFontHighlight") end
+    t:SetTextColor(0.10, 0.065, 0.025)
+    t:SetWidth((frame.questNotesText and frame.questNotesText:GetWidth()) or 365)
+    t:ClearAllPoints()
+    t:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -cursorY)
+    t:SetText(text)
+    t:Show()
+    return cursorY + (t:GetStringHeight() or 14)
+end
 
 FDJ.ReapplyDungeonFade = function()
     if frame then FDJ.ShowDungeonFade(frame.questDungeonFadeWanted) end
@@ -7619,6 +7645,15 @@ local function MakeQuestButton(parent)
     return button
 end
 
+function FDJ.SpellCardClick(self)
+    if not (self and self.spellID) then return end
+    if not (IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink) then return end
+    local link
+    if C_Spell and type(C_Spell.GetSpellLink) == "function" then link = C_Spell.GetSpellLink(self.spellID) end
+    if not link and type(GetSpellLink) == "function" then link = GetSpellLink(self.spellID) end
+    if link then ChatEdit_InsertLink(link) end
+end
+
 local function MakeQuestRewardButton(parent)
     local button = CreateFrame("Button", nil, parent, "BackdropTemplate")
     button:SetSize(176, 46)
@@ -7647,6 +7682,13 @@ local function MakeQuestRewardButton(parent)
         if not self.item then return end
         self.fdjHoverColor = { 0.30, 0.22, 0.10 }
         self:SetBackdropColor(0.30, 0.22, 0.10, 1)
+        if self.item.page then
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetText(BossName(self.item[2]), 1, 1, 1)
+            GameTooltip:AddLine(L("TRACK_CLICK"), 0.1, 1, 0.1)
+            GameTooltip:Show()
+            return
+        end
         ShowItemTooltip(self)
     end)
 
@@ -7672,6 +7714,17 @@ local function MakeQuestRewardButton(parent)
     button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     button:SetScript("OnClick", function(self, mouseButton)
         if not self.item then return end
+        if self.item.page == "recipes" then
+            local dn = selectedDungeon
+            for index, boss in ipairs((DB[dn] and DB[dn].bosses) or {}) do
+                if boss.recipeTab then
+                    if GameTooltip then GameTooltip:Hide() end
+                    if FDJ.OpenBossPage then FDJ.OpenBossPage(dn, index) end
+                    return
+                end
+            end
+            return
+        end
         if not self.item[1] or self.item[1] <= 0 then return end
 
 
@@ -9129,6 +9182,7 @@ FDJ.PlaceItemLocationHint = function(img, show)
     if frame.questRequiredItemButton then frame.questRequiredItemButton.fdjNoteImageClick = nil end
     for _, card in ipairs(frame.questStepItemButtons or {}) do card.fdjNoteImageClick = nil end
     if not show or type(img) ~= "table" or not frame.questDetailContent then return end
+    if img.noHint then return end
 
     local want = type(img.marks) == "table" and type(img.marks[1]) == "table" and tonumber(img.marks[1].item) or nil
 
@@ -11692,6 +11746,8 @@ RefreshQuestDetail = function()
     if (noteText and noteText ~= "") or quest.leadsToQuestLink or noteQuestLink or quest.noteImage then
         cursorY = cursorY + 13
         cursorY = PlaceHeader(frame.questNotesHeader, cursorY)
+        local imageFirst = type(quest.noteImage) == "table" and quest.noteImage.aboveLinks and noteQuestLink and true or false
+        local noteTail
 
         if noteText and noteText ~= "" then
             frame.questNotesText:ClearAllPoints()
@@ -11704,6 +11760,10 @@ RefreshQuestDetail = function()
                     local colored = string.format("|cff%02x%02x%02x%s|r", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5), tostring(GetLoadedQuestTitle(nq.id, nq.name)))
                     text = text:gsub("{quest}", function() return colored end)
                 end
+                if imageFirst and type(text) == "string" then
+                    local head, last = text:match("^(.-)\n\n([^\n]+)$")
+                    if head and last then text, noteTail = head, last end
+                end
                 frame.questNotesText:SetText(text)
             end
             frame.questNotesText:SetTextColor(0.10, 0.065, 0.025)
@@ -11714,6 +11774,10 @@ RefreshQuestDetail = function()
             frame.questNotesText:Hide()
         end
 
+        if imageFirst then
+            cursorY = FDJ.PlaceNoteImage(quest.noteImage, cursorY + 7)
+            cursorY = FDJ.PlaceNoteTail(noteTail, cursorY)
+        end
         local noteLink = noteQuestLink
         local leadsLink = quest.leadsToQuestLink
         if (noteLink or leadsLink) and frame.questLeadsToButton then
@@ -11835,8 +11899,10 @@ RefreshQuestDetail = function()
             end
             cursorY = cursorY + rowsUsed * 54
         end
-        if quest.noteImage then cursorY = cursorY + 7 end
-        cursorY = FDJ.PlaceNoteImage(quest.noteImage, cursorY)
+        if not imageFirst then
+            if quest.noteImage then cursorY = cursorY + 7 end
+            cursorY = FDJ.PlaceNoteImage(quest.noteImage, cursorY)
+        end
     else
         frame.questNotesHeader:Hide()
         frame.questNotesText:SetText("")
@@ -11860,6 +11926,13 @@ RefreshQuestDetail = function()
 
     local rewardY = cursorY + 12
     local rewardItems = quest.rewardItems or {}
+    if quest.rewardCache or quest.leadsToItem then
+        local list = {}
+        for _, item in ipairs(rewardItems) do list[#list + 1] = item end
+        if quest.leadsToItem then list[#list + 1] = quest.leadsToItem end
+        if quest.rewardCache then list[#list + 1] = quest.rewardCache end
+        rewardItems = list
+    end
 
 
 
@@ -11873,6 +11946,9 @@ RefreshQuestDetail = function()
         if frame.questRewardTBD then frame.questRewardTBD:Hide() end
         if frame.questXPReward then frame.questXPReward:Hide() end
         if frame.questMoneyReward then frame.questMoneyReward:Hide() end
+        if frame.questRewardSpellLabel then frame.questRewardSpellLabel:Hide() end
+        if frame.questRewardSpellButton then frame.questRewardSpellButton.spellID = nil frame.questRewardSpellButton:Hide() end
+        if frame.questRewardLeadsButton then frame.questRewardLeadsButton.link = nil frame.questRewardLeadsButton:Hide() end
         FDJ.LayoutRepPills({}, cursorY, 0)
         frame.questRewardSummary:SetText("")
         local totalHeight = cursorY + 18
@@ -11888,7 +11964,7 @@ RefreshQuestDetail = function()
     if quest.rewardHeader and quest.rewardHeader ~= "" then
 
         frame.questRewardHeader:SetText("|cffffd36b" .. (QuestField(quest.id, "rewardHeader", quest.rewardHeader) or quest.rewardHeader) .. "|r")
-    elseif #rewardItems > 0 then
+    elseif #rewardItems - (quest.leadsToItem and 1 or 0) > 0 then
         if quest.rewardChoice and #rewardItems > 1 then
             frame.questRewardHeader:SetText("|cffffd36b" .. L("CHOOSE_ONE_REWARD") .. "|r")
         else
@@ -11906,13 +11982,15 @@ RefreshQuestDetail = function()
 
 
 
-    if quest.rewardsTBD then
+    if quest.rewardsTBD or quest.rewardsNote then
         if not frame.questRewardTBD then
             frame.questRewardTBD = frame.questDetailContent:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
             frame.questRewardTBD:SetJustifyH("LEFT")
         end
-        frame.questRewardTBD:SetText(L("REWARD_TBD"))
+        frame.questRewardTBD:SetText(quest.rewardsTBD and L("REWARD_TBD") or FreeText(quest.rewardsNote))
         FDJ.WarningFont(frame.questRewardTBD)
+        frame.questRewardTBD:SetWidth(detailWidth)
+        if frame.questRewardTBD.SetWordWrap then frame.questRewardTBD:SetWordWrap(true) end
         frame.questRewardTBD:ClearAllPoints()
         frame.questRewardTBD:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -firstRewardY)
         frame.questRewardTBD:Show()
@@ -11948,7 +12026,7 @@ RefreshQuestDetail = function()
             else
                 r, g, b = QualityColor(item[3] or 3)
             end
-            button.name:SetText((itemName or item[2]) .. ((type(item[4]) == "number" and item[4] > 1) and (" \195\151" .. item[4]) or ""))
+            button.name:SetText((itemName or (item.page and BossName(item[2])) or item[2]) .. ((type(item[4]) == "number" and item[4] > 1) and (" \195\151" .. item[4]) or ""))
             button.name:SetTextColor(r, g, b)
             button:SetBackdropColor(unpack(theme.lootRow))
             button:SetBackdropBorderColor(unpack(theme.border))
@@ -11974,6 +12052,92 @@ RefreshQuestDetail = function()
     local summaryY = firstRewardY
     if #rewardItems > 0 then
         summaryY = firstRewardY + rowsUsed * 54 + 4
+    end
+    if frame.questRewardSpellLabel then frame.questRewardSpellLabel:Hide() end
+    if frame.questRewardSpellButton then frame.questRewardSpellButton.spellID = nil frame.questRewardSpellButton:Hide() end
+    if frame.questRewardLeadsButton then frame.questRewardLeadsButton.link = nil frame.questRewardLeadsButton:Hide() end
+    local rewardSpell = type(quest.rewardSpell) == "table" and tonumber(quest.rewardSpell[1]) or nil
+    if rewardSpell then
+        if not frame.questRewardSpellLabel then
+            frame.questRewardSpellLabel = frame.questDetailContent:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontBlack")
+            frame.questRewardSpellLabel:SetJustifyH("LEFT")
+        end
+        local LEARN = { enUS = "You will learn:", deDE = "Ihr erlernt:", frFR = "Vous apprendrez :", esES = "Aprenderás:",
+            itIT = "Imparerai:", ptBR = "Você aprenderá:", ruRU = "Вы изучите:", koKR = "배우게 될 주문:",
+            zhCN = "你将学会：", zhTW = "你將學會：" }
+        local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
+        frame.questRewardSpellLabel:SetText(LEARN[lang == "esMX" and "esES" or lang] or LEARN.enUS)
+        frame.questRewardSpellLabel:ClearAllPoints()
+        frame.questRewardSpellLabel:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -summaryY)
+        frame.questRewardSpellLabel:Show()
+        summaryY = summaryY + 20
+        local b = frame.questRewardSpellButton
+        if not b then
+            b = CreateFrame("Button", nil, frame.questDetailContent, "BackdropTemplate")
+            SetBackdrop(b, "Interface\\Buttons\\WHITE8X8", "Interface\\Tooltips\\UI-Tooltip-Border", 9, 2)
+            b.icon = b:CreateTexture(nil, "ARTWORK")
+            b.icon:SetSize(34, 34)
+            b.icon:SetPoint("LEFT", 6, 0)
+            b.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+            b.name = b:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormalSmall")
+            b.name:SetPoint("LEFT", b.icon, "RIGHT", 8, 0)
+            b.name:SetPoint("RIGHT", -6, 0)
+            b.name:SetJustifyH("LEFT")
+            b:SetScript("OnEnter", function(self)
+                if not (self.spellID and GameTooltip) then return end
+                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+                local ok = GameTooltip.SetSpellByID and pcall(GameTooltip.SetSpellByID, GameTooltip, self.spellID)
+                if not ok then GameTooltip:SetText(self.name:GetText() or "", 1, 1, 1) end
+                GameTooltip:Show()
+            end)
+            b:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+            b:SetScript("OnClick", function(self) FDJ.SpellCardClick(self) end)
+            frame.questRewardSpellButton = b
+        end
+        b.spellID = rewardSpell
+        local spellName, icon
+        if C_Spell and type(C_Spell.GetSpellName) == "function" then spellName = C_Spell.GetSpellName(rewardSpell) end
+        if not spellName and type(GetSpellInfo) == "function" then
+            local n, _, i = GetSpellInfo(rewardSpell)
+            spellName, icon = n, i
+        end
+        if not icon and C_Spell and type(C_Spell.GetSpellTexture) == "function" then icon = C_Spell.GetSpellTexture(rewardSpell) end
+        if not icon and type(GetSpellTexture) == "function" then icon = GetSpellTexture(rewardSpell) end
+        b.icon:SetTexture(icon or quest.rewardSpell[3] or "Interface\\Icons\\INV_Misc_QuestionMark")
+        b.name:SetText(spellName or quest.rewardSpell[2] or "")
+        b.name:SetTextColor(1.00, 0.82, 0.00)
+        b:SetSize(rewardWidth, 44)
+        b:SetBackdropColor(unpack(theme.lootRow))
+        b:SetBackdropBorderColor(unpack(theme.border))
+        b:ClearAllPoints()
+        b:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -summaryY)
+        b:Show()
+        summaryY = summaryY + 50
+    end
+    local rewardLeads = type(quest.rewardLeadsTo) == "table" and quest.rewardLeadsTo or nil
+    if rewardLeads then
+        local lb = frame.questRewardLeadsButton
+        if not lb then
+            lb = CreateFrame("Button", nil, frame.questDetailContent, "UIPanelButtonTemplate")
+            if FDJ.OwnFonts then FDJ.OwnFonts(lb) end
+            lb:SetSize(270, 24)
+            lb:SetScript("OnClick", function(self)
+                local link = self.link
+                if not link then return end
+                if link.chain and FDJ.OpenQuestChainStep then
+                    FDJ.OpenQuestChainStep(link.dungeon or selectedDungeon, link.chain, link.id)
+                elseif FDJ.OpenQuestPage then
+                    FDJ.OpenQuestPage(link.dungeon or selectedDungeon, link.id)
+                end
+            end)
+            frame.questRewardLeadsButton = lb
+        end
+        lb.link = rewardLeads
+        lb:SetText(L("LEADS_TO", QuestField(rewardLeads.id, "name", rewardLeads.name or L("NEXT_QUEST"))))
+        lb:ClearAllPoints()
+        lb:SetPoint("TOPLEFT", frame.questDetailContent, "TOPLEFT", 0, -summaryY)
+        lb:Show()
+        summaryY = summaryY + 31
     end
 
     local xp = GetLiveQuestXP(quest)
@@ -18895,6 +19059,7 @@ local function CreateMainFrame()
     frame.questNoteSpellButton:SetScript("OnLeave", function()
         if GameTooltip then GameTooltip:Hide() end
     end)
+    frame.questNoteSpellButton:SetScript("OnClick", function(self) FDJ.SpellCardClick(self) end)
     frame.questNoteSpellButton:Hide()
 
     frame.noQuestMessage = questInset:CreateFontString(nil, "OVERLAY")

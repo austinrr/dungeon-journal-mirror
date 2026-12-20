@@ -762,14 +762,36 @@ local function SameName(text)
 end
 
 
+
+
+
+
+
+
+
+local ENCOUNTER_ORDER = {
+    HYJAL = { "Bandalar", "Old Gloomlurker", "Time-Lost Battalion", "Sylvestris Dusksong", "Anara Chillwind",
+        "Elder Minderel", "Tracker Stillwind", "Ancient of Decay", "Gharalis the Abyssal", "Kathris the Haunted",
+        "Council of Thorns", "Nythus the Dreambound", "The Wild King" },
+
+
+    BARROW = { "Chillhowl", "Well of Sorrow", "Amethrax", "Khalith the Dreadspinner", "Elder Tangleclaw",
+        "Ravus and Darlissa", "Del'lynar Songwood", "Sonya Darkhallow" },
+    ONYXIA = { "Onyxia" },
+}
+
+
 local function SavedOf(raid)
     local out = {}
     if type(GetNumSavedInstances) ~= "function" or type(GetSavedInstanceInfo) ~= "function" then return out end
-    local names = {}
+    local names, others = {}, {}
     for _, list in pairs(NAMES) do
-        local n = SameName(list[raid.key])
-        if n then names[n] = true end
+        for key, n in pairs(list) do
+            n = SameName(n)
+            if n then if key == raid.key then names[n] = true else others[n] = true end end
+        end
     end
+    local order = ENCOUNTER_ORDER[raid.key]
     local okN, count = pcall(GetNumSavedInstances)
     count = okN and tonumber(count) or 0
     for i = 1, count do
@@ -777,7 +799,10 @@ local function SavedOf(raid)
 
 
         local name, reset, locked = info[2], tonumber(info[4]), info[6]
-        if info[1] and locked == true and (not reset or reset > 0) and names[SameName(name) or ""] then
+        local key = SameName(name) or ""
+        local shape = order ~= nil and info[9] == true and tonumber(info[10]) == raid.size
+            and tonumber(info[12]) == #order and not others[key]
+        if info[1] and locked == true and (not reset or reset > 0) and (names[key] or shape) then
             out[#out + 1] = { i, tonumber(info[12]) or 0, tonumber(info[13]) or 0 }
         end
     end
@@ -808,11 +833,10 @@ local GAME_NAMES = {
     ["Sylvestris Dusksong"] = { "Sylvestris and Stormwraith" },
     ["Anara Chillwind"] = { "Priestess of the Eclipse" },
     ["Elder Minderel"] = { "The Restoration of Ala'ro" },
-}
-local ENCOUNTER_ORDER = {
-    HYJAL = { "Bandalar", "Old Gloomlurker", "Time-Lost Battalion", "Sylvestris Dusksong", "Anara Chillwind",
-        "Elder Minderel", "Tracker Stillwind", "Ancient of Decay", "Gharalis the Abyssal", "Kathris the Haunted",
-        "Council of Thorns", "Nythus the Dreambound", "The Wild King" },
+
+
+
+    ["Ravus and Darlissa"] = { "Torment of the Sayaad" },
 }
 function FDJ.RaidWeekKilledBosses(page)
     local raid
@@ -848,18 +872,19 @@ function FDJ.RaidWeekKilledBosses(page)
     for _, s in ipairs(SavedOf(raid)) do
 
 
-        local found, agree = {}, (order ~= nil and s[2] == #order)
+        local byPlace = order ~= nil and s[2] == #order
         for j = 1, s[2] do
             local ok, bossName, _, isKilled = pcall(GetSavedInstanceEncounterInfo, s[1], j)
-            local key = ok and SameName(bossName)
-            local english = key and Match(key) or nil
-            if english and order and order[j] ~= english then agree = false end
-            found[j] = { english = english, killed = ok and isKilled }
-        end
-        for j = 1, s[2] do
-            local f = found[j]
-            local english = f.english or (agree and order[j]) or nil
-            if f.killed and english then killed[english] = true end
+            if ok and isKilled then
+                local english
+                if byPlace then
+                    english = order[j]
+                else
+                    local key = SameName(bossName)
+                    english = key and Match(key) or nil
+                end
+                if english then killed[english] = true end
+            end
         end
     end
     return killed
@@ -1895,6 +1920,7 @@ do
 
 
 
+
             {278464, "Gloves of Bitter Service", "Hands, Leather", 4},
             {278394, "Drake Root Pauldrons", "Shoulder, Plate", 4},
             {266151, "Twisted Bough of the World Tree", "Two-Hand, Staff", 4},
@@ -1907,6 +1933,7 @@ do
 
             {278444, "Boots of Emerald Lightning", "Feet, Mail", 4},
             {278476, "Bark of the Scale", "Trinket", 4},
+            {278441, "Dreamless Sky Epaulets", "Shoulder, Cloth", 4},
 
             {278448, "Lucid Slumber Leggings", "Legs, Cloth", 4},
         },
@@ -2030,6 +2057,7 @@ do
             {278945, "The Uncertain Circle", "Finger", 4},
             {278665, "Riftbite", "One-Hand, Axe", 4},
             {279499, "Paradox Band", "Finger", 4},
+            {278971, "Gloves of Distant Self", "Hands, Cloth", 4},
         },
 
 
@@ -2072,6 +2100,10 @@ do
 
             {278979, "Warden's Resolve", "Chest, Plate", 4},
             {278980, "Hunter's Trophy", "Neck", 4},
+
+
+            {278978, "Bracers of Unending Watch", "Wrist, Mail", 4},
+            {279503, "Talons of the Iron Raven", "Hands, Leather", 4},
         },
 
 
@@ -2093,6 +2125,25 @@ do
 
 
             {278926, "Fallen World Girdle", "Waist, Plate", 4},
+
+
+            {278970, "Legwraps of Gathering Flame", "Legs, Cloth", 4},
+            {278986, "Defiance Waistcord", "Waist, Cloth", 4},
+
+
+
+            {278973, "Warhide Vest", "Chest, Mail", 4},
+
+
+            {278922, "Legion Commander Mantle", "Shoulder, Cloth", 4},
+            {278613, "Pit Lord Pauldrons", "Shoulder, Plate", 4},
+            {278925, "Skullforged Pauldrons", "Shoulder, Mail", 4},
+            {278917, "Drape of the Black March", "Back", 4},
+            {278956, "Doomseer Breastplate", "Chest, Plate", 4},
+            {278655, "Felclaw Gauntlets", "Hands, Mail", 4},
+            {278990, "Left Tusk of Umbrinoth", "Trinket", 4},
+            {280573, "Right Tusk of Umbrinoth", "Trinket", 4},
+            {278678, "Drazhuul, Harvester of Empires", "Two-Hand, Polearm", 4},
         },
         ["Sylvestris Dusksong"] = {
             {278219, "Featherstorm Longbow", "Ranged, Bow", 4},
@@ -2213,9 +2264,6 @@ do
             {278430, "Rothide Handguards", "Hands, Leather", 4},
             {278433, "Loop of Lingering Echoes", "Finger", 4},
             {278438, "Soulwake Gauntlets", "Hands, Mail", 4},
-
-
-            {278441, "Dreamless Sky Epaulets", "Shoulder, Cloth", 4},
         },
 
 
@@ -2686,7 +2734,7 @@ do
             {18291, "Schematic: Force Reactive Disk", "Recipe, Engineering", 3},
             {278992, "Barrow Bastion", "Off Hand, Shield", 4},
             {279512, "Ring of Feral Hunger", "Finger", 4},
-            {278991, "Ancient Verdict", "Two-Hand, Mace", 4, "Enslaved Felhunter"},
+            {278991, "Ancient Verdict", "Two-Hand, Mace", 4},
         },
         ["Hyjal Summit"] = {
             {279516, "Overgrowth Leggings", "Legs", 4},
@@ -3331,6 +3379,13 @@ do
                 "Jereman, nach Bandalar", "Jereman, après Bandalar", "Jereman, tras Bandalar",
                 "Jereman, dopo Bandalar", "Jereman, depois de Bandalar", "Jereman, после Бандалара",
                 "Jereman, 반달라 처치 후", "Jereman，击败班达拉尔之后", "Jereman，擊敗班達拉爾之後",
+            },
+
+
+            turnin = {
+                "Jereman, bei Rootspire", "Jereman, à Rootspire", "Jereman, en Rootspire",
+                "Jereman, a Rootspire", "Jereman, em Rootspire", "Jereman, у Rootspire",
+                "Jereman, Rootspire", "Jereman，Rootspire", "Jereman，Rootspire",
             },
         },
         [99600] = {

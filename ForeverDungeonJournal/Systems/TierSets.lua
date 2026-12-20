@@ -639,7 +639,7 @@ end
 
 local function MakeCell(parent)
     local cell = CreateFrame("Button", nil, parent)
-    cell:RegisterForClicks("LeftButtonUp")
+    cell:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     cell.border = cell:CreateTexture(nil, "BORDER")
     cell.border:SetSize(ICON_SIZE + 4, ICON_SIZE + 4)
     cell.border:SetPoint("TOP", 0, 0)
@@ -703,7 +703,16 @@ local function MakeCell(parent)
         if FDJ.GameTooltipShiftCompare then FDJ.GameTooltipShiftCompare(self) end
     end)
     cell:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-    cell:SetScript("OnClick", function(self)
+    cell:SetScript("OnClick", function(self, button)
+        if button == "RightButton" then
+            if not (self.itemID and FDJ.ItemFavouriteMenuByID) then return end
+            local source = self.sources and self.sources[1]
+            local dungeon = source and FDJ.DB and FDJ.DB[source.dungeon]
+            local boss = dungeon and dungeon.bosses and dungeon.bosses[source.index]
+            local from = boss and boss.name or (self.questIndex and QuestTitle and QuestTitle(self.questIndex)) or nil
+            FDJ.ItemFavouriteMenuByID(self, self.itemID, source and source.dungeon or L("TIER_TITLE"), from)
+            return
+        end
         if IsModifiedClick and IsModifiedClick() and HandleModifiedItemClick then
             local link = ItemLink(self.itemID)
             if link then HandleModifiedItemClick(link) end

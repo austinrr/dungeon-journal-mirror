@@ -405,6 +405,31 @@ function FDJ.ShowItemFavouriteMenu(owner, item, dungeonName, bossName, quest)
     ArmFavouriteMenuDismiss()
 end
 
+
+
+
+
+function FDJ.ItemFavouriteMenuByID(owner, itemID, sourceName, bossName, quest)
+    itemID = tonumber(itemID)
+    if not (owner and itemID) then return end
+    local name, quality, slot
+    if C_Item then
+        if type(C_Item.GetItemNameByID) == "function" then name = C_Item.GetItemNameByID(itemID) end
+        if type(C_Item.GetItemQualityByID) == "function" then quality = C_Item.GetItemQualityByID(itemID) end
+        if type(C_Item.GetItemInfoInstant) == "function" then
+            local ok, _, _, _, equipLoc = pcall(C_Item.GetItemInfoInstant, itemID)
+            if ok and type(equipLoc) == "string" and equipLoc ~= "" and type(_G[equipLoc]) == "string" then slot = _G[equipLoc] end
+        end
+    end
+    if not name and type(GetItemInfo) == "function" then
+        local n, _, q = GetItemInfo(itemID)
+        name, quality = n, quality or q
+    end
+    if GameTooltip then GameTooltip:Hide() end
+    if FDJ.HideJournalItemTooltip then FDJ.HideJournalItemTooltip() end
+    FDJ.ShowItemFavouriteMenu(owner, { itemID, name, slot, quality }, sourceName, bossName, quest)
+end
+
 local function OpenFavouriteSource(fav)
     if type(fav) ~= "table" or not fav.dungeon or not fav.id then return end
     local dungeon = FDJ.DB and FDJ.DB[fav.dungeon]

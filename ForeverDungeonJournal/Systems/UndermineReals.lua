@@ -533,7 +533,7 @@ local function CratePopup(row)
             line:SetHeight(18)
             line:SetPoint("TOPLEFT", 10, -30 - (i - 1) * 19)
             line:SetPoint("RIGHT", -10, 0)
-            line:RegisterForClicks("LeftButtonUp")
+            line:RegisterForClicks("LeftButtonUp", "RightButtonUp")
             line.icon = line:CreateTexture(nil, "ARTWORK")
             line.icon:SetSize(16, 16)
             line.icon:SetPoint("LEFT", 0, 0)
@@ -564,7 +564,11 @@ local function CratePopup(row)
                 GameTooltip:Show()
             end)
             line:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-            line:SetScript("OnClick", function(self)
+            line:SetScript("OnClick", function(self, button)
+                if button == "RightButton" then
+                    if FDJ.ItemFavouriteMenuByID then FDJ.ItemFavouriteMenuByID(self, self.entry[1], FDJ.UndermineRealName()) end
+                    return
+                end
                 if IsModifiedClick and IsModifiedClick() and HandleModifiedItemClick then
                     local _, link = ItemData(self.entry[1])
                     if link then HandleModifiedItemClick(link) end
@@ -615,7 +619,7 @@ end
 local function MakeRewardRow(parent)
     local row = CreateFrame("Button", nil, parent, "BackdropTemplate")
     row:SetHeight(ROW_H)
-    row:RegisterForClicks("LeftButtonUp")
+    row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     row:SetBackdrop({ bgFile = WHITE, edgeFile = EDGE, edgeSize = 10, insets = { left = 2, right = 2, top = 2, bottom = 2 } })
     row.icon = row:CreateTexture(nil, "ARTWORK")
     row.icon:SetSize(38, 38)
@@ -660,8 +664,12 @@ local function MakeRewardRow(parent)
     end)
     row:SetScript("OnHide", function(self) self.fdjHover = nil end)
 
-    row:SetScript("OnClick", function(self)
+    row:SetScript("OnClick", function(self, button)
         if not self.itemID then return end
+        if button == "RightButton" then
+            if FDJ.ItemFavouriteMenuByID then FDJ.ItemFavouriteMenuByID(self, self.itemID, FDJ.UndermineRealName()) end
+            return
+        end
         if IsModifiedClick and IsModifiedClick() and HandleModifiedItemClick then
             local _, link = ItemData(self.itemID)
             if link then HandleModifiedItemClick(link) end

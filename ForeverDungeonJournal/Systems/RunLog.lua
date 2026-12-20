@@ -3113,10 +3113,10 @@ function FDJ.RunLogRunNames(run)
 end
 
 
-function FDJ.RunLogEndReset(test)
+function FDJ.RunLogEndReset(test, evenCurrent)
     local ended = {}
     for _, run in ipairs(Store().runs) do
-        if not run.closed and run ~= current and test(run) then ended[#ended + 1] = run end
+        if not run.closed and (evenCurrent or run ~= current) and test(run) then ended[#ended + 1] = run end
     end
     for _, run in ipairs(ended) do
         run.resetAt = Now()
@@ -3135,15 +3135,70 @@ local function NamedTest(name)
     end
 end
 
+
+
+
+
+
+
+
+
+
+
+
+
+local RESET_WINDOW = 10
+local resetAskedAt
+local resetFailPatterns
+local function ResetFailedName(text)
+    if not resetFailPatterns then
+        resetFailPatterns = {}
+        for _, key in ipairs({ "INSTANCE_RESET_FAILED", "INSTANCE_RESET_FAILED_OFFLINE", "INSTANCE_RESET_FAILED_ZONING" }) do
+            local p = MakePattern(_G[key], false)
+            if p then resetFailPatterns[#resetFailPatterns + 1] = p end
+        end
+    end
+    for _, p in ipairs(resetFailPatterns) do
+        local args = Match(p, text)
+        if args and args[1] then return Lower(args[1]) end
+    end
+    return nil
+end
+if type(hooksecurefunc) == "function" and type(ResetInstances) == "function" then
+    hooksecurefunc("ResetInstances", function() resetAskedAt = Now() end)
+end
+
 local function OnInstanceReset(text)
     text = Plain(text)
     if type(text) ~= "string" then return end
+    local mine = resetAskedAt and (Now() - resetAskedAt) <= RESET_WINDOW
+    if mine then
+        local log = Store()
+        log.resetLines = type(log.resetLines) == "table" and log.resetLines or {}
+        table.insert(log.resetLines, { t = Now(), text = text, inside = inside and true or nil, run = current and current.id or nil })
+        while #log.resetLines > 10 do table.remove(log.resetLines, 1) end
+    end
     local args = Match(Patterns().reset, text)
-    local name = args and Lower(args[1])
-    if not name then return end
-    FDJ.RunLogEndReset(NamedTest(name))
+    local failedName = not args and ResetFailedName(text)
+    local name = (args and Lower(args[1])) or failedName
+    local test = name and NamedTest(name)
+    if not test and mine then
 
-    if FDJ.EndBlankRun then FDJ.EndBlankRun(NamedTest(name)) end
+        local low = Lower(text)
+        if low then
+            test = function(run)
+                for _, n in ipairs(FDJ.RunLogRunNames(run)) do
+                    if low:find(n, 1, true) then return true end
+                end
+                return false
+            end
+        end
+    end
+    if not test then return end
+
+    FDJ.RunLogEndReset(test, mine and not failedName)
+
+    if FDJ.EndBlankRun then FDJ.EndBlankRun(test) end
 end
 
 

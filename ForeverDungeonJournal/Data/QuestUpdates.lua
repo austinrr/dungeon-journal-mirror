@@ -1899,6 +1899,17 @@ do
         if t and t.EXTREMELY_RARE_DROP == nil then t.EXTREMELY_RARE_DROP = text end
     end
 end
+do
+    local texts = {
+        enUS = "Rare drop", deDE = "Seltene Beute", frFR = "Butin rare", esES = "Botín raro", esMX = "Botín raro",
+        itIT = "Bottino raro", ptBR = "Saque raro", ruRU = "Редкая добыча", koKR = "드문 전리품",
+        zhCN = "稀有掉落", zhTW = "稀有掉落",
+    }
+    for locale, text in pairs(texts) do
+        local t = FDJ.Locales and FDJ.Locales[locale]
+        if t and t.RARE_DROP == nil then t.RARE_DROP = text end
+    end
+end
 
 
 do
@@ -2909,6 +2920,7 @@ end
 
 FDJ.FOREVER_QUEST_XP_FALLBACK[8258] = 19900
 FDJ.FOREVER_QUEST_XP_FALLBACK[97169] = 19900
+FDJ.FOREVER_QUEST_XP_FALLBACK[97185] = 19900
 
 
 
@@ -3515,7 +3527,7 @@ do
         pickup = "Jarkal Mossmeld, Kargath, Badlands (2.6, 46.0)",
         turnin = "Dran Droffers, The Drag, Orgrimmar (59.4, 36.8)",
         map = JARKAL, turninMap = DRAN,
-        providedItem = { 0, "Necklace and Gem Salvage", 1, "Given by Jarkal Mossmeld when you accept the quest" },
+        providedItem = { 7887, "Necklace and Gem Salvage", 1, "Given by Jarkal Mossmeld when you accept the quest" },
     }
     Insert("Uldaman", 2339, {
         id = 2341, name = "Necklace Recovery, Take 3", faction = "Horde", level = 44, requires = 37,
@@ -8522,7 +8534,7 @@ do
 
     for _, id in ipairs({
         4974, 6569, 4903, 4734, 4735, 1109, 93404, 7629, 7642, 5463, 7643, 5382,
-        5515, 5384, 4241, 3527, 3528, 78261, 78676, 79946, 79963
+        5515, 5384, 4241, 3527, 3528, 78261, 78676, 79946, 79963, 97179, 97182
     }) do
         if D[id] then D[id].objectiveInDungeon = true end
     end

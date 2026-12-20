@@ -10356,6 +10356,28 @@ do
             "伊兰尼库斯的阴影掉落",
             "伊蘭尼庫斯的陰影掉落",
         },
+        ["Leads to a follow-up, which will grant you the UBRS key"] = {
+            "Führt zu einer Folgequest, die euch den UBRS-Schlüssel gibt",
+            "Mène à une suite qui vous donnera la clé de l'UBRS",
+            "Lleva a una continuación que te dará la llave de UBRS",
+            "Porta a un seguito che ti darà la chiave dell'UBRS",
+            "Leva a uma continuação que dará a chave da UBRS",
+            "Ведёт к продолжению, которое даст ключ от Верхней части пика Черной горы",
+            "검은바위 첨탑 상층 열쇠를 주는 후속 퀘스트로 이어집니다",
+            "通往一个后续任务，它会给你黑石塔上层的钥匙",
+            "通往一個後續任務，它會給你黑石塔上層的鑰匙",
+        },
+        ["Rare drop in Dire Maul; also tradeable"] = {
+            "Seltene Beute in Düsterbruch; auch handelbar",
+            "Butin rare à Hache-tripes ; s'échange aussi",
+            "Botín raro en La Masacre; también se puede comerciar",
+            "Bottino raro a Dire Maul; anche scambiabile",
+            "Saque raro em Gládio Cruel; também pode ser trocado",
+            "Редкая добыча в Забытом Городе; можно передавать",
+            "혈투의 전장에서 드물게 떨어집니다; 거래도 가능합니다",
+            "在厄运之槌稀有掉落；也可交易",
+            "在厄運之槌稀有掉落；也可交易",
+        },
         ["Drops in Dire Maul; also tradeable"] = {
             "Fällt in Düsterbruch; auch handelbar",
             "Tombe à Hache-tripes ; s'échange aussi",
@@ -10795,6 +10817,17 @@ do
             "분열의 심장 퀘스트를 수락하면 제공됩니다",
             "接受任务“动乱之源”时提供",
             "接受任務「擾亂之心」時提供",
+        },
+        ["Drops from ogres"] = {
+            "Wird von Ogern fallen gelassen",
+            "Butin des ogres",
+            "Lo sueltan los ogros",
+            "Bottino degli ogre",
+            "Saque dos ogros",
+            "Добыча с огров",
+            "오우거에게서 획득",
+            "由食人魔掉落",
+            "由巨魔掉落",
         },
         ["Given by Cyrus Therepentous when you accept the quest"] = {
             "Von Cyrus Therepentous beim Annehmen der Quest erhalten",
@@ -13464,4 +13497,373 @@ do
         target.quests[92401] = target.quests[92401] or {}
         target.quests[92401].note = text
     end
+end
+
+local HORSEPAL = {}
+HORSEPAL.deDE = { quests = {
+    [97185] = { name = "Gerechtigkeit und Vergeltung", objective = "Benutzt das Orakel der Anrufung im Herzen des Kellergewölbes des großen Ossuariums in Scholomance. Damit ruft Ihr die verfluchten Geister, über deren Schicksal Ihr richten müsst. Durch das Besiegen der Geister wird der Todesritter Schattensichel beschworen. Besiegt ihn und holt Euch die verlorene Seele des gefallenen Streitrosses. Gebt den Geist der Vergeltung und das gesegnete und verzauberte Pferdegeschirr Schattensichels gefallenem Streitross.", note = "Paladin-Quest für das Streitross. Räumt Blutrippes Keller im großen Ossuarium, benutzt das Orakel der Anrufung und besiegt die Geister und den Todesritter Schattensichel." },
+    [97174] = { name = "Ein würdiges Unterfangen", objective = "Sprecht mit Danitha Morr in der Bandarionfestung in Tirisfal." },
+    [97175] = { name = "Notwendiges Opfer", objective = "Reist nach Orgrimmar und besorgt Euch Hohepriester Zayus' Weihrauchschwenker. Eine Spende von 150 Gold wird erforderlich sein, um ihn zu bekommen." },
+    [97177] = { name = "Gnadenakt", objective = "Bringt den Weihrauchschwenker zu Danitha Morr in der Bandarionfestung in Tirisfal." },
+    [97176] = { name = "Der Exorzismus des Schreckenstals", objective = "Vertreibt mithilfe des Weihrauchschwenkers die gequälten Geister im Schreckenstal. Wenn Ihr 25 Schreckenstalgeister vernichtet habt, kehrt zu Danitha Morr in der Bandarionfestung in Tirisfal zurück." },
+    [97178] = { name = "Ott aus Tarrens Mühle", objective = "Sprecht mit Ott in Tarrens Mühle im Vorgebirge von Hillsbrad." },
+    [97179] = { name = "Materialsammlung", objective = "Bringt 40 Lagen Runenstoff, 6 Arkanitbarren, 10 Arthas' Tränen, 5 Phiolen Weihwasser aus Stratholme und 150 Gold zu Ott im Vorgebirge von Hillsbrad." },
+    [97180] = { name = "Otts feinste Arbeit", objective = "Bringt das Arkanitpferdegeschirr zur Prüfung zu Danitha Morr in der Bandarionfestung." },
+    [97186] = { name = "Mit Mana angereichertes Pferdefutter", objective = "Treibt 20 angereicherte Manakekse für Nathanos Blightcaller in den Östlichen Pestländern auf. Die Argentumdämmerung ist als alleiniger Händler dieser Kekse bekannt. Zusätzlich müsst Ihr Blightcaller noch 50 Goldstücke für seine Zeit zahlen." },
+    [97182] = { name = "Geschenkte Vergeltung", objective = "Beschafft spezielles Pferdefutter, mit dem man ein Geisterpferd füttern kann. Nathanos Blightcaller in den Östlichen Pestländern könnte Euch ein solches Futter geben. Reist anschließend nach Düsterbruch in Feralas und tötet Tendris Wucherborke. Dies wird den uralten Pferdegeist befreien. Füttert den Geist zur Beruhigung mit dem speziellen Pferdefutter. Gebt dem Pferdegeist schließlich das Arkanitpferdegeschirr und hofft, dass er bereit ist, es zu segnen." },
+    [97183] = { name = "Gesegnetes Arkanitpferdegeschirr", objective = "Kehrt mit dem gesegneten Arkanitpferdegeschirr zu Danitha Morr in der Bandarionfestung in Tirisfal zurück." },
+    [97184] = { name = "Das Orakel der Anrufung", objective = "Bringt Danitha Morr in der Bandarionfestung in Tirisfal einen azerothischen Diamant und einen makellosen schwarzen Diamant." },
+}, places = {
+    ["Bandarion Keep"] = "Bandarionfestung",
+    ["Tirisfal Glades"] = "Tirisfal",
+    ["Darkreaver's Fallen Charger"] = "Schattensichels gefallenes Streitross",
+    ["Your paladin trainer"] = "Euer Paladinlehrer",
+    ["Ancient Equine Spirit"] = "Uralter Pferdegeist",
+    ["Dire Maul"] = "Düsterbruch",
+} }
+HORSEPAL.frFR = { quests = {
+    [97185] = { name = "Justice et vindicte", objective = "Utilisez le clairvoyant au cœur des sous-sols du Grand ossuaire de Scholomance. Vous ferez ainsi apparaître les esprits qui devront répondre de leurs actes. En les vainquant, vous ferez venir le chevalier de la mort Ravassombre. Terrassez-le et récupérez l’âme égarée du destrier déchu. Remettez l’esprit de vindicte ainsi que le caparaçon enchanté béni au destrier déchu de Ravassombre.", note = "Quête du destrier de paladin. Nettoyez le sous-sol de Cliquettripes dans le Grand ossuaire, utilisez le Clairvoyant et vainquez les esprits puis le chevalier de la mort Ravassombre." },
+    [97174] = { name = "Une noble entreprise", objective = "Parlez à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal." },
+    [97175] = { name = "Juste sacrifice", objective = "Rendez-vous à Orgrimmar et procurez-vous l’encensoir d’exorcisme du grand-prêtre Zayus. Vous devrez faire un don de 150 pièces d’or pour l’obtenir." },
+    [97177] = { name = "Actes de miséricorde", objective = "Rapportez l’encensoir d’exorcisme à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal." },
+    [97176] = { name = "Exorciser Val-Terreur", objective = "Servez-vous de l’encensoir d’exorcisme pour révéler les esprits tourmentés de Val-Terreur et les libérer de leurs tourments. Lorsque vous aurez délivré 25 esprits, retournez auprès de Danitha Morr à la forteresse de Bandarion dans les clairières de Tirisfal." },
+    [97178] = { name = "Ott de Moulin-de-Tarren", objective = "Parlez à Ott, à Moulin-de-Tarren, dans les contreforts de Hautebrande." },
+    [97179] = { name = "Une ribambelle d’objets", objective = "Apportez 40 échantillons d’étoffe runique, 6 barres d’arcanite, 10 larmes d’Arthas, 5 fioles d’eau sacrée de Stratholme et 150 pièces d’or à Ott dans les contreforts de Hautebrande." },
+    [97180] = { name = "La plus belle création d’Ott", objective = "Apportez le caparaçon en arcanite à Danitha Morr à la forteresse de Bandarion afin qu’elle l’inspecte." },
+    [97186] = { name = "Un fourrage enrichi en manne", objective = "Rapportez 20 biscuits enrichis en manne à Nathanos le Flétrisseur dans les Maleterres de l’Est. L’Aube d’argent est la seule à en fournir. Vous devrez également remettre à Nathanos 50 pièces d’or en compensation de son temps." },
+    [97182] = { name = "Une offrande de vengeance", objective = "Procurez-vous une nourriture spéciale destinée à nourrir un esprit équin. Nathanos le Flétrisseur, dans les Maleterres de l’Est, pourra peut-être vous en fournir. Rendez-vous à Hache-Tripes, en Féralas, et terrassez Tendris Crochebois. Sa mort libérera l’ancien esprit équin. Donnez-lui ensuite cette nourriture spéciale afin de l’apaiser. Enfin, présentez-lui le caparaçon en arcanite et espérez qu’il accepte de lui accorder la bénédiction dont il a besoin." },
+    [97183] = { name = "Un caparaçon en arcanite béni", objective = "Rapportez le caparaçon en arcanite béni à Danitha Morr à la forteresse de Bandarion, dans les clairières de Tirisfal." },
+    [97184] = { name = "Le Clairvoyant", objective = "Rapportez un diamant d’Azeroth et un diamant noir en parfait état à Danitha Morr à la forteresse de Bandarion dans les clairières de Tirisfal." },
+}, places = {
+    ["Bandarion Keep"] = "Forteresse de Bandarion",
+    ["Tirisfal Glades"] = "Clairières de Tirisfal",
+    ["Darkreaver's Fallen Charger"] = "Destrier déchu de Ravassombre",
+    ["Your paladin trainer"] = "Votre maître des paladins",
+    ["Nathanos Blightcaller"] = "Nathanos le Flétrisseur",
+    ["Ancient Equine Spirit"] = "Ancien esprit équin",
+    ["Dire Maul"] = "Hache-Tripes",
+} }
+HORSEPAL.esES = { quests = {
+    [97185] = { name = "Justicia y reprensión", objective = "Utiliza el augurador en el centro del sótano de El Gran Osario en Scholomance. Al hacerlo, aparecerán los espíritus que tienes que juzgar. Si derrotas a esos espíritus, aparecerá el Caballero de la Muerte Atracoscuro. Acaba con él y reclama el alma perdida del destrero caído. Entrega el espíritu de reprensión y la gualdrapa encantada bendecida al destrero caído de Atracoscuro.", note = "Misión del destrero del paladín. Limpia el sótano de Traquesangre en El Gran Osario, usa el augurador y derrota a los espíritus y al Caballero de la Muerte Atracoscuro." },
+    [97174] = { name = "Un esfuerzo digno", objective = "Habla con Danitha Morr en la Fortaleza de Bandarion de los Claros de Tirisfal." },
+    [97175] = { name = "Un sacrificio necesario", objective = "Viaja a Orgrimmar y consigue el incensario de exorcismos del sumo sacerdote Zayus. Tendrás que hacer un donativo de 150 monedas de oro para conseguirlo." },
+    [97177] = { name = "Actos de piedad", objective = "Devuelve el incensario de exorcismo a Danitha Morr en la Fortaleza de Bandarion de los Claros de Tirisfal." },
+    [97176] = { name = "Exorcismo en Valle del Terror", objective = "Usa el incensario de exorcismo para expulsar a los espíritus atormentados del Valle del Terror. Cuando hayas matado a 25 espíritus del Valle del Terror, regresa con Danitha Morr en la Fortaleza de Bandarion de los Claros de Tirisfal." },
+    [97178] = { name = "Ott de Molino Tarren", objective = "Habla con Ott en la aldea de Molino Tarren en la Laderas de Trabalomas." },
+    [97179] = { name = "Recopilación de artículos", objective = "Lleva 40 de paño rúnico, 6 lingotes de arcanita, 10 lágrimas de Arthas, 5 frascos de agua sagrada de Stratholme y 150 monedas de oro a Ott en las Laderas de Trabalomas." },
+    [97180] = { name = "La mejor obra de Ott", objective = "Lleva la gualdrapa de arcanita a Danitha Morr en la Fortaleza de Bandarion para que la inspeccione." },
+    [97186] = { name = "Alimento para caballo enriquecido con maná", objective = "Consigue 20 galletas de maná enriquecido para Nathanos Clamorinfecto en las Tierras de la Peste del Este. Solo el Alba Argenta vende esas galletas. También tendrás que darle 50 monedas de oro a Clamorinfecto por su tiempo." },
+    [97182] = { name = "Una ofrenda de venganza", objective = "Consigue comida especial para alimentar a un espíritu equino. Nathanos Clamorinfecto, en las Tierras de la Peste del Este, podría proporcionártela. Ve a La Masacre, en Feralas, y mata a Tendris Madeguerra. Al hacerlo, liberarás al antiguo espíritu equino. Dale la comida especial para calmarlo. Por último, dale la gualdrapa de arcanita y espera que quiera concederle su bendición." },
+    [97183] = { name = "La gualdrapa de arcanita bendecida", objective = "Regresa con la gualdrapa de arcanita bendecida a Danitha Morr en la Fortaleza de Bandarion de los Claros de Tirisfal." },
+    [97184] = { name = "Arúspice", objective = "Lleva un diamante de Azeroth y un diamante negro prístino a Danitha Morr en la Fortaleza de Bandarion de los Claros de Tirisfal." },
+}, places = {
+    ["Bandarion Keep"] = "Fortaleza de Bandarion",
+    ["Tirisfal Glades"] = "Claros de Tirisfal",
+    ["Darkreaver's Fallen Charger"] = "Arremetedor Atracoscuro",
+    ["Your paladin trainer"] = "Tu instructor de paladines",
+    ["Nathanos Blightcaller"] = "Nathanos Clamorinfecto",
+    ["Ancient Equine Spirit"] = "Antiguo espíritu equino",
+    ["Dire Maul"] = "La Masacre",
+} }
+HORSEPAL.itIT = { quests = {
+    [97185] = { name = "Giustizia e castigo", objective = "Usa il cristallo divinatorio nel cuore del seminterrato del Grande Ossario, a Scholomance. Così facendo evocherai gli spiriti che dovrai giudicare. Sconfiggerli farà comparire il Cavaliere della Morte Darkreaver. Sconfiggilo e recupera l'anima perduta del destriero caduto. Consegna lo spirito del castigo e la bardatura incantata benedetta al destriero caduto di Darkreaver.", note = "Missione del destriero del paladino. Ripulisci il seminterrato di Rattlegore nel Grande Ossario, usa il cristallo divinatorio e sconfiggi gli spiriti e il Cavaliere della Morte Darkreaver." },
+    [97174] = { name = "Un'impresa degna", objective = "Parla con Danitha Morr alla Rocca di Bandarion, nelle Radure di Tirisfal." },
+    [97175] = { name = "Il giusto sacrificio", objective = "Raggiungi Orgrimmar e ottieni l'incensiere dell'esorcismo dell'Alto Sacerdote Zayus. Per averlo dovrai fare una donazione di 150 monete d'oro." },
+    [97177] = { name = "Atti di misericordia", objective = "Riporta l'incensiere dell'esorcismo a Danitha Morr alla Rocca di Bandarion, nelle Radure di Tirisfal." },
+    [97176] = { name = "Esorcismo a Terrordale", objective = "Usa l'incensiere dell'esorcismo per scacciare gli spiriti tormentati di Terrordale. Quando avrai distrutto 25 spiriti di Terrordale, torna da Danitha Morr alla Rocca di Bandarion, nelle Radure di Tirisfal." },
+    [97178] = { name = "Ott di Mulino di Tarren", objective = "Parla con Ott nel villaggio di Mulino di Tarren, nei Colli di Monteverde." },
+    [97179] = { name = "Raccolta di materiali", objective = "Porta 40 stoffe runiche, 6 barre d'arcanite, 10 lacrime di Arthas, 5 fiale d'acqua santa di Stratholme e 150 monete d'oro a Ott, nei Colli di Monteverde." },
+    [97180] = { name = "Il capolavoro di Ott", objective = "Porta la bardatura d'arcanite a Danitha Morr alla Rocca di Bandarion perché la esamini." },
+    [97186] = { name = "Foraggio arricchito di manna", objective = "Procura 20 biscotti di manna arricchiti per Nathanos Blightcaller nelle Terre Infette Orientali. L'Alba d'Argento è nota per essere l'unica a venderli. Dovrai anche dare a Blightcaller 50 monete d'oro per il suo tempo." },
+    [97182] = { name = "Un'offerta di vendetta", objective = "Procura uno speciale foraggio per nutrire un cavallo spirituale. Nathanos Blightcaller, nelle Terre Infette Orientali, potrebbe fornirtelo. Raggiungi Dire Maul, a Feralas, e uccidi Tendris Warpwood: così libererai l'antico spirito equino. Dagli il foraggio speciale per calmarlo. Infine, consegnagli la bardatura d'arcanite e spera che voglia benedirla." },
+    [97183] = { name = "Bardatura d'arcanite benedetta", objective = "Torna con la bardatura d'arcanite benedetta da Danitha Morr alla Rocca di Bandarion, nelle Radure di Tirisfal." },
+    [97184] = { name = "Il cristallo divinatorio", objective = "Porta un diamante di Azeroth e un diamante nero immacolato a Danitha Morr alla Rocca di Bandarion, nelle Radure di Tirisfal." },
+}, places = {
+    ["Bandarion Keep"] = "Rocca di Bandarion",
+    ["Tirisfal Glades"] = "Radure di Tirisfal",
+    ["Darkreaver's Fallen Charger"] = "Destriero caduto di Darkreaver",
+    ["Your paladin trainer"] = "Il tuo istruttore di paladini",
+    ["Ancient Equine Spirit"] = "Antico spirito equino",
+    ["Eastern Plaguelands"] = "Terre Infette Orientali",
+} }
+HORSEPAL.ptBR = { quests = {
+    [97185] = { name = "Justiça e retribuição", objective = "Use o Cristal Divinatório no coração do porão do Grande Ossário, em Scolomântia. Isso invocará os espíritos que você precisará julgar. A derrota dos espíritos evocará o Cavaleiro da Morte Noctilatrus. Derrote-o e reclame a alma perdida do corcel caído. Entregue o Espírito da Retribuição e a Barda Encantada Abençoada ao Corcel Caído de Noctilatrus.", note = "Missão do corcel do paladino. Limpe o porão de Ossorrange no Grande Ossário, use o Cristal Divinatório e derrote os espíritos e o Cavaleiro da Morte Noctilatrus." },
+    [97174] = { name = "Empreitada honrosa", objective = "Fale com Danitha Morr na Bastilha de Bandarion, nas Clareiras de Tirisfal." },
+    [97175] = { name = "Sacrifício necessário", objective = "Viaje para Orgrimmar e obtenha o Incensório de Exorcismo do Sumo Sacerdote Zayus. Você precisará fazer uma doação de 150 moedas de ouro para obtê-lo." },
+    [97177] = { name = "Atos de misericórdia", objective = "Devolva o Incensório de Exorcismo a Danitha Morr na Bastilha de Bandarion, nas Clareiras de Tirisfal." },
+    [97176] = { name = "Exorcizando a Várzea do Medo", objective = "Use o Incensório de Exorcismo para expulsar os espíritos atormentados da Várzea do Medo. Quando tiver eliminado 25 Espíritos da Várzea do Medo, fale novamente com Danitha Morr na Bastilha de Bandarion, nas Clareiras de Tirisfal." },
+    [97178] = { name = "Ott, da Serraria Tarren", objective = "Fale com Ott na aldeia da Serraria Tarren, no Contraforte de Eira dos Montes." },
+    [97179] = { name = "Coleta de produtos", objective = "Leve 40 Runatramas, 6 Barras de Arcanita, 10 Lágrimas-de-arthas, 5 ampolas de Água Benta de Stratholme e 150 moedas de ouro para Ott no Contraforte de Eira dos Montes." },
+    [97180] = { name = "A melhor obra de Ott", objective = "Leve a Barda de Arcanita para Danitha Morr na Bastilha de Bandarion para que ela a inspecione." },
+    [97186] = { name = "Ração de Cavalo Enriquecida com Mana", objective = "Obtenha 20 Biscoitos de Maná Enriquecido para Nathanos Arauto da Praga, nas Terras Pestilentas Orientais. A Aurora Argêntea é conhecida como a única fornecedora dos biscoitos. Você também precisa dar 50 moedas de ouro a Arauto da Praga pelo tempo dele." },
+    [97182] = { name = "Uma oferenda de vingança", objective = "Obtenha uma ração especial para alimentar um cavalo espiritual. Nathanos Arauto da Praga, nas Terras Pestilentas Orientais, talvez possa fornecê-la. Vá até Gládio Cruel, em Feralas, e mate Gavíneo Lenhatorta. Isso libertará o Espírito Equino Antigo. Alimente-o com a ração especial para acalmá-lo. Por fim, dê-lhe a Barda de Arcanita e torça para que ele aceite abençoá-la." },
+    [97183] = { name = "Barda de Arcanita Abençoada", objective = "Leve a Barda de Arcanita Abençoada para Danitha Morr na Bastilha de Bandarion, nas Clareiras de Tirisfal." },
+    [97184] = { name = "O Cristal Divinatório", objective = "Leve um Diamante Azerotiano e um Diamante Preto Límpido para Danitha Morr na Bastilha de Bandarion, nas Clareiras de Tirisfal." },
+}, places = {
+    ["Bandarion Keep"] = "Bastilha de Bandarion",
+    ["Tirisfal Glades"] = "Clareiras de Tirisfal",
+    ["Darkreaver's Fallen Charger"] = "Corcel Caído de Noctilatrus",
+    ["Your paladin trainer"] = "Seu instrutor de paladinos",
+    ["Nathanos Blightcaller"] = "Nathanos Arauto da Praga",
+    ["Ancient Equine Spirit"] = "Espírito Equino Antigo",
+    ["Dire Maul"] = "Gládio Cruel",
+} }
+HORSEPAL.ruRU = { quests = {
+    [97185] = { name = "Справедливость и воздаяние", objective = "Используйте гадальный кристалл в центре подвала главного склепа в Некроситете, чтобы призвать духов, и свершите правосудие. Победите духов, чтобы призвать рыцаря смерти Темного Терзателя, а затем победите и его, чтобы спасти заблудшую душу его падшего скакуна. Дайте падшему скакуну Темного Терзателя дух воздаяния и благословенный зачарованный чепрак.", note = "Задание паладина на боевого коня. Зачистите подвал Громоклина в Великом склепе, используйте Прорицательный кристалл и одолейте духов и Рыцаря смерти Темного Терзателя." },
+    [97174] = { name = "Достойное дело", objective = "Поговорите с Данитой Морр в крепости Бандариона в Тирисфальских лесах." },
+    [97175] = { name = "Должная жертва", objective = "Доберитесь до Оргриммара и получите курильницу экзорцизма у верховного жреца Зайуса. За курильницу нужно будет внести пожертвование в размере 150 золотых монет." },
+    [97177] = { name = "Милосердные поступки", objective = "Принесите курильницу экзорцизма Даните Морр в крепость Бандариона в Тирисфальских лесах." },
+    [97176] = { name = "Экзорцизм в долине Ужаса", objective = "Используйте курильницу экзорцизма, чтобы изгнать страдающие души в Долине Ужаса. Уничтожьте 25 духов Долины Ужаса, а затем вернитесь к Даните Морр в крепость Бандариона в Тирисфальских лесах." },
+    [97178] = { name = "Отт из Мельницы Таррен", objective = "Поговорите с Оттом в Мельнице Таррен в предгорьях Хилсбрада." },
+    [97179] = { name = "Сбор припасов", objective = "Принесите Отту в предгорья Хилсбрада 40 отрезов рунной ткани, 6 арканитовых слитков, 10 цветов слез Артаса, 5 сосудов со святой водой Стратхольма и 150 золотых монет." },
+    [97180] = { name = "Шедевр Отта", objective = "Отнесите арканитовый чепрак Даните Морр в крепость Бандариона." },
+    [97186] = { name = "Обогащенный манной лошадиный корм", objective = "Принесите 20 витаминизированных печений из манны Натаносу Гнилостеню в Восточные Чумные земли. Это печенье продает только орден Серебряного Рассвета. Вам также придется заплатить Гнилостеню 50 золотых за труды." },
+    [97182] = { name = "Возможность отмщения", objective = "Добудьте особый лошадиный корм для призрачного коня. Его можно получить у Натаноса Гнилостеня в Восточных Чумных землях. Отправляйтесь в Забытый город в Фераласе и убейте Тендриса Криводрева, чтобы освободить духа древнего коня. Скормите ему особый лошадиный корм, чтобы успокоить его. После этого дайте духу арканитовый чепрак, чтобы тот благословил его, если захочет." },
+    [97183] = { name = "Благословенный арканитовый чепрак", objective = "Принесите благословенный арканитовый чепрак Даните Морр в крепость Бандариона в Тирисфальских лесах." },
+    [97184] = { name = "Гадальный кристалл", objective = "Принесите азеротский алмаз и безупречный черный алмаз Даните Морр в крепость Бандариона в Тирисфальских лесах." },
+}, places = {
+    ["Danitha Morr"] = "Данита Морр",
+    ["Darkreaver's Fallen Charger"] = "Падший скакун Темного Терзателя",
+    ["Your paladin trainer"] = "Ваш наставник паладинов",
+    ["Zayus"] = "Зайус",
+    ["Ott"] = "Отт",
+    ["Nathanos Blightcaller"] = "Натанос Гнилостень",
+} }
+HORSEPAL.koKR = { quests = {
+    [97185] = { name = "정의와 응보", objective = "스칼로맨스에 있는 대형 납골당 지하의 중심부로 가서 예언의 탐지기를 사용해야 합니다. 그러면 심판해야 할 영혼들이 나타날 것입니다. 그들을 해치우면 죽음의 기사 다크리버가 나타날 것이니 그를 물리친 다음 쓰러진 군마의 잃어버린 영혼을 되찾아야 합니다. 응보의 영혼과 축복받은 아케이나이트 마갑을 다크리버 군마의 영혼에게 주어야 합니다.", note = "성기사 군마 퀘스트입니다. 대형 납골당에 있는 들창어금니의 지하실을 정리하고 예언의 탐지기를 사용한 뒤 영혼들과 죽음의 기사 다크리버를 물리치십시오." },
+    [97174] = { name = "값진 과업", objective = "티리스팔 숲 반다리온 성채에 있는 다니타 모르와 대화해야 합니다." },
+    [97175] = { name = "합당한 희생", objective = "오그리마로 가서 대사제 자유스의 퇴마 향로를 얻어야 합니다. 향로를 얻으려면 150골드를 기부해야 합니다." },
+    [97177] = { name = "자비의 행위", objective = "퇴마 향로를 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 돌려줘야 합니다." },
+    [97176] = { name = "테러데일 퇴마", objective = "퇴마 향로를 사용하여 테러데일의 고통받는 영혼을 몰아내야 합니다. 테러데일 영혼 25명을 해치운 다음 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 돌아가야 합니다." },
+    [97178] = { name = "타렌 밀의 오트", objective = "힐스브래드 구릉지의 타렌 밀 마을에 있는 오트와 대화해야 합니다." },
+    [97179] = { name = "마갑 재료 수집", objective = "룬무늬 옷감 40개, 아케이나이트 주괴 6개, 아서스의 눈물 10개, 스트라솔름 성수 5병, 150골드를 힐스브래드 구릉지에 있는 오트에게 가져가야 합니다." },
+    [97180] = { name = "오트의 걸작품", objective = "아케이나이트 마갑을 반다리온 성채에 있는 다니타 모르에게 가져가 검사를 받아야 합니다." },
+    [97186] = { name = "맛좋은 만나 사료", objective = "동부 역병지대에 있는 나타노스 블라이트콜러에게 맛 좋은 만나빵 20개를 가져가야 합니다. 맛 좋은 만나빵은 은빛 여명회에서 독점적으로 파는 것으로 알려져 있습니다. 블라이트콜러의 수고비로 50골드도 주어야 합니다." },
+    [97182] = { name = "복수의 제물", objective = "말의 영혼에게 먹일 특별한 말 먹이를 구해야 합니다. 동부 역병지대의 나타노스 블라이트콜러가 그런 먹이를 줄 수 있을지도 모릅니다. 페랄라스의 혈투의 전장으로 가서 굽이나무 텐드리스를 처치하면 고대 준마의 영혼이 풀려납니다. 특별한 말 먹이를 먹여 영혼을 진정시킨 다음, 아케이나이트 마갑을 주고 축복을 내려 주기를 바라십시오." },
+    [97183] = { name = "축복받은 아케이나이트 마갑", objective = "축복받은 아케이나이트 마갑을 가지고 티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 돌아가야 합니다." },
+    [97184] = { name = "예언의 탐지기", objective = "티리스팔 숲 반다리온 성채에 있는 다니타 모르에게 아제로스 다이아몬드와 온전한 검은 다이아몬드를 가져가야 합니다." },
+}, places = {
+    ["Danitha Morr"] = "다니타 모르",
+    ["Bandarion Keep"] = "반다리온 성채",
+    ["Tirisfal Glades"] = "티리스팔 숲",
+    ["Darkreaver's Fallen Charger"] = "다크리버 군마의 영혼",
+    ["Your paladin trainer"] = "성기사 상급자",
+    ["Zayus"] = "자유스",
+    ["Ott"] = "오트",
+    ["Nathanos Blightcaller"] = "나타노스 블라이트콜러",
+    ["Ancient Equine Spirit"] = "고대 준마의 영혼",
+    ["Dire Maul"] = "혈투의 전장",
+} }
+HORSEPAL.zhCN = { quests = {
+    [97185] = { name = "正义与惩戒", objective = "在通灵学院尸骨储藏所地下室的中心使用预言水晶球，将你要审判的灵魂引领出来。将这些灵魂击败后，死亡骑士达克雷尔就会被召唤出来。将其击败，然后夺回堕落战马失落的灵魂。把惩戒之魂和被祝福的附魔马铠交给达克雷尔的堕落战马。", note = "圣骑士战马任务。清理尸骨储藏所中血骨傀儡的地下室，使用预言水晶球，击败灵魂和死亡骑士达克雷尔。" },
+    [97174] = { name = "崇高的试炼", objective = "在提瑞斯法林地的班达里安堡与丹妮莎·莫尔交谈。" },
+    [97175] = { name = "应付的代价", objective = "前往奥格瑞玛，取得高阶祭司萨尤斯的驱魔香炉。你需要捐赠150金才能拿到它。" },
+    [97177] = { name = "慈悲之举", objective = "将驱魔香炉交还给提瑞斯法林地班达里安堡的丹妮莎·莫尔。" },
+    [97176] = { name = "恐惧谷的灵魂", objective = "使用驱魔香炉驱散恐惧谷中受折磨的灵魂。当你消灭25个恐惧谷的灵魂之后，回到提瑞斯法林地班达里安堡的丹妮莎·莫尔那里。" },
+    [97178] = { name = "塔伦米尔的奥特", objective = "前往希尔斯布莱德丘陵的塔伦米尔，与铁匠奥特交谈。" },
+    [97179] = { name = "收集材料", objective = "将40块符文布、6块奥金锭、10朵阿尔萨斯之泪、5瓶斯坦索姆圣水以及150枚金币交给希尔斯布莱德丘陵的奥特。" },
+    [97180] = { name = "奥特的杰作", objective = "把奥金马铠交给班达里安堡的丹妮莎·莫尔检查。" },
+    [97186] = { name = "魔法粮草", objective = "为东瘟疫之地的纳萨诺斯·凋零者带来20块可口的魔法点心。据说只有银色黎明出售这种点心。你还需要付给凋零者50金币作为报酬。" },
+    [97182] = { name = "复仇的献礼", objective = "你需要特殊的饲料来喂养灵魂马。东瘟疫之地的纳萨诺斯·凋零者也许能为你提供这样的粮草。到菲拉斯的厄运之槌去，杀掉特迪斯·扭木，释放上古圣马之魂。用特殊的粮草喂养它，安抚它的灵魂。最后，把奥金马铠交给它，希望它愿意赐予所需的祝福。" },
+    [97183] = { name = "被祝福的奥金马铠", objective = "将被祝福的奥金马铠交给提瑞斯法林地班达里安堡的丹妮莎·莫尔。" },
+    [97184] = { name = "预言水晶球", objective = "把一块艾泽拉斯钻石和一块原始黑钻石交给提瑞斯法林地班达里安堡的丹妮莎·莫尔。" },
+}, places = {
+    ["Danitha Morr"] = "丹妮莎·莫尔",
+    ["Bandarion Keep"] = "班达里安堡",
+    ["Tirisfal Glades"] = "提瑞斯法林地",
+    ["Darkreaver's Fallen Charger"] = "达克雷尔的堕落战马",
+    ["Your paladin trainer"] = "圣骑士训练师",
+    ["Zayus"] = "萨尤斯",
+    ["Ott"] = "奥特",
+    ["Nathanos Blightcaller"] = "纳萨诺斯·凋零者",
+    ["Ancient Equine Spirit"] = "上古圣马之魂",
+    ["Dire Maul"] = "厄运之槌",
+} }
+HORSEPAL.zhTW = { quests = {
+    [97185] = { name = "正義與懲戒", objective = "在通靈學院屍骨儲藏所地下室的中心使用預言水晶球，將你要審判的靈魂引領出來。將這些靈魂擊敗後，死亡騎士達克雷爾就會被召喚出來。將其擊敗，然後奪回墮落戰騎失落的靈魂。把懲戒之靈和受祝福的附魔馬鎧交給達克雷爾的墮落戰騎。", note = "聖騎士戰騎任務。清理屍骨儲藏所中血骨傀儡的地下室，使用預言水晶球，擊敗靈魂和死亡騎士達克雷爾。" },
+    [97174] = { name = "值得努力", objective = "在提里斯法林地的班達利昂要塞與丹妮莎‧莫爾交談。" },
+    [97175] = { name = "應有的犧牲", objective = "到奧格瑪去找高階牧師薩尤斯，從他那裡拿到驅魔香爐。你需要捐贈150金幣才能得到它。" },
+    [97177] = { name = "慈悲之舉", objective = "到提里斯法林地的班達利昂要塞，把驅魔香爐交給丹妮莎‧莫爾。" },
+    [97176] = { name = "恐懼谷的靈魂", objective = "使用驅魔香爐驅散恐懼谷中受折磨的靈魂。當你消滅25個恐懼谷的靈魂之後，回到提里斯法林地班達利昂要塞的丹妮莎‧莫爾那裡。" },
+    [97178] = { name = "塔倫米爾的奧特", objective = "到希爾斯布萊德丘陵的塔倫米爾村落，並和奧特交談。" },
+    [97179] = { name = "收集材料", objective = "把40塊符文布、6塊奧金錠、10份阿薩斯之淚、5瓶斯坦索姆聖水和150枚金幣交給希爾斯布萊德丘陵的奧特。" },
+    [97180] = { name = "奧特的傑作", objective = "把奧金馬鎧交給班達利昂要塞的丹妮莎‧莫爾檢查。" },
+    [97186] = { name = "魔法糧草", objective = "為東瘟疫之地的納薩諾斯·凋零者帶來20塊可口的魔法點心。據說只有銀色黎明出售這種點心。你還需要付給凋零者50金幣作為報酬。" },
+    [97182] = { name = "復仇的獻禮", objective = "你需要特殊的飼料來餵養靈魂馬。東瘟疫之地的納薩諾斯·凋零者也許能為你提供這樣的糧草。到菲拉斯的厄運之槌去，殺掉特迪斯·扭木，釋放上古聖馬之魂。用特殊的糧草餵養它，安撫它的靈魂。最後，把奧金馬鎧交給它，希望它願意賜予所需的祝福。" },
+    [97183] = { name = "受祝福的奧金馬鎧", objective = "將受祝福的奧金馬鎧交給提里斯法林地班達利昂要塞的丹妮莎‧莫爾。" },
+    [97184] = { name = "預言水晶球", objective = "把一塊艾澤拉斯鑽石和一塊原始黑鑽石交給提里斯法林地班達利昂要塞的丹妮莎‧莫爾。" },
+}, places = {
+    ["Danitha Morr"] = "丹妮莎‧莫爾",
+    ["Bandarion Keep"] = "班達利昂要塞",
+    ["Tirisfal Glades"] = "提里斯法林地",
+    ["Darkreaver's Fallen Charger"] = "達克雷爾的墮落戰騎",
+    ["Your paladin trainer"] = "聖騎士訓練師",
+    ["Zayus"] = "薩尤斯",
+    ["Ott"] = "奧特",
+    ["Nathanos Blightcaller"] = "納薩諾斯·凋零者",
+    ["Ancient Equine Spirit"] = "上古聖馬之魂",
+    ["Dire Maul"] = "厄運之槌",
+} }
+for lang, data in pairs(HORSEPAL) do
+    local target = FDJ.ContentLocales[lang] or {}
+    FDJ.ContentLocales[lang] = target
+    target.quests = target.quests or {}
+    target.places = target.places or {}
+    for id, entry in pairs(data.quests) do
+        local existing = target.quests[id] or {}
+        for field, value in pairs(entry) do existing[field] = value end
+        target.quests[id] = existing
+    end
+    for key, value in pairs(data.places) do
+        if target.places[key] == nil then target.places[key] = value end
+    end
+end
+local RECIPEMOBS = {
+    koKR = {
+        ["Anvilrage Captain"] = "성난모루단 대장",
+        ["Anvilrage Marshal"] = "성난모루단 치안대장",
+        ["Firebrand Grunt"] = "횃불부대 그런트",
+        ["Firebrand Invoker"] = "횃불부대 기원사",
+        ["Firebrand Pyromancer"] = "횃불부대 화염술사",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "횃불부대 기원사 / 횃불부대 화염술사",
+    },
+    frFR = {
+        ["Anvilrage Captain"] = "Capitaine Ragenclume",
+        ["Anvilrage Marshal"] = "Maréchal Ragenclume",
+        ["Firebrand Grunt"] = "Grunt de Brandefeu",
+        ["Firebrand Invoker"] = "Invocateur de Brandefeu",
+        ["Firebrand Pyromancer"] = "Pyromancien de Brandefeu",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "Invocateur de Brandefeu / Pyromancien de Brandefeu",
+    },
+    deDE = {
+        ["Anvilrage Captain"] = "Captain der Zorneshämmer",
+        ["Anvilrage Marshal"] = "Marshal der Zorneshämmer",
+        ["Firebrand Grunt"] = "Grunzer der Feuerbrand",
+        ["Firebrand Invoker"] = "Herbeirufer der Feuerbrand",
+        ["Firebrand Pyromancer"] = "Pyromant der Feuerbrand",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "Herbeirufer der Feuerbrand / Pyromant der Feuerbrand",
+    },
+    zhCN = {
+        ["Anvilrage Captain"] = "铁怒上尉",
+        ["Anvilrage Marshal"] = "铁怒队长",
+        ["Firebrand Grunt"] = "火印步兵",
+        ["Firebrand Invoker"] = "火印祈求者",
+        ["Firebrand Pyromancer"] = "火印炎术师",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "火印祈求者 / 火印炎术师",
+    },
+    esES = {
+        ["Anvilrage Captain"] = "Capitán de Yunque Colérico",
+        ["Anvilrage Marshal"] = "Mariscal de Yunque Colérico",
+        ["Firebrand Grunt"] = "Bruto Pirotigma",
+        ["Firebrand Invoker"] = "Conjurador Pirotigma",
+        ["Firebrand Pyromancer"] = "Pirómano Pirotigma",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "Conjurador Pirotigma / Pirómano Pirotigma",
+    },
+    ruRU = {
+        ["Anvilrage Captain"] = "Капитан из клана Ярости Горна",
+        ["Anvilrage Marshal"] = "Маршал из клана Ярости Горна",
+        ["Firebrand Grunt"] = "Рубака из легиона Огненного Клейма",
+        ["Firebrand Invoker"] = "Призыватель духов из легиона Огненного Клейма",
+        ["Firebrand Pyromancer"] = "Пиромант из легиона Огненного Клейма",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "Призыватель духов из легиона Огненного Клейма / Пиромант из легиона Огненного Клейма",
+    },
+    ptBR = {
+        ["Anvilrage Captain"] = "Capitão Furiadastra",
+        ["Anvilrage Marshal"] = "Marechal Furiadastra",
+        ["Firebrand Grunt"] = "Bruto Temerário",
+        ["Firebrand Invoker"] = "Invocador Temerário",
+        ["Firebrand Pyromancer"] = "Piromante Temerário",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "Invocador Temerário / Piromante Temerário",
+    },
+    zhTW = {
+        ["Anvilrage Captain"] = "鐵怒上尉",
+        ["Anvilrage Marshal"] = "鐵怒隊長",
+        ["Firebrand Grunt"] = "火印步兵",
+        ["Firebrand Invoker"] = "火印祈求者",
+        ["Firebrand Pyromancer"] = "火印炎術師",
+        ["Firebrand Invoker / Firebrand Pyromancer"] = "火印祈求者 / 火印炎術師",
+    },
+}
+for lang, list in pairs(RECIPEMOBS) do
+    local target = FDJ.ContentLocales[lang] or {}
+    FDJ.ContentLocales[lang] = target
+    target.places = target.places or {}
+    for key, value in pairs(list) do
+        if target.places[key] == nil then target.places[key] = value end
+    end
+end
+do
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local NOTE = {
+        "So kommt ihr zum Düsterteich: Wenn ihr das Gebiet von Düsterbruch betretet, geht nicht durch den Durchgang zum großen Garten mit den Instanzportalen, sondern haltet euch einfach immer links, dann findet ihr den Düsterteich.\n\nOptionale Einführungsquest:",
+        "Pour atteindre le bassin redoutable : une fois dans la zone de Hache-Tripes, au lieu de prendre le passage vers le grand jardin où se trouvent les portails des instances, continuez simplement sur la gauche et vous trouverez le bassin redoutable.\n\nQuête d'introduction facultative :",
+        "Para llegar al Estanque Funesto: al entrar en la zona de La Masacre, en vez de cruzar el pasaje hacia el gran jardín donde están los portales de las instancias, sigue siempre a la izquierda y encontrarás el Estanque Funesto.\n\nMisión introductoria opcional:",
+        "Per arrivare al Dire Pool: una volta entrato nell'area di Dire Maul, invece di passare dal passaggio verso il grande giardino dove ci sono i portali delle istanze, continua semplicemente a sinistra e troverai il Dire Pool.\n\nMissione introduttiva facoltativa:",
+        "Para chegar à fonte maculada: ao entrar na área do Gládio Cruel, em vez de seguir pela passagem para o grande jardim onde ficam os portais das instâncias, continue sempre pela esquerda e você encontrará a fonte maculada.\n\nMissão introdutória opcional:",
+        "Как добраться до Зловещего пруда: войдя на территорию Забытого Города, не идите через проход к большому саду, где находятся порталы подземелий, а просто держитесь левее — и вы найдете Зловещий пруд.\n\nНеобязательное вводное задание:",
+        "혈투의 웅덩이로 가는 법: 혈투의 전장 지역에 들어서면 인스턴스 입구들이 있는 큰 정원으로 가는 통로로 가지 말고 계속 왼쪽으로 가면 혈투의 웅덩이가 나옵니다.\n\n선택 사전 퀘스트:",
+        "前往厄运之池：进入厄运之槌区域后，不要穿过通往副本传送门所在大花园的通道，一直往左走，就能找到厄运之池。\n\n可选的引导任务：",
+        "前往厄運之池：進入厄運之槌區域後，不要穿過通往副本傳送門所在大花園的通道，一直往左走，就能找到厄運之池。\n\n可選的引導任務：",
+    }
+    local WARN = {
+        "Das wird im Gebiet außerhalb des Dungeons erledigt.",
+        "Cela se fait dans la zone à l'extérieur du donjon.",
+        "Esto se completa en la zona fuera de la mazmorra.",
+        "Si completa nell'area fuori dalla spedizione.",
+        "Isto é feito na área do lado de fora da masmorra.",
+        "Это выполняется в области за пределами подземелья.",
+        "이 퀘스트는 던전 바깥 지역에서 완료합니다.",
+        "此任务在副本外面的区域完成。",
+        "此任務在副本外面的區域完成。",
+    }
+    local TEXT = {
+        ["Made at the Northern Crystal Pylon in Un'Goro Crater from 10 Yellow Power Crystals and 10 Green Power Crystals"] = {
+            "Wird am nördlichen Kristallpylonen im Krater von Un'Goro aus 10 Gelben Machtkristallen und 10 Grünen Machtkristallen hergestellt",
+            "Se fabrique au Pylône de cristal nord, dans le Cratère d'Un'Goro, avec 10 Cristaux de puissance jaunes et 10 Cristaux de puissance verts",
+            "Se hace en la Torre de Cristal del Norte, en el Cráter de Un'Goro, con 10 Cristales de poder amarillos y 10 Cristales de poder verdes",
+            "Si crea al Northern Crystal Pylon, nel Cratere di Un'Goro, con 10 Yellow Power Crystal e 10 Green Power Crystal",
+            "Feito na Torre de Cristal Norte, na Cratera Un'Goro, com 10 Cristais de Poder Amarelos e 10 Cristais de Poder Verdes",
+            "Создается у Северного хрустального пилона в Кратере Ун'Горо из 10 желтых и 10 зеленых кристаллов силы",
+            "운고로 분화구의 북쪽 수정탑에서 노란 마력의 수정 10개와 녹색 마력의 수정 10개로 만듭니다",
+            "在安戈洛环形山的北部水晶塔，用10块黄色能量水晶和10块绿色能量水晶制作",
+            "在安戈洛環形山的北部水晶塔，用10塊黃色能量水晶和10塊綠色能量水晶製作",
+        },
+        ["Buy it at the Auction House"] = { "Kauft ihn im Auktionshaus", "Achetez-la à l'hôtel des ventes", "Cómprala en la casa de subastas",
+            "Compralo alla casa d'aste", "Compre na casa de leilões", "Купите на аукционе", "경매장에서 구매하세요", "在拍卖行购买", "在拍賣場購買" },
+        ["Use the Empty Water Vial at the Dire Pool in Eldreth Row"] = {
+            "Benutzt die Leere Wasserphiole am Düsterteich in der Eldrethgasse",
+            "Utilisez la Fiole d'eau vide au bassin redoutable, dans l'allée d'Eldreth",
+            "Usa el Vial de agua vacío en el Estanque Funesto del Pasaje de Eldreth",
+            "Usa la Empty Water Vial al Dire Pool in Eldreth Row",
+            "Use a Ampola Vazia de Água na fonte maculada da Travessa Eldreth",
+            "Используйте Пустой фиал для воды у Зловещего пруда на Пути Элдрета",
+            "엘드레스 관문의 혈투의 웅덩이에서 빈 물병을 사용하세요",
+            "在艾德雷斯区的厄运之池使用空的小水瓶",
+            "在艾德雷斯區的厄運之池使用空的小水瓶",
+        },
+        ["Dire Pool \226\128\148 Eldreth Row, Dire Maul"] = {
+            "Düsterteich \226\128\148 Eldrethgasse, Düsterbruch",
+            "Bassin redoutable \226\128\148 allée d'Eldreth, Hache-Tripes",
+            "Estanque Funesto \226\128\148 Pasaje de Eldreth, La Masacre",
+            "Dire Pool \226\128\148 Eldreth Row, Dire Maul",
+            "Fonte maculada \226\128\148 Travessa Eldreth, Gládio Cruel",
+            "Зловещий пруд \226\128\148 Путь Элдрета, Забытый Город",
+            "혈투의 웅덩이 \226\128\148 엘드레스 관문, 혈투의 전장",
+            "厄运之池 \226\128\148 艾德雷斯区，厄运之槌",
+            "厄運之池 \226\128\148 艾德雷斯區，厄運之槌",
+        },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    local function Put(lang, i)
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        local q = content.quests[5247] or {}
+        content.quests[5247] = q
+        q.note, q.warning = NOTE[i], WARN[i]
+        content.places = content.places or {}
+        for en, list in pairs(TEXT) do content.places[en] = list[i] end
+    end
+    for i, lang in ipairs(LANGS) do Put(lang, i) end
+    Put("esMX", 3)
 end

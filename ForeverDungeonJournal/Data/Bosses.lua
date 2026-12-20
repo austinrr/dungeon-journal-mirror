@@ -839,6 +839,10 @@ FDJ.TRASH_MOB_DISPLAY_IDS = {
     ["Firebrand Legionnaire"] = 9660,
     ["Spirestone Warlord"] = 11582,
     ["Spirestone Mystic"] = 11579,
+    ["Firebrand Grunt"] = 9665,
+    ["Firebrand Invoker"] = 9649,
+    ["Anvilrage Captain"] = 8749,
+    ["Anvilrage Marshal"] = 8751,
 
     ["Blackhand Elite"] = 9734,
 
@@ -985,6 +989,12 @@ FDJ.TRASH_MOB_NPC_IDS = {
 
     ["Legashi Summoner"] = 247248,
     ["Blackmaw Druid"] = 258516,
+
+
+    ["Anvilrage Captain"] = 8903,
+    ["Anvilrage Marshal"] = 8898,
+    ["Firebrand Grunt"] = 9259,
+    ["Firebrand Invoker"] = 9262,
 
     ["Scholomance Adept"] = 10469,
     ["Scholomance Necromancer"] = 10477,

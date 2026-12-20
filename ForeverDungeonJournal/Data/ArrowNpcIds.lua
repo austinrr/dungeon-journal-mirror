@@ -76,6 +76,7 @@ FDJ.ARROW_NPC_IDS = {
     ["Daio the Decrepit"] = 14463,
     ["Dalar Dawnweaver"] = 1938,
     ["Danitha Morr"] = 246378,
+    ["Zayus"] = 5994,
     ["Daphne Stilwell"] = 6182,
     ["Daryn Lightwind"] = 7907,
     ["Dawnwatcher Selgorm"] = 4783,
