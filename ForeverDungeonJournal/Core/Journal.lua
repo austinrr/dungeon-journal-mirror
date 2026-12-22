@@ -15477,6 +15477,7 @@ RefreshLoot = function()
     for _, row in ipairs(frame.lootChildRows or {}) do HideSearchItemHighlight(row) end
     local dungeon = DB[selectedDungeon]
     local boss = dungeon.bosses[selectedBoss]
+    if FDJ.ApplyGameItemSlots then pcall(FDJ.ApplyGameItemSlots, boss) end
     if FDJ.ShowResultQuest and FDJ.ShowResultQuest(boss) then return end
     if FDJ.FilterBossLoot then
         boss = FDJ.FilterBossLootForPage(boss)

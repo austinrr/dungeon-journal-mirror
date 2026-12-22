@@ -140,7 +140,7 @@ do
                 end
             end
         end
-        net = { X = X, Y = Y, A = A, B = B, L = L, C = C, F = F, at = at, buckets = buckets, n = n, m = m, mesh = tonumber(data.mesh) }
+        net = { X = X, Y = Y, A = A, B = B, L = L, C = C, F = F, at = at, buckets = buckets, n = n, m = m, mesh = tonumber(data.mesh), meshEnd = tonumber(data.meshEnd) }
         nets[c] = net
         FDJ.WALKNET[c] = { nodes = {}, edges = {} }
         return net
@@ -665,7 +665,7 @@ do
         if net.mesh then
             for _ = 1, 3 do
                 local following = field.next[far]
-                if not (following and far >= net.mesh and following >= net.mesh) then break end
+                if not (following and far >= net.mesh and following >= net.mesh) or (net.meshEnd and math.max(far, following) > net.meshEnd) then break end
                 far = following
             end
         end
@@ -1239,6 +1239,34 @@ do
             st.on = st.go
         end
         return st.go == true
+    end
+
+    local footCache, footCount = {}, 0
+    function FDJ.WalkFootYards(px, py, tx, ty, c)
+        local net = FDJ.WalkNetYards(px, py, tx, ty, c)
+        if not (Number(px) and Number(py) and Number(tx) and Number(ty)) or not CONTINENT_MAP[c] then return net end
+        local straight = Yards(px, py, tx, ty)
+        if straight < 60 or straight > 1500 or not (FDJ.WalkNetPath and FDJ.WalkNetClear and FDJ.WalkNetSolid) then return net end
+        local key = string.format("%d|%d|%d|%d|%d", c, math.floor(px / 10), math.floor(py / 10), math.floor(tx / 10), math.floor(ty / 10))
+        local ground = footCache[key]
+        if ground == nil then
+            local ok, yards = pcall(function()
+                if not (FDJ.WalkNetSolid(c, px, py) and FDJ.WalkNetSolid(c, tx, ty)) then return nil end
+                local side = Side()
+                local okNet, n = pcall(Net, c)
+                if okNet and n and InCorridor(n, side, px, py) then return nil end
+                if FDJ.WalkNetClear(c, px, py, tx, ty) and not Barred(c, side, px, py, tx, ty) then return straight end
+                local _, y = FDJ.WalkNetPath(c, px, py, tx, ty,
+                    function(x, y) return Barred(c, side, x, y, x, y) end,
+                    function(ax, ay, bx, by) return Barred(c, side, ax, ay, bx, by) end)
+                return y
+            end)
+            ground = (ok and Number(yards)) or false
+            if footCount > 400 then footCache, footCount = {}, 0 end
+            footCache[key], footCount = ground, footCount + 1
+        end
+        if ground and (not net or ground < net) then return ground end
+        return net
     end
 
     function FDJ.WalkNetAim(memo, tx, ty, px, py, continent, gridOnly)

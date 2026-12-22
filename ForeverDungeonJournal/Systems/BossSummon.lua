@@ -360,3 +360,80 @@ function FDJ.UpdateBossSummon(frame, boss, theme)
     button:SetWidth((button.label:GetStringWidth() or 60) + 25 + (button.name:GetStringWidth() or 100))
     button:Show()
 end
+
+do
+    local TEXT = {
+        enUS = "Secret Quest", deDE = "Geheime Quest", frFR = "Quête secrète", esES = "Misión secreta", itIT = "Missione segreta",
+        ptBR = "Missão secreta", ruRU = "Секретное задание", koKR = "비밀 퀘스트", zhCN = "秘密任务", zhTW = "祕密任務",
+    }
+    TEXT.esMX = TEXT.esES
+    local function Label()
+        local lang = FDJ.GetLanguage and FDJ.GetLanguage() or "enUS"
+        return TEXT[lang] or TEXT.enUS
+    end
+    local secret
+    local function Make(parent)
+        local b = CreateFrame("Button", nil, parent, "BackdropTemplate")
+        b:SetHeight(28)
+        b:SetBackdrop({
+            bgFile = "Interface\\Buttons\\WHITE8X8",
+            edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
+            edgeSize = 12,
+            insets = { left = 3, right = 3, top = 3, bottom = 3 },
+        })
+        b:SetBackdropColor(0.12, 0.10, 0.08, 0.95)
+        b:SetBackdropBorderColor(0.52, 0.33, 0.11, 1)
+        b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+        b.icon = b:CreateTexture(nil, "OVERLAY")
+        b.icon:SetSize(24, 24)
+        b.icon:SetPoint("LEFT", 5, 0)
+        local ok, set = false, nil
+        if b.icon.SetAtlas then ok, set = pcall(b.icon.SetAtlas, b.icon, "QuestNormal", false) end
+        if not ok or set == false then b.icon:SetTexture("Interface\\GossipFrame\\AvailableQuestIcon") end
+        b.icon:SetSize(24, 24)
+        b.text = b:CreateFontString(nil, "OVERLAY", "ForeverDJ_GameFontNormal")
+        b.text:SetPoint("LEFT", b.icon, "RIGHT", 3, 0)
+        b.text:SetTextColor(1.00, 0.82, 0.27)
+        b:SetScript("OnClick", function(self)
+            local page, quest = self.questPage, self.questID
+            if not (page and quest and FDJ.OpenQuestPage) then return end
+            if PlaySound then pcall(PlaySound, (SOUNDKIT and SOUNDKIT.IG_ABILITY_PAGE_TURN) or 836) end
+            if GameTooltip then GameTooltip:Hide() end
+            local from, boss = nil, nil
+            if FDJ.GetSelectedDungeon then from, boss = FDJ.GetSelectedDungeon() end
+            local function go() FDJ.OpenQuestPage(page, quest) end
+            if from and boss and FDJ.OpenFromPage and FDJ.OpenBossPage then
+                FDJ.OpenFromPage(page, go, {
+                    text = function() return FDJ.L and FDJ.L("BACK_TO_BOSS") or "Back to Boss" end,
+                    open = function() FDJ.OpenBossPage(from, boss) end,
+                })
+            else
+                go()
+            end
+        end)
+        return b
+    end
+    local function Place(frame)
+        local b = secret
+        local name = frame and frame.selectedBossName
+        if not (b and b:IsShown() and name) then return end
+        b:ClearAllPoints()
+        b:SetPoint("LEFT", name, "LEFT", math.ceil((name:GetStringWidth() or 120) + 14), 0)
+    end
+    local base = FDJ.UpdateBossSummon
+    FDJ.UpdateBossSummon = function(frame, boss, theme, ...)
+        if base then base(frame, boss, theme, ...) end
+        local sq = type(boss) == "table" and type(boss.secretQuest) == "table" and tonumber(boss.secretQuest.quest) and boss.secretQuest or nil
+        if not (sq and frame and frame.selectedBossName) then
+            if secret then secret:Hide() end
+            return
+        end
+        secret = secret or Make(frame.selectedBossName:GetParent())
+        secret.questID, secret.questPage = tonumber(sq.quest), sq.page
+        secret.text:SetText(Label())
+        secret:SetWidth(math.ceil(5 + 24 + 3 + (secret.text:GetStringWidth() or 90) + 12))
+        secret:Show()
+        Place(frame)
+        if C_Timer and C_Timer.After then C_Timer.After(0, function() Place(frame) end) end
+    end
+end

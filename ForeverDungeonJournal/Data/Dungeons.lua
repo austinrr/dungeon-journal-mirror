@@ -457,6 +457,7 @@ FDJ.DB = {
         pickup = "Item start: Crest of Lordaeron, inside Ruins of Lordaeron",
         level = 22,
         startItem = {268579, "Crest of Lordaeron", 1, "Reported random spawn inside Ruins of Lordaeron; check towers, side rooms and the Bjork area"},
+        startItemAlt = 275521,
         turnin = "Lady Dena Kennedy, Stormwind City",
     }, {
         note = "Community reports indicate the Crest can spawn at one of several locations inside the dungeon. Reported spots include upper floors of towers, side/crypt rooms near The Baron, and the area around Bjork.",
@@ -471,7 +472,8 @@ FDJ.DB = {
         faction = "Horde",
         pickup = "Item start: Crest of Lordaeron, inside Ruins of Lordaeron",
         level = 22,
-        startItem = {268579, "Crest of Lordaeron", 1, "Reported random spawn inside Ruins of Lordaeron; check towers, side rooms and the Bjork area"},
+        startItem = {275521, "Crest of Lordaeron", 1, "Reported random spawn inside Ruins of Lordaeron; check towers, side rooms and the Bjork area"},
+        startItemAlt = 268579,
         turnin = "Oran Snakewrithe, Undercity",
     }, {
         objective = "Collect 25 Intact Limbs within Ruins of Lordaeron.",

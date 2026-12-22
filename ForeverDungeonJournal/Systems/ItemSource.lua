@@ -450,8 +450,8 @@ end
 
 
 local gameSlotDone = {}
-function FDJ.ApplyGameItemSlots()
-    if type(FDJ.DB) ~= "table" then return 0 end
+function FDJ.ApplyGameItemSlots(boss)
+    if type(boss) ~= "table" then return 0 end
     local changed = 0
     local function Fix(list)
         if type(list) ~= "table" then return end
@@ -470,28 +470,9 @@ function FDJ.ApplyGameItemSlots()
             end
         end
     end
-    for _, dungeon in pairs(FDJ.DB) do
-        if type(dungeon) == "table" and type(dungeon.bosses) == "table" then
-            for _, boss in ipairs(dungeon.bosses) do
-                if type(boss) == "table" then
-                    Fix(boss.loot)
-                    Fix(boss.probableLoot)
-                end
-            end
-        end
-    end
+    Fix(boss.loot)
+    Fix(boss.probableLoot)
     return changed
-end
-do
-    local slotWatcher = CreateFrame("Frame")
-    slotWatcher:RegisterEvent("PLAYER_LOGIN")
-    slotWatcher:SetScript("OnEvent", function(self)
-        self:UnregisterEvent("PLAYER_LOGIN")
-        pcall(FDJ.ApplyGameItemSlots)
-        if type(hooksecurefunc) == "function" and type(FDJ.ToggleJournal) == "function" then
-            pcall(hooksecurefunc, FDJ, "ToggleJournal", function() pcall(FDJ.ApplyGameItemSlots) end)
-        end
-    end)
 end
 
 local loader = CreateFrame("Frame")

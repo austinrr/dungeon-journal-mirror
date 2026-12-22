@@ -63,11 +63,11 @@ FDJ.QUEST_START_MAPS = {
     [6921] = { mapID = 1440, x = 0.1200, y = 0.3400, label = "Je'neu Sancrea" },
 
 
-    [1486] = { mapID = 1413, x = 0.4660, y = 0.3630, label = "Nalpak" },
-    [1487] = { mapID = 1413, x = 0.4660, y = 0.3570, label = "Ebru" },
+    [1486] = { mapID = 1413, x = 0.4600, y = 0.3570, label = "Nalpak", targetName = "Nalpak" },
+    [1487] = { mapID = 1413, x = 0.4600, y = 0.3570, label = "Ebru", targetName = "Ebru" },
     [962] = { mapID = 1456, x = 0.2300, y = 0.2100, label = "Apothecary Zamah — Pools of Vision, Thunder Bluff", detail = "Serpentbloom starts from Apothecary Zamah in the Pools of Vision beneath Spirit Rise" },
-    [1491] = { mapID = 1413, x = 0.6280, y = 0.3670, label = "Mebok Mizzyrix" },
-    [959] = { mapID = 1413, x = 0.6390, y = 0.3830, label = "Crane Operator Bigglefuzz" },
+    [1491] = { mapID = 1413, x = 0.624, y = 0.376, label = "Mebok Mizzyrix", targetName = "Mebok Mizzyrix" },
+    [959] = { mapID = 1413, x = 0.631, y = 0.376, label = "Crane Operator Bigglefuzz", targetName = "Crane Operator Bigglefuzz" },
     [914] = { mapID = 1456, x = 0.7530, y = 0.3130, label = "Nara Wildmane" },
     [6981] = { mapID = 1456, x = 0.7060, y = 0.3000, label = "Falla Sagewind" },
 

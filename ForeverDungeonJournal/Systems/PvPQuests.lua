@@ -41,6 +41,24 @@ local CHAINS = {
     [8271] = { 7141 },
     [8272] = { 7142 },
 }
+
+
+
+
+
+
+
+local CRUMBS = {
+    [7122] = { { id = 7121, name = "The Quartermaster" } },
+    [7124] = { { id = 7123, name = "Speak with our Quartermaster" } },
+}
+local CRUMB_OF = {}
+FDJ.QUEST_BREADCRUMBS = FDJ.QUEST_BREADCRUMBS or {}
+for key, list in pairs(CRUMBS) do
+    if FDJ.QUEST_BREADCRUMBS[key] == nil then FDJ.QUEST_BREADCRUMBS[key] = list end
+    for _, crumb in ipairs(list) do CRUMB_OF[crumb.id] = key end
+end
+FDJ.breadcrumbIDs, FDJ.crumbFollow = nil, nil
 local SIDE_FACTION = { Alliance = 730, Horde = 729 }
 local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
 
@@ -191,6 +209,7 @@ for _, side in ipairs({ "Alliance", "Horde" }) do
             rewardItems = items, rewardChoice = choice or nil,
             rewardSummary = table.concat(summary, "  \226\128\162  "),
             liveXPFallback = info.xp,
+            hideFromMainList = CRUMB_OF[id] and true or nil,
         }
     end
 end

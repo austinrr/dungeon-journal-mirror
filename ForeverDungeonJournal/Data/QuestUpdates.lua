@@ -774,8 +774,8 @@ FDJ.QUEST_PREREQ_DETAILS[447] = {
     map = { mapID = 1421, x = 0.428, y = 0.409, label = "Apothecary Renferrel — The Sepulcher", targetName = "Apothecary Renferrel" },
     turninMap = { mapID = 1458, x = 0.488, y = 0.693, label = "Master Apothecary Faranell — Undercity", targetName = "Master Apothecary Faranell" },
     requiredItems = {
-        {3253, "Grizzled Bear Heart", 1, "Dropped by Ferocious Grizzled Bears and Giant Grizzled Bears all over Silverpine Forest"},
-        {3254, "Skittering Blood", 1, "Dropped by Moss Stalkers and Mist Creepers in the Skittering Dark, north-west of the Sepulcher (around 35, 12)", map = { markerType = "location", mapID = 1421, x = 0.355, y = 0.120, label = "Moss Stalkers and Mist Creepers", detail = "Dropped by Moss Stalkers and Mist Creepers in the Skittering Dark, north-west of the Sepulcher (around 35, 12)" }},
+        {3253, "Grizzled Bear Heart", 1, "Dropped by Ferocious Grizzled Bears and Giant Grizzled Bears all over Silverpine Forest", count = 6, map = { markerType = "location", mapID = 1421, x = 0.402015, y = 0.172000, label = "Giant Grizzled Bears", detail = "Dropped by Ferocious Grizzled Bears and Giant Grizzled Bears all over Silverpine Forest" }},
+        {3254, "Skittering Blood", 1, "Dropped by Moss Stalkers and Mist Creepers in the Skittering Dark, north-west of the Sepulcher (around 35, 12)", map = { markerType = "location", mapID = 1421, x = 0.358019, y = 0.155064, label = "Moss Stalkers and Mist Creepers", detail = "Dropped by Moss Stalkers and Mist Creepers in the Skittering Dark, north-west of the Sepulcher (around 35, 12)" }, count = 6},
     },
 }
 FDJ.QUEST_PREREQ_DETAILS[450] = {
@@ -786,7 +786,7 @@ FDJ.QUEST_PREREQ_DETAILS[450] = {
     map = { mapID = 1458, x = 0.488, y = 0.693, label = "Master Apothecary Faranell — Undercity", targetName = "Master Apothecary Faranell" },
     turninMap = { mapID = 1421, x = 0.428, y = 0.409, label = "Apothecary Renferrel — The Sepulcher", targetName = "Apothecary Renferrel" },
     requiredItems = {
-        {3255, "Berard's Journal", 1, "Found on Berard's Bookshelf in the Pyrewood Village inn (Silverpine Forest 43, 73)", map = { markerType = "location", mapID = 1421, x = 0.430, y = 0.732, label = "Berard's Bookshelf — Pyrewood Village", detail = "Found on Berard's Bookshelf in the Pyrewood Village inn (Silverpine Forest 43, 73)", pickUp = true }},
+        {3255, "Berard's Journal", 1, "Found on Berard's Bookshelf in the Pyrewood Village inn (Silverpine Forest 43, 73)", map = { markerType = "location", mapID = 1421, x = 0.430, y = 0.732, label = "Berard's Bookshelf — Pyrewood Village", detail = "Found on Berard's Bookshelf in the Pyrewood Village inn (Silverpine Forest 43, 73)", pickUp = true, upstairs = true, upstairsNear = 28 }},
     },
 }
 FDJ.QUEST_PREREQ_DETAILS[451] = {
@@ -796,8 +796,8 @@ FDJ.QUEST_PREREQ_DETAILS[451] = {
     map = { mapID = 1421, x = 0.428, y = 0.409, label = "Apothecary Renferrel — The Sepulcher", targetName = "Apothecary Renferrel" },
     turninMap = { mapID = 1458, x = 0.488, y = 0.693, label = "Master Apothecary Faranell — Undercity", targetName = "Master Apothecary Faranell" },
     requiredItems = {
-        {3256, "Lake Skulker Moss", 1, "Dropped by Lake Skulkers and Elder Lake Skulkers on the Dawning Isles in Lordamere Lake (around 72, 35)", map = { markerType = "location", mapID = 1421, x = 0.720, y = 0.355, label = "Lake Skulkers — Lordamere Lake", detail = "Dropped by Lake Skulkers and Elder Lake Skulkers on the Dawning Isles in Lordamere Lake (around 72, 35)" }},
-        {3257, "Lake Creeper Moss", 1, "Dropped by Lake Creepers and Elder Lake Creepers on the Dawning Isles in Lordamere Lake (around 77, 25)", map = { markerType = "location", mapID = 1421, x = 0.770, y = 0.250, label = "Lake Creepers — Lordamere Lake", detail = "Dropped by Lake Creepers and Elder Lake Creepers on the Dawning Isles in Lordamere Lake (around 77, 25)" }},
+        {3256, "Lake Skulker Moss", 1, "Dropped by Lake Skulkers and Elder Lake Skulkers on the Dawning Isles in Lordamere Lake (around 72, 35)", map = { markerType = "location", mapID = 1421, x = 0.720, y = 0.355, label = "Lake Skulkers — Lordamere Lake", detail = "Dropped by Lake Skulkers and Elder Lake Skulkers on the Dawning Isles in Lordamere Lake (around 72, 35)" }, count = 6},
+        {3257, "Lake Creeper Moss", 1, "Dropped by Lake Creepers and Elder Lake Creepers on the Dawning Isles in Lordamere Lake (around 77, 25)", map = { markerType = "location", mapID = 1421, x = 0.770, y = 0.250, label = "Lake Creepers — Lordamere Lake", detail = "Dropped by Lake Creepers and Elder Lake Creepers on the Dawning Isles in Lordamere Lake (around 77, 25)" }, count = 6},
         {3258, "Hardened Tumor", 1, "Rare drop from Vile Fin murlocs around Lordamere Lake; the higher-level ones on the Dawning Isles and on the south-west shore behind Ambermill are the best bet", map = { markerType = "location", mapID = 1421, x = 0.785, y = 0.315, label = "Vile Fin murlocs — Lordamere Lake", detail = "Rare drop from Vile Fin murlocs around Lordamere Lake; the higher-level ones on the Dawning Isles and on the south-west shore behind Ambermill are the best bet" }},
     },
 }
@@ -1431,6 +1431,14 @@ do
             quest.objective = "Speak with Sputtervalve in Ratchet about the Glowing Shard, then deliver it to Falla Sagewind on top of the mountain above Wailing Caverns."
             quest.turnin = "Falla Sagewind, on top of the mountain above Wailing Caverns, The Barrens (48.2, 32.8)"
             quest.turninMap = FALLA
+            if quest.routeFollow == nil then
+                quest.routeFollow = {
+                    Horde = { id = 3369, name = "In Nightmares",
+                        turnin = { mapID = 1456, x = 0.786, y = 0.286, label = "Arch Druid Hamuul Runetotem \226\128\148 Thunder Bluff", targetName = "Arch Druid Hamuul Runetotem" } },
+                    Alliance = { id = 3370, name = "In Nightmares",
+                        turnin = { mapID = 1457, x = 0.352, y = 0.080, label = "Mathrengyl Bearwalker \226\128\148 Cenarion Enclave, Darnassus", targetName = "Mathrengyl Bearwalker" } },
+                }
+            end
             quest.objectiveMap = { mapID = 1413, x = 0.630, y = 0.372, label = "Sputtervalve — Ratchet", targetName = "Sputtervalve", detail = "By the flight master in Ratchet; he has no ? over his head" }
             quest.objectiveWhere = "Sputtervalve, by the flight master in Ratchet (63.0, 37.2); he has no ? over his head"
         end
@@ -1441,6 +1449,19 @@ do
 
     FDJ.OBJECTIVE_LINE_OVERRIDES = FDJ.OBJECTIVE_LINE_OVERRIDES or {}
     FDJ.OBJECTIVE_LINE_OVERRIDES[6981] = { match = "in ratchet", text = "Speak with Sputtervalve in Ratchet" }
+    local NIGHT = { deDE = "In Alpträumen", frFR = "Dans les cauchemars", esES = "En pesadillas", ptBR = "Em pesadelos",
+        ruRU = "В кошмарах", koKR = "악몽 속에서", zhCN = "噩梦之中", zhTW = "惡夢之中" }
+    NIGHT.esMX = NIGHT.esES
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, text in pairs(NIGHT) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for _, id in ipairs({ 3369, 3370 }) do
+            content.quests[id] = content.quests[id] or {}
+            if content.quests[id].name == nil then content.quests[id].name = text end
+        end
+    end
 end
 
 
@@ -5945,6 +5966,7 @@ do
     Set(1413, 0.624, 0.376,
         Route({ RATCHET_RFK, true, true }),
         Route({ FOOT_THALANAAR, true, false }, { RATCHET_LIFT, true, true }))
+    FDJ.ARROW_VIAS["1413|0.6240|0.3760"].southOf = { mapID = 1413, y = 0.55 }
 
     Set(1441, 0.307, 0.244,
         Route({ RATCHET_LIFT, false, true }, { FOOT_JOURNAL, false, false }),
@@ -8111,6 +8133,7 @@ do
     for _, way in ipairs(FDJ.ARROW_SWIMWAYS) do if way.name == "Sen'jin Village to Ratchet" then known = true end end
     if not known then
         FDJ.ARROW_SWIMWAYS[#FDJ.ARROW_SWIMWAYS + 1] = { name = "Sen'jin Village to Ratchet", c = 1, yards = 1529, cost = 1876,
+            flyAfter = { 2935, 2936 },
             maps = { 1411, 1413 },
             points = { { -815, -4915 }, { -1060, -4769 }, { -1165, -4652 }, { -1135, -4369 }, { -1110, -4131 }, { -860, -3881 }, { -894.6, -3773 } } }
     end
@@ -10267,3 +10290,222 @@ do
     end
 end
 
+do
+    local NEERU = { mapID = 1454, x = 0.496, y = 0.506, label = "Neeru Fireblade", targetName = "Neeru Fireblade" }
+    local THRALL = { mapID = 1454, x = 0.317, y = 0.378, label = "Thrall \226\128\148 Orgrimmar", targetName = "Thrall", detail = "Thrall: Grommash Hold, Orgrimmar" }
+    local rfc = FDJ.DB and FDJ.DB["Ragefire Chasm"]
+    for _, quest in ipairs((rfc and rfc.quests) or {}) do
+        if quest.id == 5728 and quest.routeFollow == nil then
+            quest.routeFollow = { Horde = { id = 5729, name = "Hidden Enemies", turnin = NEERU,
+                next = { id = 5730, name = "Hidden Enemies", turnin = THRALL } } }
+        end
+    end
+    local NAME = { deDE = "Verborgene Feinde", frFR = "Ennemis cach\195\169s", esES = "Enemigos ocultos", itIT = "Nemici nascosti",
+        ptBR = "Inimigos ocultos", ruRU = "\208\162\208\176\208\185\208\189\209\139\208\181 \208\178\209\128\208\176\208\179\208\184", koKR = "\235\130\180\235\182\128\236\157\152 \235\176\176\236\139\160\236\158\144",
+        zhCN = "\233\154\144\232\151\143\231\154\132\230\149\140\228\186\186", zhTW = "\233\154\177\232\151\143\231\154\132\230\149\181\228\186\186" }
+    NAME.esMX = NAME.esES
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, text in pairs(NAME) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for _, id in ipairs({ 5729, 5730 }) do
+            content.quests[id] = content.quests[id] or {}
+            if content.quests[id].name == nil then content.quests[id].name = text end
+        end
+    end
+end
+do
+    local UC = 1458
+    local FARANELL = { mapID = UC, x = 0.4882, y = 0.6928, label = "Master Apothecary Faranell", targetName = "Master Apothecary Faranell" }
+    local BODY = { mapID = UC, x = 0.4588, y = 0.6170, label = "Unfinished Abomination", markerType = "location",
+        detail = "In the room north of Faranell" }
+    local SKULLCAP = { mapID = UC, x = 0.6470, y = 0.4950, label = "Tawny Grisette", targetName = "Tawny Grisette",
+        detail = "Buy a Toxic Skullcap from Tawny Grisette", buyStop = true, goalItemName = "Toxic Skullcap" }
+    local BARREL = { mapID = UC, x = 0.5388, y = 0.4919, label = "Herb barrel", markerType = "location", pickUp = true,
+        detail = "Loot Blisterweed from the herb barrel", goalAt = 25, goalItem = 281300, goalItemName = "Blisterweed" }
+    local AGONY = { mapID = UC, x = 0.7559, y = 0.5123, label = "Ezekiel Graves", targetName = "Ezekiel Graves",
+        detail = "Buy Essence of Agony from Ezekiel Graves", buyStop = true, goalItemName = "Essence of Agony" }
+    local GANOOSH = { mapID = UC, x = 0.4470, y = 0.6240, label = "Ganoosh", markerType = "location",
+        detail = "Use the Hissing Serum by Ganoosh", clickItem = { 281327, "Hissing Serum" }, useAtGoal = true, goalAt = 25 }
+    local rol = FDJ.DB and FDJ.DB["Ruins of Lordaeron"]
+    for _, quest in ipairs((rol and rol.quests) or {}) do
+        if quest.id == 97288 and quest.routeFollow == nil then
+            quest.routeFollow = { Horde = { steps = {
+                { id = 97289, name = "Unending Torment", from = FARANELL, turnin = BODY },
+                { id = 97290, name = "Unending Torment", from = BODY, turnin = FARANELL },
+                { id = 97291, name = "Unending Torment", from = FARANELL, turnin = FARANELL,
+                    goals = { { 281246, 1, spot = SKULLCAP }, { 281300, 1, spot = BARREL }, { 8923, 1, spot = AGONY } } },
+                { id = 97292, name = "Unending Torment", from = FARANELL, turnin = FARANELL, use = GANOOSH },
+            } } }
+        end
+    end
+    local LANGS = { "deDE", "frFR", "esES", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+    local NAME = { "Endlose Qual", "Tourment interminable", "Tormento interminable", "Tormento senza fine", "Tormento sem fim",
+        "\208\157\208\181\208\184\208\183\208\177\209\139\208\178\208\189\209\139\208\181 \208\188\209\131\209\135\208\181\208\189\208\184\209\143", "\235\129\157\236\151\134\235\138\148 \234\179\160\237\134\181", "\230\151\160\229\176\189\231\154\132\230\138\152\231\163\168", "\231\132\161\231\155\161\231\154\132\230\138\152\231\163\168" }
+    local TEXT = {
+        ["In the room north of Faranell"] = { "Im Raum n\195\182rdlich von Faranell", "Dans la salle au nord de Faranell", "En la sala al norte de Faranell",
+            "Nella stanza a nord di Faranell", "Na sala ao norte de Faranell", "\208\146 \208\186\208\190\208\188\208\189\208\176\209\130\208\181 \208\186 \209\129\208\181\208\178\208\181\209\128\209\131 \208\190\209\130 \208\164\208\176\209\128\208\176\208\189\208\181\208\187\208\187\208\176",
+            "\237\140\140\235\157\188\235\132\172 \235\182\129\236\170\189 \235\176\169", "\229\156\168\230\179\149\230\139\137\229\176\188\229\176\148\229\140\151\232\190\185\231\154\132\230\136\191\233\151\180", "\229\156\168\230\179\149\230\139\137\229\176\188\231\136\190\229\140\151\233\130\138\231\154\132\230\136\191\233\150\147" },
+        ["Buy a Toxic Skullcap from Tawny Grisette"] = { "Kauft eine Giftige Sch\195\164delkappe bei Tawny Grisette", "Achetez une Calotte toxique \195\160 Tawny Grisette",
+            "Compra un Casquete t\195\179xico a Tawny Grisette", "Compra un Teschietto tossico da Tawny Grisette", "Compre um Cogumelo-caveira t\195\179xico de Tawny Grisette",
+            "\208\154\209\131\208\191\208\184\209\130\208\181 \209\143\208\180\208\190\208\178\208\184\209\130\209\131\209\142 \209\136\208\187\209\143\208\191\208\186\209\131 \209\131 Tawny Grisette", "Tawny Grisette\236\151\144\234\178\140\236\132\156 \235\143\133\236\132\177 \237\149\180\234\179\168\235\178\132\236\132\175 \234\181\172\236\158\133",
+            "\229\144\145 Tawny Grisette \232\180\173\228\185\176\230\175\146\233\170\183\233\171\133\232\143\135", "\229\144\145 Tawny Grisette \232\179\188\232\178\183\230\175\146\233\170\183\233\171\143\232\143\135" },
+        ["Loot Blisterweed from the herb barrel"] = { "Pl\195\188ndert Blasenkraut aus dem Kr\195\164uterfass", "Ramassez l'Herbe \195\160 cloques dans le tonneau d'herbes",
+            "Saquea Hierba ampollosa del barril de hierbas", "Raccogli l'Erba vescicante dal barile delle erbe", "Saqueie Erva-bolha do barril de ervas",
+            "\208\146\208\190\208\183\209\140\208\188\208\184\209\130\208\181 \208\178\208\190\208\187\208\180\209\139\209\128\208\189\208\184\208\186 \208\184\208\183 \208\177\208\190\209\135\208\186\208\184 \209\129 \209\130\209\128\208\176\208\178\208\176\208\188\208\184", "\236\149\189\236\180\136 \237\134\181\236\151\144\236\132\156 \235\172\188\236\167\145\237\146\128 \237\154\141\235\147\157",
+            "\228\187\142\232\141\137\232\141\175\230\161\182\228\184\173\230\139\190\229\143\150\230\176\180\231\150\177\232\141\137", "\229\190\158\232\141\137\232\151\165\230\161\182\228\184\173\230\139\190\229\143\150\230\176\180\231\150\177\232\141\137" },
+        ["Buy Essence of Agony from Ezekiel Graves"] = { "Kauft Essenz der Pein bei Ezekiel Graves", "Achetez de l'Essence d'agonie \195\160 Ezekiel Graves",
+            "Compra Esencia de agon\195\173a a Ezekiel Graves", "Compra Essenza dell'Agonia da Ezekiel Graves", "Compre Ess\195\170ncia da Agonia de Ezekiel Graves",
+            "\208\154\209\131\208\191\208\184\209\130\208\181 \209\129\209\131\209\137\208\189\208\190\209\129\209\130\209\140 \208\176\208\179\208\190\208\189\208\184\208\184 \209\131 Ezekiel Graves", "Ezekiel Graves\236\151\144\234\178\140\236\132\156 \234\179\160\237\134\181\236\157\152 \236\160\149\236\136\152 \234\181\172\236\158\133",
+            "\229\144\145 Ezekiel Graves \232\180\173\228\185\176\231\151\155\232\139\166\231\178\190\229\141\142", "\229\144\145 Ezekiel Graves \232\179\188\232\178\183\231\151\155\232\139\166\231\178\190\232\143\175" },
+        ["Use the Hissing Serum by Ganoosh"] = { "Benutzt das Zischende Serum bei Ganoosh", "Utilisez le S\195\169rum sifflant pr\195\168s de Ganoosh",
+            "Usa el Suero siseante junto a Ganoosh", "Usa il Siero sibilante vicino a Ganoosh", "Use o Soro sibilante perto de Ganoosh",
+            "\208\152\209\129\208\191\208\190\208\187\209\140\208\183\209\131\208\185\209\130\208\181 \209\136\208\184\208\191\209\143\209\137\209\131\209\142 \209\129\209\139\208\178\208\190\209\128\208\190\209\130\208\186\209\131 \209\128\209\143\208\180\208\190\208\188 \209\129 Ganoosh", "Ganoosh \234\179\129\236\151\144\236\132\156 \236\137\173\236\137\173\234\177\176\235\166\172\235\138\148 \237\152\136\236\178\173 \236\130\172\236\154\169",
+            "\229\156\168 Ganoosh \230\151\129\228\189\191\231\148\168\229\152\182\229\152\182\228\189\156\229\147\141\231\154\132\232\161\128\230\184\133", "\229\156\168 Ganoosh \230\151\129\228\189\191\231\148\168\229\152\182\229\152\182\228\189\156\233\159\191\231\154\132\232\161\128\230\184\133" },
+        ["Herb barrel"] = { "Kr\195\164uterfass", "Tonneau d'herbes", "Barril de hierbas", "Barile delle erbe", "Barril de ervas",
+            "\208\145\208\190\209\135\208\186\208\176 \209\129 \209\130\209\128\208\176\208\178\208\176\208\188\208\184", "\236\149\189\236\180\136 \237\134\181", "\232\141\137\232\141\175\230\161\182", "\232\141\137\232\151\165\230\161\182" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for i, lang in ipairs(LANGS) do
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.quests = content.quests or {}
+        for _, id in ipairs({ 97289, 97290, 97291, 97292 }) do
+            content.quests[id] = content.quests[id] or {}
+            if content.quests[id].name == nil then content.quests[id].name = NAME[i] end
+        end
+        content.places = content.places or {}
+        for english, list in pairs(TEXT) do
+            if list[i] and content.places[english] == nil then content.places[english] = list[i] end
+        end
+    end
+    if FDJ.ContentLocales.esES and FDJ.ContentLocales.esMX == nil then FDJ.ContentLocales.esMX = FDJ.ContentLocales.esES end
+end
+do
+    local NAMES = {
+        ["Giant Grizzled Bears"] = { deDE = "Ergraute Riesenb\195\164ren", frFR = "Vieux ours g\195\169ants", esES = "Grisosos gigantes", itIT = "Orsi grigi giganti",
+            ptBR = "Ursos Cinzentos Gigantes", ruRU = "\208\147\208\184\208\179\208\176\208\189\209\130\209\129\208\186\208\184\208\181 \209\129\208\181\208\180\209\139\208\181 \208\188\208\181\208\180\208\178\208\181\208\180\208\184",
+            koKR = "\234\177\176\235\140\128\237\149\156 \235\182\136\234\179\176", zhCN = "\229\183\168\229\158\139\231\129\176\230\150\145\231\134\138", zhTW = "\229\183\168\229\158\139\231\129\176\230\150\145\231\134\138" },
+    }
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for english, list in pairs(NAMES) do
+        for lang, text in pairs(list) do
+            local content = FDJ.ContentLocales[lang] or {}
+            FDJ.ContentLocales[lang] = content
+            content.places = content.places or {}
+            if content.places[english] == nil then content.places[english] = text end
+            if lang == "esES" then
+                local mx = FDJ.ContentLocales.esMX or {}
+                FDJ.ContentLocales.esMX = mx
+                mx.places = mx.places or {}
+                if mx.places[english] == nil then mx.places[english] = text end
+            end
+        end
+    end
+end
+do
+    FDJ.ARROW_VIAS = FDJ.ARROW_VIAS or {}
+    local OUT = {
+        0.46813, 0.36019, 0.46713, 0.35946, 0.46680, 0.35900, 0.46706, 0.35254, 0.46694, 0.35114, 0.46699, 0.35089,
+        0.46765, 0.35095, 0.46971, 0.34971, 0.47026, 0.34867, 0.47028, 0.34801, 0.46946, 0.34644, 0.46685, 0.34788,
+        0.46552, 0.34812, 0.46511, 0.34800, 0.46381, 0.34852, 0.46349, 0.34916, 0.46296, 0.34957, 0.46271, 0.35053,
+        0.46245, 0.35230,
+    }
+    local IN = {
+        0.46239, 0.35259, 0.46228, 0.35498, 0.46236, 0.35549, 0.46214, 0.35850, 0.46192, 0.35930, 0.46149, 0.36007,
+        0.45963, 0.36018,
+    }
+    local CLIMB = "Climb the mountain, follow carefully"
+    for lang, line in pairs({
+        deDE = "Erklimme den Berg, folge dem Weg vorsichtig",
+        frFR = "Escaladez la montagne, suivez bien le chemin",
+        esES = "Sube la montaña, sigue el camino con cuidado",
+        itIT = "Scala la montagna, segui con attenzione",
+        ptBR = "Suba a montanha, siga com cuidado",
+        ruRU = "Поднимайтесь на гору, следуйте аккуратно",
+        koKR = "산을 오르세요, 조심해서 따라가세요",
+        zhCN = "爬上山，小心跟随",
+        zhTW = "爬上山，小心跟隨", esMX = "Sube la montaña, sigue el camino con cuidado",
+    }) do
+        FDJ.ContentLocales = FDJ.ContentLocales or {}
+        local content = FDJ.ContentLocales[lang] or {}
+        FDJ.ContentLocales[lang] = content
+        content.places = content.places or {}
+        if content.places[CLIMB] == nil then content.places[CLIMB] = line end
+    end
+    local JUMP = "Jump down, don't miss"
+    for lang, line in pairs({
+        deDE = "Spring runter, nicht daneben",
+        frFR = "Sautez en bas, ne ratez pas",
+        esES = "Salta abajo, no falles",
+        itIT = "Salta giù, non sbagliare",
+        ptBR = "Pule para baixo, não erre",
+        ruRU = "Прыгайте вниз, не промахнитесь",
+        koKR = "아래로 뛰어내리세요, 빗나가지 마세요",
+        zhCN = "跳下去，别跳偏",
+        zhTW = "跳下去，別跳偏",
+        esMX = "Salta abajo, no falles",
+    }) do
+        local content = FDJ.ContentLocales[lang]
+        if content.places[JUMP] == nil then content.places[JUMP] = line end
+    end
+    local route = { nearest = true, forward = true, reach = 4, leg = 3, fromStart = 30, upper = "wcabove", outerMap = 1413, mouth = #OUT / 2 }
+    for i = 1, #OUT, 2 do route[#route + 1] = { mapID = 1413, x = OUT[i], y = OUT[i + 1], maps = { [1413] = true }, keep = true, label = i > 1 and CLIMB or nil } end
+    for i = 1, #IN, 2 do route[#route + 1] = { mapID = 1413, x = IN[i], y = IN[i + 1], maps = { [1414] = true }, keep = true, label = i == #IN - 1 and JUMP or nil } end
+    FDJ.ARROW_VIAS["1413|0.4600|0.3570"] = { routes = { route } }
+    FDJ.ARROW_PICTURE_NEAR = { ["Ebru"] = 10 }
+end
+do
+    local WARN = {
+        enUS = "Completed in the cave outside the instance, he has different spawn locations",
+        deDE = "Wird in der Höhle außerhalb der Instanz abgeschlossen, er hat verschiedene Spawnpunkte",
+        frFR = "Se fait dans la grotte à l'extérieur de l'instance, il a différents points d'apparition",
+        esES = "Se completa en la cueva de fuera de la instancia, tiene distintos puntos de aparición",
+        itIT = "Si completa nella grotta fuori dall'istanza, ha diversi punti di spawn",
+        ptBR = "Concluída na caverna do lado de fora da instância, ele tem diferentes locais de surgimento",
+        ruRU = "Выполняется в пещере снаружи подземелья, он появляется в разных местах",
+        koKR = "인스턴스 바깥 동굴에서 완료합니다. 그는 여러 곳에서 나타납니다",
+        zhCN = "在副本外面的洞穴里完成，他有不同的刷新点",
+        zhTW = "在副本外面的洞穴裡完成，他有不同的重生點",
+    }
+    local wc = FDJ.DB and FDJ.DB["Wailing Caverns"]
+    for _, quest in ipairs((wc and wc.quests) or {}) do
+        if type(quest) == "table" and quest.id == 959 then quest.warning = WARN.enUS end
+    end
+    FDJ.ContentLocales = FDJ.ContentLocales or {}
+    for lang, line in pairs(WARN) do
+        if lang ~= "enUS" then
+            local content = FDJ.ContentLocales[lang] or {}
+            FDJ.ContentLocales[lang] = content
+            content.quests = content.quests or {}
+            content.quests[959] = content.quests[959] or {}
+            content.quests[959].warning = line
+        end
+    end
+end
+do
+    local WARN = {
+        enUS = "You can stay in the dungeon after the last boss and look for these, they respawn",
+        deDE = "Du kannst nach dem letzten Boss im Dungeon bleiben und danach suchen, sie spawnen neu",
+        frFR = "Vous pouvez rester dans le donjon après le dernier boss pour en chercher, elles réapparaissent",
+        esES = "Puedes quedarte en la mazmorra después del último jefe y buscarlas, reaparecen",
+        itIT = "Puoi restare nel dungeon dopo l'ultimo boss e cercarle, ricompaiono",
+        ptBR = "Você pode ficar na masmorra depois do último chefe e procurar por elas, elas reaparecem",
+        ruRU = "После последнего босса можно остаться в подземелье и поискать их, они появляются снова",
+        koKR = "마지막 우두머리를 처치한 뒤에도 던전에 남아 찾아볼 수 있습니다. 다시 생성됩니다",
+        zhCN = "击败最后的首领后可以留在副本里继续寻找，它们会刷新",
+        zhTW = "擊敗最後的首領後可以留在副本裡繼續尋找，它們會重生",
+    }
+    local wc = FDJ.DB and FDJ.DB["Wailing Caverns"]
+    for _, quest in ipairs((wc and wc.quests) or {}) do
+        if type(quest) == "table" and quest.id == 962 then quest.warning = WARN.enUS end
+    end
+    for lang, line in pairs(WARN) do
+        local content = FDJ.ContentLocales[lang]
+        if lang ~= "enUS" and content then
+            content.quests[962] = content.quests[962] or {}
+            content.quests[962].warning = line
+        end
+    end
+end

@@ -1222,6 +1222,12 @@ do
         local ok, n = pcall(count, id)
         n = ok and Plain(n) or nil
         if type(n) == "number" and n > 0 then return id end
+        local alt = tonumber(quest.startItemAlt)
+        if alt and alt > 0 then
+            ok, n = pcall(count, alt)
+            n = ok and Plain(n) or nil
+            if type(n) == "number" and n > 0 then return alt end
+        end
         return nil
     end
 

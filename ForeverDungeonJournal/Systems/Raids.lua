@@ -2125,6 +2125,9 @@ do
 
 
             {278926, "Fallen World Girdle", "Waist, Plate", 4},
+            {278989, "Worldbreaker Belt", "Waist, Plate", 4},
+            {278685, "Armplates of Dominion", "Wrist, Plate", 4},
+            {278915, "Pauldrons of Shattered Summits", "Shoulder, Plate", 4},
 
 
             {278970, "Legwraps of Gathering Flame", "Legs, Cloth", 4},
@@ -2599,6 +2602,21 @@ do
                 rewardItems = {{276786, "Quel'Shalla, the Perfect Darkness", 4}},
             },
             {
+                id = 92545,
+                name = "Ravenlock's Quest",
+                level = 60,
+                requires = 60,
+                faction = "Both",
+                pickup = "Loren Ravenlock, Mount Hyjal",
+                startMap = { mapID = 2482, x = 0.685, y = 0.476, label = "Loren Ravenlock \226\128\148 Mount Hyjal", targetName = "Loren Ravenlock" },
+                objective = "Step closer to the fire with Loren Ravenlock.",
+                turnin = "Loren Ravenlock, Mount Hyjal",
+                turninMap = { mapID = 2482, x = 0.685, y = 0.476, label = "Loren Ravenlock \226\128\148 Mount Hyjal", targetName = "Loren Ravenlock" },
+                warning = "You need full Tier 1 to activate this quest.",
+                rewards = "Ravenlock's War Horn",
+                rewardItems = {{286014, "Ravenlock's War Horn", 4}},
+            },
+            {
                 id = 97267,
                 name = "Unsullied Owl Statuette",
                 level = 60,
@@ -2894,6 +2912,7 @@ do
                     bosses[i].lootNoteItem, bosses[i].lootNoteAbove = 277136, "RAID_LOOT_TBD"
                     bosses[i].lootNoteItemTip = { "RAID_REP_LOCK_TIP", "RAID_REP_ONE_TIP" }
                 end
+                if name == "Umbrinoth" then bosses[i].secretQuest = { quest = 92545, page = raid.page } end
                 if OPTIONAL_BOSS[name] then bosses[i].optional = true end
             end
             if RAID_TRASH[raid.page] then
@@ -3100,6 +3119,52 @@ do
 
 
 
+        [92545] = {
+            objective = {
+                "Tretet mit Loren Ravenlock näher ans Feuer.",
+                "Approchez-vous du feu avec Loren Ravenlock.",
+                "Acércate al fuego con Loren Ravenlock.",
+                "Avvicinati al fuoco con Loren Ravenlock.",
+                "Aproxime-se do fogo com Loren Ravenlock.",
+                "Подойдите ближе к огню вместе с Loren Ravenlock.",
+                "Loren Ravenlock과 함께 불 가까이 다가가십시오.",
+                "和Loren Ravenlock一起靠近火堆。",
+                "和Loren Ravenlock一起靠近火堆。",
+            },
+            pickup = {
+                "Loren Ravenlock, Hyjal",
+                "Loren Ravenlock, mont Hyjal",
+                "Loren Ravenlock, Monte Hyjal",
+                "Loren Ravenlock, Monte Hyjal",
+                "Loren Ravenlock, Monte Hyjal",
+                "Loren Ravenlock, гора Хиджал",
+                "Loren Ravenlock, 하이잘 산",
+                "Loren Ravenlock，海加尔山",
+                "Loren Ravenlock，海加爾山",
+            },
+            turnin = {
+                "Loren Ravenlock, Hyjal",
+                "Loren Ravenlock, mont Hyjal",
+                "Loren Ravenlock, Monte Hyjal",
+                "Loren Ravenlock, Monte Hyjal",
+                "Loren Ravenlock, Monte Hyjal",
+                "Loren Ravenlock, гора Хиджал",
+                "Loren Ravenlock, 하이잘 산",
+                "Loren Ravenlock，海加尔山",
+                "Loren Ravenlock，海加爾山",
+            },
+            warning = {
+                "Ihr braucht das komplette Tier 1, um diese Quest zu aktivieren.",
+                "Vous avez besoin du Tier 1 complet pour activer cette quête.",
+                "Necesitas el Tier 1 completo para activar esta misión.",
+                "Ti serve il Tier 1 completo per attivare questa missione.",
+                "Você precisa do Tier 1 completo para ativar esta missão.",
+                "Чтобы активировать это задание, нужен полный комплект Tier 1.",
+                "이 퀘스트를 활성화하려면 Tier 1 세트를 모두 갖춰야 합니다.",
+                "需要全套Tier 1才能激活此任务。",
+                "需要全套Tier 1才能啟動此任務。",
+            },
+        },
         [97273] = {
             objective = {
                 "Kehrt in den Tiefengrabhügel zurück und tötet Umbrinoth, während Ihr die Gleve führt, damit sie seine Macht in sich aufnimmt.",
